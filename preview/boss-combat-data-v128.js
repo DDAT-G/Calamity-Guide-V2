@@ -195,3 +195,50 @@ window.bossCombatDataV128={
  {id:"CalamityMod/TheCommunity",bossNames:["Leviathan","Anahita","The Leviathan"],worlds:["classic","expert","master"],jobs:["melee","ranged","magic","summon","rogue"],profiles:["farm"],role:"추가 파밍 복합 장신구",reason:"보스 처치 진행에 따라 공격·방어·이동 효과가 달라집니다. 최종 성장 수치를 첫 처치 전 수치로 사용하지 않습니다.",source:"https://calamitymod.wiki.gg/wiki/The_Community",note:"레비아탄과 아나히타 처치 보상 · 두 보스의 종료 조건은 별도 검토",hold:true}
  ];
 })();
+
+/* V129-3: document-based recipe review. No candidate is a verified acquisition
+   until its entire chain (including event, NPC, mining and station gates) is reviewed. */
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"];
+ d.specialistReview={
+ summon:[
+ {en:"Statis' Curse",source:"https://calamitymod.wiki.gg/wiki/Statis%27_Curse",summary:"문서 기준 미니언 슬롯 +3, 소환 피해 +12%. 하위 장비와 슬롯 증가 효과가 중첩되지 않습니다.",recipes:[
+ ["Statis' Curse","AncientManipulator",1,[["Statis' Blessing",1],["The First Shadowflame",1],["Stardust Fragment",6]]],
+ ["Statis' Blessing","MythrilAnvil",1,[["Papyrus Scarab",1],["Pygmy Necklace",1],["Summoner Emblem",1],["Holy Water",30],["Essence of Sunlight",5]]]
+ ],pending:"파피루스 스카라베 합성, 주술사 판매 조건, 성수 및 햇빛의 정수, 천체 기둥 보상과 제작대 확인이 남아 있습니다."},
+ {en:"Star-Tainted Generator",source:"https://calamitymod.wiki.gg/wiki/Star-Tainted_Generator",summary:"문서 기준 미니언 슬롯 +2, 소환 피해 +7%, 추가 폭발. 하위 장비와 슬롯 증가 효과가 중첩되지 않으며 폭발 효과도 일부 하위 효과를 대체합니다.",recipes:[
+ ["Star-Tainted Generator","MythrilAnvil",1,[["Jelly-Charged Battery",1],["Nuclear Fuel Rod",1],["Starbuster Core",1],["Life Alloy",3]]],
+ ["Jelly-Charged Battery","Anvils",1,[["Wulfrum Battery",1],["Voltaic Jelly",1],["Purified Gel",10],["Stormlion Mandible",2]]],
+ ["Life Alloy","MythrilAnvil",1,[["Cryonic Bar",1],["Perennial Bar",1],["Scoria Bar",1]]]
+ ],pending:"산성비 2단계, 아스트룸 아우레우스 이후 드롭, 광석 채굴 조건과 하위 재료를 확인해야 합니다."}
+ ],
+ rogue:[
+ {en:"Vampiric Talisman",source:"https://calamitymod.wiki.gg/wiki/Vampiric_Talisman",summary:"치명타에 따른 흡혈과 스텔스 일격 후 일반 공격 강화. 스텔스 일격과 연속 투척을 섞는 운용 후보이며 회복량과 보스 내성은 실측 전입니다.",recipes:[
+ ["Vampiric Talisman","MythrilAnvil",1,[["Raider's Talisman",1],["Rotten Dogtooth",1],["Solar Veil",10],["Broken Bat Wing",1]]],
+ ["Raider's Talisman","Anvils",1,[["Leather",5],["Flinx Fur",5],["Obsidian",20]]]
+ ],pending:"가죽 제작 분기, 로트독, 일식 몬스터와 칼라미타스 클론 이후 태양 베일 드롭 조건을 확인해야 합니다."},
+ {en:"Dark Matter Sheath",source:"https://calamitymod.wiki.gg/wiki/Dark_Matter_Sheath",summary:"스텔스 일격 요구량·소모량을 최대 스텔스의 절반으로 줄이는 문서 효과. 공격하지 않고 이동할 때의 충전을 보조합니다. 지속 투척의 최적 장비로 단정하지 않습니다.",recipes:[
+ ["Dark Matter Sheath","AncientManipulator",1,[["Silencing Sheath",1],["Ruin Medallion",1],["Meld Blob",14]]],
+ ["Ruin Medallion","MythrilAnvil",1,[["Coin of Deceit",1],["Unholy Core",4],["Essence of Havoc",2]]]
+ ],pending:"Silencing Sheath의 악성 지형 재료 그룹, 하위 메달 제작, 천체 이벤트 재료 및 제작대 확인이 남아 있습니다."}
+ ]};
+ d.specialistBlocked=[
+ {en:"Nucleogenesis",job:"summon",source:"https://calamitymod.wiki.gg/wiki/Nucleogenesis",reason:"일반 월드에서는 우주 모루 및 Ascendant Spirit Essence 필요."},
+ {en:"Nanotech",job:"rogue",source:"https://calamitymod.wiki.gg/wiki/Nanotech",reason:"일반 월드에서는 우주 모루 및 Ascendant Spirit Essence 필요."},
+ {en:"Eclipse Mirror",job:"rogue",source:"https://calamitymod.wiki.gg/wiki/Eclipse_Mirror",reason:"일반 월드에서는 우주 모루와 Darksun Fragment 필요."}
+ ];
+ d.specialistGroups=[
+ ["Statis' Curse","Statis' Blessing","The First Shadowflame","Papyrus Scarab","Necromantic Scroll","Pygmy Necklace"],
+ ["Statis' Curse","Summoner Emblem"],["Statis' Blessing","Summoner Emblem"],
+ ["Star-Tainted Generator","Jelly-Charged Battery","Nuclear Fuel Rod","Starbuster Core","Voltaic Jelly","Wulfrum Battery"],
+ ["Vampiric Talisman","Raider's Talisman","Rotten Dogtooth"],
+ ["Dark Matter Sheath","Silencing Sheath","Ruin Medallion","Coin of Deceit"]
+ ];
+ // Conservative recommendation exclusions only: not a claim that all pairs cannot be equipped.
+ // The verified drop candidates below use explicit enemy gates, not boss-name inference.
+ d.specialistDrops=[
+ {en:"The First Shadowflame",job:"summon",enemy:"Goblin Warlock",gateBoss:"Wall of Flesh",conditions:[],modeDrop:true,role:"기존 소환 슬롯 보조",reason:"문서 기준 미니언 슬롯 +1. 상위 저주 장신구가 준비되기 전 대안.",source:"https://calamitymod.wiki.gg/wiki/The_First_Shadowflame",note:"하드모드 고블린 부대의 고블린 흑마법사 처치"},
+ {en:"Nuclear Fuel Rod",job:"summon",enemy:"Cragmaw Mire",gateBoss:"Aquatic Scourge",conditions:[],modeDrop:false,role:"기존 소환 슬롯 보조",reason:"문서 기준 미니언 슬롯 +1. 방사능 구름 효과는 상위 생성기의 폭발로 대체됩니다.",source:"https://calamitymod.wiki.gg/wiki/Nuclear_Fuel_Rod",note:"아쿠아틱 스커지 이후 산성비 이벤트 미니보스 처치"},
+ {en:"Rotten Dogtooth",job:"rogue",enemy:"Rotdog",gateBoss:null,conditions:[],modeDrop:false,role:"기존 스텔스 일격 대안",reason:"스텔스 일격 피해와 방어 약화 효과를 보조하는 초기 장비. 상위 부적의 대안이지 최종 장비는 아닙니다.",source:"https://calamitymod.wiki.gg/wiki/Rotten_Dogtooth",note:"하드모드 이전 로트독 드롭"}
+ ];
+})();
