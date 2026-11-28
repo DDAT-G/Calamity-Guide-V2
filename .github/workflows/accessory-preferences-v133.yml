@@ -73,6 +73,6 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const D=JSON.parse(fs.readFileSync('preview/catalog-data.json','utf8'));
-          const ids=['AngelTreads','MoonWalkers','VoidStriders','SeraphTracers'].map(k=>'CalamityMod/'+k);
-          for(const id of ids)console.log(JSON.stringify({id,item:D.items[id]?.en,recipes:D.items[id]?.recipes?.map(rid=>({rid,recipe:D.recipes[rid]}))}));
+          const ids=['AngelTreads','MoonWalkers','VoidStriders','SeraphTracers','Exoblade','HeavenlyGale','VividClarity','CosmicImmaterializer','Celestus'].map(k=>'CalamityMod/'+k);
+          const seen=new Set();function show(id,depth){if(seen.has(id)||depth<0)return;seen.add(id);const item=D.items[id],recipes=item?.recipes?.map(rid=>({rid,recipe:D.recipes[rid]}));console.log(JSON.stringify({id,item:item?.en,recipes,loot:recipes?.length?undefined:item?.loot}));if(depth)for(const {recipe} of recipes||[])for(const i of recipe?.ingredients||[])show(i.id,depth-1);}for(const id of ids)show(id, id.includes('Tracers')||id.includes('Treads')||id.includes('Walkers')||id.includes('Striders')?0:2);
           NODE

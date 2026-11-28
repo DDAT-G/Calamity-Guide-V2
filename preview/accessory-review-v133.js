@@ -3,6 +3,7 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ lavaBootMaterials:{label:"용암 부적·물 위를 걷는 부츠 등 탐색·낚시 재료 확보 가능",source:V+"Guide:Crafting_Terraspark_Boots"},
  steampunker:{label:"스팀펑커 입주 및 제트팩 구매 가능",source:V+"Jetpack"},
  balloonMaterials:{label:"풍선 묶음용 붉은 풍선 3개 및 점프 병 재료 확보 가능",source:W+"Vanilla_item_recipes"},
  martianMadness:{label:"화성의 광기 이벤트 이용 가능",source:V+"Martian_Madness"},
@@ -25,6 +26,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"863"]:["lavaBootMaterials"],[T+"906"]:["lavaBootMaterials"],
  [T+"398"]:["goblinArmy","tinkerer","workshop"],
  [T+"748"]:["steampunker"],[T+"1164"]:["balloonMaterials"],
  [T+"1570"]:["eclipse"],[T+"2749"]:["martianMadness"],[C+"Lumenyl"]:["abyssHunt"],
@@ -37,6 +39,8 @@ const localFlags={
 };
 const localEvil={[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [T+"5000"]:["수평 이동 및 액체 이동 보조",["speed"],V+"Terraspark_Boots"],
+ [C+"HarpyRing"]:["비행 시간 및 기동성 보조",["flight"],W+"Harpy_Ring"],
  [T+"1164"]:["세 가지 추가 점프",["extraJump"],V+"Bundle_of_Balloons"],
  [T+"5331"]:["추가 점프 및 낙하 피해 면역",["extraJump","fallImmunity"],V+"Bundle_of_Horseshoe_Balloons"],
  [C+"AngelTreads"]:["달리기 및 비행 보조",["speed","flight"],W+"Angel_Treads"],
@@ -235,12 +239,12 @@ function create(D,legacy,index){
  for(const a of hybrids)for(const b of Object.keys(legacy.accessoryMeta)){
   if(b===a||hybrids.includes(b)&&a>b)continue;
   const family=legacy.accessoryMeta[b].family;
-  if(["wings","boots","frogLeg","jump","balloon"].includes(family))relationships.push({a,b,kind:"family-conservative",effect:family==="wings"?"날개 활성 상태에서는 다른 날개와 병용 불가 · 날개 끄기 가능":"하위 이동 장신구와 효과 중복 검토 전 보수적으로 교체 추천",source:W+a.slice(C.length).replace(/([a-z])([A-Z])/g,"$1_$2")});
+  if(["wings","boots","harpyRing"].includes(family))relationships.push({a,b,kind:"family-conservative",effect:family==="wings"?"날개 활성 상태에서는 다른 날개와 병용 불가 · 날개 끄기 가능":"하위 이동 장신구와 효과 중복 검토 전 보수적으로 교체 추천",source:W+a.slice(C.length).replace(/([a-z])([A-Z])/g,"$1_$2")});
  }
  for(const a of [C+"AngelTreads",T+"1164",T+"5331"].filter(k=>legacy.accessoryMeta[k]))for(const b of Object.keys(legacy.accessoryMeta)){
   if(a===b||[C+"AngelTreads",T+"1164",T+"5331"].includes(b)&&a>b)continue;
   const family=legacy.accessoryMeta[b].family;
-  if((a===C+"AngelTreads"&&["boots","frogLeg","jump","balloon"].includes(family))||(a!==C+"AngelTreads"&&["jump","balloon"].includes(family)))relationships.push({a,b,kind:"family-conservative",effect:"이동 하위 효과 중복 검토 전 보수적으로 교체 추천",source:W+"Movement_Accessories"});
+  if((a===C+"AngelTreads"&&["boots","harpyRing"].includes(family))||(a!==C+"AngelTreads"&&["jump","balloon"].includes(family)))relationships.push({a,b,kind:"family-conservative",effect:"이동 하위 효과 중복 검토 전 보수적으로 교체 추천",source:W+"Movement_Accessories"});
  }
  const heldEffects={
  [C+"RuinMedallion"]:["스텔스 일격에 필요한 스텔스 감소",["stealthCost"],W+"Ruin_Medallion"],

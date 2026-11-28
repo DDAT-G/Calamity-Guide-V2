@@ -998,7 +998,15 @@ recipe(T+"983",2847,[[T+"857",1],[T+"159",1]],"Terraria/TinkerersWorkbench",V+"S
 recipe(T+"1164",2856,[[T+"399",1],[T+"1163",1],[T+"983",1]],"Terraria/TinkerersWorkbench",V+"Bundle_of_Balloons","구름·눈보라·모래폭풍 풍선 각 1 · 붉은 풍선 총 3개 별도 확보");
 recipe(T+"5331",2857,[[T+"1164",1],[T+"158",1]],"Terraria/TinkerersWorkbench",V+"Bundle_of_Horseshoe_Balloons","풍선 묶음 + 행운의 말굽");
 natural(T+"748",V+"Jetpack","기계 보스 1종 처치 후 스팀펑커 입주 · 삭~차오르는 상현 전후 구매(40골드, 해당 달 위상 확인)");proofs[T+"748"].prerequisites=[wall];proofs[T+"748"].minMechs=1;
-recipe(C+"AngelTreads",3225,[[T+"2423",1],[T+"5331",1],[T+"748",1],[T+"547",1],[T+"548",1],[T+"549",1]],"Terraria/MythrilAnvil",W+"Angel_Treads","개구리 다리 + 말굽 풍선 묶음 + 제트팩 + 기계 보스 영혼 각 1",[wall,...mechs]);proofs[C+"AngelTreads"].requiresAny=[T+"525",T+"1220"];
+// V139-C: actual live recipe 3124, not stale recipe 3225.
+natural(T+"863",V+"Water_Walking_Boots","물 상자 또는 바다·해변가 낚시 크레이트에서 확률 획득");
+natural(T+"906",V+"Lava_Charm","용암 부근 지하 상자 또는 흑요석·지옥석 낚시 크레이트에서 확률 획득");
+drop(T+"1323",N+"24",V+"Obsidian_Rose","지하세계 파이어 임프 드롭 · 도감 5%");
+recipe(T+"907",2879,[[T+"863",1],[T+"193",1]],"Terraria/TinkerersWorkbench",V+"Obsidian_Water_Walking_Boots","물 위를 걷는 부츠 + 흑요석 두개골");
+recipe(T+"908",2880,[[T+"907",1],[T+"906",1],[T+"1323",1]],"Terraria/TinkerersWorkbench",V+"Lava_Waders","흑요석 물 위를 걷는 부츠 + 용암 부적 + 흑요석 장미");
+recipe(T+"5000",2871,[[T+"1862",1],[T+"908",1]],"Terraria/TinkerersWorkbench",V+"Terraspark_Boots","서리불꽃 부츠 + 용암 장화");
+recipe(C+"HarpyRing",3162,[[C+"AerialiteBar",5],[T+"320",5]],A,W+"Harpy_Ring","에어리얼라이트 주괴 5 + 깃털 5");
+recipe(C+"AngelTreads",3124,[[T+"5000",1],[C+"HarpyRing",1],[C+"EssenceofSunlight",5],[T+"547",1],[T+"548",1],[T+"549",1]],"Terraria/MythrilAnvil",W+"Angel_Treads","테라스파크 부츠 + 하피 반지 + 햇빛의 정수 5 + 기계 보스 영혼 각 1",[wall,...mechs]);proofs[C+"AngelTreads"].requiresAny=[T+"525",T+"1220"];
 recipe(C+"MoonWalkers",3226,[[C+"AngelTreads",1],[T+"575",20],[T+"3467",10]],"Terraria/LunarCraftingStation",W+"Moon_Walkers","엔젤 트레드 + 비행의 영혼 20 + 루미나이트 주괴 10",[moon,cult]);proofs[C+"MoonWalkers"].requiresAny=[T+"3549"];
 recipe(C+"VoidStriders",3233,[[C+"MoonWalkers",1],[C+"ArmoredShell",3],[C+"TwistingNether",3],[C+"DarkPlasma",3]],"Terraria/LunarCraftingStation",W+"Void_Striders","문 워커 + 강화된 장갑·뒤틀린 황천·암흑 플라즈마 각 3",[moon,cult,weaver,signus,voidBoss]);proofs[C+"VoidStriders"].requiresAny=[T+"3549"];
 recipe(C+"SeraphTracers",3227,[[C+"VoidStriders",1],[C+"AuricBar",5],[C+"AscendantSpiritEssence",3]],cosmicStation,W+"Seraph_Tracers","보이드 스트라이더 + 오릭 주괴 5 + 고대 영혼 정수 3",[yharon]);proofs[C+"SeraphTracers"].requiresAny=[C+"CosmicAnvilItem"];
@@ -1011,7 +1019,12 @@ for(const [id,role,family,rank,note] of [
  [C+"SeraphTracers","flight","wings",6,"날개와 달리기 통합 · Shift+우클릭으로 날개 끄기 가능(추천은 날개 켠 상태)"]
 ]){meta(id,role,all,note,"farm",family);accessoryMeta[id].upgrade=true;accessoryMeta[id].upgradeRank=rank;if(role==="flight")accessoryMeta[id].secondaryRoles=["speed"];if(id===C+"AngelTreads")accessoryMeta[id].secondaryRoles=["vertical"];}
 // V139-A: quarantine movement upgrades whose recipe differs from the live catalog.
-for(const k of ["AngelTreads","MoonWalkers","VoidStriders","SeraphTracers"])delete accessoryMeta[C+k];
+// V139-C: verified actual live Angel Treads recipe restored; prerequisite chains retained.
+meta(T+"5000","speed",all,"수평 이동과 용암·액체 이동 보조 · 상위 부츠 제작 재료","farm","boots");accessoryMeta[T+"5000"].upgrade=true;accessoryMeta[T+"5000"].upgradeRank=3;
+meta(C+"HarpyRing","vertical",all,"비행 시간 및 기동성 보조 · 엔젤 트레드 제작 재료","farm","harpyRing");
+delete accessoryMeta[C+"AngelTreads"].secondaryRoles;
+accessoryMeta[C+"AngelTreads"].upgradeRank=4;
+for(const id of [exo,scal])hardRecords[id].revision="V139-C";
 for(const id of [exo,scal])hardRecords[id].revision="V139-A";
 const exoDrops=[
  ["melee","SpineOfThanatos","Spine_of_Thanatos","타나토스"],
@@ -1038,7 +1051,7 @@ proofs[C+"CoreofCalamity"].requiresAny=[T+"525",T+"1220"];
 const forgeTile="CalamityMod/CalamityMod/DraedonsForge";
 recipe(C+"DraedonsForge",3653,[[C+"CosmicAnvilItem",1],[T+"524",1],[T+"398",1],[T+"3549",1],[C+"AuricBar",15],[C+"ExoPrism",12],[C+"AscendantSpiritEssence",15]],null,W+"Draedon%27s_Forge","전우주의 모루·하드모드 용광로·땜장이 작업대·고대의 머니퓰레이터 각 1 + 오릭 주괴 15 + 엑소 프리즘 12 + 고대 영혼 정수 15 · 손으로 제작",[exo]);proofs[C+"DraedonsForge"].groups=[58];proofs[C+"DraedonsForge"].groupAlternatives={58:[T+"1221"]};
 recipe(C+"MiracleMatter",3537,[[C+"AuricBar",5],[C+"ExoPrism",5],[C+"LifeAlloy",1],[C+"AscendantSpiritEssence",1],[T+"3458",3],[T+"3456",3],[T+"3457",3],[T+"3459",3],[C+"MeldBlob",3],[C+"CoreofCalamity",1]],forgeTile,W+"Miracle_Matter","오릭 주괴 5 + 엑소 프리즘 5 + 생명 합금·고대 영혼 정수 각 1 + 천체 파편 4종 및 멜드 덩어리 각 3 + 칼라미타스 코어 1",[exo]);proofs[C+"MiracleMatter"].requiresAny=[C+"DraedonsForge"];
-hardRecords[scal].revision="V139-B";hardRecords[exo].revision="V139-B";
+hardRecords[scal].revision="V139-C";hardRecords[exo].revision="V139-C";
 hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 제작 무기는 개별 재료 확인 전 보류합니다.";
 
 const accessoryFocus={
