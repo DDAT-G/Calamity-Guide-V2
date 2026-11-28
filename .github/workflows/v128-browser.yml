@@ -1,0 +1,234 @@
+name: V128 feature regression and browser QA
+on:
+  push:
+    branches: ['feature/v128-boss-combat']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Test real catalog and browser interactions
+        shell: bash
+        run: |
+          python -m http.server 8000 > /tmp/guide-server.log 2>&1 &
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          failures=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for url in ['http://127.0.0.1:8000/preview/']:
+                  page=browser.new_page(viewport={'width':1440,'height':900})
+                  errors=[]
+                  page.on('pageerror', lambda e: errors.append(str(e)))
+                  page.on('console', lambda m: errors.append(m.text) if m.type=='error' else None)
+                  page.on('response', lambda r: errors.append(str(r.status)+' '+r.url) if r.status>=400 and r.request.resource_type in ('script','fetch','xhr','stylesheet') else None)
+                  def check(label, fn):
+                      try:
+                          result=fn()
+                          if result is False: raise AssertionError(label)
+                          print('PASS',url,label,flush=True)
+                      except Exception as e:
+                          failures.append((url,label,str(e)))
+                          print('FAIL',url,label,str(e),flush=True)
+                  try:
+                      page.goto(url,wait_until='domcontentloaded',timeout=120000)
+                      page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
+                  except Exception as e:
+                      failures.append((url,'startup',str(e)))
+                      page.close()
+                      continue
+                  check('V128 version',lambda: 'V128' in page.title())
+                  check('real catalog counts',lambda: page.evaluate("Object.keys(D.items).length===8126 && Object.keys(D.npcs).length===1058 && Object.keys(D.recipes).length===4960"))
+                  def audit():
+                      r=page.evaluate("window.guideReleaseAuditV111()")
+                      print(json.dumps([{'name':c['name'],'ok':c['ok']} for c in r['checks']],ensure_ascii=False),flush=True)
+                      return r['status']=='pass'
+                  check('release audit',audit)
+                  def catalog():
+                      page.locator('#sidebar button[data-view="catalog"][data-catalog="items"]').click()
+                      page.locator('#view-catalog').wait_for(state='visible')
+                      page.locator('#query').fill('티타늄')
+                      page.wait_for_timeout(700)
+                      return page.locator('#results').inner_text().strip()!='' and '티타늄' in page.locator('#results').inner_text()
+                  check('Korean item search',catalog)
+                  def filter_test():
+                      page.locator('#resetFilters').click()
+                      page.locator('[data-item-kind="weapon"]').click()
+                      return page.locator('[data-item-kind="weapon"]').get_attribute('aria-pressed')=='true'
+                  check('item filter',filter_test)
+                  def npc_test():
+                      page.locator('#npcs').click()
+                      page.locator('[data-npc-kind="boss"]').click()
+                      return page.locator('[data-npc-kind="boss"]').get_attribute('aria-pressed')=='true'
+                  check('NPC boss filter',npc_test)
+                  page.set_default_timeout(8000)
+                  def open_guide():
+                      page.locator('#sidebar button[data-view="guides"]').click()
+                      page.locator('#view-guides').wait_for(state='visible')
+                  check('open guide navigation',open_guide)
+                  for mode in ['beginner','normal','advanced']:
+                      def route(mode=mode):
+                          button=page.locator('#view-guides button[data-guide-mode="'+mode+'"]')
+                          button.click()
+                          assert button.get_attribute('aria-pressed')=='true'
+                          chapters=page.locator('#guideChaptersV43 button')
+                          assert chapters.count()==6
+                          for i in range(6):
+                              chapters.nth(i).click()
+                              assert chapters.nth(i).get_attribute('aria-pressed')=='true'
+                              assert page.locator('#view-guides button[data-step-index]:visible').count()>0
+                          chapters.first.click()
+                          return True
+                      check('guide '+mode+' all six chapters',route)
+                  def mini_test():
+                      for mode in ['beginner','normal','advanced']:
+                          page.locator('#view-guides button[data-guide-mode="'+mode+'"]').click()
+                          for i in range(6):
+                              page.locator('#guideChaptersV43 button').nth(i).click()
+                              buttons=page.locator('#view-guides button[data-mini-id]:visible')
+                              if buttons.count():
+                                  b=buttons.first
+                                  expected=b.get_attribute('data-mini-id')
+                                  b.click()
+                                  pop=page.locator('#miniCatalogV58')
+                                  pop.wait_for(state='visible')
+                                  assert pop.inner_text().strip()
+                                  assert page.evaluate("(id)=>!!(D.items[id]||D.npcs[id])",expected)
+                                  page.keyboard.press('Escape')
+                                  pop.wait_for(state='hidden')
+                                  return True
+                      raise AssertionError('No visible mini link')
+                  check('real mini popup click and dismiss',mini_test)
+                  def reader_test():
+                      page.locator('#view-guides button[data-guide-mode="beginner"]').click()
+                      page.locator('#guideChaptersV43 button').first.click()
+                      page.locator('#view-guides button[data-step-index]').first.click()
+                      dialog=page.locator('#walkDialogV64')
+                      dialog.wait_for(state='visible')
+                      assert dialog.locator('.walk-dialog-scroll-v64').inner_text().strip()
+                      dialog.get_by_role('button',name='스텝 설명 닫기').click()
+                      dialog.wait_for(state='hidden')
+                      return True
+                  check('detailed guide dialog open and close',reader_test)
+                  check('console and resource errors',lambda: not errors)
+                  print('ERRORS',json.dumps(errors,ensure_ascii=False),flush=True)
+                  page.close()
+              browser.close()
+          print('FAILURES',json.dumps(failures,ensure_ascii=False),flush=True)
+          if failures: raise SystemExit(1)
+          PY
+      - name: Boss combat pilot
+        shell: bash
+        run: |
+          mkdir -p qa-v128
+          python -m http.server 8002 > /tmp/guide-v128-server.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import json
+          from pathlib import Path
+          report=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1440,900),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height})
+                  page.set_default_timeout(10000)
+                  errors=[]
+                  page.on('pageerror',lambda e: errors.append(str(e)))
+                  page.on('console',lambda m: errors.append(m.text) if m.type=='error' else None)
+                  def check(label,fn):
+                      try:
+                          fn()
+                          report.append({'width':width,'test':label,'ok':True})
+                          print('PASS',width,label,flush=True)
+                      except Exception as e:
+                          report.append({'width':width,'test':label,'ok':False,'error':str(e)})
+                          print('FAIL',width,label,str(e),flush=True)
+                  def nav(view):
+                      if width<=1000:
+                          page.locator('#openMobileSide').click()
+                      page.locator('#sidebar button[data-view="'+view+'"]').click()
+                  def start():
+                      page.goto('http://127.0.0.1:8002/preview/',wait_until='domcontentloaded',timeout=120000)
+                      page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
+                      audit=page.evaluate('window.bossCombatV128.audit()')
+                      assert audit['bosses']>=40 and not audit['missingItems'] and not audit['missingParts'],audit
+                      nav('bosscombat')
+                      assert page.locator('[data-combat-boss]').count()==audit['bosses']
+                      page.get_by_role('searchbox',name='보스 전투 공략 검색').fill('신들의 포식자')
+                      assert page.locator('[data-combat-boss]:visible').count()==1
+                      page.locator('[data-combat-boss]:visible').click()
+                      assert page.locator('.bc-detail h1').inner_text()=='신들의 포식자'
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                  check('list search pilot and canonical IDs',start)
+                  def controls():
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='클래식').click()
+                      assert page.get_by_role('group',name='칼라미티 난이도').get_by_role('button',name='데스').is_disabled()
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
+                      page.get_by_role('group',name='칼라미티 난이도').get_by_role('button',name='리벤전스').click()
+                      page.get_by_role('group',name='보스 부위').get_by_role('button',name='몸통').click()
+                      page.get_by_text('게임 등록 기본값 보기',exact=False).click()
+                      assert '760,000' in page.locator('.bc-detail').inner_text()
+                      page.get_by_role('button',name='난이도별 능력치 비교').click()
+                      assert page.locator('.bc-table tr').count()==8
+                      for name in ['근접','원거리','마법','소환','로그']:
+                          page.get_by_role('group',name='직업',exact=True).get_by_role('button',name=name,exact=True).click()
+                          assert page.locator('.bc-gear button[data-mini-id]').count()>0
+                      for name in ['고성능 파밍','대체 장비','표준 추천']:
+                          page.get_by_role('group',name='세팅 유형').get_by_role('button',name=name).click()
+                      page.screenshot(path=f'qa-v128/pilot-{width}.png')
+                  check('difficulty part class and gear profiles',controls)
+                  def mini():
+                      page.locator('.bc-gear button[data-mini-id]').first.click()
+                      pop=page.locator('#miniCatalogV58')
+                      pop.wait_for(state='visible')
+                      pop.locator('.mini-full-v54').click()
+                      page.locator('#view-catalog').wait_for(state='visible')
+                      page.locator('.bc-return-catalog').click()
+                      page.locator('.bc-detail h1').wait_for(state='visible')
+                      assert page.locator('.bc-detail h1').inner_text()=='신들의 포식자'
+                  check('gear mini full catalog and return',mini)
+                  def road():
+                      nav('roadmap')
+                      page.locator('[data-boss="CalamityMod/DevourerofGodsHead"]').get_by_role('button',name='전투 공략').click()
+                      page.locator('.bc-detail h1').wait_for(state='visible')
+                      page.get_by_role('button',name='← 이전 화면으로').click()
+                      page.locator('#view-roadmap').wait_for(state='visible')
+                  check('roadmap link and return',road)
+                  def guides():
+                      nav('guides')
+                      page.get_by_role('button',name='심화 버전').click()
+                      page.locator('#guideChaptersV43 button').nth(4).click()
+                      page.locator('#view-guides button[data-step-index="2"]').click()
+                      dialog=page.locator('#walkDialogV64')
+                      dialog.wait_for(state='visible')
+                      before=page.evaluate('window.guideReaderV91.capture().point')
+                      dialog.get_by_role('button',name='신들의 포식자 · 전투 공략 →').click()
+                      page.locator('.bc-detail h1').wait_for(state='visible')
+                      page.get_by_role('button',name='← 이전 화면으로').click()
+                      dialog.wait_for(state='visible')
+                      after=page.evaluate('window.guideReaderV91.capture().point')
+                      assert all(before[k]==after[k] for k in ['mode','ch','idx','page']),(before,after)
+                  check('guide reader link and precise return',guides)
+                  check('console errors',lambda: (_ for _ in ()).throw(AssertionError(errors)) if errors else None)
+                  page.close()
+              browser.close()
+          Path('qa-v128/results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False),flush=True)
+          if not all(r['ok'] for r in report): raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v128-ui-evidence
+          path: qa-v128/
+          retention-days: 14
