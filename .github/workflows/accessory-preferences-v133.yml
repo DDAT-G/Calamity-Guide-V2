@@ -28,6 +28,7 @@ on:
       - 'tools/check-boss-post-v136-c.mjs'
       - 'tools/check-boss-post-v137-a.mjs'
       - 'tools/check-boss-coverage-v140.mjs'
+      - 'tools/check-boss-conditions-v140.mjs'
       - 'preview/boss-combat-v128.js'
       - '.github/workflows/accessory-preferences-v133.yml'
 permissions:
@@ -108,3 +109,14 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/check-boss-coverage-v140.mjs
+
+  whole-boss-conditions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check preview/boss-combat-v128.js
+      - run: node tools/check-boss-conditions-v140.mjs

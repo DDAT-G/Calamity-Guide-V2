@@ -312,6 +312,10 @@ function renderEarly(p,r,e,pilot=false){
  const gg=add(gear,"div",undefined,"bc-gear-grid");const gearStatus=add(gear,"div",undefined,"bc-note");
  function updateGear(){gg.replaceChildren();gearStatus.replaceChildren();
  const actual=[...new Set(selected.filter(allowed))],baseline=[...new Set(e.weapons[state.job].standard.filter(allowed))];
+ const selectedCount=new Set(selected).size,conditionalCount=actual.filter(id=>gearRouteStatus(id)?.state==="conditional").length;
+ add(gearStatus,'p','선택한 추천 유형 · 표시 '+actual.length+'/'+selectedCount+'개 · 조건부 '+conditionalCount+'개 · 현재 조건에서 제외 '+(selectedCount-actual.length)+'개','bc-note');
+ if(conditionalCount)add(gearStatus,'p','조건부 후보는 획득 확정이 아닙니다. 아래 장신구 영역의 “내 월드의 추가 획득 조건”에서 미확인 조건을 설정하세요.','bc-note');
+
  add(gearStatus,'p','획득 경로 확인 후보 · 실제 DPS 및 최적 조합 미검증. 광석 장비는 해당 광석과 필요한 채굴 도구·제작대를 먼저 확보하세요.','bc-note');
  const randomRoute=id=>['bossDrop','enemy','natural'].includes(early.proofs[id]?.kind);
  if(state.profile==='farm'){
@@ -329,10 +333,13 @@ function renderEarly(p,r,e,pilot=false){
  if(!actual.length&&!baseline.length)add(gearStatus,'p','현재 조건에서 검증된 무기가 없습니다. 선행 처치 상태와 월드 난이도를 확인하세요.','bc-note');
  add(gearStatus,'p','공식 직업별 추천은 비교 참고용이며 현재 목록은 2.2.4 도감에서 검증된 경로로 제한합니다.','bc-note');
  sourceLink(gearStatus,e.hardmode?'공식 하드모드 직업별 세팅 참고':'공식 하드모드 이전 직업별 세팅 참고','https://calamitymod.wiki.gg/wiki/Guide:Class_setups/'+(e.hardmode?'Hardmode':'Pre-Hardmode'));
+ let armorShown=0;
  for(const armor of e.armor[state.job]){
-  if(!armor.ids.every(allowed))continue;
+  if(!armor.ids.length||!armor.ids.every(allowed))continue;
+  armorShown++;
   card(gg,armor.label,armor.ids,'세트 단위 선택 · 서로 다른 세트를 섞어 완성 세트로 간주하지 않음');
  }
+ if(!armorShown)add(gearStatus,'p','현재 조건에서 완성 가능한 검증 방어구 세트가 없습니다. 선행 처치 및 추가 획득 조건을 확인하세요.','bc-note');
  card(gg,'버프 물약',e.buffs.filter(allowed));card(gg,'회복 물약',e.healing.filter(allowed));
  }
  updateGear();
