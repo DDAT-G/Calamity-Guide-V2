@@ -1,0 +1,46 @@
+{
+  "version": 107,
+  "base": 106,
+  "scope": "full static guide integrity and startup error handling",
+  "result": {
+    "chapters": 18,
+    "steps": 143,
+    "topics": 454,
+    "structured": 143,
+    "anchors": 215,
+    "refs": 762,
+    "targets": 277,
+    "catalogChecked": false,
+    "issues": [],
+    "ignoredLegacyAdvancedDetails": 30,
+    "ok": true
+  },
+  "tests": [
+    "all current structural checks pass",
+    "missing catalog detected with runtime catalog supplied",
+    "broken anchor detected",
+    "broken target detected",
+    "table mismatch detected",
+    "missing advanced detail detected",
+    "duplicated step title detected",
+    "unique script paths and valid query versions",
+    "loader success",
+    "loader execution",
+    "loader network",
+    "loader unrelated",
+    "loader append",
+    "loader and index version updated"
+  ],
+  "changes": [
+    "migrated optional shadow key step and its cross-guide anchor without changing targets",
+    "corrected stale home text and duplicate script query",
+    "script loader detects synchronous execution errors as well as failed resource loads",
+    "runtime integrity function checks catalog IDs and guide structure"
+  ],
+  "limitations": [
+    "Static source audit only; catalogChecked=false in offline test; runtime check can be run using guideIntegrityV107() after loading.",
+    "Legacy advanced detail pages ignored by reader; left untouched.",
+    "No live browser or game execution tested; script loading mocked; not a factual audit of every recipe.",
+    "Preview directory only; no new combat tab."
+  ]
+}
