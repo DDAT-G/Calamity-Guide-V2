@@ -242,3 +242,35 @@ window.bossCombatDataV128={
  {en:"Rotten Dogtooth",job:"rogue",enemy:"Rotdog",gateBoss:null,conditions:[],modeDrop:false,role:"기존 스텔스 일격 대안",reason:"스텔스 일격 피해와 방어 약화 효과를 보조하는 초기 장비. 상위 부적의 대안이지 최종 장비는 아닙니다.",source:"https://calamitymod.wiki.gg/wiki/Rotten_Dogtooth",note:"하드모드 이전 로트독 드롭"}
  ];
 })();
+
+/* V129-4: reviewed document signatures, still gated until catalog and full acquisition proof agree. */
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"];
+ Object.assign(d.specialistReview,{
+ melee:[{en:"Fire Gauntlet",source:"https://calamitymod.wiki.gg/wiki/Recipes/Tinkerer%27s_Workshop",summary:"근접 공격과 공격 속도를 보조하는 장신구. 칼라미티의 추가 제작 재료를 반영한 후보입니다.",recipes:[
+ ["Fire Gauntlet","TinkerersWorkbench",1,[["Mechanical Glove",1],["Magma Stone",1],["Scoria Bar",8]]],
+ ["Scoria Bar","AdamantiteForge",1,[["Scoria Ore",4]]]
+ ],pending:"기계 장갑, 마그마 스톤, 골렘 이후 심연 광석 채굴 및 용광로 확보를 확인해야 합니다."}],
+ ranged:[{en:"Recon Scope",source:"https://calamitymod.wiki.gg/wiki/2.2.0",summary:"원거리 장신구 후보. 2.2.0에서 제작 재료가 Sniper Scope에서 Rifle Scope로 변경되었습니다. 총기와 활의 운용 차이를 고려합니다.",recipes:[
+ ["Recon Scope","TinkerersWorkbench",1,[["Rifle Scope",1],["Putrid Scent",1]]]
+ ],pending:"플랜테라 이후 던전의 조준경 드롭, 악성 지형 미믹 및 대체 제작 경로 확인 필요."}],
+ magic:[{en:"Sigil of Calamitas",source:"https://calamitymod.wiki.gg/wiki/Sigil_of_Calamitas",summary:"천상의 문장 상위 마법 장신구 후보. 현재 아이템 문서에는 Scoria Bar 8개로 표시되지만 제작 트리에는 5개가 남아 있어 등록 데이터와 대조합니다.",recipes:[
+ ["Sigil of Calamitas","MythrilAnvil",1,[["Celestial Emblem",1],["Scoria Bar",8],["Ashes of Calamity",15]]],
+ ["Scoria Bar","AdamantiteForge",1,[["Scoria Ore",4]]]
+ ],pending:"제작식 버전 차이 해결, 칼라미타스 클론 드롭, 심연 채굴 경로 확인 필요."}]
+ });
+ d.specialistBlocked.push(
+ {en:"Elemental Gauntlet",job:"melee",source:"https://calamitymod.wiki.gg/wiki/Elemental_Gauntlet",reason:"우주 모루 제작 장비. 신들의 포식자 보상의 코스밀라이트 주괴가 필요한 제작대를 첫 처치 전에 확보할 수 없습니다."},
+ {en:"Planebreaker's Pouch",job:"ranged",source:"https://calamitymod.wiki.gg/wiki/Planebreaker%27s_Pouch",reason:"구 Elemental Quiver. 우주 모루 제작 장비로 첫 처치 전 제외."},
+ {en:"Ethereal Talisman",job:"magic",source:"https://calamitymod.wiki.gg/wiki/Ethereal_Talisman",reason:"Sigil of Calamitas의 상위 장비. 우주 모루 제작 경로는 첫 처치 전 제외."}
+ );
+ d.specialistGroups.push(["Fire Gauntlet","Mechanical Glove"],["Sigil of Calamitas","Celestial Emblem"]);
+ // Leaf acquisition evidence is intentionally separate from an exact recipe signature.
+ d.specialistLeafNotes={
+ "Scoria Ore":{source:"https://calamitymod.wiki.gg/wiki/Scoria_Ore",text:"심연 광석, 채굴력 210% 필요. 골렘 이후 곡괭이 경로 확인."},
+ "Ashes of Calamity":{source:"https://calamitymod.wiki.gg/wiki/Ashes_of_Calamity",text:"칼라미타스 클론 보상 경로."},
+ "Starbuster Core":{source:"https://calamitymod.wiki.gg/wiki/Astrum_Aureus",text:"아스트룸 아우레우스 처치 이후 Stellar Culex 드롭."},
+ "Solar Veil":{source:"https://calamitymod.wiki.gg/wiki/Events",text:"칼라미타스 클론 이후 일식의 특정 적 드롭."},
+ "Meld Blob":{source:"https://calamitymod.wiki.gg/wiki/Crafting_materials",text:"광신도 이후 천체 기둥 적 드롭."}
+ };
+})();
