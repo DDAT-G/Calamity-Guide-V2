@@ -800,7 +800,28 @@ for(const boss of [weaver,voidBoss,signus,polter]){
  if(boss===weaver)r.classTips.ranged+=" 프리스틴 퓨리 보조 발사 피해 감소에 주의하세요.";
 }
 
+
+/* V135-E: Old Duke and post-Polterghast equipment. */
+const oldDuke=C+"OldDuke";labels[oldDuke]="늙은 공작";
+bossdrop(C+"Affliction",polter,C+"PolterghastBag",W+"Affliction","폴터가스트 보물 가방 · 전문가 이상");proofs[C+"Affliction"].worlds=["expert","master"];
+meta(C+"Affliction","survival",all,"최대 체력·피해 감소·방어력·체력 재생과 공격 보조 · 팀원 버프","standard","affliction");accessoryMeta[C+"Affliction"].secondaryRoles=["offense"];
+for(const [key,npc,slug] of [["CalamarisLament","ColossalSquid","Calamari%27s_Lament"],["DeepSeaDumbbell","ReaperShark","Deep_Sea_Dumbbell"],["Valediction","ReaperShark","Valediction"],["ReaperTooth","ReaperShark","Reaper_Tooth"]]){
+ drop(C+key,C+npc,W+slug,"폴터가스트 처치 후 심연 하층 적 사냥 · 심연 생존 준비 필요",false,[polter]);proofs[C+key].exactConditions=["Drops: After defeating the Polterghast"];
+}
+for(const [key,slug] of [["CadaverousCarrion","Cadaverous_Carrion"],["FetidEmesis","Fetid_Emesis"],["InsidiousImpaler","Insidious_Impaler"],["MutatedTruffle","Mutated_Truffle"],["SepticSkewer","Septic_Skewer"],["TheOldReaper","The_Old_Reaper"],["ToxicantTwister","Toxicant_Twister"],["VitriolicViper","Vitriolic_Viper"]])bossdrop(C+key,oldDuke,C+"OldDukeBag",W+slug,"늙은 공작 선행 처치 보상 · 개별 드롭 확정 아님");
+const oldRecord=JSON.parse(JSON.stringify(polterRecord));
+Object.assign(oldRecord,{revision:"V135-E",source:W+"The_Old_Duke",allowed:[...new Set([...polterRecord.allowed,polter])],gateLabels:labels,
+ spawn:"황산 바다에서 핏빛벌레를 미끼로 낚시(문 로드 이후 가능). 또는 폴터가스트 처치 후 황산비 3단계를 끝내 소환. 두 경로의 선행 조건은 서로 다릅니다.",
+ route:"권장: 폴터가스트 이후. 문 로드 직후 낚시로 조기 도전할 수 있으나 선혈불 방어구, 심연 조건부 드롭, 폴터가스트 보상은 해당 선행 처치 전에는 제외.",
+ pattern:["빠른 연속 돌진과 황산 투사체를 피하면서 다음 회피 방향을 확보하세요. 보스가 움직일 때 무리하게 추격하지 않습니다.","지친 상태에서는 방어력과 피해 감소가 사라지므로 집중 공격 기회로 활용하세요. 회복 후 재개되는 돌진에 대비해 미리 이탈합니다.","후반 돌진과 소환된 적을 구분하고 아레나 가장자리에서 방향 전환할 공간을 확보하세요."],
+ arena:"황산 바다 판정이 유지되는 넓은 플랫폼과 상하 회피 공간. 독성 물과 지형 장애물을 피할 수 있도록 이동 경로를 확보하세요.",
+ classTips:{melee:"공포의 검과 밴시의 갈고리를 비교하고 지친 구간에 집중 공격하세요.",ranged:"악마의 불길과 동맥 파열궁을 비교하고 연속 돌진 중 무리하게 조준하지 마세요.",magic:"운명의 계시와 무시무시한 낯짝의 명중률을 비교하고 마나를 관리하세요.",summon:"천상의 지배자와 식용 오징어의 한탄을 비교하고 회피를 우선하세요.",rogue:"병적인 협작꾼 및 심연의 고별사·덤벨을 비교하고 지친 구간에 스텔스 일격을 집중하세요."}});
+for(const [j,key] of Object.entries({melee:"BloodflareHeadMelee",ranged:"BloodflareHeadRanged",magic:"BloodflareHeadMagic",summon:"BloodflareHeadSummon",rogue:"BloodflareHeadRogue"}))oldRecord.armor[j].unshift({label:"선혈불 "+({melee:"근접",ranged:"원거리",magic:"마법",summon:"소환",rogue:"로그"}[j])+" 세트 · 폴터가스트 이후",ids:[key,"BloodflareBodyArmor","BloodflareCuisses"].map(k=>C+k)});
+for(const [j,keys] of Object.entries({melee:["TerrorBlade","BansheeHook"],ranged:["DaemonsFlame"],magic:["FatesReveal","GhastlyVisage"],summon:["EtherealSubjugator","CalamarisLament"],rogue:["GhoulishGouger","Valediction","DeepSeaDumbbell"]}))oldRecord.weapons[j].farm.unshift(...keys.map(k=>C+k));
+hardRecords[oldDuke]=oldRecord;
+
 const accessoryFocus={
+ [oldDuke]:["flight","dash","speed","survival","offense"],
  [polter]:["flight","dash","speed","survival","offense"],
  [weaver]:["flight","speed","dash","offense","survival"],[voidBoss]:["flight","dash","survival","speed","offense"],[signus]:["flight","speed","dash","survival","offense"],
  [prov]:["flight","speed","survival","dash","offense"],

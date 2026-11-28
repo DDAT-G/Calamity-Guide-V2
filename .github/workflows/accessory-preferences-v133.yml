@@ -22,6 +22,7 @@ on:
       - 'tools/check-boss-post-v135-b.mjs'
       - 'tools/check-boss-post-v135-c.mjs'
       - 'tools/check-boss-post-v135-d.mjs'
+      - 'tools/check-boss-post-v135-e.mjs'
       - 'preview/boss-combat-v128.js'
       - '.github/workflows/accessory-preferences-v133.yml'
 permissions:
@@ -50,5 +51,6 @@ jobs:
       - run: node tools/check-boss-post-v135-b.mjs
       - run: node tools/check-boss-post-v135-c.mjs
       - run: node tools/check-boss-post-v135-d.mjs
+      - run: node tools/check-boss-post-v135-e.mjs
       - run: node --check preview/boss-combat-v128.js
       - run: node tools/check-accessory-preferences-v133.mjs

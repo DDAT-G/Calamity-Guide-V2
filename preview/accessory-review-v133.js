@@ -20,6 +20,7 @@ const localFlags={
 };
 const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [C+"Affliction"]:["최대 체력·체력 재생·피해 감소·방어력·공격 및 팀원 보조",["maxLife","lifeRegen","damageReduction","defense","damage"],W+"Affliction"],
  [C+"BloodflareCore"]:["넉백 면역 및 방어 피해 회복 시 체력 회복 · 방어 피해 증가 대가",["knockbackImmunity","defenseDamageRecovery"],W+"Bloodflare_Core"],
  [C+"ElysianWings"]:["비행 및 느린 낙하",["flight"],W+"Elysian_Wings"],
  [C+"ElysianAegis"]:["돌진 및 방어 보조",["dash","defense"],W+"Elysian_Aegis"],

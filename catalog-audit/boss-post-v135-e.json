@@ -1,0 +1,37 @@
+{
+  "version": "V135-E",
+  "catalog": "2.2.4",
+  "previousCI": {
+    "run": 46180242083,
+    "newBossTest": "success",
+    "full": "in_progress when checked"
+  },
+  "previousDeployment": {
+    "run": 46180240975,
+    "result": "success"
+  },
+  "bossesAdded": [
+    "OldDuke"
+  ],
+  "accessoryCandidates": 97,
+  "metadataChecks": 17,
+  "source": "Actual split item loot records plus official boss, class and item wiki pages; existing Bloodflare recipes from V135-D.",
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/The_Old_Duke",
+    "https://calamitymod.wiki.gg/wiki/Bloodworm",
+    "https://calamitymod.wiki.gg/wiki/Affliction",
+    "https://calamitymod.wiki.gg/wiki/Polterghast",
+    "https://calamitymod.wiki.gg/wiki/Calamari%27s_Lament",
+    "https://calamitymod.wiki.gg/wiki/Rogue_weapons",
+    "https://calamitymod.wiki.gg/wiki/Daemon%27s_Flame",
+    "https://calamitymod.wiki.gg/wiki/Ethereal_Subjugator",
+    "https://calamitymod.wiki.gg/wiki/Fate%27s_Reveal",
+    "https://calamitymod.wiki.gg/wiki/Ghastly_Visage"
+  ],
+  "pending": [
+    "full catalog CI",
+    "browser and in-game testing",
+    "DPS ranking",
+    "Eidolic Wail ambiguous condition and Reaper Tooth Necklace recursive recipe"
+  ]
+}
