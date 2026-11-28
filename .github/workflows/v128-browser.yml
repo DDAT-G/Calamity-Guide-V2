@@ -304,6 +304,27 @@ jobs:
                       page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
                       print('SLOT MATRIX',result,flush=True)
                   check('105 slot planning combinations and per-world capacity persistence',slot_matrix)
+                  def optional_accessory_paths():
+                      review=page.evaluate('window.bossCombatV128.extraAccessoryAudit()')
+                      print('OPTIONAL ACCESSORY REVIEW',json.dumps(review,ensure_ascii=False),flush=True)
+                      assert len(review)==5,review
+                      assert all(set(x['matched'])<=set(x['expected']) for x in review),review
+                      assert all(not x['matched'] for x in review if x['hold']),review
+                      for world,label in [('classic','클래식'),('expert','전문가'),('master','마스터')]:
+                          page.get_by_role('group',name='월드 난이도').get_by_role('button',name=label,exact=True).click()
+                          for job,label2 in [('melee','근접'),('ranged','원거리'),('magic','마법'),('summon','소환'),('rogue','로그')]:
+                              page.get_by_role('group',name='직업',exact=True).get_by_role('button',name=label2,exact=True).click()
+                              shown=page.locator('.bc-gear button[data-mini-id],.bc-slot button[data-mini-id]').evaluate_all('(nodes)=>nodes.map(x=>x.dataset.miniId)')
+                              for x in review:
+                                  if x['id'] in shown:
+                                      assert world in x['matched'] and not x['hold'],(world,job,x)
+                              assert 'CalamityMod/DynamoStemCells' not in shown or job=='ranged'
+                              assert 'CalamityMod/FleshTotem' not in shown or job=='magic'
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가',exact=True).click()
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
+                      # Report discrepancies as failures rather than silently declaring completion.
+                      assert all(set(x['matched'])==set(x['expected']) for x in review if not x['hold']),review
+                  check('optional accessory live catalog paths and class restrictions',optional_accessory_paths)
                   def mini():
                       page.locator('.bc-gear button[data-mini-id]').first.click()
                       pop=page.locator('#miniCatalogV58')
