@@ -1,0 +1,1092 @@
+{
+  "version": 117,
+  "base": 116,
+  "scope": "manual review of real active guide wording; all active fields traversed with actual matcher and synthetic fixtures; runtime catalog resolution only",
+  "sourceFields": 4835,
+  "reviewedSourceOccurrences": 122,
+  "fixtureLinkedOccurrences": 122,
+  "reviewedSourceLabels": 29,
+  "rules": {
+    "items": [
+      [
+        "Ectoplasm",
+        [
+          "심령체"
+        ]
+      ],
+      [
+        "Recall Potion",
+        [
+          "귀환 포션"
+        ]
+      ],
+      [
+        "Pixie Dust",
+        [
+          "픽시의 가루",
+          "픽시 가루"
+        ]
+      ],
+      [
+        "Antlion Mandible",
+        [
+          "개미귀신 턱"
+        ]
+      ],
+      [
+        "Stormlion Mandible",
+        [
+          "스톰라이언 턱"
+        ]
+      ],
+      [
+        "Band of Regeneration",
+        [
+          "재생의 밴드"
+        ]
+      ],
+      [
+        "Black Lens",
+        [
+          "검은 렌즈"
+        ]
+      ],
+      [
+        "Bone",
+        [
+          "뼈"
+        ]
+      ],
+      [
+        "Cloud",
+        [
+          "구름 블록"
+        ]
+      ],
+      [
+        "Living Shard",
+        [
+          "생명의 파편"
+        ]
+      ]
+    ],
+    "npcs": [
+      [
+        "와이번",
+        [
+          "Wyvern"
+        ],
+        "Terraria/"
+      ],
+      [
+        "Wyvern",
+        [
+          "Wyvern"
+        ],
+        "Terraria/"
+      ],
+      [
+        "던전 슬라임",
+        [
+          "Dungeon Slime"
+        ],
+        "Terraria/"
+      ],
+      [
+        "Dungeon Slime",
+        [
+          "Dungeon Slime"
+        ],
+        "Terraria/"
+      ],
+      [
+        "Black Recluse",
+        [
+          "Black Recluse"
+        ],
+        "Terraria/"
+      ],
+      [
+        "오염 미믹",
+        [
+          "Corrupt Mimic"
+        ],
+        "Terraria/"
+      ],
+      [
+        "오염지대 미믹",
+        [
+          "Corrupt Mimic"
+        ],
+        "Terraria/"
+      ],
+      [
+        "신성 미믹",
+        [
+          "Hallowed Mimic"
+        ],
+        "Terraria/"
+      ],
+      [
+        "거대 조개",
+        [
+          "Giant Clam"
+        ],
+        "CalamityMod/",
+        "CalamityMod/GiantClam"
+      ],
+      [
+        "Giant Clam",
+        [
+          "Giant Clam"
+        ],
+        "CalamityMod/",
+        "CalamityMod/GiantClam"
+      ],
+      [
+        "울프럼 증폭기",
+        [
+          "Wulfrum Amplifier"
+        ],
+        "CalamityMod/",
+        "CalamityMod/WulfrumAmplifier"
+      ],
+      [
+        "Dark Energy",
+        [
+          "Dark Energy"
+        ],
+        "CalamityMod/"
+      ],
+      [
+        "Brimstone Hearts",
+        [
+          "Brimstone Heart",
+          "Brimstone Hearts"
+        ],
+        "CalamityMod/"
+      ],
+      [
+        "아나히타",
+        [
+          "Anahita"
+        ],
+        "CalamityMod/",
+        "CalamityMod/Anahita"
+      ],
+      [
+        "Anahita",
+        [
+          "Anahita"
+        ],
+        "CalamityMod/",
+        "CalamityMod/Anahita"
+      ],
+      [
+        "레비아탄",
+        [
+          "Leviathan",
+          "The Leviathan"
+        ],
+        "CalamityMod/"
+      ],
+      [
+        "Leviathan",
+        [
+          "Leviathan",
+          "The Leviathan"
+        ],
+        "CalamityMod/"
+      ],
+      [
+        "고블린 땜장이",
+        [
+          "Goblin Tinkerer"
+        ],
+        "Terraria/"
+      ],
+      [
+        "의류상",
+        [
+          "Clothier"
+        ],
+        "Terraria/"
+      ],
+      [
+        "대마법사",
+        [
+          "Archmage"
+        ],
+        "CalamityMod/"
+      ],
+      [
+        "Ares",
+        [
+          "Ares"
+        ],
+        "CalamityMod/",
+        "CalamityMod/AresBody"
+      ],
+      [
+        "아레스",
+        [
+          "Ares"
+        ],
+        "CalamityMod/",
+        "CalamityMod/AresBody"
+      ],
+      [
+        "Artemis",
+        [
+          "Artemis"
+        ],
+        "CalamityMod/",
+        "CalamityMod/Artemis"
+      ],
+      [
+        "아르테미스",
+        [
+          "Artemis"
+        ],
+        "CalamityMod/",
+        "CalamityMod/Artemis"
+      ],
+      [
+        "Apollo",
+        [
+          "Apollo"
+        ],
+        "CalamityMod/",
+        "CalamityMod/Apollo"
+      ],
+      [
+        "아폴로",
+        [
+          "Apollo"
+        ],
+        "CalamityMod/",
+        "CalamityMod/Apollo"
+      ],
+      [
+        "Thanatos",
+        [
+          "Thanatos"
+        ],
+        "CalamityMod/",
+        "CalamityMod/ThanatosHead"
+      ],
+      [
+        "타나토스",
+        [
+          "Thanatos"
+        ],
+        "CalamityMod/",
+        "CalamityMod/ThanatosHead"
+      ]
+    ]
+  },
+  "occurrences": [
+    {
+      "label": "귀환 포션",
+      "t": "items",
+      "expected": [
+        "Recall Potion"
+      ],
+      "count": 8,
+      "fixtureLinked": 8,
+      "examples": [
+        {
+          "loc": "beginner/0/1/0/text",
+          "text": "Esc로 인벤토리를 열고 스타터팩을 우클릭합니다. 빈 칸을 먼저 확보하세요. 팩에 들어 있는 시작 무기와 탐험 도구부터 확인합니다. 공식 스타터팩에는 귀환 포션 3개와 횃불 25개도 포함되므로 첫 동굴 탐험용으로 남겨 두세요."
+        },
+        {
+          "loc": "beginner/0/1/0/note",
+          "text": "귀환 포션 3개와 횃불 25개는 첫 탐험에 활용할 수 있습니다. 다른 지급품은 실제 개봉 결과를 확인하세요. 캐릭터의 직업은 고정되지 않습니다."
+        }
+      ]
+    },
+    {
+      "label": "재생의 밴드",
+      "t": "items",
+      "expected": [
+        "Band of Regeneration"
+      ],
+      "count": 3,
+      "fixtureLinked": 3,
+      "examples": [
+        {
+          "loc": "beginner/0/3/1/cell",
+          "text": "재생의 밴드"
+        },
+        {
+          "loc": "advanced/0/0/1/cell",
+          "text": "Rover Drive / 재생의 밴드"
+        }
+      ]
+    },
+    {
+      "label": "구름 블록",
+      "t": "items",
+      "expected": [
+        "Cloud"
+      ],
+      "count": 2,
+      "fixtureLinked": 2,
+      "examples": [
+        {
+          "loc": "beginner/1/0/2/text",
+          "text": "추가 점프용 병 속 구름은 지하 상자 후보입니다. 2.2.0에서 추가 제작법의 구름 블록 요구량이 30개로 늘었습니다. 공중섬 원정이 위험하다면 밧줄·발판·갈고리로 보완하세요."
+        },
+        {
+          "loc": "normal/0/1/0/text",
+          "text": "생명 수정, 달리기·추가 점프, 철/납 광석을 우선합니다. 상자에서 획득하지 못했다면 생명 수정과 헤르메스 부츠 추가 제작 경로를 비교하세요. 병 속 구름 제작의 구름 블록은 2.2.0부터 30개입니다."
+        }
+      ]
+    },
+    {
+      "label": "울프럼 증폭기",
+      "t": "npcs",
+      "expected": [
+        "Wulfrum Amplifier"
+      ],
+      "count": 1,
+      "fixtureLinked": 1,
+      "examples": [
+        {
+          "loc": "beginner/1/1/1/text",
+          "text": "울프럼 증폭기 주변의 강화된 기계 적에서 에너지 코어를 얻을 수 있습니다. 증폭기 자체도 코어를 드롭합니다."
+        }
+      ]
+    },
+    {
+      "label": "스톰라이언 턱",
+      "t": "items",
+      "expected": [
+        "Stormlion Mandible"
+      ],
+      "count": 8,
+      "fixtureLinked": 8,
+      "examples": [
+        {
+          "loc": "beginner/1/6/1/text",
+          "text": "사막 방랑자 방어구 풀세트는 스톰라이언 턱 6개와 비단 23개를 베틀에서 가공해 제작합니다. 메달 제작에 필요한 턱 2개까지 고려하면 총 8개가 목표입니다. 메달을 상자에서 얻었다면 턱 6개면 됩니다."
+        },
+        {
+          "loc": "beginner/1/7/0/text",
+          "text": "사막의 메달 제작에는 모래 계열 블록 40개, 개미귀신 턱 4개, 스톰라이언 턱 2개가 필요합니다. 선인장은 메달 재료가 아니므로 별도 장비에 필요할 때만 모으세요."
+        }
+      ]
+    },
+    {
+      "label": "개미귀신 턱",
+      "t": "items",
+      "expected": [
+        "Antlion Mandible"
+      ],
+      "count": 5,
+      "fixtureLinked": 5,
+      "examples": [
+        {
+          "loc": "beginner/1/7/0/text",
+          "text": "사막의 메달 제작에는 모래 계열 블록 40개, 개미귀신 턱 4개, 스톰라이언 턱 2개가 필요합니다. 선인장은 메달 재료가 아니므로 별도 장비에 필요할 때만 모으세요."
+        },
+        {
+          "loc": "beginner/1/7/0/cell",
+          "text": "개미귀신 턱"
+        }
+      ]
+    },
+    {
+      "label": "의류상",
+      "t": "npcs",
+      "expected": [
+        "Clothier"
+      ],
+      "count": 6,
+      "fixtureLinked": 6,
+      "examples": [
+        {
+          "loc": "beginner/2/4/2/note",
+          "text": "클래식에서 크툴루의 방패를 필수로 요구하지 않습니다. 기존 이동으로 진행하고 스켈레트론 처치 후 의류상이 입주하면 금화 20개의 Counter Scarf를 비교할 수 있습니다."
+        },
+        {
+          "loc": "beginner/2/13/3/text",
+          "text": "스켈레트론 처치 후 던전에서 황금 열쇠를 모아 잠긴 황금 상자를 엽니다. 던전 슬라임은 황금 열쇠를 확정 드롭합니다. 상자에서 그림자 열쇠를 얻으면 지옥 그림자 상자를 반복 개봉할 수 있습니다. 심연 고대 상자는 별도로 스켈레트론 처치가 해금 조건입니다. 의류상이 입주하면 Counter Scarf를 금화 20개에 구매할 수 있습니다. 전문가 보상 방패가 없는 클래식에서도 대시 후보입니다."
+        }
+      ]
+    },
+    {
+      "label": "던전 슬라임",
+      "t": "npcs",
+      "expected": [
+        "Dungeon Slime"
+      ],
+      "count": 3,
+      "fixtureLinked": 3,
+      "examples": [
+        {
+          "loc": "beginner/2/13/3/text",
+          "text": "스켈레트론 처치 후 던전에서 황금 열쇠를 모아 잠긴 황금 상자를 엽니다. 던전 슬라임은 황금 열쇠를 확정 드롭합니다. 상자에서 그림자 열쇠를 얻으면 지옥 그림자 상자를 반복 개봉할 수 있습니다. 심연 고대 상자는 별도로 스켈레트론 처치가 해금 조건입니다. 의류상이 입주하면 Counter Scarf를 금화 20개에 구매할 수 있습니다. 전문가 보상 방패가 없는 클래식에서도 대시 후보입니다."
+        },
+        {
+          "loc": "beginner/2/13/3/extra",
+          "text": "황금 상자는 황금 열쇠를 하나씩 소모하므로 던전 슬라임을 발견하면 잡아 두세요. 그림자 열쇠는 소모되지 않으므로 하나를 보관해 지옥의 여러 그림자 상자를 열 수 있습니다. 심연 고대 상자는 스켈레트론 처치 여부로 해금됩니다. 대시가 필요하다면 입주한 의류상에게 금화 20개로 Counter Scarf를 구매하는 경로도 비교하세요."
+        }
+      ]
+    },
+    {
+      "label": "와이번",
+      "t": "npcs",
+      "expected": [
+        "Wyvern"
+      ],
+      "count": 2,
+      "fixtureLinked": 2,
+      "examples": [
+        {
+          "loc": "beginner/3/0/3/text",
+          "text": "와이번의 비행의 영혼과 픽시의 가루 등을 모아 요정 날개를 일반 철/납 모루에서 제작할 수 있습니다. 천사·악마 날개도 일반 모루 제작 후보입니다. 첫 기계 보스까지 날개를 미루지 않아도 됩니다."
+        },
+        {
+          "loc": "beginner/3/0/3/item",
+          "text": "하늘에서 와이번을 사냥해 비행의 영혼을 확보합니다."
+        }
+      ]
+    },
+    {
+      "label": "픽시의 가루",
+      "t": "items",
+      "expected": [
+        "Pixie Dust"
+      ],
+      "count": 2,
+      "fixtureLinked": 2,
+      "examples": [
+        {
+          "loc": "beginner/3/0/3/text",
+          "text": "와이번의 비행의 영혼과 픽시의 가루 등을 모아 요정 날개를 일반 철/납 모루에서 제작할 수 있습니다. 천사·악마 날개도 일반 모루 제작 후보입니다. 첫 기계 보스까지 날개를 미루지 않아도 됩니다."
+        },
+        {
+          "loc": "beginner/3/0/3/cell",
+          "text": "픽시의 가루, 비행의 영혼"
+        }
+      ]
+    },
+    {
+      "label": "오염지대 미믹",
+      "t": "npcs",
+      "expected": [
+        "Corrupt Mimic"
+      ],
+      "count": 1,
+      "fixtureLinked": 1,
+      "examples": [
+        {
+          "loc": "beginner/3/1/0/text",
+          "text": "월 오브 플레시의 Breaker Blade나 하드모드 오염지대 미믹의 Chain Guillotines를 후보로 삼으세요. 위험한 미믹을 잡기 어렵다면 현재 무기로 시작합니다."
+        }
+      ]
+    },
+    {
+      "label": "오염 미믹",
+      "t": "npcs",
+      "expected": [
+        "Corrupt Mimic"
+      ],
+      "count": 2,
+      "fixtureLinked": 2,
+      "examples": [
+        {
+          "loc": "beginner/3/1/0/extra",
+          "text": "보유한 월 오브 플레시 드롭부터 시험하세요. Chain Guillotines는 오염 미믹 보상이라 진홍 월드에서는 같은 경로를 가정하지 않습니다. 미믹과 싸울 때는 좁은 동굴보다 안전한 이동 공간에서 거리를 유지하세요."
+        },
+        {
+          "loc": "advanced/3/0/1/cell",
+          "text": "Breaker Blade / Chain Guillotines(오염 미믹)"
+        }
+      ]
+    },
+    {
+      "label": "신성 미믹",
+      "t": "npcs",
+      "expected": [
+        "Hallowed Mimic"
+      ],
+      "count": 2,
+      "fixtureLinked": 2,
+      "examples": [
+        {
+          "loc": "beginner/3/1/1/text",
+          "text": "악성 지형 미믹 또는 신성 미믹을 상대할 수 있다면 Dart Rifle/Dart Pistol 또는 Daedalus Stormbow를 확인하세요. 각각 월드 악성 지형과 탄약에 맞춰 선택합니다."
+        },
+        {
+          "loc": "beginner/3/1/1/extra",
+          "text": "활·총마다 탄약 종류가 다릅니다. Stormbow는 신성 미믹 보상으로 위에서 화살이 떨어지는 방식이므로 천장이 없는 곳에서 시험합니다. 다트 무기는 해당 탄약도 함께 마련하고, 미믹 처치가 어렵다면 보유 무기로 진행하세요."
+        }
+      ]
+    },
+    {
+      "label": "Black Recluse",
+      "t": "npcs",
+      "expected": [
+        "Black Recluse"
+      ],
+      "count": 1,
+      "fixtureLinked": 1,
+      "examples": [
+        {
+          "loc": "beginner/3/1/3/text",
+          "text": "월 오브 플레시 드롭 Black Hawk Remote를 얻었다면 먼저 시험합니다. 없으면 거미 동굴의 Black Recluse에게서 송곳니를 모아 Spider Staff와 Spider armor를 제작하세요."
+        }
+      ]
+    },
+    {
+      "label": "뼈",
+      "t": "items",
+      "expected": [
+        "Bone"
+      ],
+      "count": 2,
+      "fixtureLinked": 2,
+      "examples": [
+        {
+          "loc": "beginner/3/2/1/extra",
+          "text": "철 또는 납 모루 가까이에서 제작 목록을 엽니다. 도전할 보스의 소환 아이템을 검색하고 빛·밤의 영혼 외에 필요한 렌즈나 뼈 등의 재료를 확인합니다. 아직 없는 하드모드 모루를 기다리지 않아도 됩니다."
+        },
+        {
+          "loc": "advanced/2/2/1/cell",
+          "text": "던전 뼈 50·거울·검은 렌즈 또는 악성 재료 경로; 땜장이 작업대"
+        }
+      ]
+    },
+    {
+      "label": "대마법사",
+      "t": "npcs",
+      "expected": [
+        "Archmage"
+      ],
+      "count": 6,
+      "fixtureLinked": 6,
+      "examples": [
+        {
+          "loc": "beginner/3/4/3/text",
+          "text": "대마법사 NPC의 등장 조건과 냉동석 생성 조건이 열립니다. 냉동석 채광에는 180% 이상 곡괭이가 필요합니다. 개편 ON의 일반 진행에서는 두 종류의 기계 보스 처치 후 조건을 충족하며, OFF에서 이미 적절한 도구가 있다면 바로 채광할 수 있습니다."
+        },
+        {
+          "loc": "beginner/3/4/3/extra",
+          "text": "처치 이후 설원에 냉동석이 생성되어도 곡괭이 채광력이 부족하면 파괴할 수 없습니다. 대마법사용 빈 방을 확인하고 냉동석 위치를 기억하세요. 개편 ON에서 두 종류의 기계 보스를 처치한 뒤 180% 곡괭이를 마련합니다."
+        }
+      ]
+    },
+    {
+      "label": "심령체",
+      "t": "items",
+      "expected": [
+        "Ectoplasm"
+      ],
+      "count": 8,
+      "fixtureLinked": 8,
+      "examples": [
+        {
+          "loc": "beginner/3/14/2/extra",
+          "text": "재앙의 잿가루를 모두 재앙의 코어로 만들 필요는 없습니다. 최종 보스 슈프림 칼라미타스의 첫 소환에도 쓰이므로 일부를 따로 보관하세요. 재앙의 코어에 필요한 심령체는 플랜테라 처치 후 던전에서 얻습니다. 정확한 재료와 획득 방법은 STEP 17의 광석 페이지에서 확인할 수 있습니다."
+        },
+        {
+          "loc": "beginner/3/16/0/cell",
+          "text": "심령체"
+        }
+      ]
+    },
+    {
+      "label": "레비아탄",
+      "t": "npcs",
+      "expected": [
+        "Leviathan",
+        "The Leviathan"
+      ],
+      "count": 7,
+      "fixtureLinked": 7,
+      "examples": [
+        {
+          "loc": "beginner/3/17/title",
+          "text": "레비아탄과 아나히타 · 선택 성장"
+        },
+        {
+          "loc": "beginner/3/17/1/text",
+          "text": "아나히타의 투사체를 피하다 레비아탄이 나타나면 몸체와 돌진 방향을 함께 살피세요. 큰 보스의 이동 경로와 겹치지 않게 고도를 바꿉니다."
+        }
+      ]
+    },
+    {
+      "label": "아나히타",
+      "t": "npcs",
+      "expected": [
+        "Anahita"
+      ],
+      "count": 6,
+      "fixtureLinked": 6,
+      "examples": [
+        {
+          "loc": "beginner/3/17/title",
+          "text": "레비아탄과 아나히타 · 선택 성장"
+        },
+        {
+          "loc": "beginner/3/17/1/text",
+          "text": "아나히타의 투사체를 피하다 레비아탄이 나타나면 몸체와 돌진 방향을 함께 살피세요. 큰 보스의 이동 경로와 겹치지 않게 고도를 바꿉니다."
+        }
+      ]
+    },
+    {
+      "label": "Dark Energy",
+      "t": "npcs",
+      "expected": [
+        "Dark Energy"
+      ],
+      "count": 3,
+      "fixtureLinked": 3,
+      "examples": [
+        {
+          "loc": "beginner/4/10/1/text",
+          "text": "주변에 생성되는 Dark Energy를 공격하여 전투 단계를 진행합니다. 에너지 덩어리와 중심부 사이에 끼이지 않도록 이동하세요."
+        },
+        {
+          "loc": "beginner/4/10/1/extra",
+          "text": "주변 Dark Energy를 공격할 때 중심으로 무리하게 진입하지 마세요. 여러 개가 겹치면 바깥쪽에서 공격할 수 있는 무기를 사용하고 통로를 확보합니다."
+        }
+      ]
+    },
+    {
+      "label": "Ares",
+      "t": "npcs",
+      "expected": [
+        "Ares"
+      ],
+      "count": 13,
+      "fixtureLinked": 13,
+      "examples": [
+        {
+          "loc": "beginner/5/6/1/text",
+          "text": "Ares는 여러 무장을 사용하는 기체, Artemis와 Apollo는 함께 등장하는 쌍둥이 기체, Thanatos는 긴 지렁이형 기체입니다. 세 그룹을 모두 처치해야 전투가 끝납니다."
+        },
+        {
+          "loc": "beginner/5/6/1/cell",
+          "text": "Ares"
+        }
+      ]
+    },
+    {
+      "label": "Artemis",
+      "t": "npcs",
+      "expected": [
+        "Artemis"
+      ],
+      "count": 6,
+      "fixtureLinked": 6,
+      "examples": [
+        {
+          "loc": "beginner/5/6/1/text",
+          "text": "Ares는 여러 무장을 사용하는 기체, Artemis와 Apollo는 함께 등장하는 쌍둥이 기체, Thanatos는 긴 지렁이형 기체입니다. 세 그룹을 모두 처치해야 전투가 끝납니다."
+        },
+        {
+          "loc": "beginner/5/6/1/cell",
+          "text": "Artemis / Apollo"
+        }
+      ]
+    },
+    {
+      "label": "Apollo",
+      "t": "npcs",
+      "expected": [
+        "Apollo"
+      ],
+      "count": 6,
+      "fixtureLinked": 6,
+      "examples": [
+        {
+          "loc": "beginner/5/6/1/text",
+          "text": "Ares는 여러 무장을 사용하는 기체, Artemis와 Apollo는 함께 등장하는 쌍둥이 기체, Thanatos는 긴 지렁이형 기체입니다. 세 그룹을 모두 처치해야 전투가 끝납니다."
+        },
+        {
+          "loc": "beginner/5/6/1/cell",
+          "text": "Artemis / Apollo"
+        }
+      ]
+    },
+    {
+      "label": "Thanatos",
+      "t": "npcs",
+      "expected": [
+        "Thanatos"
+      ],
+      "count": 10,
+      "fixtureLinked": 10,
+      "examples": [
+        {
+          "loc": "beginner/5/6/1/text",
+          "text": "Ares는 여러 무장을 사용하는 기체, Artemis와 Apollo는 함께 등장하는 쌍둥이 기체, Thanatos는 긴 지렁이형 기체입니다. 세 그룹을 모두 처치해야 전투가 끝납니다."
+        },
+        {
+          "loc": "beginner/5/6/1/cell",
+          "text": "Thanatos"
+        }
+      ]
+    },
+    {
+      "label": "Brimstone Hearts",
+      "t": "npcs",
+      "expected": [
+        "Brimstone Heart",
+        "Brimstone Hearts"
+      ],
+      "count": 3,
+      "fixtureLinked": 3,
+      "examples": [
+        {
+          "loc": "beginner/5/10/1/text",
+          "text": "첫 탄막 뒤 지렁이형 부하와 Brimstone Hearts가 등장하면 심장들을 공격해야 진행됩니다. 본체 무적 여부를 확인하고 심장이 있는 위쪽 공간에 접근할 때 몸체 접촉을 피하세요."
+        },
+        {
+          "loc": "beginner/5/10/1/extra",
+          "text": "Brimstone Hearts가 등장하면 본체 대신 심장을 공격하세요. 지렁이형 부하와 접촉하지 않도록 위치를 확인하고, 심장 제거 이후 전투가 재개될 때 회피 공간을 확보합니다."
+        }
+      ]
+    },
+    {
+      "label": "거대 조개",
+      "t": "npcs",
+      "expected": [
+        "Giant Clam"
+      ],
+      "count": 3,
+      "fixtureLinked": 3,
+      "examples": [
+        {
+          "loc": "normal/2/0/0/extra",
+          "text": "킹 슬라임은 제작대와 이동, 사막의 무법자는 해양 재료와 거대 조개, 크툴루의 눈은 산성비 해금에 가치가 있습니다. 크래뷸론은 버섯 50개로 소환 준비하며 리벤전스·데스 영구 분노 강화까지 고려합니다."
+        },
+        {
+          "loc": "normal/2/0/1/text",
+          "text": "사막의 무법자 후 Sea Remains → Victide/드롭 무기. 전문가 이상 크툴루의 방패. 소환은 Voltaic Jelly 및 Wulfrum Battery 보관, 슬라임 갓 이후 합성. 거대 조개·산성비는 목표 보상이 있을 때만. 크툴루의 눈 처치 후 첫 유황 바다 방문에는 산성비에 대비합니다."
+        }
+      ]
+    },
+    {
+      "label": "생명의 파편",
+      "t": "items",
+      "expected": [
+        "Living Shard"
+      ],
+      "count": 1,
+      "fixtureLinked": 1,
+      "examples": [
+        {
+          "loc": "normal/3/2/2/text",
+          "text": "다년생 광석: 플랜테라 처치 후 200% 이상 곡괭이, 광석 4개 → 주괴 1개(아다만타이트/티타늄 제련로). 재앙의 코어: 재앙의 잿가루·심령체·Essence of Sunlight·Essence of Eleum·Essence of Havoc 각 1개, 미스릴/오리칼쿰 모루. 광석 파밍과 코어 제작은 별개이며 생명의 파편도 별도 재료입니다."
+        }
+      ]
+    },
+    {
+      "label": "고블린 땜장이",
+      "t": "npcs",
+      "expected": [
+        "Goblin Tinkerer"
+      ],
+      "count": 1,
+      "fixtureLinked": 1,
+      "examples": [
+        {
+          "loc": "advanced/2/1/1/cell",
+          "text": "정글 재료와 고블린 땜장이 확보 시"
+        }
+      ]
+    },
+    {
+      "label": "검은 렌즈",
+      "t": "items",
+      "expected": [
+        "Black Lens"
+      ],
+      "count": 1,
+      "fixtureLinked": 1,
+      "examples": [
+        {
+          "loc": "advanced/2/2/1/cell",
+          "text": "던전 뼈 50·거울·검은 렌즈 또는 악성 재료 경로; 땜장이 작업대"
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "s": "귀환 포션 3개",
+      "label": "귀환 포션",
+      "t": "items",
+      "en": "Recall Potion",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "픽시의 가루, 비행의 영혼",
+      "label": "픽시의 가루",
+      "t": "items",
+      "en": "Pixie Dust",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "개미귀신 턱 4개",
+      "label": "개미귀신 턱",
+      "t": "items",
+      "en": "Antlion Mandible",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "스톰라이언 턱 2개",
+      "label": "스톰라이언 턱",
+      "t": "items",
+      "en": "Stormlion Mandible",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "뼈 50개",
+      "label": "뼈",
+      "t": "items",
+      "en": "Bone",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "검은 렌즈",
+      "label": "검은 렌즈",
+      "t": "items",
+      "en": "Black Lens",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "구름 블록",
+      "label": "구름 블록",
+      "t": "items",
+      "en": "Cloud",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "생명의 파편도",
+      "label": "생명의 파편",
+      "t": "items",
+      "en": "Living Shard",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "재생의 밴드",
+      "label": "재생의 밴드",
+      "t": "items",
+      "en": "Band of Regeneration",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "던전 슬라임은 황금 열쇠를 드롭",
+      "label": "던전 슬라임",
+      "t": "npcs",
+      "en": "Dungeon Slime",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "하늘에서 와이번을 사냥",
+      "label": "와이번",
+      "t": "npcs",
+      "en": "Wyvern",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "Black Recluse에게서 송곳니",
+      "label": "Black Recluse",
+      "t": "npcs",
+      "en": "Black Recluse",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "오염지대 미믹",
+      "label": "오염지대 미믹",
+      "t": "npcs",
+      "en": "Corrupt Mimic",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "신성 미믹",
+      "label": "신성 미믹",
+      "t": "npcs",
+      "en": "Hallowed Mimic",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "거대 조개와 산성비",
+      "label": "거대 조개",
+      "t": "npcs",
+      "en": "Giant Clam",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "울프럼 증폭기 주변",
+      "label": "울프럼 증폭기",
+      "t": "npcs",
+      "en": "Wulfrum Amplifier",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "Dark Energy를 공격",
+      "label": "Dark Energy",
+      "t": "npcs",
+      "en": "Dark Energy",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "Brimstone Hearts가 등장",
+      "label": "Brimstone Hearts",
+      "t": "npcs",
+      "en": "Brimstone Heart",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "아나히타의 투사체",
+      "label": "아나히타",
+      "t": "npcs",
+      "en": "Anahita",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "레비아탄이 나타나면",
+      "label": "레비아탄",
+      "t": "npcs",
+      "en": "Leviathan",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "의류상이 입주",
+      "label": "의류상",
+      "t": "npcs",
+      "en": "Clothier",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "고블린 땜장이 확보",
+      "label": "고블린 땜장이",
+      "t": "npcs",
+      "en": "Goblin Tinkerer",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "대마법사 상점",
+      "label": "대마법사",
+      "t": "npcs",
+      "en": "Archmage",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "Ares, Artemis / Apollo, Thanatos",
+      "label": "Ares",
+      "t": "npcs",
+      "en": "Ares",
+      "before": false,
+      "ok": true
+    },
+    {
+      "s": "심령체를 얻습니다.",
+      "label": "심령체",
+      "t": "items",
+      "en": "Ectoplasm",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "하피 등 하늘 관련 적 사냥.",
+      "label": "하피",
+      "t": "npcs",
+      "en": "Harpy",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "Fish",
+      "label": "Fish",
+      "t": "items",
+      "en": "Fish",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "Devil Fish",
+      "label": "Devil Fish",
+      "t": "npcs",
+      "en": "Devil Fish",
+      "before": true,
+      "ok": true
+    },
+    {
+      "s": "하피의 날개",
+      "label": "하피의 날개",
+      "t": "items",
+      "en": "Harpy Wings",
+      "before": true,
+      "ok": true
+    }
+  ],
+  "negative": [
+    {
+      "s": "미믹과 싸울 때",
+      "ok": true
+    },
+    {
+      "s": "나무 밑동",
+      "ok": true
+    },
+    {
+      "s": "코어를 기준으로 비교",
+      "ok": true
+    },
+    {
+      "s": "심장 모양",
+      "ok": true
+    },
+    {
+      "s": "unregistered Black Lens must not link Lens",
+      "ok": true
+    },
+    {
+      "s": "unregistered Wyvern",
+      "ok": true
+    },
+    {
+      "s": "ambiguous Black Lens",
+      "ok": true
+    },
+    {
+      "s": "ambiguous Wyvern",
+      "ok": true
+    }
+  ],
+  "limitations": [
+    "18 MB catalog file unavailable via GitHub connector, raw fetch, or container DNS. Actual catalog and browser not tested; fixtures are not real records.",
+    "Ambiguous or missing records are left unlinked, including generic Mimic or generic equipment names.",
+    "Coverage report resolves and verifies curated labels against actual catalog in the browser. Other candidate misses require human context review."
+  ]
+}
