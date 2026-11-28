@@ -1,0 +1,51 @@
+{
+  "version": "V131-B",
+  "baseline": "a27ee49ee8aca73d22c91a4065a7b9a5d3eb70a6",
+  "catalogVersion": "2.2.4",
+  "catalogCounts": {
+    "items": 8126,
+    "npcs": 1058,
+    "recipes": 4960
+  },
+  "bossCount": 13,
+  "newBosses": [
+    "Terraria/npcs/13",
+    "Terraria/npcs/266",
+    "CalamityMod/HiveMind",
+    "CalamityMod/PerforatorHive",
+    "Terraria/npcs/222",
+    "Terraria/npcs/668",
+    "Terraria/npcs/35",
+    "CalamityMod/SlimeGodCore",
+    "Terraria/npcs/113"
+  ],
+  "registeredProofs": 188,
+  "checks": {
+    "acquisitionWorldReferences": 2928,
+    "expectedWorldExclusions": 32,
+    "acquisitionFailures": [],
+    "explicitProgressionCases": 92,
+    "progressionFailures": [],
+    "selfRewardExclusions": 294,
+    "selfRewardFailures": [],
+    "syntax": "data/UI/loader parsed",
+    "browser": "workflow updated; result not verified"
+  },
+  "limits": [
+    "All permitted bosses checked by default in reference audit; actual UI selection independently tested at data level, not browser.",
+    "Candidate lists are not exhaustive, optimal builds or measured DPS.",
+    "Natural mining and chest paths rely on documented rules, not simulated world generation.",
+    "V131-B exact Revengeance/Death AI, final difficulty stats, slot optimization and actual play remain unverified.",
+    "Conservative route gates may omit legitimate earlier or cross-world acquisition options.",
+    "Previous four boss-specific candidate records retained, but shared proof engine and UI changed."
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Bosses",
+    "https://calamitymod.wiki.gg/wiki/Aerialite_Ore",
+    "https://calamitymod.wiki.gg/wiki/The_Hive_Mind",
+    "https://calamitymod.wiki.gg/wiki/The_Perforators",
+    "https://calamitymod.wiki.gg/wiki/2.2.2",
+    "https://calamitymod.wiki.gg/wiki/The_Slime_God",
+    "https://calamitymod.wiki.gg/wiki/Weapons"
+  ]
+}
