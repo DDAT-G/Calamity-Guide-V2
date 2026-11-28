@@ -331,6 +331,25 @@ function renderEarly(p,r,e){
   card(gg,armor.label,armor.ids,'세트 단위 선택 · 서로 다른 세트를 섞어 완성 세트로 간주하지 않음');
  }
  const acc=add(gear,'div',undefined,'bc-sub');add(acc,'h3','직업별 장신구 슬롯 추천');
+ const knowledge=window.accessoryIndexV133;
+ if(knowledge){
+  const summary=add(acc,'details',undefined,'bc-sub');
+  add(summary,'summary','장신구 공통 데이터 · '+knowledge.stats.accessories+'종');
+  add(summary,'p','기존 추천 후보 '+knowledge.stats.legacyCandidates+'종 · 추가 검토 대상 '+knowledge.stats.held+'종 · 관련 제작식 '+knowledge.stats.recipes+'개','bc-note');
+  add(summary,'p','전체 장신구를 색인했지만, 효과·획득 조건이 검토되지 않은 항목은 추천에 추가하지 않습니다. 합성 관계만으로 획득 가능 여부 또는 동시 착용 가능 여부를 판정하지 않습니다.','bc-note');
+  const input=add(summary,'input');input.type='search';input.placeholder='한글 또는 영어 장신구 검색';input.setAttribute('aria-label','장신구 공통 데이터 검색');
+  const result=add(summary,'div',undefined,'bc-note');
+  function showKnowledge(){
+   result.replaceChildren();const q=input.value.trim();if(!q){add(result,'p','장신구 이름을 입력하면 등록된 합성 관계와 검토 상태를 확인할 수 있습니다.');return;}
+   const rows=knowledge.search({query:q});add(result,'p',rows.length+'종 검색됨'+(rows.length>12?' · 처음 12종 표시':''));
+   for(const n of rows.slice(0,12)){
+    const row=add(result,'div',undefined,'bc-slot');item(row,n.id);
+    add(row,'p',n.recommendation.status==='legacy-candidate'?'기존 추천 후보 · 세부 효과 및 호환성 검토 중':'추천 보류 · 효과 및 획득 검토 필요','bc-note');
+    add(row,'p','도감 등록 제작식 '+n.recipes.length+'개 · 직접 재료로 사용되는 제작식 '+new Set((knowledge.reverse[n.id]||[]).filter(e=>e.kind==='exact').map(e=>e.recipe)).size+'개(장신구 관련 그래프 범위)','bc-note');
+   }
+  }
+  input.addEventListener('input',showKnowledge);showKnowledge();
+ }
  const bounds=early.accessoryBounds(r.id,state.world);
  const select=add(acc,'select');select.setAttribute('aria-label','현재 사용 가능한 장신구 슬롯 수');
  for(let n=bounds[0];n<=bounds[1];n++){const o=add(select,'option',n+'개 슬롯'+(n>bounds[0]?' · 악마의 심장 사용 후':''));o.value=String(n)}
