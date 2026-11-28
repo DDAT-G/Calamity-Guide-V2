@@ -1,4 +1,4 @@
-/* V133-B3: structured conditions for existing accessory routes; qualitative effect evidence separated. */
+/* V133-B4: pair-specific recommendation policy. */
 (function(root){
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
@@ -134,6 +134,13 @@ function create(D,legacy,index){
  }
  for(const q of relationships)if(q.a===q.b||!index.nodes[q.a]?.isAccessory||!index.nodes[q.b]?.isAccessory)throw Error("Relationship endpoint not in catalog");
  function pair(a,b){if(a===b)return {kind:"duplicate",effect:"동일 아이템 중복",source:null};return relationships.find(q=>q.a===a&&q.b===b||q.a===b&&q.b===a)||{kind:"unreviewed",effect:null,source:null};}
+ function recommendationPair(a,b){
+  const rel=pair(a,b),sameFamily=!!legacy.accessoryMeta[a]&&!!legacy.accessoryMeta[b]&&legacy.accessoryMeta[a].family===legacy.accessoryMeta[b].family;
+  if(['duplicate','equip-conflict','effect-nonstack'].includes(rel.kind))return {...rel,allowed:false}; // nonstack is recommendation exclusion, not equip ban
+  if(rel.kind==='effect-stacks'&&!rel.scope)return {...rel,allowed:true};
+  if(sameFamily)return {kind:'family-conservative',allowed:false,effect:'같은 계열 · 실제 중첩 미확인으로 추천에서 제외',source:null};
+  return {...rel,allowed:true}; // no known conflict, not verified compatibility
+ }
  function details(id){return records[id]||held[id]||null;}
 
  // Conditions are three-state. A possible route with unknown requirements is conditional, never ready.
@@ -161,7 +168,7 @@ function create(D,legacy,index){
  }
  function label(k){return flagInfo[k]?.label||(k==="boss-route"?"선행 보스 조건":null)||(k==="evil:corruption"?"오염지대 그림자 구체 획득 경로":k==="material-route"?"재료 세부 획득 경로":k);}
  function weaponFit(id,job,type="any"){if(type==="any")return true;if(job==="ranged"&&id===T+"1321")return type==="arrow"||type==="stake";return true;}
- return {records,held,relationships,pair,details,evaluate,label,weaponFit,flags:flagInfo};
+ return {records,held,relationships,pair,recommendationPair,details,evaluate,label,weaponFit,flags:flagInfo};
 }
 root.accessoryReviewV133={create};
 })(typeof window==="undefined"?globalThis:window);

@@ -402,15 +402,16 @@ for(const [id,r] of Object.entries({...records,...hardRecords})){
  r.accessoryCandidates=Object.keys(accessoryMeta).filter(k=>{const q=proofs[k];return q&&q.prerequisites.every(b=>r.allowed.includes(b))&&(!q.any||q.any.some(b=>r.allowed.includes(b)))&&(q.minMechs==null||r.hardmode)&&!(r.hardmode===false&&k===T+"761")});
 }
 function accessoryBounds(boss,w){const r=records[boss]||hardRecords[boss];if(!r||!worlds.includes(w))return null;const base=w==="master"?6:5;return [base,base+(r.hardmode&&w!=="classic"?1:0)]}
-function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set(),eligible=null){
+function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set(),eligible=null,pairPolicy=null){
  const r=records[boss]||hardRecords[boss],bounds=accessoryBounds(boss,w);
  if(!r||!bounds||!jobs.includes(job)||!["standard","farm","alternative"].includes(profile)||!Number.isInteger(n)||n<bounds[0]||n>bounds[1])return null;
  const focus=accessoryFocus[boss]||["speed","vertical","survival","offense"];
  const pool=r.accessoryCandidates.filter(id=>(!eligible||eligible(id))&&accessoryMeta[id].jobs.includes(job)&&D.items[id]?.categories?.includes("accessory")&&proof(D,boss,id,w,new Set(),cleared));
  const weight=id=>{const m=accessoryMeta[id];let s=m.jobs.length===1?35:m.jobs.length<5?18:0;s+=Math.max(0,18-focus.indexOf(m.role)*3);if(!focus.includes(m.role))s-=12;if(m.tier===profile)s+=profile==="alternative"?32:18;if(profile==="alternative"&&m.tier==="farm")s-=16;if(id===T+"761"&&r.hardmode)s+=10;if(id===C+"JellyChargedBattery")s+=25;if(m.upgrade){const early=[king,desert,eye,crab].includes(boss);s+=(m.upgradeRank||1)*(profile==="alternative"?0:5);if(early&&profile!=="farm")s-=25;else if(profile==="standard"&&!early)s+=12;}return s};
  pool.sort((a,b)=>weight(b)-weight(a)||a.localeCompare(b));
- const selected=[],used=new Set();
- const pick=test=>{const id=pool.find(k=>!selected.includes(k)&&!used.has(accessoryMeta[k].family)&&test(accessoryMeta[k],k));if(id){selected.push(id);used.add(accessoryMeta[id].family)}};
+ const selected=[];
+ const compatible=(a,b)=>a!==b&&(pairPolicy?pairPolicy(a,b)?.allowed===true:accessoryMeta[a].family!==accessoryMeta[b].family);
+ const pick=test=>{const id=pool.find(k=>!selected.includes(k)&&selected.every(s=>compatible(s,k))&&test(accessoryMeta[k],k));if(id)selected.push(id)};
  const specialty=m=>m.jobs.length<5;
  for(const role of focus.slice(0,2))pick(m=>m.role===role);
  if(selected.length<n)pick(specialty);

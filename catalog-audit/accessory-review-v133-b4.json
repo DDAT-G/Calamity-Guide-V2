@@ -1,0 +1,17 @@
+{
+  "version": "V133-B4",
+  "candidates": 57,
+  "relationships": 8,
+  "checks": 12204,
+  "plans": 2220,
+  "fixturePlansWithEmptySlots": 0,
+  "changedPlans": 0,
+  "errors": 0,
+  "method": "Actual recommendation pair code and planner executed with acquisition predicate replaced in the test fixture only. Actual candidate metadata and boss/world/job/profile/slot combinations with none/all cleared. JS syntax checked.",
+  "limits": [
+    "Actual split catalog re-read exceeded tool-call limit; no acquisition revalidation.",
+    "No browser or game test.",
+    "Existing relation sources reused; exact numerical effects not independently verified.",
+    "Unreviewed pairs across families are not guaranteed compatible."
+  ]
+}

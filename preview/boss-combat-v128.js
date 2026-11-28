@@ -397,15 +397,15 @@ function renderEarly(p,r,e){
  const alternatives=add(acc,'div',undefined,'bc-gear-grid');
  function updateAccessories(){
   cells.replaceChildren();alternatives.replaceChildren();const n=Number(select.value);(state.earlyAccessorySlots??={})[key]=n;
-  const plan=early.accessoryPlan(D,r.id,state.world,state.job,state.profile,n,cleared,id=>routeStatus(id)?.state!=='blocked'&&(!review||review.weaponFit(id,state.job,state.job==='ranged'?(conditions.rangedWeapon||'any'):'any')));if(!plan){status.textContent='검증된 슬롯 계획이 없습니다.';return}
+  const plan=early.accessoryPlan(D,r.id,state.world,state.job,state.profile,n,cleared,id=>routeStatus(id)?.state!=='blocked'&&(!review||review.weaponFit(id,state.job,state.job==='ranged'?(conditions.rangedWeapon||'any'):'any')),review?.recommendationPair||null);if(!plan){status.textContent='검증된 슬롯 계획이 없습니다.';return}
   status.textContent='추천 후보 '+plan.slots.filter(Boolean).length+'/'+n+'개 · 조건부 '+plan.slots.filter(id=>id&&routeStatus(id)?.state==='conditional').length+'개 · 보스 우선 역할: '+plan.focus.map(k=>roles[k]).join(' → ');
-  plan.slots.forEach((id,i)=>{const box=add(cells,'div',undefined,'bc-slot');add(box,'h3',(i+1)+'번 슬롯 · '+(id?roles[early.accessoryMeta[id].role]:'미확정'));if(!id){add(box,'p','검증된 후보 부족 · 보유 장비로 보완','bc-note');return}const m=early.accessoryMeta[id],q=early.proof(D,r.id,id,state.world,new Set(),cleared);item(box,id);add(box,'p',m.reason,'bc-note');add(box,'p',q.note,'bc-note');sourceLink(box,'획득 근거',q.source);showRouteStatus(box,id);});
+  plan.slots.forEach((id,i)=>{const box=add(cells,'div',undefined,'bc-slot');add(box,'h3',(i+1)+'번 슬롯 · '+(id?roles[early.accessoryMeta[id].role]:'미확정'));if(!id){add(box,'p','검증된 후보 부족 · 보유 장비로 보완','bc-note');return}const m=early.accessoryMeta[id],q=early.proof(D,r.id,id,state.world,new Set(),cleared);item(box,id);add(box,'p',m.reason,'bc-note');add(box,'p',q.note,'bc-note');sourceLink(box,'획득 근거',q.source);showRouteStatus(box,id);if(review)for(const other of plan.slots.slice(0,i).filter(Boolean)){const q=review.recommendationPair(id,other);if(q.kind==='effect-stacks'&&q.allowed&&!q.scope){add(box,'p','중첩 근거: '+(D.items[other]?.ko||other)+' · '+q.effect,'bc-note');if(q.source)sourceLink(box,'중첩 참고',q.source);}}});
   const alt=add(alternatives,'div',undefined,'bc-slot');add(alt,'h3','교체 후보 · 동시에 전부 착용하지 않음');
-  for(const id of plan.alternatives){const m=early.accessoryMeta[id],q=early.proof(D,r.id,id,state.world,new Set(),cleared);item(alt,id);add(alt,'p',roles[m.role]+' · '+m.reason+' · '+q.note,'bc-note');sourceLink(alt,'획득 근거',q.source);showRouteStatus(alt,id);}
+  for(const id of plan.alternatives){const m=early.accessoryMeta[id],q=early.proof(D,r.id,id,state.world,new Set(),cleared);item(alt,id);add(alt,'p',roles[m.role]+' · '+m.reason+' · '+q.note,'bc-note');sourceLink(alt,'획득 근거',q.source);showRouteStatus(alt,id);if(review)for(const other of plan.slots.filter(Boolean)){const rel=review.recommendationPair(id,other);if(!rel.allowed){const reason=rel.kind==='equip-conflict'?'동시 착용 제한':rel.kind==='effect-nonstack'?'효과 중첩 제한 · 착용 금지와 다름':'같은 계열 · 중첩 미확인';add(alt,'p',(D.items[other]?.ko||other)+'와 교체 비교: '+reason+(rel.effect?' · '+rel.effect:''),'bc-note');if(rel.source)sourceLink(alt,'관계 참고',rel.source);}}}
   if(!plan.alternatives.length)add(alt,'p','별도 교체 후보 없음','bc-note');
  }
  select.addEventListener('change',updateAccessories);updateAccessories();
- add(acc,'p','상자·희귀 드롭은 실제 보유 여부를 확인하세요. 현재 추천은 같은 계열의 후보를 보수적으로 중복 제외합니다. 실제 착용 제한과 효과 중첩 여부는 별도 검토 중이며, 교체 후보는 기존 슬롯과 바꿔 사용합니다.','bc-note');
+ add(acc,'p','상자·희귀 드롭은 실제 보유 여부를 확인하세요. 확인된 동시 착용 제한과 효과 중첩 제한을 구분해 추천에 반영합니다. 같은 계열에서 중첩 근거가 없는 조합은 보수적으로 제외하며, 다른 계열도 실제 동시 착용을 전수 확인한 것은 아닙니다. 교체 후보는 기존 슬롯과 바꿔 사용합니다.','bc-note');
  sourceLink(acc,'장신구 슬롯 규칙','https://calamitymod.wiki.gg/wiki/Accessories');
  card(gg,'버프 물약',e.buffs.filter(allowed));card(gg,'회복 물약',e.healing.filter(allowed));
  add(gear,'h3','선택한 직업의 전투 운용');add(gear,'p',e.classTips[state.job]);
