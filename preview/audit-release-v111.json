@@ -1,0 +1,144 @@
+{
+  "version": "V111-RC1",
+  "base": "0c7c804f719c94b104c292947ca457ad0939874b",
+  "status": "release candidate, not stable",
+  "activeScriptsBefore": 23,
+  "activeScriptsAfter": 24,
+  "assets": [
+    "base.css",
+    "ui-v43.css",
+    "catalog-layout-v60.css?v=60",
+    "reading-a11y-v99.css?v=99",
+    "loader.js?v=110"
+  ],
+  "manifest": [
+    {
+      "path": "catalog-core-v98.js?v=98",
+      "sha": "159544c7ad08c45ef2d8236ef242b329cf0e7992"
+    },
+    {
+      "path": "ui-v42-storage-v110.js?v=110",
+      "sha": "60f1084b0770bcdfb46889749dc330ebd8e90a26"
+    },
+    {
+      "path": "ui-v43-return-v99.js?v=99",
+      "sha": "d4a9cba0b843957325c1432b7e1fa00f6f7f57e9"
+    },
+    {
+      "path": "ui-v44-v110.js?v=110",
+      "sha": "30f875cca8d44f1c299f1ea0a42c289337e1fcc8"
+    },
+    {
+      "path": "benefits-v108.js?v=108",
+      "sha": "4171220aec3b33192eb710c45774473a7d21720e"
+    },
+    {
+      "path": "ui-v46-scroll-v100.js?v=100",
+      "sha": "57927a2e15ebaac679c9e6032fa993bf23adcf0d"
+    },
+    {
+      "path": "search-v98.js?v=98",
+      "sha": "b12f2df93c2ebda736cbf0ef6bee8f02b4cded90"
+    },
+    {
+      "path": "scroll-v59.js?v=59",
+      "sha": "c9bbd06db8c80ccdaeb2b17e0ba490d5cc58ff1d"
+    },
+    {
+      "path": "tutorial-pages-v48-1.js",
+      "sha": "76bfc85f130a9ea24e154194847201199963073b"
+    },
+    {
+      "path": "tutorial-v48-3.js",
+      "sha": "9baddee8a7f2950c5ba258f762a3f8a4376beab2"
+    },
+    {
+      "path": "walkthrough-data-v106.js?v=106",
+      "sha": "07673623d6d23bd7045062f524e6d57270905ee9"
+    },
+    {
+      "path": "walkthrough-v58.js?v=58",
+      "sha": "0558c73e6b065ed561744794f33f3d13d3fd6cdc"
+    },
+    {
+      "path": "mini-catalog-v108.js?v=108",
+      "sha": "0c6e274a2e1b5c345e67712a3a2ed1a2ce1f5761"
+    },
+    {
+      "path": "reader-clean-v61.js?v=61",
+      "sha": "82b1d8940a51a334a67b2749022d5991bf07e6c7"
+    },
+    {
+      "path": "guide-details-data-v106.js?v=106",
+      "sha": "b03ea65db78388ca1748571445a490e83f477035"
+    },
+    {
+      "path": "guide-structured-v107.js?v=107",
+      "sha": "d57c42d3e5bbdb1d8a396d993d3e069836760c73"
+    },
+    {
+      "path": "guide-refs-v107.js?v=107",
+      "sha": "ac958cb8623763f8b333dcf9d22d927720e0a9ea"
+    },
+    {
+      "path": "guide-step-dialog-v110.js?v=110",
+      "sha": "ce35f5defffa09b0bb0666479338dc48c9575e07"
+    },
+    {
+      "path": "history-v109.js?v=109",
+      "sha": "c56f809a6f83b474f9a2bb9a5721e6dde9b1602d"
+    },
+    {
+      "path": "guide-audit-v89.js?v=89",
+      "sha": "fb249678b4135960b10b119f64d88f2133d299c6"
+    },
+    {
+      "path": "guide-link-audit-v92.js?v=92",
+      "sha": "929c1634489f196db00ebbdbaf8c80488040bbcf"
+    },
+    {
+      "path": "guide-integrity-v107.js?v=107",
+      "sha": "cd2dd5d559317f2971bb2e0b78f400c88c22505c"
+    },
+    {
+      "path": "guide-cross-audit-v108.js?v=108",
+      "sha": "4741aa4bf969031f508619b05799186731648abe"
+    }
+  ],
+  "previous": [
+    {
+      "file": "audit-integrity-v107.json",
+      "tests": 14
+    },
+    {
+      "file": "audit-cross-v108.json",
+      "tests": 8
+    },
+    {
+      "file": "audit-integration-v109.json",
+      "tests": 12
+    },
+    {
+      "file": "audit-storage-v110.json",
+      "tests": 16
+    }
+  ],
+  "tests": [
+    "all manifest assets exist",
+    "pass status",
+    "failed check marked for review",
+    "exception isolated and remaining checks run"
+  ],
+  "catalog": {
+    "blob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+    "bytes": 18074128,
+    "actualRuntimeTest": false
+  },
+  "limitations": [
+    "All 23 existing scripts and loader individually parsed at base commit; new release script and updated loader parsed.",
+    "Source dependency checks and mock collector tests, not full browser runtime.",
+    "Live GitHub Pages access failed in environment with DNS resolution error.",
+    "No actual gameplay, responsive display, or live full-catalog cross-audit verification.",
+    "Old versioned files retained for rollback; not loaded by current loader."
+  ]
+}
