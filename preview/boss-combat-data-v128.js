@@ -142,3 +142,17 @@ window.bossCombatDataV128={
  note:"무기별 최고 수식어는 무기 유형 및 적용 가능한 옵션 검증 후 등록. 단일 재련을 최적으로 단정하지 않음."
  };
 })();
+
+// V128 chained accessory review: one complete, explicitly checked route per item.
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"],p=d.acquisition.proofs,C="CalamityMod/",T="Terraria/items/",N="Terraria/npcs/";
+ const mech=[N+"113",N+"134",N+"125",N+"127"],sand=[...mech,N+"262",C+"GreatSandShark"],reaper=[...sand,C+"Anahita",C+"Polterghast"];
+ d.acquisition.prerequisiteBosses.push(...new Set(reaper.filter(x=>!d.acquisition.prerequisiteBosses.includes(x))));
+ p[T+"935"]={kind:"avengerChain",prerequisites:mech,source:"https://terraria.wiki.gg/wiki/Avenger_Emblem",note:"월 오브 플레시 직업 문장 1개 + 기계 보스 영혼 3종 각 5개 · 고블린 부대 격퇴 후 고블린 땜장이에게 구매한 작업대",review:"acquisition-only"};
+ p.SandSharkToothNecklace={kind:"sandChain",prerequisites:sand,source:"https://calamitymod.wiki.gg/wiki/Recipes/Tinkerer%27s_Workshop",note:"상어 이빨 목걸이 + 복수자의 문장 + Grand Scale · 플랜테라 이후 거대 모래 상어 처치 및 땜장이 작업대 필요",review:"acquisition-only"};
+ p.ReaperToothNecklace={kind:"reaperChain",prerequisites:reaper,source:"https://calamitymod.wiki.gg/wiki/RTN",note:"모래 상어 이빨 목걸이 + 사신의 이빨 6 + Depth Cells 20 · 레비아탄과 아나히타, 폴터가스트 이후 심연 파밍 및 플랜테라 이후 거대 모래 상어 · 땜장이 작업대",review:"acquisition-only"};
+ d.gearReview[T+"935"]={role:"기존 공통 공격 장신구 대안",reason:"상위 합성 재료이기도 함. 이미 직업 문장을 합성에 소비했다면 동일 아이템을 별도 슬롯에 동시에 보유한다고 가정하지 않음.",source:p[T+"935"].source};
+ d.gearReview.SandSharkToothNecklace={role:"기존 공격 장신구 대안",reason:"사신의 이빨 목걸이의 하위 장비. 상위 목걸이와 동시에 장착하도록 권장하지 않음.",source:p.SandSharkToothNecklace.source};
+ d.gearReview.ReaperToothNecklace={role:"추가 파밍 공격 장신구",reason:"문서 및 2.1.0·2.2.0 패치 기준 공격력 20% 증가, 방어 관통 30. 방어 관통이 보스의 피해 감소율을 제거한다는 뜻은 아님. 2.2.2부터 Depth Cells 20개로 변경. 심연 탐사 비용과 생존 슬롯을 비교.",source:"https://calamitymod.wiki.gg/wiki/RTN"};
+ d.slotGuide={sources:["https://calamitymod.wiki.gg/wiki/Accessories","https://calamitymod.wiki.gg/wiki/Celestial_Onion"],note:"일반 캐릭터·월드 기준. 실제 해금된 슬롯 수를 직접 선택하세요. 클래식 5~6, 전문가 5~7, 마스터 6~7. Demon Heart 또는 Celestial Onion 사용 여부에 따라 달라집니다.",roles:["비행","대시","직업 공격","추가 공격 또는 생존","생존 보조","추가 역할","추가 역할"],offense:[T+"935",C+"SandSharkToothNecklace",C+"ReaperToothNecklace"]};
+})();
