@@ -1,0 +1,144 @@
+{
+  "source": {
+    "path": "preview/catalog-data.json",
+    "gitBlob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+    "bytes": 18074128,
+    "sha256": "d38082def8844e0e8e8c3b3f1832ede6a9b7db55061f12d4ae9ff312eaf39f13",
+    "version": "2.2.4",
+    "tml": "tModLoader v2026.9.3.1"
+  },
+  "counts": {
+    "items": 8126,
+    "npcs": 1058,
+    "recipes": 4960
+  },
+  "proofs": 49,
+  "failures": [],
+  "checked": 105,
+  "slotFailures": [],
+  "recipes": [
+    {
+      "en": "Statis' Curse",
+      "id": "CalamityMod/StatisCurse",
+      "ready": false,
+      "matched": 2,
+      "total": 2
+    },
+    {
+      "en": "Star-Tainted Generator",
+      "id": "CalamityMod/StarTaintedGenerator",
+      "ready": false,
+      "matched": 3,
+      "total": 3
+    },
+    {
+      "en": "Vampiric Talisman",
+      "id": "CalamityMod/VampiricTalisman",
+      "ready": true,
+      "matched": 2,
+      "total": 2
+    },
+    {
+      "en": "Dark Matter Sheath",
+      "id": "CalamityMod/DarkMatterSheath",
+      "ready": false,
+      "matched": 2,
+      "total": 2
+    },
+    {
+      "en": "Fire Gauntlet",
+      "id": "Terraria/items/1343",
+      "ready": false,
+      "matched": 2,
+      "total": 2
+    },
+    {
+      "en": "Recon Scope",
+      "id": "Terraria/items/4005",
+      "ready": false,
+      "matched": 1,
+      "total": 1
+    },
+    {
+      "en": "Sigil of Calamitas",
+      "id": "CalamityMod/SigilofCalamitas",
+      "ready": false,
+      "matched": 2,
+      "total": 2
+    }
+  ],
+  "extra": [
+    {
+      "id": "CalamityMod/BloodPact",
+      "matched": [
+        "expert",
+        "master"
+      ],
+      "hold": false
+    },
+    {
+      "id": "CalamityMod/DynamoStemCells",
+      "matched": [
+        "expert",
+        "master"
+      ],
+      "hold": false
+    },
+    {
+      "id": "CalamityMod/FleshTotem",
+      "matched": [
+        "classic",
+        "expert",
+        "master"
+      ],
+      "hold": false
+    },
+    {
+      "id": "CalamityMod/VoidofCalamity",
+      "matched": [
+        "expert",
+        "master"
+      ],
+      "hold": false
+    },
+    {
+      "id": "CalamityMod/TheCommunity",
+      "matched": [],
+      "hold": true
+    }
+  ],
+  "drops": [
+    {
+      "en": "The First Shadowflame",
+      "id": "CalamityMod/TheFirstShadowflame",
+      "matched": [
+        "classic",
+        "expert",
+        "master"
+      ]
+    },
+    {
+      "en": "Nuclear Fuel Rod",
+      "id": "CalamityMod/NuclearFuelRod",
+      "matched": [
+        "classic",
+        "expert",
+        "master"
+      ]
+    },
+    {
+      "en": "Rotten Dogtooth",
+      "id": "CalamityMod/RottenDogtooth",
+      "matched": [
+        "classic",
+        "expert",
+        "master"
+      ]
+    }
+  ],
+  "limits": [
+    "Split catalog, exact functions from updated source; no DOM/browser execution.",
+    "External documented natural mining, event and spawn conditions are not in-game tests.",
+    "No claim of optimal DPS or all slots filled."
+  ]
+}
