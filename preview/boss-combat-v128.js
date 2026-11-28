@@ -46,10 +46,55 @@ function extraAccessoryProof(boss,id,w){
 function extraChoices(boss,w,job,profile){
  return (data[boss]?.extraAccessories||[]).filter(c=>c.jobs.includes(job)&&c.profiles.includes(profile)&&extraAccessoryProof(boss,c.id,w));
 }
+// V129-3: exact English display-name matching avoids assuming renamed internal IDs.
+const specialistNorm=s=>String(s||'').normalize('NFKC').replace(/[’‘]/g,"'").trim().toLowerCase();
+function specialistIds(table,en){return Object.entries(D[table]||{}).filter(([id,x])=>specialistNorm(x.en)===specialistNorm(en)).map(([id])=>id)}
+function specialistId(en){const ids=specialistIds('items',en);return ids.length===1?ids[0]:null}
+function specialistDropProof(boss,id,w){
+ const d=data[boss],a=d?.acquisition,x=D.items[id];
+ if(!a||a.target!==boss||a.version!==D.version||!x||!['classic','expert','master'].includes(w))return null;
+ const p=d.specialistDrops?.find(c=>specialistId(c.en)===id);
+ if(!p||!p.source)return null;
+ const enemyIds=specialistIds('npcs',p.enemy);
+ const gates=p.gateBoss?specialistIds('npcs',p.gateBoss):[];
+ if(!enemyIds.length||p.gateBoss&&!gates.length||gates.includes(boss))return null;
+ const matching=(x.loot||[]).filter(l=>l.kind==='npc'&&l.rate>0&&enemyIds.includes(l.source)&&l.source!==boss&&(p.modeDrop?
+ (l.conditions||[]).length===1&&(w==='classic'?l.conditions[0].endsWith('+NotExpert'):l.conditions[0]==='This is an Expert Mode drop rate'):
+ JSON.stringify(l.conditions||[])===JSON.stringify(p.conditions)));
+ if(!matching.length)return null;
+ return {...p,id,kind:'specialistEnemyDrop',npc:matching[0].source,review:'acquisition-only'};
+}
+function specialistChoices(boss,w,job,profile){
+ if(profile!=='alternative')return [];
+ return (data[boss]?.specialistDrops||[]).filter(p=>p.job===job).map(p=>specialistId(p.en)).filter(id=>id&&specialistDropProof(boss,id,w));
+}
+function specialistConflict(boss,left,right){
+ if(!left||!right)return false;
+ const a=specialistNorm(D.items[left]?.en),b=specialistNorm(D.items[right]?.en);
+ if(!a||!b)return false;
+ // First entry is the upgraded item, not a declaration of conflicts among all lower items.
+ return (data[boss]?.specialistGroups||[]).some(g=>{const [head,...lower]=g.map(specialistNorm);return a===head&&lower.includes(b)||b===head&&lower.includes(a)});
+}
+function specialistRecipeAudit(boss){
+ const d=data[boss],rows=[];
+ for(const [job,list] of Object.entries(d?.specialistReview||{}))for(const c of list){
+  const recipes=c.recipes.map(([en,station,amount,ingredients])=>{
+   const id=specialistId(en),expected=ingredients.map(([n,q])=>[specialistId(n),q]);
+   const canonical=arr=>JSON.stringify(arr.slice().sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));
+   const actual=(D.items[id]?.recipes||[]).map(key=>({key,r:D.recipes[key]})).filter(v=>v.r);
+   const matched=!!id&&expected.every(([k])=>k)&&actual.some(({r})=>r.stack===amount&&canonical(r.ingredients.map(i=>[i.id,i.stack]))===canonical(expected)&&r.tiles?.length===1&&r.tiles[0]==='Terraria/'+station&&!(r.conditions||[]).length&&!(r.groups||[]).length);
+   return {en,id,station,matched,actual:actual.map(({key,r})=>({key,amount:r.stack,ingredients:r.ingredients.map(i=>({id:i.id,en:D.items[i.id]?.en,stack:i.stack})),tiles:r.tiles,conditions:r.conditions,groups:r.groups}))};
+  });
+  const recipeNames=new Set(c.recipes.map(r=>r[0]));
+  const leaves=[...new Set(c.recipes.flatMap(r=>r[3].map(x=>x[0])))].filter(n=>!recipeNames.has(n)).map(en=>{const id=specialistId(en),x=D.items[id];return {en,id,recipes:x?.recipes||[],loot:x?.loot||[]}});
+  rows.push({job,en:c.en,id:specialistId(c.en),recipes,leaves,ready:false,pending:c.pending});
+ }
+ return {rows,blocked:(d?.specialistBlocked||[]).map(c=>({...c,id:specialistId(c.en)})),drops:(d?.specialistDrops||[]).map(c=>({...c,id:specialistId(c.en),matched:world.map(([w])=>w).filter(w=>{const id=specialistId(c.en);return id&&specialistDropProof(boss,id,w)})}))};
+}
 function acquisitionProof(boss,id,w){
  const a=data[boss]?.acquisition,p=a?.proofs?.[id.startsWith(C)?id.slice(C.length):id],x=D.items[id];
  if(!['classic','expert','master'].includes(w)||!a||a.version!==D.version||a.target!==boss||!x)return null;
- if(!p)return extraAccessoryProof(boss,id,w);
+ if(!p)return extraAccessoryProof(boss,id,w)||specialistDropProof(boss,id,w);
  if(p.review!=='acquisition-only'||!p.source)return null;
  const allowed=new Set(a.prerequisiteBosses||[]);
  if(p.worlds&&!p.worlds.includes(w))return null;
@@ -134,7 +179,7 @@ function slotPlan(boss,w,job,profile,n){
  const entries=[C+'ElysianWings',C+'ElysianAegis',primary,off||secondary,w==='classic'?null:C+'Affliction',off?secondary:null,null];
  if(profile==='alternative'&&job==='melee')entries[5]=null;
  // Fill only empty slots with verified candidates; do not displace prior verified entries.
- const extras=extraChoices(boss,w,job,profile);
+ const extras=[...specialistChoices(boss,w,job,profile).map(id=>({id,role:'직업 대안'})),...extraChoices(boss,w,job,profile)];
  for(const i of [4,3,5,6])if(i<n&&!entries[i]){
   const candidate=extras.find(c=>!entries.includes(c.id)&&(i!==4||c.role.includes('체력')));
   if(candidate)entries[i]=candidate.id;
@@ -144,14 +189,14 @@ function slotPlan(boss,w,job,profile,n){
  const groups=[['Terraria/items/490',C+'BadgeofBravery'],['Terraria/items/935',C+'SandSharkToothNecklace',C+'ReaperToothNecklace'],['Terraria/items/935','Terraria/items/2220']];
  const seen=new Set();
  return entries.slice(0,n).map((id,i)=>{
-  if(!verified(id)||seen.has(id)||groups.some(g=>g.includes(id)&&g.some(k=>seen.has(k))))id=null;
+  if(!verified(id)||seen.has(id)||[...seen].some(k=>specialistConflict(boss,id,k))||groups.some(g=>g.includes(id)&&g.some(k=>seen.has(k))))id=null;
   if(id)seen.add(id);
   return {slot:i+1,role:d.slotGuide.roles[i],id:id||null};
  });
 }
 function card(p,title,ids,note){
  const box=add(p,'div',undefined,'bc-gear');add(box,'h3',title);let shown=0;
- for(const id of ids||[]){const proof=acquisitionProof(state.id,id,state.world);if(!proof)continue;item(box,id);shown++;const review=data[state.id]?.gearReview?.[id.startsWith(C)?id.slice(C.length):id]||data[state.id]?.extraAccessories?.find(x=>x.id===id);if(review){add(box,'strong',review.role,'bc-label');add(box,'p',review.reason,'bc-note');sourceLink(box,'전투 특성 근거',review.source)}add(box,'p','획득 경로 확인 · '+proof.note,'bc-note');sourceLink(box,'획득 근거 문서',proof.source)}
+ for(const id of ids||[]){const proof=acquisitionProof(state.id,id,state.world);if(!proof)continue;item(box,id);shown++;const review=data[state.id]?.gearReview?.[id.startsWith(C)?id.slice(C.length):id]||data[state.id]?.extraAccessories?.find(x=>x.id===id)||data[state.id]?.specialistDrops?.find(x=>specialistId(x.en)===id);if(review){add(box,'strong',review.role,'bc-label');add(box,'p',review.reason,'bc-note');sourceLink(box,'전투 특성 근거',review.source)}add(box,'p','획득 경로 확인 · '+proof.note,'bc-note');sourceLink(box,'획득 근거 문서',proof.source)}
  if(note)add(box,'p',note,'bc-note');if(!shown)add(box,'p','검증 완료 전 표시하지 않음','bc-note');
 }
 function stat(p,label,val,desc,suffix=''){const s=add(p,'div',undefined,'bc-stat');add(s,'small',label);add(s,'strong',val==null?'—':Number(val).toLocaleString('ko-KR')+suffix);add(s,'small',desc,'muted')}
@@ -164,6 +209,17 @@ const c=d?.combat?.version===D.version?d.combat:null;if(c){const spawn=section(p
 const stats=section(p,'난이도 및 보스 능력치');add(stats,'h3','월드 난이도');tabs(stats,'월드 난이도',world,state.world,v=>choose('world',v));add(stats,'h3','칼라미티 난이도');tabs(stats,'칼라미티 난이도',diff,state.difficulty,v=>choose('difficulty',v),v=>validDiff(state.world,v));const panel=add(stats,'div',undefined,'bc-sub');add(panel,'div',selectedLabel(world,state.world)+' · '+selectedLabel(diff,state.difficulty),'bc-label');const ps=parts(r,d);if(!ps.some(x=>x[0]===state.part))state.part=ps[0][0];if(ps.length>1)tabs(panel,'보스 부위',ps,state.part,v=>choose('part',v));const grid=add(panel,'div',undefined,'bc-stat-grid');const values=combatValues(d,state.part,state.world,state.difficulty);['최대 체력','접촉 공격력','방어력','피해 감소율'].forEach((label,i)=>stat(grid,label,values[i],values[i]==null?'검증 전 · 미확인':i===0?'기본 난이도 보스 전체 체력':i===1?'기본 난이도 접촉 피해':'일반 월드 문서 기본값',i===3?'%':''));if(c){add(panel,'p',c.scope,'bc-note');sourceLink(panel,'능력치 출처',c.source);add(panel,'span',' · ');sourceLink(panel,'2.2.0 변경 기록',c.patch);}const raw=D.npcs[state.part]?.stats||{};const rawbox=add(panel,'details');add(rawbox,'summary','게임 등록 기본값 보기 (실전 난이도 수치 아님)');const rawgrid=add(rawbox,'div',undefined,'bc-stat-grid');for(const label of ['기본 체력','기본 공격력','기본 방어력'])stat(rawgrid,label,raw[label],'도감 등록값 · 합산 금지');add(rawbox,'p','부위 등록 체력은 실제 공유 체력이나 난이도별 최종 체력을 뜻하지 않습니다.','bc-note');btn(panel,state.compare?'난이도 비교 접기':'난이도별 능력치 비교',()=>choose('compare',!state.compare));if(state.compare){const w=add(panel,'div',undefined,'bc-table'),t=add(w,'table'),tr=add(t,'tr');for(const l of ['난이도','체력','공격력','방어력','피해 감소율'])add(tr,'th',l);for(const [wk,wl] of world)for(const [dk,dl] of diff){if(!validDiff(wk,dk))continue;const row=add(t,'tr');for(const v of [wl+' · '+dl,...combatValues(d,state.part,wk,dk).map((n,i)=>n==null?'—':n.toLocaleString('ko-KR')+(i===3?'%':''))])add(row,'td',v)}add(panel,'p','—는 0이 아니라 미확인입니다. 방어력과 피해 감소율은 일반 월드 문서 기본값이며 조합별 실제 보정값으로 확정하지 않습니다.','bc-note')}
 const gear=section(p,'직업별 추천 장비 세트');tabs(gear,'직업',jobs,state.job,v=>choose('job',v));tabs(gear,'세팅 유형',profiles,state.profile,v=>choose('profile',v));const g=add(gear,'div',undefined,'bc-sub');add(g,'strong',selectedLabel(jobs,state.job)+' · '+selectedLabel(diff,state.difficulty)+' · '+selectedLabel(profiles,state.profile));add(g,'p',profileNotes[state.profile],'bc-note');add(g,'p','획득 경로가 확인된 후보만 표시합니다. 표준·고성능·대체 등급과 전투 적합성은 검증 전이며 완성 세팅이 아닙니다.','bc-note');add(g,'p',d?d.readiness+' · 난이도별 최적화는 검증 예정':'해당 보스의 첫 처치 전 획득 조건 및 장비 후보 검증 예정','bc-note');const gg=add(g,'div',undefined,'bc-gear-grid'),j=d?.classes[state.job],profileWeapons=d?.buildProfiles?.[state.job]?.[state.profile]||[];const ids=a=>(a||[]).map(id=>id.includes('/')?id:C+id);
 card(gg,state.profile==='standard'?'기준 무기 후보':state.profile==='alternative'?'기존 장비 대안':'추가 파밍 후보',ids(profileWeapons),state.profile==='farm'?'추가 파밍 후보이며 상위 성능 확정 아님':null);card(gg,'방어구 세트',j?ids([j.helmet,'BloodflareBodyArmor','BloodflareCuisses']):[]);card(gg,'장신구',ids([...(j&&state.world!=='classic'?d?.expertAccessories||[]:[]),...(j?d?.classFallbacks?.[state.job]||[]:[]),...(j?d?.classUpgrades?.[state.job]||[]:[]),...(j&&state.profile==='farm'?['ReaperToothNecklace']:j&&state.profile==='alternative'?['SandSharkToothNecklace','Terraria/items/935']:[])]),j?'직업 문장과 상위 직업 장신구는 선택 후보이며 모두 동시에 착용할 필요는 없습니다.':null);if(j&&d?.extraAccessories)card(gg,'선택 파밍 장신구',extraChoices(state.id,state.world,state.job,state.profile).map(x=>x.id),'추가 보스 처치가 필요한 후보. 도감 드롭 경로가 일치하지 않거나 복합 조건이 남은 장비는 제외.');card(gg,'버프 물약',ids(j?[...(d?.buffCommon||[]),...(d?.buffByClass?.[state.job]||[])]:[]));card(gg,'회복 물약',ids(j?d?.healing:[]));card(gg,'이동 장비',ids(j?d?.movement:[]));card(gg,'대체 장비',[],j?'이미 보유한 이전 장비와 실제 생존·명중 성능을 비교하세요.':null);
+if(d?.specialistReview?.[state.job]){
+ const sp=add(g,'details',undefined,'bc-sub');sp.classList.add('bc-specialist-review');add(sp,'summary','직업별 상위 장신구 · 검증 중');
+ const a=specialistRecipeAudit(state.id);
+ for(const c of d.specialistReview[state.job]){
+  const row=a.rows.find(x=>x.en===c.en),box=add(sp,'div',undefined,'bc-note');const id=row?.id;add(box,'strong',id?name(D.items[id]):c.en);add(box,'p',c.summary);
+  add(box,'p','문서 제작식과 도감 일치 '+row.recipes.filter(r=>r.matched).length+'/'+row.recipes.length+' · 전체 획득 경로 미확정 · '+c.pending);
+  sourceLink(box,'검토 문서',c.source);
+ }
+ for(const c of d.specialistBlocked.filter(x=>x.job===state.job)){const id=specialistId(c.en);add(sp,'p',(id?name(D.items[id]):c.en)+' — 첫 처치 전 추천 제외. '+c.reason,'bc-note');sourceLink(sp,'획득 시점 근거',c.source)}
+}
+if(state.profile==='alternative'&&d?.specialistDrops?.some(x=>x.job===state.job))card(gg,'직업별 기존 장신구 대안',specialistChoices(state.id,state.world,state.job,state.profile),'상위 장신구가 준비되기 전 선택지. 최상급 성능을 의미하지 않습니다.');
 if(d?.slotGuide){const sl=add(g,'div',undefined,'bc-sub');add(sl,'h3','실제 장신구 슬롯 구성 · 준비용 초안');add(sl,'p',d.slotGuide.note,'bc-note');const [lo,hi]=slotBounds(state.world);const select=add(sl,'select');select.setAttribute('aria-label','현재 사용 가능한 장신구 슬롯 수');for(let n=lo;n<=hi;n++){const o=add(select,'option',n+'개 슬롯');o.value=String(n)}select.value=String(slotCountFor(state.world,state.slotCounts));const status=add(sl,'p',undefined,'bc-note');status.setAttribute('role','status');const cells=add(sl,'div',undefined,'bc-gear-grid');const slots=()=>{cells.replaceChildren();const n=Number(select.value);state.slotCounts[state.world]=n;const plan=slotPlan(state.id,state.world,state.job,state.profile,n)||[];const filled=plan.filter(x=>x.id).length;status.textContent='획득 경로 확인 후보 '+filled+'/'+n+'개 · 미확정 '+(n-filled)+'개 · 동시 착용 및 전투 실측 미검증';for(const entry of plan){const box=add(cells,'div',undefined,'bc-slot');add(box,'h3',entry.slot+' · '+entry.role);if(entry.id){item(box,entry.id);add(box,'p','획득 확인 후보 · 최적 조합 미확정','bc-note')}else add(box,'p','미확정 · 검증 후 채움','bc-note')}};select.addEventListener('change',slots);slots();add(sl,'p',d.slotGuide.roleNote||'고성능·대체 목걸이는 선택 슬롯으로 비교.','bc-note');add(sl,'p','서로 다른 합성 장비에 같은 재료가 들어가면 별도로 확보해야 합니다. 후보 조합은 실제 동시 착용을 확인한 결과가 아닙니다.','bc-note');for(const u of d.slotGuide.sources)sourceLink(sl,'슬롯 규칙 출처',u)}
  if(d?.reforge){const rf=add(g,'div',undefined,'bc-sub');add(rf,'h3','장신구 재련 방향');for(const tip of d.reforge.common)add(rf,'p',tip,'bc-note');if(state.job==='rogue')add(rf,'p',d.reforge.rogue,'bc-note');add(rf,'p',d.reforge.note,'bc-note');sourceLink(rf,'수식어 근거',d.reforge.source)}if(d?.dropRateReview)add(g,'p',d.dropRateReview,'bc-note');if(d)add(g,'p','근거: 기존 심화 공략 '+d.source+' · 2.2.4 도감 등록값과 공식 위키의 획득 경로 대조. 실측 전투 성능 미검증.','bc-note');
 const fight=section(p,'페이즈별 전투 패턴');if(c){if(!c.phases.some(x=>x.id===state.phase))state.phase='first';tabs(fight,'페이즈',c.phases.map(x=>[x.id,x.label]),state.phase,v=>choose('phase',v));}const f=add(fight,'div',undefined,'bc-sub');if(c){const ph=c.phases.find(x=>x.id===state.phase);add(f,'strong',ph.label+' · 문서 기반 공통 정보');add(f,'p',ph.text);sourceLink(f,'공식 보스 문서',c.source)}else add(f,'strong','페이즈 및 전환 조건 검증 예정');for(const label of ['난이도별 추가 패턴','공격 전조 및 회피 방법','공격하기 좋은 타이밍'])add(f,'p',label+' · 세부 검증 예정','bc-note');if(d)add(f,'p','기존 공략의 공통 전투 판단: '+d.strategy);
@@ -180,6 +236,6 @@ for(const r of records.values()){const acts=r.card.querySelector('.road-actions-
 function addGuideLinks(host,refs){if(!host)return;const ids=[...new Set((refs||[]).filter(x=>x[0]==='npcs').map(x=>resolve(x[1])).filter(Boolean))];if(!ids.length)return;const bar=add(host,'div',undefined,'bc-linkbar');for(const id of ids)btn(bar,records.get(id).label+' · 전투 공략 →',()=>open(id))}
 function snapshot(){return JSON.parse(JSON.stringify(state))}
 function restore(raw){const a=defaults();if(raw&&records.has(raw.id)){a.id=raw.id;a.world=world.some(x=>x[0]===raw.world)?raw.world:a.world;a.difficulty=diff.some(x=>x[0]===raw.difficulty)&&validDiff(a.world,raw.difficulty)?raw.difficulty:'normal';a.job=jobs.some(x=>x[0]===raw.job)?raw.job:a.job;a.phase=typeof raw.phase==='string'?raw.phase:a.phase;a.profile=profiles.some(x=>x[0]===raw.profile)?raw.profile:a.profile;a.part=typeof raw.part==='string'?raw.part:null;a.compare=raw.compare===true;for(const [w] of world){const b=slotBounds(w),n=raw.slotCounts?.[w];if(Number.isInteger(n)&&n>=b[0]&&n<=b[1])a.slotCounts[w]=n;}a.catalogReturn=raw.catalogReturn===true;a.origin=raw.origin&&['guides','roadmap','catalog'].includes(raw.origin.view)?raw.origin:null}state=a}
-window.bossCombatV128={has:id=>!!resolve(id),open,openCatalog,addGuideLinks,snapshot,restore,count:()=>records.size,acquisitionProof,slotPlan,extraAccessoryAudit:()=>{const boss=C+'DevourerofGodsHead';return (data[boss]?.extraAccessories||[]).map(c=>({id:c.id,hold:!!c.hold,expected:c.worlds,matched:world.map(([w])=>w).filter(w=>!!extraAccessoryProof(boss,c.id,w))}))},combatValues:(id,part,w,diff)=>combatValues(data[id],part,w,diff),audit:()=>{const pilot=data[C+'DevourerofGodsHead'],ids=[...Object.values(pilot.classes).flatMap(j=>[...j.weapons,j.helmet,...j.accessories]),...pilot.movement,...pilot.expertAccessories,'BloodflareBodyArmor','BloodflareCuisses'];return {bosses:records.size,missingItems:[...new Set(ids)].filter(id=>!D.items[C+id]),missingParts:pilot.parts.filter(x=>!D.npcs[C+x[1]]),acquisition:{checked:Object.keys(pilot.acquisition.proofs).length,failures:Object.keys(pilot.acquisition.proofs).flatMap(id=>world.filter(([w])=>Boolean(acquisitionProof(C+'DevourerofGodsHead',id.includes('/')?id:C+id,w))!==(pilot.acquisition.proofs[id].worlds?pilot.acquisition.proofs[id].worlds.includes(w):(id!=='Affliction'||w!=='classic'))).map(([w])=>({id,w}))) }}}};
+window.bossCombatV128={has:id=>!!resolve(id),open,openCatalog,addGuideLinks,snapshot,restore,count:()=>records.size,acquisitionProof,slotPlan,specialistConflict:(boss,a,b)=>specialistConflict(boss,a,b),specialistAudit:()=>specialistRecipeAudit(C+'DevourerofGodsHead'),extraAccessoryAudit:()=>{const boss=C+'DevourerofGodsHead';return (data[boss]?.extraAccessories||[]).map(c=>({id:c.id,hold:!!c.hold,expected:c.worlds,matched:world.map(([w])=>w).filter(w=>!!extraAccessoryProof(boss,c.id,w))}))},combatValues:(id,part,w,diff)=>combatValues(data[id],part,w,diff),audit:()=>{const pilot=data[C+'DevourerofGodsHead'],ids=[...Object.values(pilot.classes).flatMap(j=>[...j.weapons,j.helmet,...j.accessories]),...pilot.movement,...pilot.expertAccessories,'BloodflareBodyArmor','BloodflareCuisses'];return {bosses:records.size,missingItems:[...new Set(ids)].filter(id=>!D.items[C+id]),missingParts:pilot.parts.filter(x=>!D.npcs[C+x[1]]),acquisition:{checked:Object.keys(pilot.acquisition.proofs).length,failures:Object.keys(pilot.acquisition.proofs).flatMap(id=>world.filter(([w])=>Boolean(acquisitionProof(C+'DevourerofGodsHead',id.includes('/')?id:C+id,w))!==(pilot.acquisition.proofs[id].worlds?pilot.acquisition.proofs[id].worlds.includes(w):(id!=='Affliction'||w!=='classic'))).map(([w])=>({id,w}))) }}}};
 renderList();
 })();
