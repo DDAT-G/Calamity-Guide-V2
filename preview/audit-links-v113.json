@@ -1,0 +1,94 @@
+{
+  "version": 113,
+  "base": 112,
+  "scope": "targeted enemy name review across active guide fields",
+  "fields": 4811,
+  "rules": 18,
+  "used": [
+    {
+      "label": "Devil Fish",
+      "count": 3
+    },
+    {
+      "label": "Chaotic Puffer",
+      "count": 3
+    },
+    {
+      "label": "Draconic Swarmer",
+      "count": 7
+    },
+    {
+      "label": "Phantom Spirit",
+      "count": 4
+    },
+    {
+      "label": "Ghost Bell",
+      "count": 2
+    },
+    {
+      "label": "Aero Slime",
+      "count": 8
+    },
+    {
+      "label": "Blight Slime",
+      "count": 1
+    },
+    {
+      "label": "Dungeon Spirit",
+      "count": 5
+    },
+    {
+      "label": "Hive Tumor",
+      "count": 4
+    },
+    {
+      "label": "Perforator Cyst",
+      "count": 4
+    },
+    {
+      "label": "Colossal Squid",
+      "count": 3
+    },
+    {
+      "label": "Atlas",
+      "count": 1
+    },
+    {
+      "label": "Guardian Healer",
+      "count": 2
+    },
+    {
+      "label": "Guardian Defender",
+      "count": 2
+    },
+    {
+      "label": "Guardian Commander",
+      "count": 2
+    },
+    {
+      "label": "Soul Seekers",
+      "count": 2
+    },
+    {
+      "label": "Sepulcher",
+      "count": 7
+    }
+  ],
+  "occurrences": 60,
+  "tests": [
+    "all source occurrences of curated NPC names match full NPC phrase",
+    "standalone Fish still item",
+    "Truffle Worm remains item",
+    "Celestial Reaper is item",
+    "Scourge of the Cosmos is item",
+    "Ascendant Spirit Essence is item",
+    "missing enemy prevents partial links",
+    "ambiguous name prevents partial links",
+    "vanilla Dungeon Spirit"
+  ],
+  "limitations": [
+    "Source text occurrences tested against synthetic catalog records and actual matcher. Actual loaded catalog IDs, browser UI and gameplay unverified; DNS access failed.",
+    "Ambiguous or unavailable names are deliberately not linked; release diagnostics report unresolved NPC names. Truffle Worm is left to existing item matcher.",
+    "No blanket global NPC indexing or new boss tab."
+  ]
+}
