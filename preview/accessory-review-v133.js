@@ -20,6 +20,8 @@ const localFlags={
 };
 const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [C+"HadalMantle"]:["비행 및 느린 낙하 · 골렘 이후 제작",["flight"],W+"Hadal_Mantle"],
+ [T+"4989"]:["이동·점프·비행 보조 · 무한 비행 없음",["speed","flight"],W+"Vanilla_Changes"],
  [T+"1248"]:["치명타 확률 증가 · 소환 공격의 일반 치명타는 가정하지 않음",["criticalChance"],V+"Eye_of_the_Golem"],
  [T+"3337"]:["정지 중 체력 재생 증가 · 이동 중 효율 제한",["lifeRegen"],V+"Shiny_Stone"],
  [T+"3336"]:["주변에 생성되는 포자가 적을 추적해 공격",["extraProjectile"],V+"Spore_Sac"],
@@ -159,7 +161,7 @@ function create(D,legacy,index){
  {a:T+"3224",b:C+"BloodyWormScarf",kind:"effect-stacks",effect:"피해 감소 효과 중첩 가능 · 칼라미티 피해 감소 계산 규칙 별도",source:W+"Bloody_Worm_Scarf"},
  {a:T+"159",b:T+"2423",kind:"effect-stacks",effect:"점프 보너스 중첩 (바닐라 문서 기준)",source:V+"Shiny_Red_Balloon",scope:"vanilla-reference"}
  ];
- const wings=[C+"SkylineWings",T+"761",T+"785"];
+ const wings=[C+"SkylineWings",T+"761",T+"785",C+"HadalMantle"];
  for(let i=0;i<wings.length;i++)for(let j=i+1;j<wings.length;j++)relationships.push({a:wings[i],b:wings[j],kind:"equip-conflict",effect:"날개 동시 장착 제한",source:W+"Wings"});
  const heldEffects={
  [C+"RuinMedallion"]:["스텔스 일격에 필요한 스텔스 감소",["stealthCost"],W+"Ruin_Medallion"],

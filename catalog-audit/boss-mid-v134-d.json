@@ -1,0 +1,30 @@
+{
+  "version": "V134-D",
+  "newBosses": [
+    "Terraria/npcs/636",
+    "Terraria/npcs/370"
+  ],
+  "expandedBoss": "CalamityMod/PlaguebringerGoliath",
+  "accessoryCandidates": 86,
+  "sourceCatalog": {
+    "version": "2.2.4",
+    "items": 8126,
+    "recipes": 4960,
+    "npcs": 1058
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Mod_progression",
+    "https://calamitymod.wiki.gg/wiki/Scoria_Ore",
+    "https://calamitymod.wiki.gg/wiki/Hydrothermic_armor",
+    "https://calamitymod.wiki.gg/wiki/Hadal_Mantle",
+    "https://calamitymod.wiki.gg/wiki/Empress_of_Light",
+    "https://calamitymod.wiki.gg/wiki/Duke_Fishron",
+    "https://calamitymod.wiki.gg/wiki/Vanilla_Changes"
+  ],
+  "status": "actual-catalog CI pending",
+  "deferred": [
+    "Duke Fishron drops for subsequent bosses",
+    "summon recipe chains",
+    "game and browser test"
+  ]
+}

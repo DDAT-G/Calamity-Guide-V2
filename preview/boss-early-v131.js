@@ -558,7 +558,46 @@ for(const [id,slug,spawn,pattern,arena,tips] of [
  hardRecords[id]=r;
 }
 
+/* V134-D: Scoria equipment and two optional post-Golem encounters. */
+const empress=N+"636",fishron=N+"370";
+Object.assign(labels,{[empress]:"빛의 여제",[fishron]:"듀크 피시론"});
+natural(C+"ScoriaOre",W+"Scoria_Ore","골렘 이후 심연에서 채굴 (픽소 또는 동급 이상) 또는 악마 물고기·혼돈의 복어 드롭 · 일반 진행 기준");
+proofs[C+"ScoriaOre"].prerequisites=[wall,golem];
+recipe(C+"ScoriaBar",3539,[[C+"ScoriaOre",4]],"Terraria/AdamantiteForge",W+"Scoria_Bar","스코리아 광석 4 · 하드모드 용광로",[wall,golem]);proofs[C+"ScoriaBar"].minMechs=2;
+for(const [key,rid,n] of [["HydrothermicHeadMelee",3315,10],["HydrothermicHeadRanged",3316,10],["HydrothermicHeadMagic",3317,10],["HydrothermicHeadSummon",3318,10],["HydrothermicHeadRogue",3319,10],["HydrothermicArmor",3320,20],["HydrothermicSubligar",3321,15]]){
+ recipe(C+key,rid,[[C+"ScoriaBar",n]],"Terraria/MythrilAnvil",W+"Hydrothermic_armor","화산암 주괴 "+n+" · 하드모드 모루",[wall,golem]);
+}
+for(const [key,rid,slug] of [["HellfireFlamberge",4654,"Hellfire_Flamberge"],["FaultLine",4638,"Fault_Line"],["ContinentalGreatbow",4743,"Continental_Greatbow"],["Helstorm",4763,"Helstorm"],["SubductionSlicer",4900,"Subduction_Slicer"]]){
+ recipe(C+key,rid,[[C+"ScoriaBar",10]],"Terraria/MythrilAnvil",W+slug,"화산암 주괴 10 · 하드모드 모루",[wall,golem]);
+}
+natural(T+"531",V+"Spell_Tome","하드모드 지하에서 마법사 구출 후 주문서 구매");proofs[T+"531"].prerequisites=[wall];
+recipe(C+"ForbiddenSun",4536,[[T+"531",1],[C+"ScoriaBar",10]],"Terraria/Bookcases",W+"Forbidden_Sun","주문서 1 + 화산암 주괴 10 · 책장",[wall,golem]);
+recipe(C+"HadalMantle",3224,[[T+"575",20],[C+"ScoriaBar",10]],"Terraria/MythrilAnvil",W+"Hadal_Mantle","비행의 영혼 20 + 화산암 주괴 10 · 하드모드 모루",[wall,golem]);
+meta(C+"HadalMantle","flight",all,"골렘 이후 제작 가능한 날개 · 체공과 수평·수직 이동 비교","standard","wings");accessoryMeta[C+"HadalMantle"].upgrade=true;
+for(const [key,slug] of [["Virulence","Virulence"],["Malevolence","Malevolence"],["PlagueStaff","Plague_Staff"],["FuelCellBundle","Fuel_Cell_Bundle"],["TheSyringe","The_Syringe"],["Malachite","Malachite"]])bossdrop(C+key,pbg,C+"PlaguebringerGoliathBag",W+slug,"역병인도자 골리앗 선행 처치 보상 · 개별 드롭 확정 아님");
+for(const [id,slug] of [["4923","Starlight"],["4953","Eventide"],["4952","Nightglow"],["4715","Stellar_Tune"],["4914","Kaleidoscope"]])bossdrop(T+id,empress,T+"4782",V+slug,"빛의 여제 선행 처치 보상 · 개별 드롭 확정 아님");
+expertBag(T+"4989",empress,T+"4782",V+"Soaring_Insignia","빛의 여제 전문가 이상 보물 가방 · 칼라미티에서는 무한 비행 없음");
+meta(T+"4989","speed",all,"이동·점프·비행 보조 · 칼라미티 무한 비행 미제공 · 날개와 함께 사용","farm","insignia");accessoryMeta[T+"4989"].secondaryRoles=["flight"];
+function addScoria(r){
+ for(const [job,items] of Object.entries({melee:["HellfireFlamberge","FaultLine"],ranged:["ContinentalGreatbow","Helstorm"],magic:["ForbiddenSun"],rogue:["SubductionSlicer"]})){
+  for(const tier of ["standard","farm"])r.weapons[job][tier]=[...new Set([...items.map(k=>C+k),...r.weapons[job][tier]])];
+ }
+ for(const [job,suffix] of [["melee","Melee"],["ranged","Ranged"],["magic","Magic"],["summon","Summon"],["rogue","Rogue"]])r.armor[job].unshift({label:"열수공 직업별 세트 · 골렘 이후",ids:[C+"HydrothermicHead"+suffix,C+"HydrothermicArmor",C+"HydrothermicSubligar"]});
+}
+addScoria(hardRecords[pbg]);hardRecords[pbg].revision="V134-D";
+for(const [id,slug,spawn,pattern,arena,tips] of [
+ [empress,"Empress_of_Light","하드모드 지표 신성지대 밤에 등장하는 오색 풀잠자리를 처치. 칼라미티에서는 플랜테라 선행 필수 아님. 첫 처치는 야간 권장.",["유도 광탄과 돌진을 구분하고 광탄이 모이는 곳을 피해 방향을 바꾸세요.","태양 춤과 검 탄막의 빈 공간을 확인하며 회피. 낮에는 격노하며 테라프리즈마 획득은 별도 도전 조건입니다."],"신성지대에 충분한 왕복·상하 이동 공간을 확보하고 날개 체공을 회복할 발판을 준비하세요.",["본체 접촉 없이 사거리 있는 투사체 우선 비교.","예측 조준과 이동 중 명중률을 비교.","유도 마법으로 회피와 공격을 병행.","추적형 소환체와 안전한 채찍 사거리 비교.","광탄 회피 후 스텔스 일격 투척."]],
+ [fishron,"Duke_Fishron","지하 발광 버섯 지형에서 송로버섯 지렁이를 확보해 바다에서 낚시. 골렘 이후 권장이나 골렘 필수 소환 조건 아님.",["연속 돌진은 진행 방향을 관찰하고 수직 회피를 섞으세요. 거품 및 샤크네이도 생성 위치에 오래 머물지 않습니다.","난이도에 따라 추가 단계에서 시야 밖 돌진과 순간이동이 발생합니다. 고정 횟수로 단정하지 않고 돌진 신호를 확인하세요."],"바다 판정이 유지되는 넓은 발판과 수직 회피 공간. 바다 밖 격노를 피하고 샤크네이도와 겹치지 않게 이동하세요.",["돌진 경로를 피하고 원거리 근접 투사체 비교.","돌진 후 방향 전환을 예측해 조준.","유도 무기로 빠른 본체 추적.","이동 중 추적을 유지하는 소환체 비교.","돌진을 피한 뒤 스텔스 투척."]]
+]){
+ const r=JSON.parse(JSON.stringify(hardRecords[pbg]));
+ Object.assign(r,{revision:"V134-D",source:W+slug,allowed:[...new Set([...hardRecords[pbg].allowed,pbg,...(id===fishron?[empress]:[])])],gateLabels:labels,spawn,route:"권장 진행: 골렘 이후 · 역병인도자 골리앗은 선택 선행. "+(id===fishron?"빛의 여제 선행 처치 시 추가 보상 후보.":"소환은 하드모드부터 가능."),pattern,arena,classTips:Object.fromEntries(jobs.map((j,i)=>[j,tips[i]+" "+classTips[j]]))});
+ for(const [job,keys] of Object.entries({melee:["Virulence"],ranged:["Malevolence"],magic:["PlagueStaff"],summon:["FuelCellBundle"],rogue:["TheSyringe","Malachite"]}))r.weapons[job].farm.unshift(...keys.map(k=>C+k));
+ if(id===fishron)for(const [job,ids] of Object.entries({melee:["4923"],ranged:["4953"],magic:["4952","4715"],summon:["4914"]}))r.weapons[job].farm.unshift(...ids.map(k=>T+k));
+ hardRecords[id]=r;
+}
+
 const accessoryFocus={
+ [empress]:["flight","speed","dash","survival","offense"],[fishron]:["dash","flight","speed","survival","offense"],
  [golem]:["survival","dash","offense","speed","flight"],[pbg]:["flight","speed","dash","survival","offense"],
  [lev]:["flight","speed","dash","survival","offense"],[aureus]:["flight","speed","survival","dash","offense"],
  [clone]:["flight","speed","dash","offense","survival"],[plantera]:["flight","speed","survival","offense","dash"],
