@@ -329,7 +329,7 @@ jobs:
                       result=page.evaluate("""() => {
                         const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead',audit=api.specialistAudit();
                         const pending=[...audit.rows,...audit.blocked],failures=[];let checked=0;
-                        if(audit.rows.length!==4||audit.rows.some(r=>r.ready||!r.id||!r.recipes.length)||audit.blocked.length!==3)failures.push('incomplete review registration');
+                        if(audit.rows.length!==7||audit.rows.some(r=>r.ready||!r.id||!r.recipes.length)||audit.blocked.length!==6)failures.push('incomplete review registration');
                         for(const w of ['classic','expert','master'])for(const c of pending)if(c.id&&api.acquisitionProof(b,c.id,w))failures.push('unverified or post-target accepted: '+c.en+' '+w);
                         for(const [w,lo,hi] of [['classic',5,6],['expert',5,7],['master',6,7]])for(const job of ['melee','ranged','magic','summon','rogue'])for(const profile of ['standard','farm','alternative'])for(let n=lo;n<=hi;n++){
                           checked++;
@@ -342,7 +342,7 @@ jobs:
                       }""")
                       print('SPECIALIST REVIEW',json.dumps(result,ensure_ascii=False),flush=True)
                       assert result['checked']==105 and not result['failures'],result['failures']
-                      for job in ['소환','로그']:
+                      for job in ['근접','원거리','마법','소환','로그']:
                           page.get_by_role('group',name='직업',exact=True).get_by_role('button',name=job,exact=True).click()
                           panel=page.locator('.bc-specialist-review')
                           assert panel.count()==1
@@ -353,6 +353,26 @@ jobs:
                       page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
                       # Recipe mismatches are diagnostic, not permission to publish unreviewed gear.
                   check('specialist recipe diagnostics and 105 combination safety checks',specialist_accessories)
+                  def specialist_trace():
+                      results=page.evaluate("""() => {
+                        const api=window.bossCombatV128,audit=api.specialistAudit();
+                        return audit.rows.map(row=>({en:row.en,trace:api.specialistTrace(row.en)}));
+                      }""")
+                      def check_node(node):
+                          if 'reason' in node:
+                              assert node['reason'] in ['missing-item','cycle','trace-limit'],node
+                              return
+                          assert node['verified'] is False and len(node['recipes'])<=4,node
+                          for recipe in node['recipes']:
+                              for ing in recipe['ingredients']:
+                                  assert ing['stack']>0
+                                  check_node(ing['node'])
+                      assert len(results)==7
+                      for row in results:
+                          assert row['trace'].get('id') and 'reason' not in row['trace'],row
+                          check_node(row['trace'])
+                      Path('qa-v128/specialist-trace.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+                  check('bounded recursive recipe trace and unresolved leaf safeguards',specialist_trace)
                   def mini():
                       page.locator('.bc-gear button[data-mini-id]').first.click()
                       pop=page.locator('#miniCatalogV58')
