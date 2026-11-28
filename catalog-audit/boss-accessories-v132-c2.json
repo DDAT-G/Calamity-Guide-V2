@@ -1,0 +1,47 @@
+{
+  "version": "V132-C2",
+  "catalogVersion": "2.2.4",
+  "bosses": 20,
+  "accessoryCandidates": 53,
+  "proofCount": 355,
+  "newCandidates": [
+    "Terraria/items/405",
+    "Terraria/items/898",
+    "Terraria/items/1862",
+    "Terraria/items/555",
+    "Terraria/items/4000",
+    "Terraria/items/397",
+    "Terraria/items/897",
+    "Terraria/items/4001",
+    "Terraria/items/5107"
+  ],
+  "checks": {
+    "newProofReferences": 540,
+    "eligibleReferences": 429,
+    "previousProofRegression": 20220,
+    "slotPlans": 26370,
+    "changedSlotPlans": 22546,
+    "emptyPlans": 0,
+    "unexpectedErrors": 0
+  },
+  "gateCoverage": "no/all/single/all-minus-one selected boss gates; not exhaustive powerset",
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Guide:Class_setups/Pre-Hardmode",
+    "https://calamitymod.wiki.gg/wiki/Guide:Class_setups/Hardmode",
+    "https://terraria.wiki.gg/wiki/Goblin_Army",
+    "https://terraria.wiki.gg/wiki/Guide:Crafting_Terraspark_Boots",
+    "https://terraria.wiki.gg/wiki/Mana_Potion",
+    "https://terraria.wiki.gg/wiki/Celestial_Magnet",
+    "https://terraria.wiki.gg/wiki/Mana_Cloak",
+    "https://terraria.wiki.gg/wiki/Mimic",
+    "https://terraria.wiki.gg/wiki/1.4.4"
+  ],
+  "limits": [
+    "Real split catalog loaded and JS executed; no browser or in-game test.",
+    "Non-boss event/shop and chest requirements documented in acquisition text, not a separate user toggle.",
+    "Mimic route restricted to ordinary non-Remix worlds; world size and evil type not modeled.",
+    "Family exclusions are recommendation rules, not an exhaustive equipment compatibility model.",
+    "No measured DPS or global optimal loadout assertion; other class-specific and Terraspark paths remain unreviewed."
+  ],
+  "codeCommit": "ab3ed28c58fc7958a4cd0a1e9e649840c3713475"
+}
