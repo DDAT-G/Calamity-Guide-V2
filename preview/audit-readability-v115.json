@@ -1,0 +1,38 @@
+{
+  "version": 115,
+  "base": 114,
+  "changes": [
+    "beginner/3/14/2",
+    "extra/3/14/2",
+    "beginner/3/16/0",
+    "extra/3/16/0/title",
+    "extra/3/16/0/text",
+    "beginner/3/16/1",
+    "beginner/3/16/2",
+    "extra/3/16/2/title",
+    "extra/3/16/2/text",
+    "structured/beginner/3/16/0",
+    "normal/3/2/2",
+    "extra/normal/3/2/0",
+    "structured/advanced/3/2/2",
+    "structured/advanced/3/2/2/decision",
+    "structured/beginner/5/9/2"
+  ],
+  "scope": "reader comprehension, beginner chapter 4 step 17 plus related cross-mode passages",
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Core_of_Calamity",
+    "https://calamitymod.wiki.gg/wiki/Essence_of_Sunlight",
+    "https://calamitymod.wiki.gg/wiki/Essence_of_Eleum",
+    "https://calamitymod.wiki.gg/wiki/Essence_of_Havoc"
+  ],
+  "verified": [
+    "existing step/topic titles, explicit refs and structured anchor keys preserved",
+    "JS syntax",
+    "five ingredient recipe verified against current official wiki and 2.2.2 history"
+  ],
+  "limitations": [
+    "Actual browser screenshot may be old cached script; exact cause unconfirmed. V115 forces new query URLs and adds actual DOM label diagnostic.",
+    "Korean names from screenshot used directly; other item names use catalog display layer, actual full catalog unavailable.",
+    "Targeted rewrite only; entire guide readability not yet reviewed."
+  ]
+}
