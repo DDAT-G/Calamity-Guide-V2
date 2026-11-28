@@ -218,7 +218,7 @@ const hardDrop=(id,npc,slug,note,mode=false)=>drop(T+id,N+npc,V+slug,note,mode,[
 hardDrop("3030","475","Flying_Knife","하드모드 신성지대 미믹 사냥 · 직접 접촉 없이 조작 가능한 근접 무기");
 hardDrop("3029","475","Daedalus_Stormbow","하드모드 신성지대 미믹 사냥 · 위에서 화살이 내려오는 활");
 hardDrop("1244","250","Nimbus_Rod","하드모드 비 오는 날 앵그리 님버스 사냥 · 구름을 설치해 관통 빗방울 공격");
-hardDrop("1306","169","Ice_Sickle","하드모드 지하 얼음 지대 얼음 거북 사냥 · 투사체를 활용하는 근접 후보");
+hardDrop("1306","154","Ice_Sickle","하드모드 지하 얼음 지대 얼음 거북 사냥 · 투사체를 활용하는 근접 후보");
 hardDrop("3007","474","Dart_Pistol","하드모드 진홍지대 미믹 사냥 · 진홍지대 접근 필요");
 hardDrop("3008","473","Dart_Rifle","하드모드 오염지대 미믹 사냥 · 오염지대 접근 필요");
 hardDrop("575","87","Soul_of_Flight","하드모드 하늘 와이번 사냥",true);
