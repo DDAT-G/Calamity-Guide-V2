@@ -162,7 +162,7 @@ jobs:
                       page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
                       audit=page.evaluate('window.bossCombatV128.audit()')
                       assert audit['bosses']>=40 and not audit['missingItems'] and not audit['missingParts'],audit
-                      assert audit['acquisition']['checked']==21 and not audit['acquisition']['failures'],audit
+                      assert audit['acquisition']['checked']==39 and not audit['acquisition']['failures'],audit
                       assert page.evaluate("window.bossCombatV128.acquisitionProof('CalamityMod/DevourerofGodsHead','CalamityMod/VoidStriders','expert')===null")
                       nav('bosscombat')
                       assert page.locator('[data-combat-boss]').count()==audit['bosses']
@@ -224,6 +224,23 @@ jobs:
                       page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
                       assert page.locator('.bc-gear button[data-mini-id="CalamityMod/Affliction"]').count()==1
                   check('gear profiles and world restrictions',gear_scope)
+                  def supplies():
+                      assert page.evaluate("""() => {
+                        const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead',t='Terraria/items/';
+                        return ['classic','expert','master'].every(w=>[t+'490',t+'292',t+'2328','CalamityMod/SupremeHealingPotion'].every(id=>!!api.acquisitionProof(b,id,w))) &&
+                          !api.acquisitionProof(b,'CalamityMod/NebulousCore','expert');
+                      }""")
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='마법',exact=True).click()
+                      assert page.locator('.bc-gear button[data-mini-id="Terraria/items/293"]').count()==1
+                      assert page.locator('.bc-gear button[data-mini-id="Terraria/items/489"]').count()==1
+                      assert page.locator('.bc-gear button[data-mini-id="Terraria/items/2328"]').count()==0
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='소환',exact=True).click()
+                      assert page.locator('.bc-gear button[data-mini-id="Terraria/items/2328"]').count()==1
+                      assert page.locator('.bc-gear button[data-mini-id="Terraria/items/2347"]').count()==0
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/SupremeHealingPotion"]').count()==1
+                      assert page.get_by_text('장신구 재련 방향',exact=True).count()==1
+                      page.screenshot(path=f'qa-v128/supplies-{width}.png')
+                  check('verified supply recipes, class fallback and buff visibility',supplies)
                   def mini():
                       page.locator('.bc-gear button[data-mini-id]').first.click()
                       pop=page.locator('#miniCatalogV58')
