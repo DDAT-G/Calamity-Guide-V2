@@ -189,6 +189,20 @@ jobs:
                           page.get_by_role('group',name='세팅 유형').get_by_role('button',name=name).click()
                       page.screenshot(path=f'qa-v128/pilot-{width}.png')
                   check('difficulty part class and gear profiles',controls)
+                  def combat_facts():
+                      assert page.evaluate("""() => {
+                        const b='CalamityMod/DevourerofGodsHead', p='CalamityMod/DevourerofGodsBody', v=window.bossCombatV128.combatValues;
+                        return JSON.stringify(v(b,b,'classic','normal'))==='[750000,235,50,null]' &&
+                          JSON.stringify(v(b,p,'expert','normal'))==='[1200000,240,70,92.5]' &&
+                          JSON.stringify(v(b,b,'master','normal'))==='[1530000,705,50,null]' &&
+                          v(b,b,'expert','death')[0]===null && v(b,b,'expert','death')[1]===null;
+                      }""")
+                      for label in ['1페이즈','전환 구간','2페이즈']:
+                          page.get_by_role('group',name='페이즈',exact=True).get_by_role('button',name=label,exact=True).click()
+                          assert page.get_by_role('group',name='페이즈',exact=True).get_by_role('button',name=label,exact=True).get_attribute('aria-pressed')=='true'
+                      assert page.get_by_text('소환 및 권장 진행',exact=True).count()==1
+                      page.screenshot(path=f'qa-v128/combat-{width}.png')
+                  check('document stats scope and phase selectors',combat_facts)
                   def mini():
                       page.locator('.bc-gear button[data-mini-id]').first.click()
                       pop=page.locator('#miniCatalogV58')
