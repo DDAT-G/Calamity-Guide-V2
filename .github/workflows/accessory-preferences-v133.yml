@@ -27,6 +27,7 @@ on:
       - 'tools/check-boss-post-v136-b.mjs'
       - 'tools/check-boss-post-v136-c.mjs'
       - 'tools/check-boss-post-v137-a.mjs'
+      - 'tools/check-boss-coverage-v140.mjs'
       - 'preview/boss-combat-v128.js'
       - '.github/workflows/accessory-preferences-v133.yml'
 permissions:
@@ -97,3 +98,13 @@ jobs:
             console.log(JSON.stringify({world,id,proof:!!L.proof(D,boss,id,world,new Set(),cleared),gear,missing}));
           }
           NODE
+
+  whole-boss-coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/check-boss-coverage-v140.mjs
