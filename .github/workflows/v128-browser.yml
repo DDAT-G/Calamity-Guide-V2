@@ -371,12 +371,38 @@ jobs:
                           panel.locator('summary').click()
                           assert '실측 DPS' in panel.inner_text()
                           assert panel.locator('button[data-mini-id]').count()>=2
-                      for phase,count in [('1페이즈',2),('전환 구간',1),('2페이즈',2)]:
+                      for phase,count in [('1페이즈',4),('전환 구간',1),('2페이즈',3)]:
                           page.get_by_role('group',name='페이즈',exact=True).get_by_role('button',name=phase,exact=True).click()
                           assert page.locator('.bc-pattern-review .bc-gear').count()==count
-                          assert '회피 제안' in page.locator('.bc-pattern-review').inner_text()
+                          assert '회피 제안' in page.locator('.bc-pattern-review').first.inner_text()
                       page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
                   check('V130 weapon comparison and phase practice content',weapon_and_pattern_review)
+                  def arena_integration():
+                      d=page.evaluate("""() => {
+                        const d=window.bossCombatDataV128['CalamityMod/DevourerofGodsHead'],b='CalamityMod/DevourerofGodsHead',api=window.bossCombatV128;
+                        const failures=[];let profileChecks=0;
+                        for(const w of ['classic','expert','master'])for(const [job,profiles] of Object.entries(d.buildProfiles))for(const [profile,ids] of Object.entries(profiles)){
+                          profileChecks++;
+                          if(!ids.length||ids.some(id=>!api.acquisitionProof(b,'CalamityMod/'+id,w))||!d.classCombat[job])failures.push({w,job,profile});
+                        }
+                        return {profileChecks,failures,revision:d.revision,phaseCount:d.combat.arenaReview.practice.length,diagnosisCount:d.combat.arenaReview.diagnosis.length};
+                      }""")
+                      assert d['profileChecks']==45 and not d['failures'] and d['revision']=='V130-4' and d['phaseCount']==3 and d['diagnosisCount']==5,d
+                      assert page.locator('.bc-practice').count()==3
+                      diagnosis=page.locator('.bc-diagnosis')
+                      diagnosis.locator('summary').click()
+                      assert diagnosis.locator('h3').count()==5
+                      for label in ['근접','원거리','마법','소환','로그']:
+                          page.get_by_role('group',name='직업',exact=True).get_by_role('button',name=label,exact=True).click()
+                          assert page.get_by_text('선택한 직업의 실전 운용',exact=True).count()==1
+                          assert page.locator('.bc-practice').count()==3
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
+                      for mode,expected in [('기본','3회 연속'),('리벤전스','미작성'),('데스','5회 연속')]:
+                          page.get_by_role('group',name='칼라미티 난이도').get_by_role('button',name=mode,exact=True).click()
+                          assert expected in page.locator('.bc-detail').inner_text()
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
+                      page.screenshot(path=f'qa-v128/arena-{width}.png',full_page=True)
+                  check('V130-4 arena practice, 45 profile gates and difficulty content',arena_integration)
                   def specialist_trace():
                       results=page.evaluate("""() => {
                         const api=window.bossCombatV128,audit=api.specialistAudit();
