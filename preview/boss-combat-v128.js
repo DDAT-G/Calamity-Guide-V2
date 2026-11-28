@@ -21,7 +21,7 @@ const tools=add(list,'div',undefined,'bc-toolbar'),search=add(tools,'input');sea
 const detailHost=add(root,'div',undefined,'bc-detail');detailHost.hidden=true;
 function btn(p,label,fn,cls){const b=add(p,'button',label,cls);b.type='button';b.onclick=fn;return b}
 function tabs(p,label,arr,value,change,allowed=()=>true){const g=add(p,'div',undefined,'bc-tabs');g.setAttribute('role','group');g.setAttribute('aria-label',label);for(const [id,t] of arr){const b=btn(g,t,()=>change(id));b.setAttribute('aria-pressed',String(value===id));b.disabled=!allowed(id)}return g}
-function renderList(){results.replaceChildren();let n=0;const q=search.value.trim().toLowerCase();for(let i=0;i<stages.length;i++){if(stageSelect.value!=='all'&&stageSelect.value!==String(i))continue;const rows=[...records.values()].filter(r=>r.stage===i&&[r.label,r.x.ko,r.x.en,r.branch].some(v=>String(v||'').toLowerCase().includes(q)));if(!rows.length)continue;const s=add(results,'section',undefined,'panel bc-stage');add(s,'h2',stages[i]);const grid=add(s,'div',undefined,'bc-grid');for(const r of rows){const b=btn(grid,undefined,()=>open(r.id,false),'bc-boss');b.dataset.combatBoss=r.id;sprite(b,r.x,'mini');const z=add(b,'span');add(z,'strong',r.label);add(z,'small',[r.branch,early?.records[r.id]?'하드모드 이전 장비 경로 검수 · '+early.records[r.id].revision:data[r.id]?'장비 및 전투 후보 등록':'도감 등록값 · 세부 검수 예정'].filter(Boolean).join(' · '));n++}}count.textContent=n+'개 보스';if(!n)add(results,'p','검색 결과가 없습니다.','muted')}
+function renderList(){results.replaceChildren();let n=0;const q=search.value.trim().toLowerCase();for(let i=0;i<stages.length;i++){if(stageSelect.value!=='all'&&stageSelect.value!==String(i))continue;const rows=[...records.values()].filter(r=>r.stage===i&&[r.label,r.x.ko,r.x.en,r.branch].some(v=>String(v||'').toLowerCase().includes(q)));if(!rows.length)continue;const s=add(results,'section',undefined,'panel bc-stage');add(s,'h2',stages[i]);const grid=add(s,'div',undefined,'bc-grid');for(const r of rows){const b=btn(grid,undefined,()=>open(r.id,false),'bc-boss');b.dataset.combatBoss=r.id;sprite(b,r.x,'mini');const z=add(b,'span');add(z,'strong',r.label);add(z,'small',[r.branch,early?.hardRecords?.[r.id]?'하드모드 장비 경로 후보 · '+early.hardRecords[r.id].revision:early?.records[r.id]?'하드모드 이전 장비 경로 검수 · '+early.records[r.id].revision:data[r.id]?'장비 및 전투 후보 등록':'도감 등록값 · 세부 검수 예정'].filter(Boolean).join(' · '));n++}}count.textContent=n+'개 보스';if(!n)add(results,'p','검색 결과가 없습니다.','muted')}
 search.oninput=stageSelect.onchange=renderList;
 function section(p,title){const s=add(p,'section',undefined,'bc-section');add(s,'h2',title);return s}
 function choose(key,value){state[key]=value;if(key==='world'&&!validDiff(value,state.difficulty))state.difficulty='normal';renderDetail()}
@@ -105,7 +105,7 @@ function specialistRecipeAudit(boss){
  return {rows,blocked:(d?.specialistBlocked||[]).map(c=>({...c,id:specialistId(c.en)})),drops:(d?.specialistDrops||[]).map(c=>({...c,id:specialistId(c.en),matched:world.map(([w])=>w).filter(w=>{const id=specialistId(c.en);return id&&specialistDropProof(boss,id,w)})}))};
 }
 function acquisitionProof(boss,id,w){
- if(early?.records[boss])return early.proof(D,boss,id,w);
+ if(early?.records[boss]||early?.hardRecords?.[boss])return early.proof(D,boss,id,w);
  const a=data[boss]?.acquisition,p=a?.proofs?.[id.startsWith(C)?id.slice(C.length):id],x=D.items[id];
  if(!['classic','expert','master'].includes(w)||!a||a.version!==D.version||a.target!==boss||!x)return null;
  if(!p)return extraAccessoryProof(boss,id,w)||specialistDropProof(boss,id,w);
@@ -297,10 +297,11 @@ function renderEarly(p,r,e){
   const gates=add(info,'div',undefined,'bc-sub');add(gates,'h3','실제 선행 보스 처치 상태');
   add(gates,'p','처치한 보스만 선택하세요. 오염지대와 진홍지대의 보스는 각각 독립적으로 선택하며, 반대 지형까지 진행하지 않았다면 선택하지 않습니다.','bc-note');
   const selected=new Set(state.earlyCleared);
-  for(const id of e.allowed){const row=add(gates,'div');const label=add(row,'label',undefined,'bc-note');const toggle=add(label,'input');toggle.type='checkbox';toggle.checked=selected.has(id);const name=e.gateLabels?.[id]||id;toggle.setAttribute('aria-label',name+' 선행 처치 완료');add(label,'span',' '+name+' 선행 처치 완료');toggle.onchange=()=>{const next=new Set(state.earlyCleared);if(toggle.checked)next.add(id);else next.delete(id);choose('earlyCleared',[...next])};}
+  for(const id of e.allowed.filter(id=>!e.hardmode||id!=='Terraria/npcs/113')){const row=add(gates,'div');const label=add(row,'label',undefined,'bc-note');const toggle=add(label,'input');toggle.type='checkbox';toggle.checked=selected.has(id);const name=e.gateLabels?.[id]||id;toggle.setAttribute('aria-label',name+' 선행 처치 완료');add(label,'span',' '+name+' 선행 처치 완료');toggle.onchange=()=>{const next=new Set(state.earlyCleared);if(toggle.checked)next.add(id);else next.delete(id);choose('earlyCleared',[...next])};}
   if(e.allowed.includes('CalamityMod/HiveMind')&&e.allowed.includes('CalamityMod/PerforatorHive'))add(gates,'p','에어리얼라이트는 하이브 마인드 또는 퍼포레이터 중 하나를 처치하면 해금됩니다.','bc-note');
   add(gates,'p','선택하지 않은 보스 보상과 그 보상이 필요한 제작 장비는 숨깁니다. 실제 보유 여부는 별도입니다.','bc-note');
  }
+ if(e.hardmode){const n=early.mechs.filter(id=>id!==r.id&&state.earlyCleared.includes(id)).length;add(info,'p','월 오브 플레시 처치는 기본 전제입니다. 현재 선택한 기계 보스: '+n+'종 · 동일 보스 반복 처치 및 현재 도전 보스는 제외. 진행 개편 비활성화 월드는 이 추천 기준을 적용하지 않습니다.','bc-note');sourceLink(info,'광석 해금 규칙','https://calamitymod.wiki.gg/wiki/Configuration_options');}
  const stats=section(p,'난이도 및 능력치');
  tabs(stats,'월드 난이도',world,state.world,v=>choose('world',v));tabs(stats,'칼라미티 난이도',diff,state.difficulty,v=>choose('difficulty',v),v=>validDiff(state.world,v));
  add(stats,'p','월드·칼라미티 난이도 조합별 실제 능력치는 검증 전이며 아래 값은 게임 등록값입니다.','bc-note');
@@ -308,7 +309,7 @@ function renderEarly(p,r,e){
  const gear=section(p,'직업별 추천 장비 세트');tabs(gear,'직업',jobs,state.job,v=>choose('job',v));tabs(gear,'세팅 유형',profiles,state.profile,v=>choose('profile',v));
  const selected=e.weapons[state.job][state.profile],cleared=new Set(state.earlyCleared),allowed=id=>!!early.proof(D,r.id,id,state.world,new Set(),cleared);
  const actual=[...new Set(selected.filter(allowed))],baseline=[...new Set(e.weapons[state.job].standard.filter(allowed))];
- const gg=add(gear,'div',undefined,'bc-gear-grid');add(gear,'p','초기 구간 획득 경로 확인 후보 · 실제 DPS 및 최적 조합 미검증. 금/백금, 구리/주석은 월드별 대체 광석입니다.','bc-note');
+ const gg=add(gear,'div',undefined,'bc-gear-grid');add(gear,'p','획득 경로 확인 후보 · 실제 DPS 및 최적 조합 미검증. 광석 장비는 해당 광석과 필요한 채굴 도구·제작대를 먼저 확보하세요.','bc-note');
  const randomRoute=id=>['bossDrop','enemy','natural'].includes(early.proofs[id]?.kind);
  if(state.profile==='farm'){
   const extra=actual.filter(id=>!baseline.includes(id)||randomRoute(id));
@@ -324,7 +325,7 @@ function renderEarly(p,r,e){
  }
  if(!actual.length&&!baseline.length)add(gear,'p','현재 조건에서 검증된 무기가 없습니다. 선행 처치 상태와 월드 난이도를 확인하세요.','bc-note');
  add(gear,'p','공식 직업별 추천은 비교 참고용이며 현재 목록은 2.2.4 도감에서 검증된 경로로 제한합니다.','bc-note');
- sourceLink(gear,'공식 하드모드 이전 직업별 세팅 참고','https://calamitymod.wiki.gg/wiki/Guide:Class_setups/Pre-Hardmode');
+ sourceLink(gear,e.hardmode?'공식 하드모드 직업별 세팅 참고':'공식 하드모드 이전 직업별 세팅 참고','https://calamitymod.wiki.gg/wiki/Guide:Class_setups/'+(e.hardmode?'Hardmode':'Pre-Hardmode'));
  for(const armor of e.armor[state.job]){
   if(!armor.ids.every(allowed))continue;
   card(gg,armor.label,armor.ids,'세트 단위 선택 · 서로 다른 세트를 섞어 완성 세트로 간주하지 않음');
@@ -344,7 +345,7 @@ function renderEarly(p,r,e){
 function renderDetail(){const r=records.get(state.id);if(!r){detailHost.hidden=true;list.hidden=false;renderList();return}window.guideMiniV64.close();list.hidden=true;detailHost.hidden=false;detailHost.replaceChildren();const d=data[r.id],p=detailHost;
 const actions=add(p,'div',undefined,'bc-actions');btn(actions,'← 보스 목록',()=>{state.id=null;renderDetail();window.scrollTo(0,0)});if(state.origin)btn(actions,'← 이전 화면으로',returnOrigin);
 const hero=add(p,'div',undefined,'bc-hero');sprite(hero,r.x,'hero-sprite');const title=add(hero,'div');add(title,'div',stages[r.stage]+' · '+(r.branch||'BOSS COMBAT GUIDE'),'kicker');add(title,'h1',r.label);add(title,'p',r.x.en||'','muted');btn(hero,'보스 도감',()=>openCatalog('npcs',r.id));
-const e=early?.records[r.id];if(e?.version===D.version){renderEarly(p,r,e);return}
+const e=early?.records[r.id]||early?.hardRecords?.[r.id];if(e?.version===D.version){renderEarly(p,r,e);return}
 const c=d?.combat?.version===D.version?d.combat:null;if(c){const spawn=section(p,'소환 및 권장 진행');add(spawn,'p',c.spawn.description);if(D.items[c.spawn.item])item(spawn,c.spawn.item);add(spawn,'p',c.spawn.route,'bc-note');sourceLink(spawn,'공식 보스 문서',c.source)}
 const stats=section(p,'난이도 및 보스 능력치');add(stats,'h3','월드 난이도');tabs(stats,'월드 난이도',world,state.world,v=>choose('world',v));add(stats,'h3','칼라미티 난이도');tabs(stats,'칼라미티 난이도',diff,state.difficulty,v=>choose('difficulty',v),v=>validDiff(state.world,v));const panel=add(stats,'div',undefined,'bc-sub');add(panel,'div',selectedLabel(world,state.world)+' · '+selectedLabel(diff,state.difficulty),'bc-label');const ps=parts(r,d);if(!ps.some(x=>x[0]===state.part))state.part=ps[0][0];if(ps.length>1)tabs(panel,'보스 부위',ps,state.part,v=>choose('part',v));const grid=add(panel,'div',undefined,'bc-stat-grid');const values=combatValues(d,state.part,state.world,state.difficulty);['최대 체력','접촉 공격력','방어력','피해 감소율'].forEach((label,i)=>stat(grid,label,values[i],values[i]==null?'검증 전 · 미확인':i===0?'기본 난이도 보스 전체 체력':i===1?'기본 난이도 접촉 피해':'일반 월드 문서 기본값',i===3?'%':''));if(c){add(panel,'p',c.scope,'bc-note');sourceLink(panel,'능력치 출처',c.source);add(panel,'span',' · ');sourceLink(panel,'2.2.0 변경 기록',c.patch);}const raw=D.npcs[state.part]?.stats||{};const rawbox=add(panel,'details');add(rawbox,'summary','게임 등록 기본값 보기 (실전 난이도 수치 아님)');const rawgrid=add(rawbox,'div',undefined,'bc-stat-grid');for(const label of ['기본 체력','기본 공격력','기본 방어력'])stat(rawgrid,label,raw[label],'도감 등록값 · 합산 금지');add(rawbox,'p','부위 등록 체력은 실제 공유 체력이나 난이도별 최종 체력을 뜻하지 않습니다.','bc-note');btn(panel,state.compare?'난이도 비교 접기':'난이도별 능력치 비교',()=>choose('compare',!state.compare));if(state.compare){const w=add(panel,'div',undefined,'bc-table'),t=add(w,'table'),tr=add(t,'tr');for(const l of ['난이도','체력','공격력','방어력','피해 감소율'])add(tr,'th',l);for(const [wk,wl] of world)for(const [dk,dl] of diff){if(!validDiff(wk,dk))continue;const row=add(t,'tr');for(const v of [wl+' · '+dl,...combatValues(d,state.part,wk,dk).map((n,i)=>n==null?'—':n.toLocaleString('ko-KR')+(i===3?'%':''))])add(row,'td',v)}add(panel,'p','—는 0이 아니라 미확인입니다. 방어력과 피해 감소율은 일반 월드 문서 기본값이며 조합별 실제 보정값으로 확정하지 않습니다.','bc-note')}
 const gear=section(p,'직업별 추천 장비 세트');tabs(gear,'직업',jobs,state.job,v=>choose('job',v));tabs(gear,'세팅 유형',profiles,state.profile,v=>choose('profile',v));const g=add(gear,'div',undefined,'bc-sub');add(g,'strong',selectedLabel(jobs,state.job)+' · '+selectedLabel(diff,state.difficulty)+' · '+selectedLabel(profiles,state.profile));add(g,'p',d?.profileReview?.[state.profile]||profileNotes[state.profile],'bc-note');add(g,'p','획득 경로가 확인된 후보만 표시합니다. 표준·고성능·대체 등급과 전투 적합성은 검증 전이며 완성 세팅이 아닙니다.','bc-note');add(g,'p',d?d.readiness+' · 난이도별 최적화는 검증 예정':'해당 보스의 첫 처치 전 획득 조건 및 장비 후보 검증 예정','bc-note');const gg=add(g,'div',undefined,'bc-gear-grid'),j=d?.classes[state.job],profileWeapons=d?.buildProfiles?.[state.job]?.[state.profile]||[];const ids=a=>(a||[]).map(id=>id.includes('/')?id:C+id);
