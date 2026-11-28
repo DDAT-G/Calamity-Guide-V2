@@ -1149,6 +1149,24 @@ for(const target of [lev,aureus,golem]){
  r.revision="V141-A";
  r.weaponReview={...(r.weaponReview||{}),[id]:{role:"플랜테라 이후 제작 소환 무기 · 슬롯 3칸",reason:"소환체 한 마리만 유지 가능. 여러 공격 방식으로 지상·다수 적에 유용하지만 빠른 공중 표적 추적에는 불리할 수 있어 다른 소환체와 비교하세요. 실제 DPS 순위는 미측정.",source:W+"Plantation_Staff"}};
 }
+// V141-B: reviewed post-Plantera upgrades and pre-Plantera alternatives.
+// Candidate status means relevant to compare, not a measured DPS ranking.
+const weaponReviewV141=[
+ {id:T+"757",job:"melee",targets:[lev,aureus,golem],role:"플랜테라 이후 제작 · 근접 투사체",reason:"원거리 검기 공격으로 접촉을 줄일 수 있습니다. 부러진 영웅의 검을 위한 일식 조건을 확인하세요.",source:V+"Terra_Blade",tier:"standard"},
+ {id:C+"VernalBolter",job:"ranged",targets:[lev,aureus,golem],role:"플랜테라 이후 제작 활",reason:"루나리안 보우의 상위 제작 무기입니다. 화살과 이동 중 명중을 비교하세요.",source:W+"Vernal_Bolter",tier:"standard"},
+ {id:C+"Photosynthesis",job:"magic",targets:[lev,aureus,golem],role:"플랜테라 이후 제작 마법 무기",reason:"빔 계열 무기입니다. 일반 시드 제작 경로와 실제 명중·마나 효율을 비교하세요.",source:W+"Photosynthesis",tier:"standard"},
+ {id:C+"SamsaraSlicer",job:"rogue",targets:[lev,aureus,golem],role:"플랜테라 이후 제작 로그 부메랑",reason:"스텔스 일격에서 느리게 이동하는 원반 주변에 작은 원반이 생성됩니다. 연속 투척과 스텔스 운영을 비교하세요.",source:W+"Samsara_Slicer",tier:"standard"},
+ {id:T+"4758",job:"summon",targets:[plantera,lev,aureus,golem],role:"퀸 슬라임 선택 보상",reason:"다른 소환 무기와 공격 속도·실제 명중률을 비교하세요. 퀸 슬라임 처치와 무기 획득은 별개입니다.",source:V+"Blade_Staff",tier:"farm"},
+ {id:T+"675",job:"melee",targets:[plantera,lev,aureus,golem],role:"기계 보스 3종 이후 제작",reason:"밤의 칼날 상위 제작 무기입니다. 근접 투사체가 필요한 상황에서 기존 장비와 비교하세요.",source:V+"True_Night%27s_Edge",tier:"standard"},
+ {id:C+"ValkyrieRay",job:"magic",targets:[plantera,lev,aureus,golem],role:"기계 보스 3종 이후 제작 빔",reason:"충전 후 직선 빔을 발사하는 무기입니다. 이동이 빠른 보스에는 조준과 충전 시간을 고려하세요.",source:W+"Valkyrie_Ray",tier:"farm"}
+];
+for(const q of weaponReviewV141)for(const target of q.targets){
+ const r=hardRecords[target],p=r.weapons[q.job];
+ p[q.tier]=[q.id,...p[q.tier].filter(id=>id!==q.id)];
+ if(q.tier==="standard")p.farm=[q.id,...p.farm.filter(id=>id!==q.id)];
+ r.weaponReview={...(r.weaponReview||{}),[q.id]:{role:q.role,reason:q.reason+" 실측 DPS 순위는 미확정.",source:q.source}};
+ r.revision="V141-B";
+}
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],

@@ -44,3 +44,23 @@ for(const boss of [C+'Anahita',C+'AstrumAureus','Terraria/npcs/245'])for(const w
  assert.equal(R.evaluateGear(id,{...ctx,cleared:r.allowed.filter(k=>k!=='Terraria/npcs/262')}).state,'blocked');
 }
 assert.ok(!bosses['Terraria/npcs/262'].weapons.summon.standard.includes(C+'PlantationStaff'));
+
+const batch=[
+ ['Terraria/items/757','melee','standard',['CalamityMod/Anahita','CalamityMod/AstrumAureus','Terraria/npcs/245'],'Terraria/npcs/262'],
+ [C+'VernalBolter','ranged','standard',[C+'Anahita',C+'AstrumAureus','Terraria/npcs/245'],'Terraria/npcs/262'],
+ [C+'Photosynthesis','magic','standard',[C+'Anahita',C+'AstrumAureus','Terraria/npcs/245'],'Terraria/npcs/262'],
+ [C+'SamsaraSlicer','rogue','standard',[C+'Anahita',C+'AstrumAureus','Terraria/npcs/245'],'Terraria/npcs/262'],
+ [T+'4758','summon','farm',['Terraria/npcs/262',C+'Anahita',C+'AstrumAureus','Terraria/npcs/245'],'Terraria/npcs/657'],
+ [T+'675','melee','standard',['Terraria/npcs/262',C+'Anahita',C+'AstrumAureus','Terraria/npcs/245'],'Terraria/npcs/125'],
+ [C+'ValkyrieRay','magic','farm',['Terraria/npcs/262',C+'Anahita',C+'AstrumAureus','Terraria/npcs/245'],'Terraria/npcs/125']
+];
+let batchChecks=0;
+for(const [id,job,tier,targets,gate] of batch)for(const boss of targets)for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+ const r=bosses[boss],ctx={boss,world,evil,cleared:r.allowed,flags};
+ assert.ok(r.weapons[job][tier].includes(id),boss+' '+id);
+ assert.equal(R.evaluateGear(id,ctx).state,'route-ready',boss+' '+id+' '+world+' '+evil);
+ assert.equal(R.evaluateGear(id,{...ctx,cleared:r.allowed.filter(k=>k!==gate)}).state,'blocked',id+' missing '+gate);
+ batchChecks+=3;
+}
+for(const id of [T+'757',C+'VernalBolter',C+'Photosynthesis',C+'SamsaraSlicer'])assert.ok(!L.proof(D,'Terraria/npcs/262',id,'expert'));
+console.log(JSON.stringify({batchChecks,errors:0}));
