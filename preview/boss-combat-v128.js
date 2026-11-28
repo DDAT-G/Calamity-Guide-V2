@@ -350,6 +350,27 @@ function renderEarly(p,r,e){
   }
   input.addEventListener('input',showKnowledge);showKnowledge();
  }
+ const review=window.accessoryReviewIndexV133;
+ const conditions=state.accessoryConditionsV133??={flags:{},evil:"unknown"};
+ const flags=conditions.flags;
+ if(review){
+  const panel=add(acc,'details',undefined,'bc-sub');
+  add(panel,'summary','내 월드의 추가 획득 조건');
+  add(panel,'p','미확인은 조건부 후보로 표시합니다. 미충족으로 선택한 조건이 필요한 경로는 추천에서 제외합니다.','bc-note');
+  const makeChoice=(label,values,current,change)=>{
+   const wrap=add(panel,'label',label+' ');const control=add(wrap,'select');control.setAttribute('aria-label',label);
+   for(const [v,l] of values){const option=add(control,'option',l);option.value=v;}control.value=current;
+   control.addEventListener('change',()=>{change(control.value);updateAccessories()});
+  };
+  makeChoice('월드 악 지형',[['unknown','미확인'],['corruption','오염지대'],['crimson','진홍지대'],['both','양쪽 획득 경로 확보']],conditions.evil,v=>conditions.evil=v);
+  for(const [k,f] of Object.entries(review.flags))makeChoice(f.label,[['unknown','미확인'],['yes','충족'],['no','미충족']],flags[k]===true?'yes':flags[k]===false?'no':'unknown',v=>{if(v==='unknown')delete flags[k];else flags[k]=v==='yes'});
+ }
+ const routeStatus=id=>review?.evaluate(id,{boss:r.id,world:state.world,cleared,flags,evil:conditions.evil});
+ function showRouteStatus(parent,id){
+  const q=routeStatus(id);if(!q)return;
+  add(parent,'p',q.state==='route-ready'?'등록된 획득 조건 충족 · 실제 보유 여부 별도':q.state==='conditional'?'조건부 획득 · '+q.unknown.map(review.label).join(', '):'조건 미충족 · '+q.missing.map(review.label).join(', '),'bc-note');
+  const effect=review.records[id]?.effect;if(effect){add(parent,'p','효과 근거(정성 확인): '+effect.summary,'bc-note');for(const u of effect.sources)sourceLink(parent,'효과 참고',u);}
+ }
  const bounds=early.accessoryBounds(r.id,state.world);
  const select=add(acc,'select');select.setAttribute('aria-label','현재 사용 가능한 장신구 슬롯 수');
  for(let n=bounds[0];n<=bounds[1];n++){const o=add(select,'option',n+'개 슬롯'+(n>bounds[0]?' · 악마의 심장 사용 후':''));o.value=String(n)}
@@ -361,11 +382,11 @@ function renderEarly(p,r,e){
  const alternatives=add(acc,'div',undefined,'bc-gear-grid');
  function updateAccessories(){
   cells.replaceChildren();alternatives.replaceChildren();const n=Number(select.value);(state.earlyAccessorySlots??={})[key]=n;
-  const plan=early.accessoryPlan(D,r.id,state.world,state.job,state.profile,n,cleared);if(!plan){status.textContent='검증된 슬롯 계획이 없습니다.';return}
-  status.textContent='획득 조건 확인 '+plan.slots.filter(Boolean).length+'/'+n+'개 · 보스 우선 역할: '+plan.focus.map(k=>roles[k]).join(' → ');
-  plan.slots.forEach((id,i)=>{const box=add(cells,'div',undefined,'bc-slot');add(box,'h3',(i+1)+'번 슬롯 · '+(id?roles[early.accessoryMeta[id].role]:'미확정'));if(!id){add(box,'p','검증된 후보 부족 · 보유 장비로 보완','bc-note');return}const m=early.accessoryMeta[id],q=early.proof(D,r.id,id,state.world,new Set(),cleared);item(box,id);add(box,'p',m.reason,'bc-note');add(box,'p',q.note,'bc-note');sourceLink(box,'획득 근거',q.source);});
+  const plan=early.accessoryPlan(D,r.id,state.world,state.job,state.profile,n,cleared,id=>routeStatus(id)?.state!=='blocked');if(!plan){status.textContent='검증된 슬롯 계획이 없습니다.';return}
+  status.textContent='추천 후보 '+plan.slots.filter(Boolean).length+'/'+n+'개 · 조건부 '+plan.slots.filter(id=>id&&routeStatus(id)?.state==='conditional').length+'개 · 보스 우선 역할: '+plan.focus.map(k=>roles[k]).join(' → ');
+  plan.slots.forEach((id,i)=>{const box=add(cells,'div',undefined,'bc-slot');add(box,'h3',(i+1)+'번 슬롯 · '+(id?roles[early.accessoryMeta[id].role]:'미확정'));if(!id){add(box,'p','검증된 후보 부족 · 보유 장비로 보완','bc-note');return}const m=early.accessoryMeta[id],q=early.proof(D,r.id,id,state.world,new Set(),cleared);item(box,id);add(box,'p',m.reason,'bc-note');add(box,'p',q.note,'bc-note');sourceLink(box,'획득 근거',q.source);showRouteStatus(box,id);});
   const alt=add(alternatives,'div',undefined,'bc-slot');add(alt,'h3','교체 후보 · 동시에 전부 착용하지 않음');
-  for(const id of plan.alternatives){const m=early.accessoryMeta[id],q=early.proof(D,r.id,id,state.world,new Set(),cleared);item(alt,id);add(alt,'p',roles[m.role]+' · '+m.reason+' · '+q.note,'bc-note');sourceLink(alt,'획득 근거',q.source);}
+  for(const id of plan.alternatives){const m=early.accessoryMeta[id],q=early.proof(D,r.id,id,state.world,new Set(),cleared);item(alt,id);add(alt,'p',roles[m.role]+' · '+m.reason+' · '+q.note,'bc-note');sourceLink(alt,'획득 근거',q.source);showRouteStatus(alt,id);}
   if(!plan.alternatives.length)add(alt,'p','별도 교체 후보 없음','bc-note');
  }
  select.addEventListener('change',updateAccessories);updateAccessories();
