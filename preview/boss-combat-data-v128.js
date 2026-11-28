@@ -182,3 +182,16 @@ window.bossCombatDataV128={
  d.combat.phases[2].text="포털 돌진과 투사체에 대응합니다. 레이저 공격 구간에는 어두운 보라색 배경 및 파란 예고 표식이 나타납니다. 표식이 예고하는 경로에서 벗어나는 것을 우선하고, 구체적 타이밍은 실측 전 확정하지 않습니다.";
  d.combat.arenaReview={source:"https://calamitymod.wiki.gg/wiki/Guide:The_Devourer_of_Gods_strategies",status:"설계 제안 · 구버전 전략 문서의 수치/패턴은 근거에서 제외 · 실제 플레이 미검증",steps:["좌우와 위아래로 이동할 수 있는 공간을 확보하고 충돌을 일으키는 지형을 정리합니다.","머리의 접근 방향을 살펴 반대편으로 이동할 공간을 남겨 두고, 무리하게 접근하여 공격하지 않습니다.","레이저 예고 표식을 볼 수 있도록 시야를 확보하고 장식이나 블록이 회피에 방해되지 않게 합니다.","보스의 실전 이동 범위 및 캐릭터 장비에 맞춰 공간을 넓힙니다. 검증되지 않은 고정 블록 수는 권장하지 않습니다."]};
 })();
+
+ // V129 next checkpoint: independently documented optional accessory candidates.
+ // The live catalog must confirm the exact drop chain before any of these is recommended.
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"];
+ d.extraAccessories=[
+ {id:"CalamityMod/BloodPact",bossNames:["Ravager"],worlds:["expert","master"],jobs:["melee","ranged","magic","summon","rogue"],profiles:["standard","farm","alternative"],role:"체력·회복 보조",reason:"최대 체력 및 회복 물약 효과를 보조. 생존이 부족할 때 비교할 후보입니다. 과거 버전의 피격 치명타 위험 설명은 적용하지 않습니다.",source:"https://calamitymod.wiki.gg/wiki/Blood_Pact",note:"래비저 보물 가방 · 전문가 이상"},
+ {id:"CalamityMod/DynamoStemCells",bossNames:["Dragonfolly","The Dragonfolly"],worlds:["expert","master"],jobs:["ranged"],profiles:["standard","farm","alternative"],role:"원거리 공격·이동 보조",reason:"원거리 공격과 이동을 보조하는 직업 전용 선택지. 실제 명중 성능은 실측 전입니다.",source:"https://calamitymod.wiki.gg/wiki/Dynamo_Stem_Cells",note:"드래곤폴리 보물 가방 · 전문가 이상"},
+ {id:"CalamityMod/FleshTotem",bossNames:["Ravager"],worlds:["classic","expert","master"],jobs:["magic"],profiles:["standard","farm","alternative"],role:"마나 유지 보조",reason:"마법 공격에 필요한 마나를 저장하고 회복하는 효과가 있습니다. 과거 버전의 접촉 피해 감소 장신구 설명을 적용하지 않습니다.",source:"https://calamitymod.wiki.gg/wiki/Flesh_Totem",note:"래비저 직접 드롭 또는 보물 가방 · 확률 수치는 도감과 별도 대조 후 표시"},
+ {id:"CalamityMod/VoidofCalamity",bossNames:["Calamitas Clone"],worlds:["expert","master"],jobs:["melee","ranged","magic","summon","rogue"],profiles:["standard","farm","alternative"],role:"공통 공격 보조",reason:"전체 공격력을 보조하며 피격 후 추가 공격이 발생합니다. 피격을 일부러 유도하지 않습니다.",source:"https://calamitymod.wiki.gg/wiki/Void_of_Calamity",note:"칼라미타스 클론 보물 가방 · 전문가 이상"},
+ {id:"CalamityMod/TheCommunity",bossNames:["Leviathan","Anahita","The Leviathan"],worlds:["classic","expert","master"],jobs:["melee","ranged","magic","summon","rogue"],profiles:["farm"],role:"추가 파밍 복합 장신구",reason:"보스 처치 진행에 따라 공격·방어·이동 효과가 달라집니다. 최종 성장 수치를 첫 처치 전 수치로 사용하지 않습니다.",source:"https://calamitymod.wiki.gg/wiki/The_Community",note:"레비아탄과 아나히타 처치 보상 · 두 보스의 종료 조건은 별도 검토",hold:true}
+ ];
+})();
