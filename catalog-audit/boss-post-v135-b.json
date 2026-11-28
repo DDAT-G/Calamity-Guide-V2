@@ -1,0 +1,22 @@
+{
+  "version": "V135-B",
+  "newBoss": "CalamityMod/Providence",
+  "accessoryCandidates": 92,
+  "previousCI": {
+    "run": 46178528896
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Providence",
+    "https://calamitymod.wiki.gg/wiki/Empyrean_armor",
+    "https://calamitymod.wiki.gg/wiki/Meld_Blob",
+    "https://calamitymod.wiki.gg/wiki/Mod_progression",
+    "https://calamitymod.wiki.gg/wiki/Dragonfolly",
+    "https://calamitymod.wiki.gg/wiki/Uelibloom_Ore"
+  ],
+  "deferred": [
+    "post-Providence equipment activation for new bosses",
+    "alternative resource routes",
+    "browser and actual combat"
+  ],
+  "status": "actual-catalog CI pending"
+}

@@ -696,7 +696,49 @@ for(const [id,slug,spawn,pattern,arena,focus] of [
  hardRecords[id]=r;
 }
 
+/* V135-B: Providence and post-Moon Lord crafting chains. */
+const prov=C+"Providence";
+Object.assign(labels,{[prov]:"프로비던스"});
+drop(C+"MeldBlob",N+"402",W+"Meld_Blob","광신도 처치 후 천체 이벤트 적 사냥 · 기둥 파괴 전에도 획득 가능",true,[cult]);
+proofs[C+"MeldBlob"].npcAlternatives=["405","407","409","411","412","415","416","417","418","419","420","421","423","424","425","426","427","428","429","518"].map(k=>N+k);
+for(const [key,rid,n,b] of [["EmpyreanMask",3297,10,8],["EmpyreanCloak",3298,20,16],["EmpyreanCuisses",3299,15,12]]){
+ recipe(C+key,rid,[[C+"MeldBlob",n],[T+"3467",b]],"Terraria/LunarCraftingStation",W+"Empyrean_armor","융합 덩어리 "+n+" + 루미나이트 주괴 "+b+" · 고대의 머니퓰레이터",[moon,cult]);proofs[C+key].requiresAny=[T+"3549"];
+}
+recipe(C+"LunarKunai",4867,[[T+"3467",5]],"Terraria/LunarCraftingStation",W+"Lunar_Kunai","루미나이트 주괴 5 · 고대의 머니퓰레이터",[moon,cult]);proofs[C+"LunarKunai"].requiresAny=[T+"3549"];
+recipe(C+"LifeAlloy",3536,[[C+"CryonicBar",1],[C+"PerennialBar",1],[C+"ScoriaBar",1]],"Terraria/MythrilAnvil",W+"Life_Alloy","크라이오닉·다년생·화산암 주괴 각 1 · 하드모드 모루",[cryo,plantera,golem]);
+recipe(C+"UnstableCastersGauntlet",4594,[[T+"3467",5],[C+"LifeAlloy",5],[T+"3457",5]],"Terraria/MythrilAnvil",W+"Unstable_Caster%27s_Gauntlet","루미나이트 주괴 5 + 생명의 합금 5 + 성운의 파편 5 · 하드모드 모루",[moon,cult]);
+if(!proofs[C+"BlackHawkRemote"])bossdrop(C+"BlackHawkRemote",wall,T+"3324",W+"Black_Hawk_Remote","월 오브 플레시 선행 처치 보상");
+recipe(C+"TacticalPlagueEngine",4952,[[C+"BlackHawkRemote",1],[C+"FuelCellBundle",1],[T+"3467",5]],"Terraria/MythrilAnvil",W+"Tactical_Plague_Engine","블랙 호크 리모컨 + 연료 전지 묶음 + 루미나이트 주괴 5 · 하드모드 모루",[moon,pbg]);
+natural(T+"1344",V+"Cog","기계 보스 처치 후 스팀펑커 입주 · 톱니 구매");proofs[T+"1344"].prerequisites=[wall];proofs[T+"1344"].minMechs=1;
+recipe(C+"ClockworkBow",4740,[[T+"3467",5],[T+"1344",50]],"Terraria/MythrilAnvil",W+"Clockwork_Bow","루미나이트 주괴 5 + 톱니 50 · 하드모드 모루",[moon]);
+for(const [key,slug] of [["GildedProboscis","Gilded_Proboscis"],["GoldenEagle","Golden_Eagle"],["RougeSlash","Rouge_Slash"],["EffulgentFeather","Effulgent_Feather"]])bossdrop(C+key,folly,C+"DragonfollyBag",W+slug,"드래곤폴리 선행 처치 보상");
+recipe(C+"Swordsplosion",4694,[[T+"3467",5],[C+"LifeAlloy",10],[C+"EffulgentFeather",15]],"Terraria/MythrilAnvil",W+"Swordsplosion","루미나이트 주괴 5 + 생명의 합금 10 + 빛나는 깃털 15 · 드래곤폴리 선행 경로",[moon,folly]);
+drop(C+"ProfanedCore",guardians,W+"Profaned_Core","불경한 수호자 전투 완료 보상",false,[guardians]);
+for(const [id,rid,frag,slug] of [["2786",2550,"3458","Solar_Flare_Pickaxe"],["2776",2560,"3456","Vortex_Pickaxe"],["2781",2570,"3457","Nebula_Pickaxe"],["3466",2580,"3459","Stardust_Pickaxe"]]){
+ recipe(T+id,rid,[[T+frag,12],[T+"3467",10]],"Terraria/LunarCraftingStation",V+slug,"해당 천체 파편 12 + 루미나이트 주괴 10 · 고대의 머니퓰레이터",[moon,cult]);proofs[T+id].requiresAny=[T+"3549"];
+}
+natural(C+"UelibloomOre",W+"Uelibloom_Ore","프로비던스 처치 후 지하 정글의 진흙에서 채굴 · 루미나이트 곡괭이 경로");proofs[C+"UelibloomOre"].prerequisites=[moon,prov];proofs[C+"UelibloomOre"].requiresAny=["2786","2776","2781","3466"].map(k=>T+k);
+recipe(C+"UelibloomBar",3542,[[C+"UelibloomOre",4]],"Terraria/AdamantiteForge",W+"Uelibloom_Bar","율리블룸 광석 4 · 하드모드 용광로",[moon,prov]);
+bossdrop(C+"DivineGeode",prov,C+"ProvidenceBag",W+"Divine_Geode","프로비던스 선행 처치 보상");
+drop(C+"Bloodstone",C+"CalamityEye",W+"Bloodstone","프로비던스 처치 이후 유황 불지옥 적 처치",false,[prov]);proofs[C+"Bloodstone"].exactConditions=["Drops: After defeating Providence"];
+for(const [key,slug] of [["BurningRevelation","Burning_Revelation"],["HolyCollider","Holy_Collider"],["TelluricGlare","Telluric_Glare"],["PurgeGuzzler","Purge_Guzzler"],["DazzlingStabberStaff","Dazzling_Stabber_Staff"],["MoltenAmputator","Molten_Amputator"],["BlissfulBombardier","Blissful_Bombardier"],["PristineFury","Pristine_Fury"]])bossdrop(C+key,prov,C+"ProvidenceBag",W+slug,"프로비던스 선행 처치 보상 · 개별 드롭 확정 아님");
+for(const boss of [guardians,folly]){
+ const r=hardRecords[boss];r.revision="V135-B";
+ r.armor.rogue.unshift({label:"엠피리언 로그 세트 · 문 로드 이후",ids:["EmpyreanMask","EmpyreanCloak","EmpyreanCuisses"].map(k=>C+k)});
+ for(const [job,key] of [["rogue","LunarKunai"],["ranged","ClockworkBow"],["magic","UnstableCastersGauntlet"],["summon","TacticalPlagueEngine"]])for(const tier of ["standard","farm"])r.weapons[job][tier].unshift(C+key);
+}
+const pr=JSON.parse(JSON.stringify(hardRecords[folly]));
+Object.assign(pr,{revision:"V135-B",source:W+"Providence",allowed:[...new Set([...hardRecords[folly].allowed,folly])],gateLabels:labels,
+spawn:"불경한 수호자를 처치해 불경한 핵을 얻고 신성지대 또는 지하세계에서 사용. 드래곤폴리는 권장 선행이며 필수 소환 조건은 아님.",
+route:"문 로드 이후 · 불경한 수호자 필수 선행. 드래곤폴리 선택 선행 시 해당 보상 추가. 프로비던스 첫 처치에서 율리블룸·신성한 정동·혈석과 자신의 드롭 제외.",
+pattern:["성스러운 불꽃과 폭탄, 결정 투사체의 이동 경로를 구분하세요. 고치 형태에서 받는 피해가 크게 감소하므로 별·창 탄막을 피하는 데 집중하세요.","성스러운 광선이 예고될 때 이동 방향을 확보하고 보스와 지나치게 멀어지지 않도록 합니다. 밤 또는 별도 격노 조건에서는 공격이 달라지므로 첫 처치는 낮에 권장합니다."],
+arena:"신성지대 또는 지하세계 판정을 유지하는 넓은 왕복 공간. 수평 이동과 수직 회피를 병행하고 지하세계에서는 용암·돌출 지형을 정리하세요.",
+classTips:{melee:"접촉형 금빛 주둥이와 사거리형 검의 위험도를 구분하세요. 고치 구간에는 무리하게 접근하지 않습니다.",ranged:"이동 중 본체 조준을 유지하고 고치에서는 회피 우선. 활·총기 탄약을 준비하세요.",magic:"지속 및 유도 공격을 비교하고 고치 구간에는 마나를 회복하세요.",summon:"이동 추적 미니언과 고치 공격 중단을 고려하세요. 회피에 집중합니다.",rogue:"엠피리언 방어구와 루나 쿠나이·문 로드 드롭 비교. 스텔스 일격을 위해 탄막 속에 정지하지 마세요."}});
+for(const [job,keys] of Object.entries({melee:["Swordsplosion","GildedProboscis"],ranged:["GoldenEagle"],magic:["RougeSlash"]}))pr.weapons[job].farm.unshift(...keys.map(k=>C+k));
+hardRecords[prov]=pr;
+
 const accessoryFocus={
+ [prov]:["flight","speed","survival","dash","offense"],
  [guardians]:["flight","speed","survival","dash","offense"],[folly]:["flight","dash","speed","survival","offense"],
  [moon]:["flight","speed","dash","survival","offense"],
  [rav]:["flight","speed","survival","dash","offense"],[cult]:["flight","speed","dash","offense","survival"],[deus]:["flight","speed","dash","offense","survival"],
