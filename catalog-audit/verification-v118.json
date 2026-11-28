@@ -1,0 +1,29 @@
+{
+  "version": 118,
+  "source": {
+    "path": "preview/catalog-data.json",
+    "gitBlob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+    "bytes": 18074128
+  },
+  "generationCommit": "fad120e7301d29f0d34e34eef9b0ecc5c6a02232",
+  "validation": {
+    "fullDataParts": 40,
+    "nameIndexParts": 3,
+    "readbackParts": 43,
+    "largestPartBytes": 649998,
+    "originalBlobUnchanged": true,
+    "allOriginalTopLevelSectionsMatched": true,
+    "allNameIndexRecordsMatched": true,
+    "items": 8126,
+    "npcs": 1058,
+    "recipes": 4960,
+    "editorial": 9184,
+    "guideDescriptions": 4355,
+    "method": "Read all published parts back with normal GitHub file retrieval in four batches; reconstruct each original dictionary and compare JSON.stringify of parsed values; compare compact name index with the original records."
+  },
+  "limitations": [
+    "Semantic equality, not original byte serialization. Original blob retained.",
+    "No browser or gameplay test; preview loader and displayed V117 RC7 remain unchanged.",
+    "Run node tools/split-catalog.mjs from repository root after changes to the source data to refresh the audit mirror."
+  ]
+}
