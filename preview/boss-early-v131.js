@@ -1107,8 +1107,18 @@ recipe(C+"EyeOfNight",4928,[[C+"VileFeeder",1],[C+"StaffOfNecrosteocytes",1],[C+
 proofs[C+"EyeOfNight"].alternate={rid:4929,ingredients:[[C+"ScabRipper",1],[C+"StaffOfNecrosteocytes",1],[C+"BelladonnaSpiritStaff",1],[T+"2365",1],[C+"PurifiedGel",10]]};
 // Keep candidates fail-closed pending actual proof matrix. Do not assume seed-specific magic recipes.
 for(const k of [T+"675",T+"757",C+"Terratomere",C+"Lightspeed",C+"Lucrecia",C+"FlarefrostBlade",C+"PlanetaryAnnihilation",C+"VernalBolter",C+"TheBallista",C+"Nucleosynthesis",C+"Photosynthesis",C+"PhantasmalFury",C+"ShadowboltStaff",C+"UltraLiquidator",C+"InfernalRift",C+"LegionofCelestia",C+"PlantationStaff",C+"ReboundingRainbow",C+"SamsaraSlicer",C+"Brimblade"])proofs[k].requiresAny=[T+"525",T+"1220"];
-hardRecords[scal].revision="V139-E";hardRecords[exo].revision="V139-E";
-hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 제작 무기의 하위 제작·드롭 경로를 추가 검증 중이며, 실제 전체 경로 확인 전까지 추천을 보류합니다.";
+
+// V139-F: activate only candidates passing all three actual-catalog acquisition matrices.
+natural(T+"619",V+"Woods","오염지대 에본우드 나무 벌목");
+natural(T+"911",V+"Woods","진홍지대 쉐이드우드 나무 벌목");
+natural(T+"178",V+"Ruby","지하 루비 보석 채굴");
+natural(T+"113",V+"Magic_Missile","스켈레트론 이후 던전 잠긴 황금 상자 또는 황금 자물쇠 상자 탐색");proofs[T+"113"].prerequisites=[skel];
+recipe(C+"ValkyrieRay",4595,[[T+"1225",12],[C+"AerialiteBar",6],[T+"178",1],[T+"547",1],[T+"548",1],[T+"549",1]],"Terraria/MythrilAnvil",W+"Valkyrie_Ray","신성한 주괴 12 + 에어리얼라이트 6 + 루비 + 기계 보스 영혼 각 1",[wall,...mechs]);proofs[C+"ValkyrieRay"].requiresAny=[T+"525",T+"1220"];
+recipe(T+"3787",2470,[[T+"113",1],[T+"528",2],[T+"520",16]],"Terraria/MythrilAnvil",V+"Sky_Fracture","매직 미사일 + 빛의 조각 2 + 빛의 영혼 16",[wall,skel]);proofs[T+"3787"].requiresAny=[T+"525",T+"1220"];
+// Vivid Clarity remains quarantined until seed-dependent Night's Ray and Aqua Scepter routes are modeled.
+for(const [j,k] of [["melee","Exoblade"],["ranged","HeavenlyGale"],["rogue","Celestus"]])hardRecords[scal].weapons[j].farm.unshift(C+k);
+hardRecords[scal].revision="V139-F";hardRecords[exo].revision="V139-F";
+hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 메카 처치 이후 엑소블레이드·헤븐리 게일·셀레스투스를 추가 파밍 후보로 표시합니다. 서머너·메이지 제작 무기는 나머지 획득 경로 검증 전까지 보류합니다.";
 
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],

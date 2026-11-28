@@ -39,7 +39,7 @@ const localFlags={
  [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
-const localEvil={[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
+const localEvil={[T+"619"]:"corruption",[T+"911"]:"crimson",[T+"46"]:"corruption",[T+"795"]:"crimson",[T+"44"]:"corruption",[T+"796"]:"crimson",[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
  [T+"5000"]:["수평 이동 및 액체 이동 보조",["speed"],V+"Terraspark_Boots"],
  [C+"HarpyRing"]:["비행 시간 및 기동성 보조",["flight"],W+"Harpy_Ring"],
