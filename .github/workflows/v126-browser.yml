@@ -127,3 +127,122 @@ jobs:
           print('FAILURES',json.dumps(failures,ensure_ascii=False),flush=True)
           if failures: raise SystemExit(1)
           PY
+      - name: V127 final UI and navigation
+        shell: bash
+        run: |
+          mkdir -p qa-v127
+          python -m http.server 8001 > /tmp/guide-v127-server.log 2>&1 &
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          report=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for environment,url in [('local','http://127.0.0.1:8001/preview/'),('pages','https://ddat-g.github.io/Calamity-Guide-V2/preview/')]:
+                  for width,height in [(1440,900),(390,844)]:
+                      page=browser.new_page(viewport={'width':width,'height':height})
+                      page.set_default_timeout(10000)
+                      errors=[]
+                      page.on('pageerror',lambda e: errors.append(str(e)))
+                      page.on('console',lambda m: errors.append(m.text) if m.type=='error' else None)
+                      page.on('response',lambda r: errors.append(str(r.status)+' '+r.url) if r.status>=400 and r.request.resource_type in ('script','fetch','xhr','stylesheet') else None)
+                      tag=f'{environment}-{width}'
+                      def check(label,fn):
+                          try:
+                              fn()
+                              report.append({'environment':tag,'test':label,'ok':True})
+                              print('PASS',tag,label,flush=True)
+                          except Exception as e:
+                              report.append({'environment':tag,'test':label,'ok':False,'error':str(e)})
+                              print('FAIL',tag,label,str(e),flush=True)
+                      def fit(selector):
+                          loc=page.locator(selector)
+                          loc.wait_for(state='visible')
+                          box=loc.bounding_box()
+                          assert box and box['x']>=-2 and box['y']>=-2 and box['x']+box['width']<=width+2 and box['y']+box['height']<=height+2,box
+                      def capture(label):
+                          page.screenshot(path=f'qa-v127/{tag}-{label}.png',animations='disabled',timeout=15000)
+                      def start():
+                          page.goto(url,wait_until='domcontentloaded',timeout=120000)
+                          page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
+                          assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2')
+                          capture('home')
+                      check('home loads and viewport width',start)
+                      def nav():
+                          if width<=1000:
+                              page.locator('#openMobileSide').click()
+                          page.locator('#sidebar button[data-view="guides"]').click()
+                          page.locator('#view-guides').wait_for(state='visible')
+                          page.locator('#view-guides button[data-guide-mode="advanced"]').click()
+                          page.locator('#guideChaptersV43 button').first.click()
+                          assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2')
+                          capture('guide')
+                      check('guide navigation and viewport width',nav)
+                      dialog=page.locator('#walkDialogV64')
+                      def cross_reference():
+                          page.locator('#view-guides button[data-step-index="0"]').click()
+                          dialog.wait_for(state='visible')
+                          fit('#walkDialogV64')
+                          capture('advanced-reader')
+                          original=page.evaluate('window.guideReaderV91.capture().point')
+                          toggle=dialog.locator('.walk-ref-toggle-v71:visible').first
+                          toggle.click()
+                          jump=dialog.locator('.walk-ref-jump-v71:visible').first
+                          jump.click()
+                          target=page.evaluate('window.guideReaderV91.capture().point')
+                          assert target['mode'] in ('beginner','normal'),target
+                          dialog.locator('.walk-ref-return-v71 button').click()
+                          restored=page.evaluate('window.guideReaderV91.capture().point')
+                          assert all(restored[k]==original[k] for k in ['mode','ch','idx','page']),(original,restored)
+                          dialog.get_by_role('button',name='스텝 설명 닫기').click()
+                      check('advanced cross-reference and exact return',cross_reference)
+                      def mini_roundtrip():
+                          if dialog.is_visible():
+                              dialog.get_by_role('button',name='스텝 설명 닫기').click()
+                          page.locator('#view-guides button[data-guide-mode="beginner"]').click()
+                          page.locator('#guideChaptersV43 button').nth(1).click()
+                          cards=page.locator('#view-guides button[data-step-index]')
+                          found=False
+                          for i in range(cards.count()):
+                              cards.nth(i).click()
+                              for j in range(dialog.locator('.walk-pagination-v64 button').count()):
+                                  dialog.locator('.walk-pagination-v64 button').nth(j).click()
+                                  candidates=dialog.locator('button[data-mini-id]:visible')
+                                  if candidates.count():
+                                      b=candidates.first
+                                      b.click()
+                                      found=True
+                                      break
+                              if found: break
+                              dialog.get_by_role('button',name='스텝 설명 닫기').click()
+                          assert found,'No mini link in detailed reader'
+                          pop=page.locator('#miniCatalogV58')
+                          pop.wait_for(state='visible')
+                          fit('#miniCatalogV58')
+                          capture('mini')
+                          before=page.evaluate('window.guideReaderV91.capture().point')
+                          pop.locator('.mini-full-v54').click()
+                          page.locator('#view-catalog').wait_for(state='visible')
+                          assert page.locator('#detail .hero').count()>0
+                          capture('catalog')
+                          page.locator('#detail .guide-return-v43').click()
+                          dialog.wait_for(state='visible')
+                          after=page.evaluate('window.guideReaderV91.capture().point')
+                          assert all(after[k]==before[k] for k in ['mode','ch','idx','page']),(before,after)
+                          dialog.get_by_role('button',name='스텝 설명 닫기').click()
+                      check('mini in reader, full catalog and exact return',mini_roundtrip)
+                      check('console and resource errors',lambda: (_ for _ in ()).throw(AssertionError(errors)) if errors else None)
+                      page.close()
+              browser.close()
+          Path('qa-v127/results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print('RESULTS',json.dumps(report,ensure_ascii=False),flush=True)
+          if not all(r['ok'] for r in report): raise SystemExit(1)
+          PY
+      - name: Upload V127 screenshots and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v127-ui-evidence
+          path: qa-v127/
+          retention-days: 14
