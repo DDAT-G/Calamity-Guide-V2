@@ -1,0 +1,30 @@
+{
+  "version": 123,
+  "sourceCommit": "9c7384432491a7031bfbd30b1d521eaea07af3b4",
+  "sourceCatalog": "V118 read-only mirror, Calamity 2.2.4",
+  "stats": {
+    "items": 8126,
+    "npcs": 1058,
+    "recipes": 4960,
+    "groups": 60,
+    "stations": 44,
+    "groupRecipes": 432,
+    "itemLootRows": 6442,
+    "globalDrops": 22,
+    "containers": 96,
+    "npcsWithLoot": 642
+  },
+  "structuralIssues": 0,
+  "checks": [
+    "All registered recipe result references, ingredients and group members",
+    "All station labels and group-to-ingredient references",
+    "Item loot source, quantity and NPC/container reverse references",
+    "JS syntax for mini-catalog, release-check, loader"
+  ],
+  "limitations": [
+    "Structural consistency with actual registered data, not independent gameplay or wiki validation.",
+    "Global rules may omit other predicates such as biome; no new eligibility conditions inferred.",
+    "Group candidates are registered group members, not a guarantee of exact usable combinations.",
+    "New browser release checks added, not executed in a real DOM."
+  ]
+}
