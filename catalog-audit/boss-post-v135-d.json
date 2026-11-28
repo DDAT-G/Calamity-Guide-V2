@@ -1,0 +1,58 @@
+{
+  "version": "V135-D",
+  "catalog": "2.2.4",
+  "previousCI": {
+    "run": 46180086905,
+    "newBossTest": "success",
+    "full": "in_progress when checked"
+  },
+  "previousDeployment": {
+    "run": 46180086571,
+    "result": "success"
+  },
+  "bossesAdded": [
+    "Polterghast"
+  ],
+  "accessoryCandidates": 96,
+  "metadataChecks": 56,
+  "recipeIds": [
+    4431,
+    4657,
+    4701,
+    4727,
+    4734,
+    4573,
+    4598,
+    4924,
+    4964,
+    3274,
+    3275,
+    3276,
+    3277,
+    3278,
+    3279,
+    3280
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Polterghast",
+    "https://calamitymod.wiki.gg/wiki/Necroplasmic_Beacon",
+    "https://calamitymod.wiki.gg/wiki/Blood_Orb",
+    "https://calamitymod.wiki.gg/wiki/Bloodflare_Core",
+    "https://calamitymod.wiki.gg/wiki/Bloodflare_armor",
+    "https://calamitymod.wiki.gg/wiki/Lacerator",
+    "https://calamitymod.wiki.gg/wiki/The_Mutilator",
+    "https://calamitymod.wiki.gg/wiki/Arterial_Assault",
+    "https://calamitymod.wiki.gg/wiki/Blood_Boiler",
+    "https://calamitymod.wiki.gg/wiki/Sanguine_Flare",
+    "https://calamitymod.wiki.gg/wiki/Viscera",
+    "https://calamitymod.wiki.gg/wiki/Dragonblood_Disgorger",
+    "https://calamitymod.wiki.gg/wiki/Claret_Cannon",
+    "https://calamitymod.wiki.gg/wiki/Storm_Weaver"
+  ],
+  "pending": [
+    "full catalog CI",
+    "browser and in-game testing",
+    "DPS ranking",
+    "event flags for non-accessory crafting recipes"
+  ]
+}

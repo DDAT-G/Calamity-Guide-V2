@@ -768,7 +768,40 @@ for(const [id,slug,biome,pattern,arena] of [
  hardRecords[id]=r;
 }
 
+
+/* V135-D: Polterghast, Bloodstone weapons and later Bloodflare prerequisites. */
+const polter=C+"Polterghast";
+labels[polter]="폴터가스트";
+drop(C+"Necroplasm",C+"PhantomSpirit",W+"Necroplasm","문 로드 이후 던전 환영의 정령 처치 · 폴터가스트 처치 불필요",false,[moon]);
+natural(T+"9",V+"Wood","일반 나무 벌목");
+recipe(C+"NecroplasmicBeacon",4431,[[T+"9",25],[C+"Necroplasm",50]],"Terraria/MythrilAnvil",W+"Necroplasmic_Beacon","나무 25 + 네크로플라즘 50 · 하드모드 모루",[moon]);
+proofs[C+"NecroplasmicBeacon"].groups=[19];
+drop(C+"BloodOrb",N+"109",W+"Blood_Orb","하드모드 블러드 문 광대 처치 · 이벤트 필요",false,[wall]);
+for(const [key,rid,slug] of [["Lacerator",4657,"Lacerator"],["TheMutilator",4701,"The_Mutilator"],["ArterialAssault",4727,"Arterial_Assault"],["BloodBoiler",4734,"Blood_Boiler"],["SanguineFlare",4573,"Sanguine_Flare"],["Viscera",4598,"Viscera"],["DragonbloodDisgorger",4924,"Dragonblood_Disgorger"],["ClaretCannon",4964,"Claret_Cannon"]])recipe(C+key,rid,[[C+"Bloodstone",25],[C+"BloodOrb",10]],"Terraria/MythrilAnvil",W+slug,"혈석 25 + 블러드 오브 10 · 프로비던스 이후 · 블러드 문 파밍 필요",[prov]);
+bossdrop(C+"BloodflareCore",rav,C+"RavagerBag",W+"Bloodflare_Core","프로비던스 처치 이후 궤멸자 재전투 보상 · 방어 피해 회복 시 체력 회복");
+proofs[C+"BloodflareCore"].prerequisites=[rav,prov];proofs[C+"BloodflareCore"].postProvidenceRavager=true;
+meta(C+"BloodflareCore","survival",all,"넉백 면역 및 방어 피해 회복 시 체력 회복 · 방어 피해 증가의 대가가 있음","farm","bloodflareCore");
+bossdrop(C+"RuinousSoul",polter,C+"PolterghastBag",W+"Ruinous_Soul","폴터가스트 선행 처치 보상");
+for(const [key,rid,b,o,s] of [["BloodflareHeadMelee",3274,25,10,2],["BloodflareHeadRanged",3275,25,10,2],["BloodflareHeadMagic",3276,25,10,2],["BloodflareHeadSummon",3277,25,10,2],["BloodflareHeadRogue",3278,25,10,2],["BloodflareBodyArmor",3279,50,20,4],["BloodflareCuisses",3280,35,15,3]])recipe(C+key,rid,[[C+"Bloodstone",b],[C+"BloodOrb",o],[C+"RuinousSoul",s]],"Terraria/MythrilAnvil",W+"Bloodflare_armor","혈석 "+b+" + 블러드 오브 "+o+" + 파멸의 영혼 "+s+" · 폴터가스트 이후",[prov,polter]);
+for(const [key,slug] of [["BansheeHook","Banshee_Hook"],["TerrorBlade","Terror_Blade"],["DaemonsFlame","Daemon%27s_Flame"],["FatesReveal","Fate%27s_Reveal"],["GhastlyVisage","Ghastly_Visage"],["EtherealSubjugator","Ethereal_Subjugator"],["GhoulishGouger","Ghoulish_Gouger"]])bossdrop(C+key,polter,C+"PolterghastBag",W+slug,"폴터가스트 선행 처치 보상 · 개별 드롭 확정 아님");
+const polterRecord=JSON.parse(JSON.stringify(hardRecords[signus]));
+Object.assign(polterRecord,{revision:"V135-D",source:W+"Polterghast",allowed:[...new Set([...hardRecords[signus].allowed,signus])],gateLabels:labels,
+ spawn:"문 로드 이후 던전에서 네크로플라즈믹 송신기 사용(나무 25 + 네크로플라즘 50). 해당 월드 첫 처치 전 환영의 정령 30마리 처치 시에도 자동 소환됩니다.",
+ route:"문 로드 이후 소환 가능 · 프로비던스 및 표식 보스 이후 권장. 세 표식 보스는 소환 필수 조건이 아닙니다. 선혈불 방어구와 파멸의 영혼은 폴터가스트 첫 처치에서 제외.",
+ pattern:["본체의 돌진과 환영 투사체를 구분하고 돌진 예고 시 이동 방향을 확보하세요.","후반에 분신이 등장하면 본체와 분신의 돌진을 동시에 확인하세요. 붉은 돌진 예고를 보고 옆으로 회피하며 벽에 갇히지 않도록 합니다.","던전 밖으로 유도하지 말고 후반 가속에 대비하여 회피 여유를 확보하세요."],
+ arena:"던전 지형 판정과 위험한 던전 벽을 유지하면서 장애물을 정리한 넓은 공간. 돌진에 대비하여 상하 이동 경로를 확보하세요.",
+ classTips:{melee:"래서레이터처럼 거리를 유지하는 무기를 우선 비교하고 트루 밀리는 접촉 위험을 고려하세요.",ranged:"동맥 파열궁을 비교하고 블러드 보일러는 보조 디버프 후보로 고려하세요.",magic:"비세라와 선혈의 섬광을 비교하고 이동 중 조준 및 마나 관리를 병행하세요.",summon:"용혈 분출의 미니언 슬롯 배분과 추적 성능을 확인하세요.",rogue:"타라곤 다트와 프로비던스 로그 보상을 비교하되 스텔스 충전을 위해 돌진 경로에서 멈추지 마세요."}});
+hardRecords[polter]=polterRecord;
+for(const boss of [weaver,voidBoss,signus,polter]){
+ const r=hardRecords[boss];r.revision="V135-D";
+ for(const [j,keys] of Object.entries({melee:["Lacerator"],ranged:["ArterialAssault"],magic:["Viscera","SanguineFlare"],summon:["DragonbloodDisgorger"]}))for(const tier of ["standard","farm"])r.weapons[j][tier].unshift(...keys.map(k=>C+k));
+ r.weapons.ranged.farm.push(C+"BloodBoiler");
+ if(boss!==weaver)r.weapons.melee.farm.push(C+"TheMutilator");
+ if(boss===weaver)r.classTips.ranged+=" 프리스틴 퓨리 보조 발사 피해 감소에 주의하세요.";
+}
+
 const accessoryFocus={
+ [polter]:["flight","dash","speed","survival","offense"],
  [weaver]:["flight","speed","dash","offense","survival"],[voidBoss]:["flight","dash","survival","speed","offense"],[signus]:["flight","speed","dash","survival","offense"],
  [prov]:["flight","speed","survival","dash","offense"],
  [guardians]:["flight","speed","survival","dash","offense"],[folly]:["flight","dash","speed","survival","offense"],
@@ -851,6 +884,7 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  if(p.kind==="enemy")return [p.npc,...(p.npcAlternatives||[])].some(n=>n!==boss&&D.npcs?.[n]&&loot(x,n,"npc",p.exactConditions?c=>eq(c,p.exactConditions):p.mode?mode:c=>!c.length))?p:null;
  if(p.kind==="segment")return D.npcs?.[p.npc]&&loot(x,p.npc,"npc",c=>w==="master"?eq(c,["This is a Master Mode drop rate"]):c.length===2&&c.some(t=>t.endsWith("+NotMasterMode"))&&c.some(t=>w==="classic"?t.endsWith("+NotExpert"):t==="This is an Expert Mode drop rate"))?p:null;
  if(p.kind==="bossDrop"){
+ if(p.postProvidenceRavager)return w==="classic"?loot(x,p.npc,"npc",c=>c.length===2&&c.some(t=>t.endsWith("+NotExpert"))&&c.includes("Drops: After defeating Providence"))?p:null:loot(x,p.bag,"item",c=>eq(c,["CalamityMod.DropHelper+LambdaDropRuleCondition"]))&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;
  if(p.pairedEncounter){const both=[C+"Anahita",C+"Leviathan"];const dual=(c,expert)=>c.length===2&&c.includes("CalamityMod.DropHelper+LambdaDropRuleCondition")&&(expert?c.includes("This is an Expert Mode drop rate"):c.some(k=>k.endsWith("+NotExpert")));return w==="classic"?both.every(n=>loot(x,n,"npc",c=>dual(c,false)))?p:null:loot(x,p.bag,"item",c=>!c.length)&&both.every(n=>loot(D.items[p.bag],n,"npc",c=>dual(c,true)))?p:null;}
  if(p.deusFinalDrop){const final=(c,expert)=>c.length===2&&c.includes('CalamityMod.DropHelper+LambdaDropRuleCondition')&&(expert?c.includes('This is an Expert Mode drop rate'):c.some(k=>k.endsWith('+NotExpert')));return w==='classic'?loot(x,p.npc,'npc',c=>final(c,false))?p:null:loot(x,p.bag,'item',c=>!c.length)&&loot(D.items[p.bag],p.npc,'npc',c=>final(c,true))?p:null;}
  if(p.normalSeedFishron){const normal=c=>c.length===2&&c.some(k=>k.endsWith('+NotRemixSeed'))&&c.some(k=>k.endsWith('+NotExpert'));return w==='classic'?loot(x,p.npc,'npc',normal)?p:null:loot(x,p.bag,'item',c=>!c.length)&&loot(D.items[p.bag],p.npc,'npc',mode)?p:null;}
