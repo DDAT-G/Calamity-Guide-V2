@@ -1,0 +1,41 @@
+{
+  "version": "V132-A",
+  "catalogVersion": "2.2.4",
+  "bosses": [
+    "Terraria/npcs/657",
+    "CalamityMod/Cryogen",
+    "Terraria/npcs/125",
+    "Terraria/npcs/134",
+    "Terraria/npcs/127",
+    "CalamityMod/AquaticScourgeHead",
+    "CalamityMod/BrimstoneElemental"
+  ],
+  "proofCount": 272,
+  "newProofs": 79,
+  "newRecipeProofs": 61,
+  "checks": {
+    "hardmodeReferences": 1482,
+    "hardmodeFailures": 0,
+    "mechanicalGateCases": 9240,
+    "mechanicalGateFailures": 0,
+    "preHardmodeReferences": 2958,
+    "preHardmodeExpectedWorldExclusions": 32,
+    "preHardmodeUnexpectedFailures": 0,
+    "jsSyntax": "passed"
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Configuration_options",
+    "https://calamitymod.wiki.gg/wiki/Ores",
+    "https://calamitymod.wiki.gg/wiki/Mod_Progression",
+    "https://calamitymod.wiki.gg/wiki/Titan_Heart_armor",
+    "https://calamitymod.wiki.gg/wiki/Astral_Monolith",
+    "https://calamitymod.wiki.gg/wiki/Atlas",
+    "https://calamitymod.wiki.gg/wiki/Guide:Class_setups/Hardmode"
+  ],
+  "limits": [
+    "Early Hardmode Progression Rework enabled only; Wall of Flesh cleared is assumed.",
+    "Conservative shared equipment baseline, not measured best-in-slot. Mining/tool and workstation procurement described rather than simulated.",
+    "Natural acquisition and tactical descriptions rely on documentation; no in-game DPS, exact difficulty AI or browser execution confirmed.",
+    "Prior and new browser regression definitions updated but results unavailable."
+  ]
+}
