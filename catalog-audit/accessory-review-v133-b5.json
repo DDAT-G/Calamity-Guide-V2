@@ -1,0 +1,18 @@
+{
+  "version": "V133-B5",
+  "candidates": 57,
+  "checks": 106562,
+  "plans": 26640,
+  "basePlans": 2220,
+  "fixturePlansWithEmptySlots": 0,
+  "baselineDiff": 0,
+  "styleDiff": 6660,
+  "effortDiff": 2858,
+  "errors": 0,
+  "method": "Actual planner and pair policy with acquisition predicate isolated to a fixture using existing metadata; all combinations of styles and efforts with prior none/all cleared states. No actual catalog or browser execution yet.",
+  "limits": [
+    "Preferences use qualitative role and tier labels, not measured DPS, farming time or drop chance.",
+    "Existing slot bounds unchanged.",
+    "Actual catalog regression is configured separately in CI."
+  ]
+}

@@ -402,23 +402,38 @@ for(const [id,r] of Object.entries({...records,...hardRecords})){
  r.accessoryCandidates=Object.keys(accessoryMeta).filter(k=>{const q=proofs[k];return q&&q.prerequisites.every(b=>r.allowed.includes(b))&&(!q.any||q.any.some(b=>r.allowed.includes(b)))&&(q.minMechs==null||r.hardmode)&&!(r.hardmode===false&&k===T+"761")});
 }
 function accessoryBounds(boss,w){const r=records[boss]||hardRecords[boss];if(!r||!worlds.includes(w))return null;const base=w==="master"?6:5;return [base,base+(r.hardmode&&w!=="classic"?1:0)]}
-function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set(),eligible=null,pairPolicy=null){
+function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set(),eligible=null,pairPolicy=null,preferences=null){
  const r=records[boss]||hardRecords[boss],bounds=accessoryBounds(boss,w);
  if(!r||!bounds||!jobs.includes(job)||!["standard","farm","alternative"].includes(profile)||!Number.isInteger(n)||n<bounds[0]||n>bounds[1])return null;
  const focus=accessoryFocus[boss]||["speed","vertical","survival","offense"];
+ const style=["balanced","damage","survival","mobility"].includes(preferences?.style)?preferences.style:"balanced";
+ const effort=["normal","low","high"].includes(preferences?.effort)?preferences.effort:"normal";
+ const mobility=["speed","vertical","flight","dash"],attack=["offense","summon","mana"];
+ const priority=style==="damage"?attack:style==="survival"?["survival"]:style==="mobility"?mobility:[];
+ const preferred=m=>priority.includes(m.role);
  const pool=r.accessoryCandidates.filter(id=>(!eligible||eligible(id))&&accessoryMeta[id].jobs.includes(job)&&D.items[id]?.categories?.includes("accessory")&&proof(D,boss,id,w,new Set(),cleared));
- const weight=id=>{const m=accessoryMeta[id];let s=m.jobs.length===1?35:m.jobs.length<5?18:0;s+=Math.max(0,18-focus.indexOf(m.role)*3);if(!focus.includes(m.role))s-=12;if(m.tier===profile)s+=profile==="alternative"?32:18;if(profile==="alternative"&&m.tier==="farm")s-=16;if(id===T+"761"&&r.hardmode)s+=10;if(id===C+"JellyChargedBattery")s+=25;if(m.upgrade){const early=[king,desert,eye,crab].includes(boss);s+=(m.upgradeRank||1)*(profile==="alternative"?0:5);if(early&&profile!=="farm")s-=25;else if(profile==="standard"&&!early)s+=12;}return s};
+ const weight=id=>{const m=accessoryMeta[id];let s=m.jobs.length===1?35:m.jobs.length<5?18:0;s+=Math.max(0,18-focus.indexOf(m.role)*3);if(!focus.includes(m.role))s-=12;if(m.tier===profile)s+=profile==="alternative"?32:18;if(profile==="alternative"&&m.tier==="farm")s-=16;if(id===T+"761"&&r.hardmode)s+=10;if(id===C+"JellyChargedBattery")s+=25;if(m.upgrade){const early=[king,desert,eye,crab].includes(boss);s+=(m.upgradeRank||1)*(profile==="alternative"?0:5);if(early&&profile!=="farm")s-=25;else if(profile==="standard"&&!early)s+=12;}if(preferred(m))s+=32;if(effort==="low"){if(m.tier==="farm")s-=42;if(m.tier==="alternative")s+=18;if(m.upgrade)s-=15;}else if(effort==="high"&&m.tier==="farm")s+=20;return s};
  pool.sort((a,b)=>weight(b)-weight(a)||a.localeCompare(b));
  const selected=[];
  const compatible=(a,b)=>a!==b&&(pairPolicy?pairPolicy(a,b)?.allowed===true:accessoryMeta[a].family!==accessoryMeta[b].family);
  const pick=test=>{const id=pool.find(k=>!selected.includes(k)&&selected.every(s=>compatible(s,k))&&test(accessoryMeta[k],k));if(id)selected.push(id)};
  const specialty=m=>m.jobs.length<5;
- for(const role of focus.slice(0,2))pick(m=>m.role===role);
- if(selected.length<n)pick(specialty);
- if(selected.length<n)pick(m=>m.role==="survival");
+ // Preserve the original balanced selection; other styles reserve a boss-specific movement role where available.
+ if(style==="balanced"){
+  for(const role of focus.slice(0,2))pick(m=>m.role===role);
+  if(selected.length<n)pick(specialty);
+  if(selected.length<n)pick(m=>m.role==="survival");
+ }else{
+  const movement=focus.find(role=>mobility.includes(role));
+  if(movement)pick(m=>m.role===movement);
+  if(selected.length<n)pick(m=>preferred(m)&&specialty(m));
+  if(selected.length<n)pick(preferred);
+  if(selected.length<n)pick(preferred);
+  if(selected.length<n)pick(m=>m.role==="survival");
+ }
  for(const role of focus){if(selected.length>=n)break;pick(m=>m.role===role)}
  while(selected.length<n){const before=selected.length;pick(()=>true);if(before===selected.length)break}
- return {slots:Array.from({length:n},(_,i)=>selected[i]||null),alternatives:pool.filter(id=>!selected.includes(id)),focus};
+ return {slots:Array.from({length:n},(_,i)=>selected[i]||null),alternatives:pool.filter(id=>!selected.includes(id)),focus,style,effort};
 }
 function proof(D,boss,id,w,seen=new Set(),cleared=null){
  const direct=directProof(D,boss,id,w,seen,cleared);if(direct)return direct;

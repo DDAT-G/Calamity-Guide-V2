@@ -1,0 +1,22 @@
+name: Accessory preferences actual catalog regression
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'preview/boss-early-v131.js'
+      - 'preview/accessory-review-v133.js'
+      - 'preview/accessory-knowledge-v133.js'
+      - 'tools/check-accessory-preferences-v133.mjs'
+      - '.github/workflows/accessory-preferences-v133.yml'
+permissions:
+  contents: read
+jobs:
+  actual-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/check-accessory-preferences-v133.mjs
