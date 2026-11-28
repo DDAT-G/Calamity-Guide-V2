@@ -36,3 +36,22 @@ let checks=0;for(const [id,job,targets,gate] of [[C+'BlossomFlux','ranged',[C+'A
  assert.ok(r.weapons[job].farm.includes(id),id);assert.equal(R.evaluateGear(id,ctx).state,'route-ready',boss+' '+id);assert.equal(R.evaluateGear(id,{...ctx,cleared:r.allowed.filter(k=>k!==gate)}).state,'blocked');checks+=3;
 }
 console.log(JSON.stringify({summary,checks,errors:0,scope:'selected source-derived watchlist; missing or blocked does not imply bad weapon'}));
+
+const additions=[
+ [C+'BladedgeRailbow','ranged','standard',[C+'Anahita',C+'AstrumAureus',N+'245'],N+'262',null],
+ [C+'ViralSprout','summon','standard',[C+'Anahita',C+'AstrumAureus',N+'245'],N+'262',null],
+ ['Terraria/items/4679','summon','farm',[C+'Anahita',C+'AstrumAureus',N+'245'],N+'262',null],
+ [C+'DefectiveSphere','rogue','farm',[C+'Anahita',C+'AstrumAureus',N+'245'],N+'262','eclipse'],
+ [C+'BorealisBomber','summon','farm',[N+'245',C+'PlaguebringerGoliath',N+'636',N+'370'],C+'AstrumAureus',null],
+ ['Terraria/items/2749','summon','farm',[C+'PlaguebringerGoliath',N+'636',N+'370'],N+'245','martianMadness']
+];
+let newChecks=0;
+for(const [id,job,tier,targets,gate,flag] of additions)for(const boss of targets)for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+ const r=L.hardRecords[boss],ctx={boss,world,evil,cleared:r.allowed,flags};
+ assert.ok(r.weapons[job][tier].includes(id),boss+' '+id);
+ assert.equal(R.evaluateGear(id,ctx).state,'route-ready',boss+' '+id+' '+world+' '+evil);
+ assert.equal(R.evaluateGear(id,{...ctx,cleared:r.allowed.filter(k=>k!==gate)}).state,'blocked',id+' missing '+gate);
+ newChecks+=3;
+ if(flag){assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,[flag]:false}}).state,'blocked');newChecks++;}
+}
+console.log(JSON.stringify({newChecks,errors:0}));

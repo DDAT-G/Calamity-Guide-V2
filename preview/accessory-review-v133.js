@@ -33,7 +33,7 @@ const localFlags={
  [T+"863"]:["lavaBootMaterials"],[T+"906"]:["lavaBootMaterials"],
  [T+"398"]:["goblinArmy","tinkerer","workshop"],
  [T+"748"]:["steampunker"],[T+"1164"]:["balloonMaterials"],
- [T+"1570"]:["eclipse"],[T+"2749"]:["martianMadness"],[C+"Lumenyl"]:["abyssHunt"],
+ [C+"DefectiveSphere"]:["eclipse"], [T+"1570"]:["eclipse"],[T+"2749"]:["martianMadness"],[C+"Lumenyl"]:["abyssHunt"],
  [C+"NightmareFuel"]:["pumpkinMoon"],[C+"EndothermicEnergy"]:["frostMoon"],[C+"DarksunFragment"]:["eclipse"],[C+"PlantyMush"]:["abyssHunt"],
  [T+"1845"]:["pumpkinMoon"],[T+"1167"]:["witchDoctor","jungleWitchDoctor"],[T+"369"]:["dryad"],
  [C+"GrandScale"]:["greatSandShark"],[C+"DepthCells"]:["abyssHunt"],[C+"ReaperTooth"]:["abyssHunt"],[T+"1520"]:["eclipse"],[C+"SolarVeil"]:["eclipse"],

@@ -1175,6 +1175,28 @@ for(const q of [
  const r=hardRecords[target],p=r.weapons[q.job];p.farm=[q.id,...p.farm.filter(k=>k!==q.id)];
  r.weaponReview={...(r.weaponReview||{}),[q.id]:{role:q.role,reason:q.reason+" 실제 DPS 순위는 미측정.",source:q.source}};r.revision="V141-C";
 }
+// V141-D: new routes checked against live 2.2.4 recipe/drop diagnostics and individual wiki pages.
+for(const [key,rid,slug] of [["BladedgeRailbow",4732,"Bladedge_Railbow"],["ViralSprout",4958,"Viral_Sprout"]]){
+ recipe(C+key,rid,[[C+"PerennialBar",10]],"Terraria/MythrilAnvil",W+slug,"다년생 주괴 10 · 플랜테라 이후 · 하드모드 모루",[wall,plantera]);
+ proofs[C+key].minMechs=3;proofs[C+key].requiresAny=[T+"525",T+"1220"];
+}
+drop(T+"4679",N+"269",V+"Morning_Star","플랜테라 처치 이후 던전의 무장 스켈레톤 드롭 · 확정 획득 아님",true,[plantera,skel]);
+proofs[T+"4679"].npcAlternatives=["270","271","272","273","274"].map(k=>N+k);
+drop(C+"DefectiveSphere",N+"467",W+"Defective_Sphere","플랜테라 이후 일식에 등장하는 치명적인 구체 드롭",true,[plantera]);
+bossdrop(C+"BorealisBomber",aureus,C+"AstrumAureusBag",W+"Borealis_Bomber","아스트럼 아우레우스 선행 처치 보상 · 개별 드롭 확정 아님");
+const reviewedV141D=[
+ {id:C+"BladedgeRailbow",job:"ranged",targets:[lev,aureus,golem],tier:"standard",role:"다년생 주괴 제작 활",reason:"플랜테라 이후 광석을 채굴해 만드는 후보로 보스 희귀 드롭에 의존하지 않습니다.",source:W+"Bladedge_Railbow"},
+ {id:C+"ViralSprout",job:"summon",targets:[lev,aureus,golem],tier:"standard",role:"다년생 주괴 제작 소환 무기",reason:"플랜테라 이후 제작 가능한 미니언 후보입니다. 플랜테이션 지팡이와 슬롯당 명중·공격 효율을 비교하세요.",source:W+"Viral_Sprout"},
+ {id:T+"4679",job:"summon",targets:[lev,aureus,golem],tier:"farm",role:"플랜테라 이후 채찍",reason:"미니언과 함께 사용하는 채찍입니다. 소환 지팡이를 대체하는 무기가 아니며 던전 희귀 드롭을 확보해야 합니다.",source:V+"Morning_Star"},
+ {id:C+"DefectiveSphere",job:"rogue",targets:[lev,aureus,golem],tier:"farm",role:"플랜테라 이후 일식 로그 무기",reason:"로그 부메랑 후보입니다. 일식에서 해당 적을 사냥해야 하며 기존 무기와 실전 명중을 비교하세요.",source:W+"Defective_Sphere"},
+ {id:C+"BorealisBomber",job:"summon",targets:[golem,pbg,empress,fishron],tier:"farm",role:"아스트럼 아우레우스 보상",reason:"선택 보스의 소환 무기입니다. 아우레우스를 먼저 잡은 경우에만 비교하세요.",source:W+"Borealis_Bomber"},
+ {id:T+"2749",job:"summon",targets:[pbg,empress,fishron],tier:"farm",role:"골렘 이후 화성의 광기 소환 무기",reason:"화성인 우주선 드롭을 확보하면 비교할 수 있는 미니언입니다.",source:V+"Xeno_Staff"}
+];
+for(const q of reviewedV141D)for(const target of q.targets){
+ const r=hardRecords[target],p=r.weapons[q.job];p[q.tier]=[q.id,...p[q.tier].filter(k=>k!==q.id)];
+ if(q.tier==="standard")p.farm=[q.id,...p.farm.filter(k=>k!==q.id)];
+ r.weaponReview={...(r.weaponReview||{}),[q.id]:{role:q.role,reason:q.reason+" 실측 DPS 순위는 미확정.",source:q.source}};r.revision="V141-D";
+}
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],
