@@ -279,6 +279,31 @@ jobs:
                       assert page.locator('.bc-gear button[data-mini-id="CalamityMod/WarbanneroftheRighteous"]').count()==0
                       page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
                   check('class-specific accessory paths and slot choices',class_accessories)
+                  def slot_matrix():
+                      result=page.evaluate("""() => {
+                        const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead',c='CalamityMod/',t='Terraria/items/';
+                        const failures=[];let checked=0;
+                        const groups=[[t+'490',c+'BadgeofBravery'],[t+'935',c+'SandSharkToothNecklace',c+'ReaperToothNecklace'],[t+'935',t+'2220']];
+                        for(const [w,lo,hi] of [['classic',5,6],['expert',5,7],['master',6,7]])for(const job of ['melee','ranged','magic','summon','rogue'])for(const profile of ['standard','farm','alternative'])for(let n=lo;n<=hi;n++){
+                          checked++;
+                          const plan=api.slotPlan(b,w,job,profile,n),ids=plan?.map(x=>x.id).filter(Boolean)||[];
+                          if(!plan||plan.length!==n||plan.some((x,i)=>x.slot!==i+1||!x.role)||new Set(ids).size!==ids.length||ids.some(id=>!api.acquisitionProof(b,id,w))||groups.some(g=>g.filter(id=>ids.includes(id)).length>1)||(w==='classic'&&[c+'Affliction',c+'WarbanneroftheRighteous',c+'SpectralVeil'].some(id=>ids.includes(id))))failures.push({w,job,profile,n,ids});
+                        }
+                        const invalid=[api.slotPlan(b,'classic','melee','standard',7),api.slotPlan(b,'master','melee','standard',5),api.slotPlan(b,'expert','unknown','standard',6),api.slotPlan(b,'expert','melee','unknown',6),api.slotPlan(b,'expert','melee','standard',6.5),api.slotPlan(b,'unknown','melee','standard',6)];
+                        return {checked,failures,invalid:invalid.every(x=>x===null)};
+                      }""")
+                      assert result['checked']==105 and not result['failures'] and result['invalid'],result
+                      select=lambda:page.get_by_role('combobox',name='현재 사용 가능한 장신구 슬롯 수')
+                      select().select_option('7')
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='마법',exact=True).click()
+                      assert select().input_value()=='7' and page.locator('.bc-slot').count()==7
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='클래식').click()
+                      select().select_option('6')
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
+                      assert select().input_value()=='7'
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
+                      print('SLOT MATRIX',result,flush=True)
+                  check('105 slot planning combinations and per-world capacity persistence',slot_matrix)
                   def mini():
                       page.locator('.bc-gear button[data-mini-id]').first.click()
                       pop=page.locator('#miniCatalogV58')
