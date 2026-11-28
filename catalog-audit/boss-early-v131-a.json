@@ -1,0 +1,52 @@
+{
+  "version": "V131-A",
+  "baseline": "b276b369b5acc52077f6bf4846cbfbe7cf98b6e2",
+  "catalog": {
+    "version": "2.2.4",
+    "blob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+    "items": 8126,
+    "npcs": 1058,
+    "recipes": 4960,
+    "source": "catalog-audit split sections, all items/recipes/npcs/groups/stations read"
+  },
+  "bosses": [
+    "Terraria/npcs/50",
+    "CalamityMod/DesertScourgeHead",
+    "Terraria/npcs/4",
+    "CalamityMod/Crabulon"
+  ],
+  "checks": {
+    "acquisitionReferences": 540,
+    "acquisitionFailures": [],
+    "progressionGates": 72,
+    "gateFailures": [],
+    "registeredProofs": 91,
+    "uniqueRecommendedPerBoss": [
+      39,
+      39,
+      51,
+      51
+    ],
+    "javascriptSyntax": "pass",
+    "loadOrder": "pass",
+    "dogDataUnchanged": true,
+    "uiWired": true,
+    "browserWorkflow": "updated; execution not retrieved"
+  },
+  "limitations": [
+    "Natural leaves rely on documented world-generation and gathering paths; not guaranteed chest loot.",
+    "Recipe/drop tests validate matching catalog records and reviewed progression rules, not live game performance or world simulation.",
+    "No complete optimal accessories slot plans or exact difficulty-specific stats for these four bosses yet.",
+    "V130-4 browser run not returned by connector; no claim of browser pass.",
+    "Pre-Hardmode class setup guide is outdated (2.1.2); item-specific sources and current catalog used instead."
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/2.2.4",
+    "https://calamitymod.wiki.gg/wiki/Desert_Scourge",
+    "https://calamitymod.wiki.gg/wiki/Crabulon",
+    "https://calamitymod.wiki.gg/wiki/Sea_Remains",
+    "https://calamitymod.wiki.gg/wiki/Desert_Prowler_armor",
+    "https://calamitymod.wiki.gg/wiki/Revengeance_Mode/Boss_AI_Changes",
+    "https://calamitymod.wiki.gg/wiki/Death_Mode/Boss_AI_Changes"
+  ]
+}
