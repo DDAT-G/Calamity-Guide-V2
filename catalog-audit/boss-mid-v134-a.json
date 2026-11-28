@@ -1,0 +1,20 @@
+{
+  "version": "V134-A",
+  "bosses": [
+    "CalamityMod/CalamitasClone",
+    "Terraria/npcs/262"
+  ],
+  "previousCI": {
+    "run": 46175846556,
+    "conclusion": "success"
+  },
+  "candidates": 79,
+  "checks": 36,
+  "errors": 0,
+  "limits": [
+    "Current code metadata checks; actual-catalog CI and browser pending.",
+    "Hallowed ore and chlorophyte mining are documented paths, not simulated; three-mech route conservative.",
+    "Plantera Portabulb and Clone summon crafting not fully registered as gear proofs.",
+    "No exact difficulty stats or DPS measurements; inherited early-hardmode alternatives remain."
+  ]
+}

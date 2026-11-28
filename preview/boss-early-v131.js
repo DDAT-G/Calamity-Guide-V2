@@ -459,7 +459,51 @@ recipe(T+"862",2901,[[T+"532",1],[T+"554",1]],TW,V+"Star_Veil",goblin+" · 별�
 meta(T+"862","survival",all,"피격 후 무적 시간과 별 반격 · 피격을 의도적으로 유도하지 않기","farm","iframes");
 accessoryMeta[T+"862"].upgrade=true;accessoryMeta[T+"862"].secondaryRoles=["offense"];
 
+/* V134-A: mid-Hardmode first-clear records. Existing early bosses do not gain later boss gates. */
+const clone=C+"CalamitasClone",plantera=N+"262";
+Object.assign(labels,{[clone]:"칼라미타스 클론",[plantera]:"플랜테라"});
+natural(C+"HallowedOre",W+"Hallowed_Ore","기계 보스 3종 처치 후 지하 신성지대에서 아다만타이트/티타늄 곡괭이 이상으로 채굴");
+proofs[C+"HallowedOre"].prerequisites=[wall];proofs[C+"HallowedOre"].minMechs=3;
+recipe(T+"1225",4229,[[C+"HallowedOre",4]],"Terraria/AdamantiteForge",W+"Hallowed_Ore","신성한 광석 4 · 하드모드 용광로 · 기계 보스 3종 이후",[wall]);proofs[T+"1225"].minMechs=3;
+natural(T+"947",V+"Chlorophyte_Ore","지하 정글 녹조류 광석 · 기계 보스 3종 처치 후 곡괭이 도끼/드랙스로 채굴하는 일반 경로");
+proofs[T+"947"].prerequisites=[wall];proofs[T+"947"].minMechs=3;
+recipe(T+"1006",2498,[[T+"947",4]],"Terraria/AdamantiteForge",V+"Chlorophyte_Bar","녹조류 광석 4 · 하드모드 용광로",[wall]);proofs[T+"1006"].minMechs=3;
+for(const [id,rid,bar,n,slug] of [
+ ["368",2493,"1225",12,"Excalibur"],["578",2492,"1225",12,"Hallowed_Repeater"],["4678",2496,"1225",12,"Durendal"],
+ ["559",2478,"1225",12,"Hallowed_armor"],["553",2479,"1225",12,"Hallowed_armor"],["558",2480,"1225",12,"Hallowed_armor"],["4873",2481,"1225",12,"Hallowed_armor"],["551",2482,"1225",24,"Hallowed_armor"],["552",2483,"1225",18,"Hallowed_armor"],
+ ["1228",2513,"1006",12,"Chlorophyte_Partisan"],["1229",2510,"1006",12,"Chlorophyte_Shotbow"]
+]){
+ recipe(T+id,rid,[[T+bar,n]],"Terraria/MythrilAnvil",V+slug,(bar==="1225"?"신성한 주괴 ":"녹조류 주괴 ")+n+" · 하드모드 모루 · 기계 보스 3종 이후",[wall]);proofs[T+id].minMechs=3;
+}
+for(const [id,boss,bag,slug] of [["547",mechs[2],"3327","Soul_of_Fright"],["548",mechs[1],"3325","Soul_of_Might"],["549",mechs[0],"3326","Soul_of_Sight"]])bossdrop(T+id,boss,T+bag,V+slug,labels[boss]+" 처치 보상");
+proofs[T+"549"].twinSoul=true;
+drop(T+"38",N+"2",V+"Lens","밤의 악마의 눈 드롭");
+hardDrop("526","86","Unicorn_Horn","하드모드 신성지대 유니콘 드롭");
+natural(T+"520",V+"Soul_of_Light","하드모드 지하 신성지대 적 처치 · 빛의 영혼");proofs[T+"520"].prerequisites=[wall];
+recipe(T+"495",2607,[[T+"502",10],[T+"526",2],[T+"501",10],[T+"520",8],[T+"549",15]],"Terraria/MythrilAnvil",V+"Rainbow_Rod","수정 파편 10 + 유니콘 뿔 2 + 픽시 가루 10 + 빛의 영혼 8 + 시야의 영혼 15 · 쌍둥이 선행",[wall,mechs[0]]);
+recipe(T+"2535",2588,[[T+"236",1],[T+"38",2],[T+"549",20]],"Terraria/MythrilAnvil",V+"Optic_Staff","검정 렌즈 1 + 렌즈 2 + 시야의 영혼 20 · 쌍둥이 선행",[wall,mechs[0]]);
+hardDrop("3783","541","Forbidden_Fragment","하드모드 사막 모래폭풍 중 모래 정령 드롭");
+recipe(C+"SpearofPaleolith",4896,[[T+"3783",2],[T+"391",4]],"Terraria/MythrilAnvil",W+"Spear_of_Paleolith","금지된 파편 2 + 아다만타이트/티타늄 주괴 4 · 기계 보스 2종 이후",[wall]);proofs[C+"SpearofPaleolith"].groups=[37];proofs[C+"SpearofPaleolith"].groupAlternatives={37:[T+"391",T+"1198"]};proofs[C+"SpearofPaleolith"].minMechs=2;
+for(const [key,slug] of [["Oblivion","Oblivion"],["Animosity","Animosity"],["LashesofChaos","Lashes_of_Chaos"],["AshesofCalamity","Ashes_of_Calamity"]])bossdrop(C+key,clone,C+"CalamitasCloneBag",W+slug,"칼라미타스 클론 선행 처치 보상");
+recipe(C+"HallowedRune",3161,[[C+"SpiritGlyph",1],[T+"1225",18],[T+"547",5],[T+"548",5],[T+"549",5]],"Terraria/MythrilAnvil",W+"Hallowed_Rune","영혼의 문양 + 신성한 주괴 18 + 기계 보스 영혼 각 5 · 기계 보스 3종 이후",[wall,...mechs]);proofs[C+"HallowedRune"].minMechs=3;
+meta(C+"HallowedRune","summon",["summon"],"미니언 공격에 따른 버프와 추가 공격 보조 · 영혼의 문양 상위 장비","standard","glyph");accessoryMeta[C+"HallowedRune"].upgrade=true;accessoryMeta[C+"HallowedRune"].secondaryRoles=["survival"];
+for(const [id,slug,spawn,pattern,arena,tips] of [
+ [clone,"Calamitas_Clone","황량한 눈을 사용하여 소환. 현재 문서 기준 시간 제한 없음.",["상단 체공 중 화염구 공격과 수평 위치에서의 탄막을 구분하고 이동 방향을 바꿀 여유를 확보하세요.","무적 탄막 구간은 공격을 중단하고 빈 공간을 찾아 회피합니다. 추가 소환 적이 등장하면 본체와 구분하여 처리하세요."],"넓은 지표 플랫폼을 여러 높이로 배치해 수평 이동과 상하 회피를 병행할 수 있게 준비하세요.",["요요 및 투사체 근접 무기로 위험한 본체 접촉 최소화.","이동하면서 본체와 소환 적을 구분해 조준.","유도 무기와 지속 공격을 비교하고 탄막 중 마나 및 회피 우선.","빠르게 이동하는 본체를 추적할 수 있는 소환체와 채찍을 비교.","탄막 회피 중 스텔스 충전, 무적 해제 후 일격을 사용."]],
+ [plantera,"Plantera","지하 정글의 플랜테라 구근을 파괴하거나 정글에서 휴대용 구근 사용. 지표 전투는 피하세요.",["첫 단계의 씨앗 및 가시 공에 대비해 순환 이동 경로를 확보하세요.","후반의 촉수, 포자, 돌진을 구분하고 촉수에 둘러싸이지 않도록 넓게 돌아 회피하세요."],"지하 정글 판정이 유지되는 넓은 공간을 만들고 플랫폼과 돌출 지형을 정리하세요. 지표로 나가지 마세요.",["촉수와 본체를 함께 타격할 수 있는 사거리 후보 비교.","본체와 촉수의 위치를 확인하고 이동 중 화살 명중 유지.","유도 및 관통 무기로 촉수와 본체 타격을 비교.","안구 스태프 등 이동 추적 후보와 채찍의 실제 타격 유지율을 비교.","스텔스 일격을 위해 촉수나 돌진 경로에 정지하지 않기."]]
+]){
+ const template=hardRecords[brim],r=JSON.parse(JSON.stringify(template));
+ Object.assign(r,{revision:"V134-A",source:W+slug,allowed:[...new Set([wall,...mechs,queen,cryo,aquatic,brim,...(id===plantera?[clone]:[])])],gateLabels:labels,spawn,route:"권장 진행: 기계 보스 3종 이후"+(id===plantera?" · 칼라미타스 클론 선행 권장(필수 소환 조건 아님).":" · 선행 보스 3종은 권장 준비 시점이며 소환 자체의 필수 조건이 아님."),pattern,arena,classTips:Object.fromEntries(jobs.map((j,i)=>[j,tips[i]+" "+classTips[j]]))});
+ for(const [job,items] of Object.entries({melee:[T+"1228",T+"368"],ranged:[T+"1229",T+"578"],magic:[T+"495"],summon:[T+"2535",T+"4678"],rogue:[C+"SpearofPaleolith"]})){
+  r.weapons[job].standard=[...new Set([...items,...r.weapons[job].standard])];
+  r.weapons[job].farm=[...new Set([...items,...r.weapons[job].farm])];
+ }
+ if(id===plantera)for(const [job,key] of [["melee","Oblivion"],["ranged","Animosity"],["magic","LashesofChaos"]])r.weapons[job].farm.unshift(C+key);
+ for(const [job,head] of [["melee","559"],["ranged","553"],["magic","558"],["summon","4873"]])r.armor[job].unshift({label:"신성한 직업별 방어구 · 기계 보스 3종 이후",ids:[T+head,T+"551",T+"552"]});
+ hardRecords[id]=r;
+}
+
 const accessoryFocus={
+ [clone]:["flight","speed","dash","offense","survival"],[plantera]:["flight","speed","survival","offense","dash"],
  [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],
  [eow]:["vertical","speed","offense","survival"],[brain]:["dash","vertical","offense","survival","speed"],[hive]:["speed","vertical","offense","survival"],[perf]:["vertical","survival","speed","offense"],
  [bee]:["dash","speed","survival","vertical","offense"],[deer]:["speed","survival","vertical","offense"],[skel]:["flight","dash","speed","offense","survival","vertical"],[slime]:["flight","speed","dash","survival","offense"],[wall]:["speed","offense","survival","flight","dash"],
@@ -532,7 +576,10 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  if(p.kind==="natural")return p; // World-generation/collection path reviewed from documents, not simulated.
  if(p.kind==="enemy")return [p.npc,...(p.npcAlternatives||[])].some(n=>n!==boss&&D.npcs?.[n]&&loot(x,n,"npc",p.exactConditions?c=>eq(c,p.exactConditions):p.mode?mode:c=>!c.length))?p:null;
  if(p.kind==="segment")return D.npcs?.[p.npc]&&loot(x,p.npc,"npc",c=>w==="master"?eq(c,["This is a Master Mode drop rate"]):c.length===2&&c.some(t=>t.endsWith("+NotMasterMode"))&&c.some(t=>w==="classic"?t.endsWith("+NotExpert"):t==="This is an Expert Mode drop rate"))?p:null;
- if(p.kind==="bossDrop")return w==="classic"?loot(x,p.npc,"npc",mode)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;
+ if(p.kind==="bossDrop"){
+ if(p.twinSoul){const twinLoot=c=>c.length===2&&c.some(k=>k.endsWith("+MissingTwin"))&&c.some(k=>k.endsWith("+NotExpert"));return w==="classic"?loot(x,p.npc,"npc",twinLoot)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",c=>mode(c)||c.length===2&&c.some(k=>k.endsWith("+MissingTwin"))&&c.includes("This is an Expert Mode drop rate"))?p:null;}
+ return w==="classic"?loot(x,p.npc,"npc",mode)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;
+ }
  if(p.kind==="recipe"){
   const check=q=>{const r=D.recipes?.[q.rid];return x.recipes?.includes(q.rid)&&r&&r.stack===p.stack&&eq(r.ingredients.map(i=>[i.id,i.stack]),q.ingredients)&&eq(r.tiles,p.tiles)&&eq(r.conditions||[],p.conditions)&&eq(r.groups||[],p.groups||[])&&(p.groups||[]).every(g=>D.groups?.[g]?.members?.some(k=>q.ingredients.some(([id])=>id===k)))&&p.tiles.every(t=>D.stationsV41?.tiles?.[t])&&q.ingredients.every(([k,n])=>n>0&&(proof(D,boss,k,w,next,cleared)||Object.entries(p.groupAlternatives||{}).some(([g,ids])=>D.groups?.[g]?.members?.includes(k)&&ids.some(id=>D.groups[g].members.includes(id)&&proof(D,boss,id,w,next,cleared)))))};
   return check(p)||(p.alternate&&check(p.alternate))?p:null;
