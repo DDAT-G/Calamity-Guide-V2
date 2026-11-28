@@ -1,0 +1,27 @@
+{
+  "version": "V130-1",
+  "sourceCommit": "a2a91f94c54a668b7ae5828d00dccc9a7fda058a",
+  "catalog": {
+    "path": "preview/catalog-data.json",
+    "gitBlob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+    "version": "2.2.4",
+    "sha256": "d38082def8844e0e8e8c3b3f1832ede6a9b7db55061f12d4ae9ff312eaf39f13"
+  },
+  "weaponCandidates": 11,
+  "weaponChecks": 33,
+  "profileChecks": 45,
+  "slotChecks": 105,
+  "proofCount": 55,
+  "proofFailures": [],
+  "failures": [],
+  "phaseCards": {
+    "first": 2,
+    "transition": 1,
+    "final": 2
+  },
+  "limits": [
+    "Actual split catalog and JS logic tests; no browser or game execution.",
+    "Wiki snippets and documents inform tactics; no measured DPS, phase timing or difficulty-specific exact figures.",
+    "No new acquisition proofs; no new rare weapon for non-summoner classes."
+  ]
+}
