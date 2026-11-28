@@ -1,0 +1,224 @@
+{
+  "version": 120,
+  "base": 119,
+  "method": "Read all 13 real editorial shards and 3 name index shards; execute the published presentation helper for every item/NPC and compare nonempty displayed fields against V119 source selection. Recipe audit separately executed on all 4960 registered recipes and station dictionary before upload.",
+  "stats": {
+    "records": 9184,
+    "displayFields": 9523,
+    "changedFields": 146,
+    "latinBefore": 383,
+    "latinAfter": 296,
+    "missingUse": 42,
+    "changedRecords": 136
+  },
+  "selected": [
+    {
+      "id": "CalamityMod/AshesofCalamity",
+      "before": "다른 아이템의 제작 재료로 등록된 아이템입니다. 아래 제작 활용처를 확인하세요.",
+      "after": "브림플레임 방어구 및 여러 장비·소환 재료에 사용합니다. 제단에서 슈프림 칼라미타스를 소환하는 조건은 별도 검수 대상입니다.",
+      "where": "칼라미타스 클론 처치 및 해당 보물 가방에서 얻습니다."
+    },
+    {
+      "id": "CalamityMod/CoreofCalamity",
+      "before": "재앙의 재, 엑토플라즘과 세 종류의 정수를 합쳐 만드는 코어입니다.",
+      "after": "재앙의 잿가루, 심령체와 태양광·대혼란·혹한의 정수를 각각 1개씩 합쳐 만드는 제작 재료입니다.",
+      "where": ""
+    },
+    {
+      "id": "CalamityMod/EffulgentFeather",
+      "before": "푹신한 금빛 에너지가 맥동하고 있습니다",
+      "after": "관련 후기 장비 제작에 사용합니다.",
+      "where": "드래곤폴리 또는 야생 범블버브의 드롭, 드래곤폴리 보물 가방을 확인하세요."
+    },
+    {
+      "id": "CalamityMod/Necroplasm",
+      "before": "소름 끼치는 악의가 소용돌이치며 피어오르고 있습니다",
+      "after": "혈석 코어와 승천 영혼 정수 등 후기 재료 제작에 사용합니다.",
+      "where": "과부하된 군인, 환영의 정령 계열 및 폴터가스트의 드롭을 확인하세요."
+    },
+    {
+      "id": "CalamityMod/Bloodstone",
+      "before": "다른 아이템의 제작 재료로 등록된 아이템입니다. 아래 제작 활용처를 확인하세요.",
+      "after": "혈석 코어, 회복 포션 및 후기 장비 제작에 사용합니다.",
+      "where": "유황 바위 지형의 재앙의 눈 등 적을 처치하세요. 원본 드롭의 부정한 여신, 프로비던스 처치 조건을 확인했습니다."
+    },
+    {
+      "id": "CalamityMod/ScoriaOre",
+      "before": "화산암 주괴의 원료인 스코리아 광석입니다.",
+      "after": "화산암 주괴(스코리아 주괴)를 만드는 데 사용하는 광석입니다.",
+      "where": ""
+    }
+  ],
+  "examples": [
+    {
+      "id": "CalamityMod/AncientBoneDust",
+      "before": "다른 아이템의 제작 재료로 등록된 아이템입니다. 아래 제작 활용처를 확인하세요.",
+      "after": "고대 가루·장신구·포션 등의 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/ArmoredShell",
+      "before": "다른 아이템의 제작 재료로 등록된 아이템입니다. 아래 제작 활용처를 확인하세요.",
+      "after": "프리즈매틱 방어구 및 여러 무기 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/AscendantSpiritEssence",
+      "before": "강력한 영혼들을 합쳐 형성된 가장 우수한 촉매제입니다",
+      "after": "신들의 포식자 이후 장비의 제작 재료입니다."
+    },
+    {
+      "id": "CalamityMod/AshesofAnnihilation",
+      "before": "마녀의 분노로 인해 검게 그을린 정수입니다",
+      "after": "섀도우스펙 주괴와 의식용 항아리 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/AshesofCalamity",
+      "before": "다른 아이템의 제작 재료로 등록된 아이템입니다. 아래 제작 활용처를 확인하세요.",
+      "after": "브림플레임 방어구 및 여러 장비·소환 재료에 사용합니다. 제단에서 슈프림 칼라미타스를 소환하는 조건은 별도 검수 대상입니다."
+    },
+    {
+      "id": "CalamityMod/BlightedGel",
+      "before": "다른 아이템의 제작 재료로 등록된 아이템입니다. 아래 제작 활용처를 확인하세요.",
+      "after": "과부하된 슬러지 등 슬라임 관련 장비와 스태티젤 계열 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/BloodOrb",
+      "before": "다른 아이템의 제작 재료로 등록된 아이템입니다. 아래 제작 활용처를 확인하세요.",
+      "after": "버프 포션 및 피 관련 장비 재료입니다."
+    },
+    {
+      "id": "CalamityMod/Bloodstone",
+      "before": "다른 아이템의 제작 재료로 등록된 아이템입니다. 아래 제작 활용처를 확인하세요.",
+      "after": "혈석 코어, 회복 포션 및 후기 장비 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/Bloodstone",
+      "before": "Brimstone Crag의 Calamity Eye 등 적을 처치하세요. 원본 드롭의 Providence 처치 조건을 확인했습니다.",
+      "after": "유황 바위 지형의 재앙의 눈 등 적을 처치하세요. 원본 드롭의 부정한 여신, 프로비던스 처치 조건을 확인했습니다."
+    },
+    {
+      "id": "CalamityMod/CoreofCalamity",
+      "before": "재앙의 재, 엑토플라즘과 세 종류의 정수를 합쳐 만드는 코어입니다.",
+      "after": "재앙의 잿가루, 심령체와 태양광·대혼란·혹한의 정수를 각각 1개씩 합쳐 만드는 제작 재료입니다."
+    },
+    {
+      "id": "CalamityMod/CorrodedFossil",
+      "before": "매우 견고하여 쉽게 부서지지 않습니다",
+      "after": "산성비 관련 무기 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/DarkPlasma",
+      "before": "다른 아이템의 제작 재료로 등록된 아이템입니다. 아래 제작 활용처를 확인하세요.",
+      "after": "마법·로그 무기 등의 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/DarksunFragment",
+      "before": "후반 장비 제작에 사용하는 암흑태양의 파편입니다.",
+      "after": "승천 영혼 정수 등 후기 장비 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/DepthCells",
+      "before": "심연에 서식하는 생명체들의 세포입니다",
+      "after": "루메닐과 함께 수중 테마 장비 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/DepthCells",
+      "before": "심연에서 Bloatfish, Bobbit Worm 등 등록된 적을 사냥하세요. 해당 처치 조건이 명시된 드롭 기록을 확인했습니다.",
+      "after": "심연에서 개복어치, 왕털갯지렁이 등 등록된 적을 사냥하세요. 해당 처치 조건이 명시된 드롭 기록을 확인했습니다."
+    }
+  ],
+  "remaining": [
+    {
+      "id": "CalamityMod/NO",
+      "after": "수집 위키 기준 특수 시드 Get fixed boi의 로데 소환용 아이템입니다."
+    },
+    {
+      "id": "CalamityMod/PlasmaDriveCore",
+      "after": "SHPC 제작에 사용합니다. 원본 제작법의 사용 여부를 확인했습니다."
+    },
+    {
+      "id": "CalamityMod/PurifiedGel",
+      "after": "Night 계열 장비, 포션 및 스태티젤 장비 제작에 사용합니다."
+    },
+    {
+      "id": "CalamityMod/TheGift",
+      "after": "감사의 표시로 이 선물을 마을 NPC에게 줄 수 있습니다"
+    },
+    {
+      "id": "Terraria/items/3757",
+      "after": "Pedguin이 된다"
+    },
+    {
+      "id": "Terraria/items/3758",
+      "after": "Pedguin이 된다"
+    },
+    {
+      "id": "Terraria/items/3759",
+      "after": "Pedguin이 된다"
+    },
+    {
+      "id": "Terraria/items/4237",
+      "after": "Xenon & DJ Sniper가 제공"
+    },
+    {
+      "id": "Terraria/items/4626",
+      "after": "'U. One' (복원품)"
+    },
+    {
+      "id": "Terraria/items/4627",
+      "after": "'J. Witzig' (복원품)"
+    },
+    {
+      "id": "Terraria/items/5045",
+      "after": "아이디어 제공: SodaHunter"
+    },
+    {
+      "id": "Terraria/items/5046",
+      "after": "아이디어 제공: SodaHunter"
+    },
+    {
+      "id": "Terraria/items/5047",
+      "after": "아이디어 제공: SodaHunter"
+    },
+    {
+      "id": "Terraria/items/5048",
+      "after": "아이디어 제공: crowflux"
+    },
+    {
+      "id": "Terraria/items/5049",
+      "after": "아이디어 제공: crowflux"
+    },
+    {
+      "id": "Terraria/items/5050",
+      "after": "아이디어 제공: crowflux"
+    },
+    {
+      "id": "Terraria/items/5051",
+      "after": "아이디어 제공: DisRicardo"
+    },
+    {
+      "id": "Terraria/items/5052",
+      "after": "아이디어 제공: DisRicardo"
+    },
+    {
+      "id": "Terraria/items/5053",
+      "after": "아이디어 제공: DisRicardo"
+    },
+    {
+      "id": "Terraria/items/5055",
+      "after": "아이디어 제공: yikescloud"
+    }
+  ],
+  "recipeAudit": {
+    "recipes": 4960,
+    "conditionTypes": 19,
+    "unmappedConditionTypes": 0,
+    "usedStationTypes": 44,
+    "unmappedStationTypes": 0
+  },
+  "limitations": [
+    "No browser rendering/gameplay test.",
+    "Latin-script count is a heuristic, includes valid NPC abbreviation, credits, proper names; remaining English and semantic quality require review.",
+    "Unknown condition text is deferred to full catalog. Raw source unchanged.",
+    "Changed fields are not necessarily individually hand-translated; conservative catalog-based substitutions plus specific overrides and use-source selection."
+  ]
+}
