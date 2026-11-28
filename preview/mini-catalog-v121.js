@@ -438,9 +438,9 @@ const miniTextV120=(()=>{
  const ascii=c=>!!c&&/[A-Za-z0-9_]/.test(c);
  function particle(label,tail){
   const cp=(label.at(-1)||'').charCodeAt(0);if(cp<0xac00||cp>0xd7a3||!Number.isFinite(cp))return null;
-  const m=tail.match(/^(으로|로|이나|나|이랑|랑|은|는|이|가|을|를|와|과)(?![가-힣])/);if(!m)return null;
-  const p=[['으로','로'],['이나','나'],['이랑','랑'],['은','는'],['이','가'],['을','를'],['와','과']].find(v=>v.includes(m[0])),j=(cp-0xac00)%28;
-  return {length:m[0].length,text:p[0]==='으로'?(j&&j!==8?p[0]:p[1]):(j?p[0]:p[1])};
+  const m=tail.match(/^(으로|로)(도|는|만|부터|써|서)?(?![가-힣])/)||tail.match(/^(이나|나|이랑|랑|은|는|이|가|을|를|와|과)(?![가-힣])/);if(!m)return null;
+  const p=[['으로','로'],['이나','나'],['이랑','랑'],['은','는'],['이','가'],['을','를'],['와','과']].find(v=>v.includes(m[1])),j=(cp-0xac00)%28;
+  return {length:m[0].length,text:(p[0]==='으로'?(j&&j!==8?p[0]:p[1]):(j?p[0]:p[1]))+(m[2]||'')};
  }
  function localize(value){
   if(typeof value!=='string')return '';
@@ -466,7 +466,7 @@ const miniTextV120=(()=>{
    .replace(/\bAI\b/g,'행동 유형')
    .replace(/원본 드롭 보고에 /g,'등록된 드롭에 ')
    .replace(/원본 드롭 보고: /g,'등록된 드롭: ')
-   .replace(/조건별 실제 드롭(?: 여부| 적용 여부)?는 미검증입니다\./g,'실제 획득 조건은 추가 확인이 필요합니다.')
+   .replace(/조건별 실제 드롭(?: 여부| 적용 여부)?(?:는|은) 미검증입니다\./g,'실제 획득 조건은 추가 확인이 필요합니다.')
    .replace(/전투 구성 요소로 별도 독립 보스라고 간주하지 않습니다\./g,'독립 보스가 아닌 전투 구성 요소입니다.')
    .replace(/정확한 출현 조건과 세부 공격은 아직 확인되지 않았습니다\./g,'정확한 출현 조건과 공격은 미확인입니다.');
  }
@@ -488,7 +488,9 @@ const miniTextV120=(()=>{
    if(!r?.item||!D.items?.[r.item]||seen.has(r.item))continue;
    seen.add(r.item);rows.push({item:r.item,quantity:quantity(r),conditions:conditions(r),multiple:(D.npcLoot[id]||[]).filter(v=>v.item===r.item).length>1});
   }
-  return rows;
+  const priority={'CalamityMod/ReaperShark':['CalamityMod/ReaperTooth'],'CalamityMod/ColossalSquid':['CalamityMod/DepthCells'],'CalamityMod/WildBumblebirb':['CalamityMod/EffulgentFeather']};
+  const wanted=priority[id]||[];
+  return rows.sort((a,b)=>Number(wanted.includes(b.item))-Number(wanted.includes(a.item)));
  }
  const recipeConditions={
   'In a Graveyard biome':'묘지 지형에서 제작','Near water':'물 근처에서 제작','Near honey':'꿀 근처에서 제작','Near lava':'용암 근처에서 제작','Near shimmer':'쉬머(반짝이) 근처에서 제작','In a Snow biome':'설원 지형에서 제작','In a Zenith world':'제니스 특수 월드에서만 제작','In a Remix world':'리믹스 특수 월드에서만 제작','Not in a Remix world':'리믹스 특수 월드에서는 제작 불가',
