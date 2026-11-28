@@ -1,0 +1,121 @@
+{
+  "version": 108,
+  "base": 107,
+  "roadmapRows": 45,
+  "benefitsChanged": [
+    "king",
+    "skeletron",
+    "cryogen",
+    "golem",
+    "deus",
+    "dragonfolly",
+    "providence",
+    "exo",
+    "scal"
+  ],
+  "aliasAdditions": [
+    "퍼포레이터",
+    "역병을 부르는 골리앗",
+    "래비저"
+  ],
+  "historicalAliasExpectations": 20,
+  "recipeCases": [
+    {
+      "item": "CalamityMod/CosmicAnvilItem",
+      "stack": 1,
+      "ingredients": [
+        [
+          "Cosmilite Bar",
+          10
+        ],
+        [
+          "Luminite Bar",
+          10
+        ],
+        [
+          "Exodium Cluster",
+          20
+        ],
+        [
+          [
+            "Mythril Anvil",
+            "Orichalcum Anvil"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "item": "CalamityMod/AscendantSpiritEssence",
+      "stack": 1,
+      "ingredients": [
+        [
+          "Necroplasm",
+          2
+        ],
+        [
+          "Nightmare Fuel",
+          5
+        ],
+        [
+          "Endothermic Energy",
+          5
+        ],
+        [
+          "Darksun Fragment",
+          2
+        ]
+      ]
+    },
+    {
+      "item": "CalamityMod/AuricBar",
+      "stack": 5,
+      "ingredients": [
+        [
+          "Auric Ore",
+          50
+        ],
+        [
+          "Yharon Soul Fragment",
+          1
+        ]
+      ]
+    },
+    {
+      "item": "CalamityMod/ProfanedShard",
+      "stack": 1,
+      "ingredients": [
+        [
+          "Luminite Bar",
+          5
+        ],
+        [
+          "Unholy Essence",
+          25
+        ]
+      ]
+    }
+  ],
+  "tests": [
+    "roadmap and recipe fixture",
+    "missing roadmap boss detected",
+    "missing roadmap item detected",
+    "wrong alias detected",
+    "wrong recipe quantity detected",
+    "extra obsolete recipe ingredient detected",
+    "wrong output amount detected",
+    "alternative anvil allowed"
+  ],
+  "previousCatalogBlob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+  "limitations": [
+    "Catalog data file is 18 MB; current full data not retrieved through connector. Historic audit supplies alias expectations only. Actual runtime cross-check not executed; fixtures tested.",
+    "Recipe comparison checks exact input names/counts and output quantity for four selected recipes; no station/group/condition verification. Reports discrepancies for review, not automatic data edits.",
+    "No full browser or gameplay test. No new boss combat tab."
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Golem",
+    "https://calamitymod.wiki.gg/wiki/2.2.2",
+    "https://calamitymod.wiki.gg/wiki/2.1.0",
+    "https://calamitymod.wiki.gg/wiki/Cosmic_Anvil"
+  ]
+}
