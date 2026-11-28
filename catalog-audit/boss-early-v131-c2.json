@@ -1,0 +1,38 @@
+{
+  "version": "V131-C2",
+  "catalogVersion": "2.2.4",
+  "items": [
+    "CalamityMod/BallOFugu",
+    "CalamityMod/Archerfish",
+    "CalamityMod/BlackAnurian",
+    "CalamityMod/HerringStaff",
+    "CalamityMod/Lionfish"
+  ],
+  "bosses": [
+    "CalamityMod/SlimeGodCore",
+    "Terraria/npcs/113"
+  ],
+  "prerequisite": "Terraria/npcs/35",
+  "proofCount": 193,
+  "verified": {
+    "catalogItemIds": 5,
+    "independentDataExecution": true,
+    "gateChecks": 90,
+    "gateFailures": 0
+  },
+  "pending": [
+    "Full 2958 reference regression: connector disconnected during retrieval",
+    "Chromium desktop/mobile regression: run result unavailable",
+    "Actual combat performance and chest generation not independently tested"
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Ancient_Treasure_Chest",
+    "https://calamitymod.wiki.gg/wiki/Abyss",
+    "https://calamitymod.wiki.gg/wiki/Ball_O%27_Fugu",
+    "https://calamitymod.wiki.gg/wiki/Archerfish",
+    "https://calamitymod.wiki.gg/wiki/Black_Anurian",
+    "https://calamitymod.wiki.gg/wiki/Herring_Staff",
+    "https://calamitymod.wiki.gg/wiki/Lionfish"
+  ],
+  "note": "Natural chest route documented by wiki; game-export loot references only HydrothermalCrate. No crate acquisition route or wiki stats imported. Full regression expected count updated, not a measured pass."
+}
