@@ -326,3 +326,78 @@ window.bossCombatDataV128={
  d.specialistGroups.push(["Fire Gauntlet","Power Glove","Avenger Emblem"],["Statis' Blessing","Papyrus Scarab","Necromantic Scroll","Pygmy Necklace"],["Dark Matter Sheath","Coin of Deceit"]);
  for(const c of Object.values(d.specialistReview).flat())if(c.en!=="Vampiric Talisman")c.pending="문서와 분할 도감에서 지정 획득 경로가 일치할 경우 표시. NPC 판매·자연 채굴·이벤트 시작 조건은 문서 근거이며 실제 게임 플레이 검증은 별도.";
 })();
+
+/* V130-1: combat preparation and weapon comparison.
+   Document facts are separate from proposed tactics and unmeasured performance. */
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"],c=d.combat;
+ const wiki="https://calamitymod.wiki.gg/wiki/";
+ d.weaponComparison={
+ melee:[
+ ["BansheeHook","Banshee_Hook",250,"관통 저항 예외가 적용되는 창 자체와 별도 투사체를 구분해야 합니다.","보스 머리나 꼬리가 안전하게 접근할 때 찌르고 즉시 이탈. 몸통에 붙어 연속 공격하지 않습니다.","창 자체와 투사체의 약점 명중률, 접근 중 피격 횟수"],
+ ["HolyCollider","Holy_Collider",2200,"공격 버튼을 눌러 충전한 뒤 놓으면 강한 베기를 합니다. 등록 공격력은 충전 공격의 성격을 고려해야 합니다.","보스가 멀어지는 구간에 충전을 준비하고 공격 기회가 없으면 회피를 우선합니다.","충전 완료 공격의 실제 명중 횟수와 실패한 충전 시간"]
+ ],
+ ranged:[
+ ["DaemonsFlame","Daemon%27s_Flame",162,"화염 투사체와 일반 화살 여러 발을 발사하는 활입니다.","이동 중 머리·꼬리 쪽을 조준하고 화살을 충분히 준비합니다.","탄약 소모량, 실제 약점 명중률, 이동 중 피해"],
+ ["TelluricGlare","Telluric_Glare",83,"격발 중 일부 화살을 관통하는 광휘 화살로 변환합니다. 나무 화살에는 별도 변환 효과가 있습니다.","나무 화살을 포함한 탄약별 효과를 비교하고, 관통만으로 몸통 공격을 우선하지 않습니다.","동일 탄약과 이동 조건에서의 명중률·피해"]
+ ],
+ magic:[
+ ["GhastlyVisage","Ghastly_Visage",120,"유도 공격 후보. 등록 마나 소모 36.","회피 중 공격을 이어가되 마나가 부족해질 때 공격을 잠시 줄입니다.","마나 보충 전후의 공격 지속 시간, 약점 명중률"],
+ ["FatesReveal","Fate%27s_Reveal",120,"플레이어를 따라오는 화염을 이용하는 후보. 등록 마나 소모 20.","화염이 머리나 꼬리에 닿는 위치를 확인하되 이를 위해 충돌 경로로 들어가지 않습니다.","이동 방향 변화에 따른 실제 화염 명중과 마나 지속 시간"]
+ ],
+ summon:[
+ ["EtherealSubjugator","Ethereal_Subjugator",160,"팬텀 미니언을 소환합니다. 등록 공격력은 미니언의 실제 초당 피해와 다릅니다.","전투 전 미니언을 소환하고 이동 중 표적을 확인합니다.","보스 추적, 부위별 명중, 회피 중 공격 유지"],
+ ["DazzlingStabberStaff","Dazzling_Stabber_Staff",69,"한 번에 단도 3개가 최대 3칸의 미니언 슬롯을 사용하며 단도 종류별 공격이 다릅니다.","남은 슬롯에 맞춰 소환하고 단도 수만으로 다른 소환 무기보다 강하다고 판단하지 않습니다.","같은 미니언 슬롯 수에서 소환 구성별 명중과 피해"],
+ ["CalamarisLament","Calamari%27s_Lament",120,"폴터가스트 이후 심연에서 선택 파밍하는 미니언 무기입니다.","기존 소환 무기와 같은 슬롯 수로 비교합니다. 심연 탐사가 부담되면 기존 무기를 유지합니다.","심연 파밍 시간 대비 추적 및 공격 유지"]
+ ],
+ rogue:[
+ ["GhoulishGouger","Ghoulish_Gouger",204,"일반 투척과 스텔스 일격을 비교하는 로그 무기. 2.2.0 변경 이력이 있습니다.","회피 중 스텔스를 모으는 방식과 계속 투척하는 방식을 각각 시험합니다.","스텔스 대기 포함 피해, 실제 명중, 피격 횟수"],
+ ["MoltenAmputator","Molten_Amputator",200,"일반적인 스텔스 일격 대신 충분한 스텔스에서 우클릭하면 이후 30회 투척을 강화합니다.","강화 발동 이후 안전한 거리에서 투척을 이어가는 운용과 비교합니다.","강화 준비 시간 포함 명중률과 실제 강화 투척 사용량"]
+ ]};
+ for(const rows of Object.values(d.weaponComparison))for(const row of rows)row[1]=wiki+row[1];
+ d.weaponCompareScope="2.2.4 도감의 등록 공격력과 공식 문서의 공격 방식. 발사 수·충전 시간·스텔스·소환 슬롯·관통 보정 때문에 등록 공격력을 DPS 순위로 사용하지 않습니다. 운용 조언은 실전 시험 전 제안입니다.";
+ d.classCombat={
+ melee:"공격 거리를 먼저 확보하고 머리의 진행 방향을 가로막지 않기. 근접 공격 기회가 짧다면 무리해서 붙지 않기.",
+ ranged:"조준에 집중하다가 이동을 멈추지 않기. 활의 탄약 변환 특성에 맞는 탄약을 준비하기.",
+ magic:"마나 소모와 회피를 함께 관리. 마나가 부족할 때는 공격을 강행하지 않기.",
+ summon:"동일한 소환 슬롯으로 비교하고 재소환 후 미니언 수를 확인하기. 회피 중 실제 공격이 유지되는지 관찰하기.",
+ rogue:"스텔스 일격 대기 시간까지 포함해 비교하기. 강화 투척형 무기는 일반 스텔스 일격형과 별도로 판단하기."
+ };
+ // Farm is a build profile, not a promise of a superior weapon.
+ d.profileReview={
+ standard:"선행 보스의 보상으로 확보한 기준 무기와 검증된 장신구부터 준비. 선택 무기 드롭은 확정이 아닙니다.",
+ alternative:"이미 확보한 프로비던스·폴터가스트 무기가 있다면 추가 파밍 전에 비교합니다. 대체 무기가 따로 없는 직업은 기준 무기를 유지합니다.",
+ farm:"상위 장신구 추가 제작 또는 심연 선택 파밍을 고려합니다. 별도 추가 파밍 무기가 없는 직업은 기준 무기를 유지합니다. 최상급 DPS 인증은 아닙니다."
+ };
+ for(const [job,p] of Object.entries(d.buildProfiles)){
+  if(!p.alternative.length)p.alternative=p.standard.slice();
+  if(!p.farm.length)p.farm=p.standard.slice();
+ }
+ d.farmWeaponJobs=["summon"];
+ c.patternReview={
+ first:[
+ {cue:"푸른 배경의 추적 상태",fact:"1페이즈 시작은 비교적 느리고 정밀하게 추적하는 상태입니다.",avoid:"보스 머리 위치를 확인하면서 좌우 이동 공간을 남기세요. 끝까지 직선으로 도망치다 막히지 않도록 방향을 미리 준비하세요.",attack:"머리·꼬리가 사거리 안에 들어올 때 공격하고, 접근 위험이 커지면 중단하세요."},
+ {cue:"공격적 추격으로 전환",fact:"보스는 추적 상태와 공격적 상태를 번갈아 사용합니다.",avoid:"머리의 예상 경로를 피해 수직·수평 이동을 조합하세요. 보스에게 향하는 대시는 피하세요.",attack:"회피에 필요한 대시와 비행을 먼저 남겨 두고 안전하게 돌아선 뒤 공격하세요."}
+ ],
+ transition:[
+ {cue:"포털 및 보스의 일시적 이탈",fact:"1페이즈에서 2페이즈로 포털을 통해 전환합니다. 자료별 전환 체력 표기가 달라 숫자는 보류합니다.",avoid:"빈 공간으로 이동하고 보스가 다시 나타날 방향을 확인하세요. 같은 자리에 정지하지 마세요.",attack:"마나·회복 상태·소환 수를 점검하고 새 공격 대상이 확인될 때까지 자원을 낭비하지 마세요."}
+ ],
+ final:[
+ {cue:"포털을 통한 재등장·돌진",fact:"2페이즈에서는 추격 상태와 포털 이동을 경계해야 합니다.",avoid:"포털 근처에 머물지 말고 회피할 수 있는 공간과 이동 수단을 남겨 두세요.",attack:"돌진 경로에서 벗어난 뒤 머리나 꼬리를 다시 조준하세요."},
+ {cue:"어두운 보라색 배경과 파란 예고 표식",fact:"보스가 플레이어 주변을 돌며 예고된 경로에 즉시 발생하는 레이저 배열을 사용합니다.",avoid:"파란 표식이 만드는 공격선을 먼저 읽고 비어 있는 공간으로 이동하세요. 한 번 피했다고 공격 구간이 끝났다고 가정하지 마세요.",attack:"레이저 회피에 집중하고 안전한 이동 경로에서만 공격하세요."}
+ ]
+ };
+ c.difficultyReview={
+ normal:{label:"기본 난이도",text:"공통 패턴 설명을 사용합니다. 월드별 능력치와 칼라미티 추가 난이도 보정은 구분합니다."},
+ revengeance:{label:"리벤전스",text:"추가 공격과 반복 조건을 버전별로 검토 중입니다. 기본 난이도와 같은 횟수·속도로 가정하지 마세요."},
+ death:{label:"데스",text:"공식 데스 모드 AI 변경표에는 체력이 낮을 때 여러 레이저 배열이 연이어 나오는 변화가 기록되어 있습니다. 세부 횟수 및 월드 조합별 수치 확정 전에는 회피 후 다음 예고까지 확인하세요.",source:wiki+"Death_Mode/Boss_AI_Changes"}
+ };
+ c.arenaReview.steps=[
+ "수평 이동을 이어갈 수 있는 구간과 위아래로 회피할 공간을 마련합니다. 전투에 방해되는 벽·지형을 정리합니다.",
+ "출발점과 양쪽 끝에서 방향 전환을 연습하세요. 머리 충돌을 피할 여유 공간과 비행 시간을 확인합니다.",
+ "어두운 배경에서 파란 레이저 예고 표식이 잘 보이는지 확인하세요. 시야를 방해하는 장식은 줄입니다.",
+ "회복 물약과 직업별 버프를 준비하고 같은 장비로 몇 차례 시도해 아레나 크기를 조정합니다."
+ ];
+ c.arenaReview.status="준비 및 회피 연습 제안. 고정 블록 수, 무적 대시, 특정 설치물의 필수 여부는 실전 검증 전 확정하지 않습니다.";
+ c.limitations.push("공식 문서 검색 결과에서 확인한 패턴 및 운용 제안. 직접 문서 접근 제한과 구버전 전략 문서의 차이로 세부 수치·타이밍은 보류.");
+})();
