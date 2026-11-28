@@ -1,0 +1,29 @@
+{
+  "version": "V132-B",
+  "catalogVersion": "2.2.4",
+  "newProofs": 33,
+  "proofCount": 305,
+  "checks": {
+    "hardmodeReferences": 1977,
+    "hardmodeFailures": 0,
+    "optionalAndMechanicalGateCases": 97152,
+    "gateFailures": 0,
+    "preHardmodeReferences": 2958,
+    "expectedWorldExclusions": 32,
+    "unexpectedPreHardmodeFailures": 0
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Mod_Progression",
+    "https://calamitymod.wiki.gg/wiki/Cryogen",
+    "https://calamitymod.wiki.gg/wiki/Daedalus_armor",
+    "https://calamitymod.wiki.gg/wiki/Aquatic_Scourge",
+    "https://calamitymod.wiki.gg/wiki/Brimstone_Elemental",
+    "https://terraria.wiki.gg/wiki/Guide:The_Destroyer_strategies",
+    "https://terraria.wiki.gg/wiki/Wings"
+  ],
+  "limits": [
+    "Actual game-export item IDs, recipes and loot matched; no in-game DPS ranking or exact difficulty AI validation.",
+    "Early hardmode progression rework enabled only; conservative optional boss sequence.",
+    "Browser regression extended but actual browser result not retrieved."
+  ]
+}
