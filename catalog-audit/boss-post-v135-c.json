@@ -1,0 +1,49 @@
+{
+  "version": "V135-C",
+  "catalog": "2.2.4",
+  "previousCI": {
+    "run": 46178753707,
+    "result": "success"
+  },
+  "previousDeployment": {
+    "run": 46178753653,
+    "result": "success"
+  },
+  "bosses": [
+    "StormWeaverHead",
+    "CeaselessVoid",
+    "Signus"
+  ],
+  "accessoryCandidates": 95,
+  "sourceRecordChecks": 44,
+  "recipeIds": [
+    3365,
+    3366,
+    3367,
+    3368,
+    3369,
+    3370,
+    3371,
+    3231,
+    4429,
+    4902
+  ],
+  "verified": "Relevant split-catalog recipe IDs and loot entries inspected; official wiki class and summon conditions checked; modified legacy JS executed and metadata assertions passed.",
+  "pending": [
+    "full catalog CI",
+    "browser and in-game testing",
+    "DPS ranking"
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Mark_of_Providence",
+    "https://calamitymod.wiki.gg/wiki/Tarragon_armor",
+    "https://calamitymod.wiki.gg/wiki/Providence",
+    "https://calamitymod.wiki.gg/wiki/Storm_Weaver",
+    "https://calamitymod.wiki.gg/wiki/Ceaseless_Void",
+    "https://calamitymod.wiki.gg/wiki/Signus",
+    "https://calamitymod.wiki.gg/wiki/Dazzling_Stabber_Staff",
+    "https://calamitymod.wiki.gg/wiki/Elysian_Aegis",
+    "https://calamitymod.wiki.gg/wiki/Elysian_Wings",
+    "https://calamitymod.wiki.gg/wiki/Tarragon_Wings"
+  ]
+}

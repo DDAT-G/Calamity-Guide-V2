@@ -737,7 +737,39 @@ classTips:{melee:"접촉형 금빛 주둥이와 사거리형 검의 위험도를
 for(const [job,keys] of Object.entries({melee:["Swordsplosion","GildedProboscis"],ranged:["GoldenEagle"],magic:["RougeSlash"]}))pr.weapons[job].farm.unshift(...keys.map(k=>C+k));
 hardRecords[prov]=pr;
 
+
+/* V135-C: Mark of Providence encounters. */
+const weaver=C+"StormWeaverHead",voidBoss=C+"CeaselessVoid",signus=C+"Signus";
+Object.assign(labels,{[weaver]:"폭풍의 방직공",[voidBoss]:"끝없는 공허",[signus]:"시그너스"});
+recipe(C+"MarkofProvidence",4429,[[T+"3467",3],[C+"UnholyEssence",40],[T+"3458",5]],"Terraria/MythrilAnvil",W+"Mark_of_Providence","루미나이트 주괴 3 + 불경한 정수 40 + 태양의 파편 5 · 하드모드 모루",[moon]);
+for(const [key,rid,b,g] of [["TarragonHeadMelee",3365,12,6],["TarragonHeadRanged",3366,12,6],["TarragonHeadMagic",3367,12,6],["TarragonHeadSummon",3368,12,6],["TarragonHeadRogue",3369,12,6],["TarragonBreastplate",3370,24,18],["TarragonLeggings",3371,18,12]])recipe(C+key,rid,[[C+"UelibloomBar",b],[C+"DivineGeode",g]],"Terraria/MythrilAnvil",W+"Tarragon_armor","율리블룸 주괴 "+b+" + 신성한 정동 "+g+" · 하드모드 모루",[prov]);
+recipe(C+"TarragonThrowingDart",4902,[[C+"UelibloomBar",12]],"Terraria/MythrilAnvil",W+"Tarragon_Throwing_Dart","율리블룸 주괴 12 · 하드모드 모루",[prov]);
+recipe(C+"TarragonWings",3231,[[T+"575",20],[C+"UelibloomBar",10]],"Terraria/MythrilAnvil",W+"Tarragon_Wings","비행의 영혼 20 + 율리블룸 주괴 10 · 하드모드 모루",[prov]);
+for(const [key,slug,role,family,reason] of [["ElysianWings","Elysian_Wings","flight","wings","비행 및 이동 보조"],["ElysianAegis","Elysian_Aegis","dash","dash","돌진 및 방어 보조"]]){
+ drop(C+key,prov,W+slug,"프로비던스 처치 보상 · 2.1.0 이후 소환 지형에 관계없이 획득",false,[prov]);
+ meta(C+key,role,all,reason,"standard",family);
+ accessoryMeta[C+key].upgrade=true;
+}
+meta(C+"TarragonWings","flight",all,"율리블룸 제작 날개 · 비행 및 느린 낙하","alternative","wings");accessoryMeta[C+"TarragonWings"].upgrade=true;
+for(const [id,boss,bag,slug] of [["ArmoredShell",weaver,"StormWeaverBag","Armored_Shell"],["DarkPlasma",voidBoss,"CeaselessVoidBag","Dark_Plasma"],["TwistingNether",signus,"SignusBag","Twisting_Nether"]])bossdrop(C+id,boss,C+bag,W+slug,"해당 보스 선행 처치 보상");
+for(const [id,slug,biome,pattern,arena] of [
+ [weaver,"Storm_Weaver","우주",["갑옷이 남은 구간에는 꼬리 약점을 우선 노리세요. 갑옷이 벗겨진 뒤에는 공격 가능한 부위가 달라집니다.","돌진과 번개를 구분하고 방향을 바꿀 공간을 확보하세요."],"우주 판정이 유지되는 넓은 수평 이동 공간과 상하 회피 경로."],
+ [voidBoss,"Ceaseless_Void","던전",["암흑 에너지와 본체를 구분하여 공격 가능한 대상에 집중하세요.","끌어당기는 움직임과 투사체에 대비해 벽이나 모서리에 갇히지 않도록 합니다."],"던전 내부의 넓은 공간을 활용하고 던전 판정을 벗어나지 않도록 이동 경로 확보."],
+ [signus,"Signus","지하세계",["순간이동 후 공격 방향을 확인하고 낫 및 돌진 경로에서 벗어나세요.","우주 등불과 지뢰가 생기는 위치를 확인하고 접근하거나 갇히지 않도록 합니다."],"지하세계의 용암과 돌출 지형을 정리하고 수평·수직 회피 공간을 확보."]
+]){
+ const r=JSON.parse(JSON.stringify(pr));
+ Object.assign(r,{revision:"V135-C",source:W+slug,allowed:[...new Set([...pr.allowed,prov,...[weaver,voidBoss,signus].filter(k=>k!==id)])],gateLabels:labels,
+ spawn:biome+"에서 프로비던스의 표식 사용. 문 로드 이후 제작 가능하며 프로비던스 첫 처치 보상으로도 획득. 프로비던스 처치는 소환 필수 조건이 아닙니다.",
+ route:"문 로드 이후 소환 가능 · 프로비던스 이후 도전 권장. 프로비던스 선행 체크 시 타라곤 방어구 및 보상 장비 추가. 자신의 첫 처치 보상 제외.",
+ pattern,arena,classTips:{melee:"접촉을 강요하는 무기보다 공격 가능한 부위를 안정적으로 타격할 수 있는 사거리를 비교하세요.",ranged:"이동 중 명중률을 우선하고 회피 방향에 맞춰 탄약과 무기를 선택하세요.",magic:"유도·지속 공격과 마나 유지, 이동 중 명중률을 비교하세요.",summon:id===weaver?"눈부신 찌르기 지팡이는 폭풍의 방직공 상대 피해 감소가 있어 추천 우선순위에서 제외. 다른 추적형 미니언을 비교하세요.":"미니언의 실제 추적 성능과 공격 대상 전환을 확인하고 회피에 집중하세요.",rogue:"스텔스 충전과 공격 기회를 구분하고 무리하게 정지하지 마세요."}});
+ for(const [job,key] of Object.entries({melee:"TarragonHeadMelee",ranged:"TarragonHeadRanged",magic:"TarragonHeadMagic",summon:"TarragonHeadSummon",rogue:"TarragonHeadRogue"}))r.armor[job].unshift({label:"타라곤 "+({melee:"근접",ranged:"원거리",magic:"마법",summon:"소환",rogue:"로그"}[job])+" 세트 · 프로비던스 이후",ids:[key,"TarragonBreastplate","TarragonLeggings"].map(k=>C+k)});
+ for(const [job,keys] of Object.entries({melee:["BurningRevelation","HolyCollider"],ranged:["TelluricGlare","BlissfulBombardier","PristineFury"],magic:["PurgeGuzzler"],summon:id===weaver?[]:["DazzlingStabberStaff"],rogue:["MoltenAmputator"]}))r.weapons[job].farm.unshift(...keys.map(k=>C+k));
+ r.weapons.rogue.standard.unshift(C+"TarragonThrowingDart");r.weapons.rogue.farm.unshift(C+"TarragonThrowingDart");
+ hardRecords[id]=r;
+}
+
 const accessoryFocus={
+ [weaver]:["flight","speed","dash","offense","survival"],[voidBoss]:["flight","dash","survival","speed","offense"],[signus]:["flight","speed","dash","survival","offense"],
  [prov]:["flight","speed","survival","dash","offense"],
  [guardians]:["flight","speed","survival","dash","offense"],[folly]:["flight","dash","speed","survival","offense"],
  [moon]:["flight","speed","dash","survival","offense"],
