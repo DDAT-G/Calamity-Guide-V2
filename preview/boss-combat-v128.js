@@ -345,6 +345,12 @@ function renderEarly(p,r,e){
    for(const n of rows.slice(0,12)){
     const row=add(result,'div',undefined,'bc-slot');item(row,n.id);
     add(row,'p',n.recommendation.status==='legacy-candidate'?'기존 추천 후보 · 세부 효과 및 호환성 검토 중':'추천 보류 · 효과 및 획득 검토 필요','bc-note');
+    const evidence=window.accessoryReviewIndexV133?.details(n.id);
+    if(evidence?.effect){add(row,'p','정성 효과: '+evidence.effect.summary+' · 정확한 버전별 수치 검토 중','bc-note');for(const url of evidence.effect.sources)sourceLink(row,'효과 참고',url);}
+    for(const rel of (window.accessoryReviewIndexV133?.relationships||[]).filter(q=>q.a===n.id||q.b===n.id)){
+     const other=rel.a===n.id?rel.b:rel.a;
+     add(row,'p',(D.items[other]?.ko||other)+' · '+rel.effect,'bc-note');sourceLink(row,'관계 참고',rel.source);
+    }
     add(row,'p','도감 등록 제작식 '+n.recipes.length+'개 · 직접 재료로 사용되는 제작식 '+new Set((knowledge.reverse[n.id]||[]).filter(e=>e.kind==='exact').map(e=>e.recipe)).size+'개(장신구 관련 그래프 범위)','bc-note');
    }
   }
@@ -390,7 +396,7 @@ function renderEarly(p,r,e){
   if(!plan.alternatives.length)add(alt,'p','별도 교체 후보 없음','bc-note');
  }
  select.addEventListener('change',updateAccessories);updateAccessories();
- add(acc,'p','상자·희귀 드롭은 실제 보유 여부를 확인하세요. 같은 계열 후보는 추천 슬롯에서 중복 제외하며, 교체 후보는 기존 슬롯과 바꿔 사용합니다.','bc-note');
+ add(acc,'p','상자·희귀 드롭은 실제 보유 여부를 확인하세요. 현재 추천은 같은 계열의 후보를 보수적으로 중복 제외합니다. 실제 착용 제한과 효과 중첩 여부는 별도 검토 중이며, 교체 후보는 기존 슬롯과 바꿔 사용합니다.','bc-note');
  sourceLink(acc,'장신구 슬롯 규칙','https://calamitymod.wiki.gg/wiki/Accessories');
  card(gg,'버프 물약',e.buffs.filter(allowed));card(gg,'회복 물약',e.healing.filter(allowed));
  add(gear,'h3','선택한 직업의 전투 운용');add(gear,'p',e.classTips[state.job]);
