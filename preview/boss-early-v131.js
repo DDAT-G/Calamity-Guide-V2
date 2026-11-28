@@ -836,6 +836,33 @@ for(const [j,keys] of Object.entries({melee:["BansheeHook","TerrorBlade"],ranged
 for(const [j,keys] of Object.entries({melee:["InsidiousImpaler"],ranged:["SepticSkewer"],magic:["VitriolicViper"],summon:["MutatedTruffle"],rogue:["TheOldReaper"]}))dogRecord.weapons[j].farm.unshift(...keys.map(k=>C+k));
 hardRecords[dog]=dogRecord;
 
+
+/* V136-B: recursively verified specialist upgrades, shared across progression. */
+recipe(T+"935",2923,[[T+"490",1],[T+"548",5],[T+"549",5],[T+"547",5]],"Terraria/TinkerersWorkbench",V+"Avenger_Emblem","직업 문장 및 기계 보스 영혼 각 5 · 땜장이 작업대",[wall,...mechs]);
+meta(T+"935","offense",all,"모든 공격 피해 증가 · 직업 문장과 계열 비교","farm","emblem");
+drop(C+"GrandScale",C+"GreatSandShark",W+"Grand_Scale","플랜테라 이후 거대 모래 상어 사냥 · 모래폭풍 또는 소환 아이템",false,[plantera]);
+drop(C+"DepthCells",C+"ColossalSquid",W+"Depth_Cells","아나히타와 리바이어던 처치 이후 심연 대왕 오징어 사냥",true,[lev]);
+proofs[C+"DepthCells"].modeAndCondition="Drops: After defeating the Leviathan and Anahita";
+recipe(C+"SandSharkToothNecklace",3190,[[T+"3212",1],[T+"935",1],[C+"GrandScale",1]],"Terraria/TinkerersWorkbench",W+"Sand_Shark_Tooth_Necklace","상어 이빨 목걸이 + 복수자 문장 + 거대한 비늘 · 플랜테라 이후",[plantera]);
+meta(C+"SandSharkToothNecklace","offense",all,"피해 및 방어 관통 증가 · 목걸이 계열 비교","farm","necklace");
+recipe(C+"ReaperToothNecklace",3187,[[C+"SandSharkToothNecklace",1],[C+"ReaperTooth",6],[C+"DepthCells",20]],"Terraria/TinkerersWorkbench",W+"Reaper_Tooth_Necklace","모래 상어 이빨 목걸이 + 사신 이빨 6 + 심해 세포 20 · 폴터가스트·아나히타와 리바이어던 이후",[polter,lev]);
+meta(C+"ReaperToothNecklace","offense",all,"피해 및 방어 관통 강화 · 방어 부담을 함께 고려","farm","necklace");accessoryMeta[C+"ReaperToothNecklace"].upgrade=true;accessoryMeta[C+"ReaperToothNecklace"].upgradeRank=3;
+recipe(C+"BadgeofBravery",3130,[[T+"490",1],[C+"UelibloomBar",12]],"Terraria/MythrilAnvil",W+"Badge_of_Bravery","전사 문장 + 율리블룸 주괴 12 · 프로비던스 이후",[prov]);
+meta(C+"BadgeofBravery","offense",["melee"],"근접 피해·치명타·공격 속도 보조","farm","emblem");
+recipe(T+"2220",2896,[[T+"2219",1],[T+"935",1]],"Terraria/TinkerersWorkbench",V+"Celestial_Emblem","천상의 자석 + 복수자 문장 · 땜장이 작업대",[wall,...mechs]);
+meta(T+"2220","offense",["magic"],"마법 피해 및 마나 별 수집 범위 증가","farm","emblem");
+recipe(C+"SigilofCalamitas",3193,[[T+"2220",1],[C+"ScoriaBar",8],[C+"AshesofCalamity",15]],"Terraria/MythrilAnvil",W+"Sigil_of_Calamitas","천상의 문장 + 스코리아 주괴 8 + 칼라미타스의 재 15 · 골렘·클론 이후",[golem,clone]);
+meta(C+"SigilofCalamitas","offense",["magic"],"마법 공격력 및 마나 운용 강화","farm","emblem");accessoryMeta[C+"SigilofCalamitas"].secondaryRoles=["mana"];
+drop(C+"StarbusterCore",C+"StellarCulex",W+"Starbuster_Core","아스트럼 아우레우스 처치 이후 아스트랄 감염지 스텔라 큘렉스 드롭",false,[aureus]);proofs[C+"StarbusterCore"].exactConditions=["CalamityMod.DropHelper+LambdaDropRuleCondition"];
+meta(C+"StarbusterCore","summon",["summon"],"미니언 슬롯 및 미니언 명중 시 추가 아스트랄 폭발","farm","battery");
+recipe(C+"StarTaintedGenerator",3199,[[C+"JellyChargedBattery",1],[C+"NuclearFuelRod",1],[C+"StarbusterCore",1],[C+"LifeAlloy",3]],"Terraria/MythrilAnvil",W+"Star-Tainted_Generator","젤리 충전 배터리 + 핵연료봉 + 스타버스터 코어 + 생명 합금 3 · 모든 재료 조건 확인",[aureus,cryo,plantera,golem,desert,slime,aquatic]);
+meta(C+"StarTaintedGenerator","summon",["summon"],"미니언 슬롯 증가 및 추가 타격 · 하위 배터리 효과 중첩 제한","farm","battery");accessoryMeta[C+"StarTaintedGenerator"].upgrade=true;accessoryMeta[C+"StarTaintedGenerator"].upgradeRank=3;
+drop(T+"1520",N+"158",V+"Broken_Bat_Wing","하드모드 일식 흡혈귀 드롭",false,[wall,mechs[0]]);proofs[T+"1520"].prerequisites=[wall];proofs[T+"1520"].minMechs=1;
+drop(C+"SolarVeil",N+"158",W+"Solar_Veil","칼라미타스 클론 이후 일식 흡혈귀 드롭",false,[clone]);proofs[C+"SolarVeil"].exactConditions=["Drops: After defeating Calamitas Clone"];
+recipe(C+"VampiricTalisman",3217,[[C+"RaidersTalisman",1],[C+"RottenDogtooth",1],[C+"SolarVeil",10],[T+"1520",1]],"Terraria/MythrilAnvil",W+"Vampiric_Talisman","도굴꾼의 탈리스만 + 부패한 송곳니 + 태양의 장막 10 + 부러진 박쥐 날개 · 일식 및 클론 이후",[clone,plantera]);
+meta(C+"VampiricTalisman","offense",["rogue"],"로그 치명타 생명력 흡수 및 스텔스 일격 이후 치명타 보조","farm","vampiric");accessoryMeta[C+"VampiricTalisman"].secondaryRoles=["survival"];
+dogRecord.revision="V136-B";
+
 const accessoryFocus={
  [dog]:["flight","dash","speed","survival","offense"],
  [oldDuke]:["flight","dash","speed","survival","offense"],
@@ -919,7 +946,7 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  const mode=c=>c.length===1&&(w==="classic"?c[0].endsWith("+NotExpert"):c[0]==="This is an Expert Mode drop rate");
  if(p.requiresAny&&!p.requiresAny.some(k=>proof(D,boss,k,w,next,cleared)))return null;
  if(p.kind==="natural")return p; // World-generation/collection path reviewed from documents, not simulated.
- if(p.kind==="enemy")return [p.npc,...(p.npcAlternatives||[])].some(n=>n!==boss&&D.npcs?.[n]&&loot(x,n,"npc",p.exactConditions?c=>eq(c,p.exactConditions):p.mode?mode:c=>!c.length))?p:null;
+ if(p.kind==="enemy")return [p.npc,...(p.npcAlternatives||[])].some(n=>n!==boss&&D.npcs?.[n]&&loot(x,n,"npc",p.modeAndCondition?c=>c.length===2&&c.includes(p.modeAndCondition)&&c.some(k=>w==='classic'?k.endsWith('+NotExpert'):k==='This is an Expert Mode drop rate'):p.exactConditions?c=>eq(c,p.exactConditions):p.mode?mode:c=>!c.length))?p:null;
  if(p.kind==="segment")return D.npcs?.[p.npc]&&loot(x,p.npc,"npc",c=>w==="master"?eq(c,["This is a Master Mode drop rate"]):c.length===2&&c.some(t=>t.endsWith("+NotMasterMode"))&&c.some(t=>w==="classic"?t.endsWith("+NotExpert"):t==="This is an Expert Mode drop rate"))?p:null;
  if(p.kind==="bossDrop"){
  if(p.postProvidenceRavager)return w==="classic"?loot(x,p.npc,"npc",c=>c.length===2&&c.some(t=>t.endsWith("+NotExpert"))&&c.includes("Drops: After defeating Providence"))?p:null:loot(x,p.bag,"item",c=>eq(c,["CalamityMod.DropHelper+LambdaDropRuleCondition"]))&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;

@@ -3,6 +3,9 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ greatSandShark:{label:"거대 모래 상어 파밍 가능",source:W+"Great_Sand_Shark"},
+ abyssHunt:{label:"심연 하층 탐험·사냥 가능",source:W+"Abyss"},
+ eclipse:{label:"일식 이벤트 이용 가능",source:V+"Solar_Eclipse"},
  goblinArmy:{label:"고블린 부대 격퇴",source:V+"Goblin_Army"},
  tinkerer:{label:"고블린 땜장이 구출",source:V+"Goblin_Tinkerer"},
  workshop:{label:"땜장이의 작업대 확보",source:V+"Tinkerer's_Workshop"},
@@ -14,12 +17,22 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [C+"GrandScale"]:["greatSandShark"],[C+"DepthCells"]:["abyssHunt"],[C+"ReaperTooth"]:["abyssHunt"],[T+"1520"]:["eclipse"],[C+"SolarVeil"]:["eclipse"],[C+"RottenDogtooth"]:["eclipse"],
  [C+"TheFirstShadowflame"]:["hardGoblinArmy"],
  [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
 const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [T+"935"]:["모든 공격 피해 증가",["damage"],V+"Avenger_Emblem"],
+ [C+"SandSharkToothNecklace"]:["피해 및 방어 관통 증가",["damage","armorPen"],W+"Sand_Shark_Tooth_Necklace"],
+ [C+"ReaperToothNecklace"]:["피해·방어 관통 증가 및 방어 부담",["damage","armorPen"],W+"Reaper_Tooth_Necklace"],
+ [C+"BadgeofBravery"]:["근접 피해·치명타·공격 속도 보조",["meleeDamage","criticalChance","meleeSpeed"],W+"Badge_of_Bravery"],
+ [T+"2220"]:["마법 피해 및 마나 별 수집 범위 증가",["magicDamage","manaPickup"],V+"Celestial_Emblem"],
+ [C+"SigilofCalamitas"]:["마법 피해 및 마나 운용 보조",["magicDamage","mana"],W+"Sigil_of_Calamitas"],
+ [C+"StarbusterCore"]:["미니언 슬롯 및 추가 아스트랄 폭발",["minionCapacity","minionExtraHit"],W+"Starbuster_Core"],
+ [C+"StarTaintedGenerator"]:["미니언 슬롯 및 추가 타격 · 하위 배터리와 슬롯 효과 중첩 제한",["minionCapacity","minionExtraHit"],W+"Star-Tainted_Generator"],
+ [C+"VampiricTalisman"]:["로그 치명타 생명력 흡수 및 스텔스 일격 후 치명타 보조",["rogueCrit","lifesteal"],W+"Vampiric_Talisman"],
  [C+"SpectralVeil"]:["스텔스 소모 순간이동 및 일시 무적",["stealthCost","teleport","invulnerability"],W+"Spectral_Veil"],
  [C+"Affliction"]:["최대 체력·체력 재생·피해 감소·방어력·공격 및 팀원 보조",["maxLife","lifeRegen","damageReduction","defense","damage"],W+"Affliction"],
  [C+"BloodflareCore"]:["넉백 면역 및 방어 피해 회복 시 체력 회복 · 방어 피해 증가 대가",["knockbackImmunity","defenseDamageRecovery"],W+"Bloodflare_Core"],
@@ -156,6 +169,8 @@ function create(D,legacy,index){
 
  // These are pair-specific statements, not blanket exclusions for all upgrades.
  const relationships=[
+ {a:C+"StarTaintedGenerator",b:C+"StarbusterCore",kind:"effect-nonstack",effect:"미니언 슬롯 및 하위 효과 중첩 제한",source:W+"Star-Tainted_Generator"},
+ {a:C+"StarTaintedGenerator",b:C+"NuclearFuelRod",kind:"effect-nonstack",effect:"하위 배터리 미니언 슬롯 중첩 제한",source:W+"Star-Tainted_Generator"},
  {a:T+"554",b:T+"862",kind:"effect-nonstack",effect:"피격 후 무적 시간 증가 효과 중첩 제한 · 바닐라 참고",source:V+"Star_Veil",scope:"vanilla-reference"},
  {a:T+"159",b:T+"399",kind:"effect-nonstack",effect:"풍선의 점프 보조 중복 추천 제외 · 바닐라 참고",source:V+"Cloud_in_a_Balloon",scope:"vanilla-reference"},
  {a:T+"159",b:T+"1250",kind:"effect-nonstack",effect:"풍선의 점프 보조 중복 추천 제외 · 바닐라 참고",source:V+"Blue_Horseshoe_Balloon",scope:"vanilla-reference"},

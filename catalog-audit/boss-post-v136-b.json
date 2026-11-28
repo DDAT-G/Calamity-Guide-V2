@@ -1,0 +1,50 @@
+{
+  "version": "V136-B",
+  "catalog": "2.2.4",
+  "previousCI": {
+    "run": 46181009997,
+    "result": "success"
+  },
+  "previousDeployment": {
+    "run": 46181009317,
+    "result": "success"
+  },
+  "added": [
+    "Terraria/items/935",
+    "CalamityMod/SandSharkToothNecklace",
+    "CalamityMod/ReaperToothNecklace",
+    "CalamityMod/BadgeofBravery",
+    "Terraria/items/2220",
+    "CalamityMod/SigilofCalamitas",
+    "CalamityMod/StarbusterCore",
+    "CalamityMod/StarTaintedGenerator",
+    "CalamityMod/VampiricTalisman"
+  ],
+  "accessoryCandidates": 107,
+  "metadataChecks": 22,
+  "recipeIds": [
+    2923,
+    3190,
+    3187,
+    3130,
+    2896,
+    3193,
+    3199,
+    3217
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Reaper_Tooth_Necklace",
+    "https://calamitymod.wiki.gg/wiki/Great_Sand_Shark",
+    "https://calamitymod.wiki.gg/wiki/Starbuster_Core",
+    "https://calamitymod.wiki.gg/wiki/Star-Tainted_Generator",
+    "https://calamitymod.wiki.gg/wiki/Vampiric_Talisman",
+    "https://calamitymod.wiki.gg/wiki/Badge_of_Bravery",
+    "https://calamitymod.wiki.gg/wiki/Sigil_of_Calamitas"
+  ],
+  "pending": [
+    "full catalog CI",
+    "browser and in-game test",
+    "remaining specialist accessories including Statis Curse and Dark Matter Sheath",
+    "precise effect values and DPS"
+  ]
+}
