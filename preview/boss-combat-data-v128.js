@@ -436,3 +436,23 @@ window.bossCombatDataV128={
  d.combat.difficultyReview.death={label:"데스",text:"구버전 변경 기록에는 레이저 배열 밀도 및 반복 공격의 차이가 있습니다. 2.2.4의 정확한 반복 횟수와 순서는 미확정이므로 첫 회피 후 다음 예고까지 확인하세요.",source:wiki+"History:The_Devourer_of_Gods"};
  d.combat.arenaReview.steps.push("같은 난이도와 장비를 유지하며 첫 사망 원인을 머리 충돌, 투사체, 레이저, 이동 공간 부족으로 구분하세요. 한 번에 한 요소만 조정하면 개선 효과를 비교하기 쉽습니다.");
 })();
+
+/* V130-3: version-aware phase review. Wiki-index evidence, not gameplay testing. */
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"],c=d.combat, wiki="https://calamitymod.wiki.gg/wiki/";
+ c.phases.find(x=>x.id==="first").text="1페이즈는 정밀 추적 → 빠른 돌진 순서로 진행하며, 체력 90% 미만부터 레이저 구간도 반복에 포함됩니다. 체력 75% 미만에서는 정밀 추적 중에도 조준 화염탄을 발사할 수 있습니다.";
+ c.phases.find(x=>x.id==="transition").text="문서 및 2.1.0 변경 기록 기준 전체 체력 65%에서 보스가 포털로 들어가며 2페이즈로 전환합니다. 이전 버전의 60% 조건과 구분하세요.";
+ c.phases.find(x=>x.id==="final").text="2페이즈는 빠른 돌진 → 정밀 추적 → 레이저 → 포털 돌진 순으로 반복합니다. 체력 25%부터 강화된 행동을 사용합니다. 난이도별 차이는 아래 설명을 확인하세요.";
+ c.patternReview.first.push({cue:"체력 90% 미만 · 레이저 예고",fact:"레이저 구간이 행동 순환에 추가됩니다.",avoid:"파란 예고선을 확인하고 비어 있는 공간으로 이동하세요. 데스 모드에서는 추가 반복에 대비하세요.",attack:"안전한 이동 경로에서만 공격하세요."},{cue:"체력 75% 미만 · 추적 중 화염탄",fact:"정밀 추적 상태에서도 머리에서 조준 화염탄을 발사할 수 있습니다.",avoid:"머리의 접근과 화염탄을 함께 살피며 피하세요.",attack:"투사체 경로를 벗어난 뒤 공격하세요."});
+ c.patternReview.transition[0].fact="전체 체력 65%에서 공격할 수 없는 전환 상태로 들어갑니다. 현재 보스 문서와 2.1.0 변경 기록이 일치합니다.";
+ c.patternReview.final[0].fact="포털에서 튀어나올 때 잠시 머리 외 부위를 공격할 수 없습니다. 포털이 화면 밖에 있다면 위치를 가리키는 화살표를 확인하세요.";
+ c.patternReview.final.push({cue:"체력 25% · 강화 행동",fact:"기본 패턴에 플레이어를 겨냥하는 대형 광선이 추가되며 포털 돌진이 연속으로 발생합니다. 정확한 난이도별 반복은 아래 설명을 확인하세요.",avoid:"예고선과 포털 방향을 계속 확인하고 첫 회피 뒤 바로 멈추지 마세요.",attack:"연속 공격이 끝났는지 확인한 뒤 다시 조준하세요."});
+ c.difficultyReview={
+ normal:{label:"기본 난이도",text:"문서 기준 1페이즈 레이저는 2세트, 2페이즈는 3세트입니다. 체력 25% 강화 구간에서는 대형 조준 광선이 추가되고 포털 돌진이 3회 연속 발생합니다. 전문가 전용 설명에는 1페이즈 체력 10% 속도 증가가 있으나 현재 전환 조건과 모순되어 반영하지 않습니다.",source:wiki+"The_Devourer_of_Gods"},
+ revengeance:{label:"리벤전스",text:"공식 보스 문서와 리벤전스 AI 변경표의 이 보스 전용 항목은 미작성 상태입니다. 공통 행동을 참고하되 레이저 수·돌진 횟수·추가 보정이 기본 난이도와 동일하다고 확정하지 않습니다. 구버전 전략의 추가 화염탄 설명은 현재 전용 패턴 근거에서 제외했습니다.",source:wiki+"Revengeance_Mode/Boss_AI_Changes"},
+ death:{label:"데스",text:"공식 보스 문서와 데스 AI 변경표 기준 레이저가 더 촘촘하고 빠르며 1페이즈는 3세트입니다. 2페이즈에서는 처음부터 대형 조준 광선이 추가됩니다. 체력 25% 미만에서는 겹치는 레이저 패턴이 3회 연속 발생하고 포털 돌진은 5회 연속 발생합니다(마지막 돌진만 화염탄 고리 생성). 첫 회피 이후 다음 예고와 포털을 계속 확인하세요.",source:wiki+"Death_Mode/Boss_AI_Changes"}
+ };
+ c.limitations=c.limitations.filter(x=>!x.includes("전환 체력·최적 세팅")&&!x.includes("세부 수치·타이밍은 보류"));
+ c.limitations.push("65% 전환과 25% 강화 구간은 현재 보스 문서 검색 색인 및 2.1.0 변경 기록에서 대조했습니다. 데스 전용 패턴은 보스 문서와 AI 변경표가 일치합니다. 위키 원문 직접 접근은 403으로 제한되었으며 2.2.4 실제 게임 및 AI 코드 검증은 별도입니다.","리벤전스 전용 AI 항목은 미작성입니다. 기본 난이도와의 동일 여부, 월드 조합별 실제 타이밍, 전문가 1페이즈 체력 10% 설명의 모순은 검증 보류합니다.");
+ c.patternSources=[wiki+"The_Devourer_of_Gods",wiki+"2.1.0",wiki+"Death_Mode/Boss_AI_Changes",wiki+"Revengeance_Mode/Boss_AI_Changes"];
+})();
