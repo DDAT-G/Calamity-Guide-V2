@@ -162,7 +162,7 @@ jobs:
                       page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
                       audit=page.evaluate('window.bossCombatV128.audit()')
                       assert audit['bosses']>=40 and not audit['missingItems'] and not audit['missingParts'],audit
-                      assert audit['acquisition']['checked']==49 and not audit['acquisition']['failures'],audit
+                      assert audit['acquisition']['checked']==55 and not audit['acquisition']['failures'],audit
                       assert page.evaluate("window.bossCombatV128.acquisitionProof('CalamityMod/DevourerofGodsHead','CalamityMod/VoidStriders','expert')===null")
                       nav('bosscombat')
                       assert page.locator('[data-combat-boss]').count()==audit['bosses']
@@ -329,7 +329,7 @@ jobs:
                       result=page.evaluate("""() => {
                         const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead',audit=api.specialistAudit();
                         const pending=[...audit.rows.filter(r=>!r.ready),...audit.blocked],failures=[];let checked=0;
-                        if(audit.rows.length!==7||audit.rows.some(r=>!r.id||!r.recipes.length||r.recipes.some(x=>!x.matched)||r.ready!==(r.en==='Vampiric Talisman'))||audit.blocked.length!==6)failures.push('incomplete review registration');
+                        if(audit.rows.length!==7||audit.rows.some(r=>!r.id||!r.recipes.length||r.recipes.some(x=>!x.matched)||!r.ready)||audit.blocked.length!==6)failures.push('incomplete review registration');
                         for(const w of ['classic','expert','master'])for(const c of pending)if(c.id&&api.acquisitionProof(b,c.id,w))failures.push('unverified or post-target accepted: '+c.en+' '+w);
                         for(const [w,lo,hi] of [['classic',5,6],['expert',5,7],['master',6,7]])for(const job of ['melee','ranged','magic','summon','rogue'])for(const profile of ['standard','farm','alternative'])for(let n=lo;n<=hi;n++){
                           checked++;
@@ -347,7 +347,7 @@ jobs:
                           panel=page.locator('.bc-specialist-review')
                           assert panel.count()==1
                           panel.locator('summary').click()
-                          assert panel.is_visible() and '전체 획득 경로 미확정' in panel.inner_text()
+                          assert panel.is_visible() and '획득 경로 확인' in panel.inner_text()
                           shown=page.locator('.bc-gear button[data-mini-id],.bc-slot button[data-mini-id]').evaluate_all('(nodes)=>nodes.map(x=>x.dataset.miniId)')
                           assert not any(c['id'] in shown for c in [r for r in result['audit']['rows'] if not r['ready']]+result['audit']['blocked'])
                       page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
