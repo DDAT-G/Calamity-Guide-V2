@@ -1051,8 +1051,35 @@ proofs[C+"CoreofCalamity"].requiresAny=[T+"525",T+"1220"];
 const forgeTile="CalamityMod/CalamityMod/DraedonsForge";
 recipe(C+"DraedonsForge",3653,[[C+"CosmicAnvilItem",1],[T+"524",1],[T+"398",1],[T+"3549",1],[C+"AuricBar",15],[C+"ExoPrism",12],[C+"AscendantSpiritEssence",15]],null,W+"Draedon%27s_Forge","전우주의 모루·하드모드 용광로·땜장이 작업대·고대의 머니퓰레이터 각 1 + 오릭 주괴 15 + 엑소 프리즘 12 + 고대 영혼 정수 15 · 손으로 제작",[exo]);proofs[C+"DraedonsForge"].groups=[58];proofs[C+"DraedonsForge"].groupAlternatives={58:[T+"1221"]};
 recipe(C+"MiracleMatter",3537,[[C+"AuricBar",5],[C+"ExoPrism",5],[C+"LifeAlloy",1],[C+"AscendantSpiritEssence",1],[T+"3458",3],[T+"3456",3],[T+"3457",3],[T+"3459",3],[C+"MeldBlob",3],[C+"CoreofCalamity",1]],forgeTile,W+"Miracle_Matter","오릭 주괴 5 + 엑소 프리즘 5 + 생명 합금·고대 영혼 정수 각 1 + 천체 파편 4종 및 멜드 덩어리 각 3 + 칼라미타스 코어 1",[exo]);proofs[C+"MiracleMatter"].requiresAny=[C+"DraedonsForge"];
-hardRecords[scal].revision="V139-C";hardRecords[exo].revision="V139-C";
-hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 제작 무기는 개별 재료 확인 전 보류합니다.";
+
+// V139-D: exact recipes from live catalog; keep final candidates quarantined until all leaves pass.
+recipe(C+"Terratomere",4697,[[T+"757",1],[C+"UelibloomBar",18]],"Terraria/MythrilAnvil",W+"Terratomere","실제 도감 제작식 4697 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"Lightspeed",4659,[[T+"4923",1],[C+"Lucrecia",1],[T+"3467",5],[C+"LifeAlloy",5],[T+"3458",5]],"Terraria/MythrilAnvil",W+"Lightspeed","실제 도감 제작식 4659 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"Lucrecia",4660,[[C+"LifeAlloy",5],[T+"75",10],[T+"520",5],[T+"521",5]],"Terraria/MythrilAnvil",W+"Lucrecia","실제 도감 제작식 4660 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"EntropicClaymore",4633,[[C+"MeldBlob",18]],"Terraria/LunarCraftingStation",W+"Entropic_Claymore","실제 도감 제작식 4633 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"FlarefrostBlade",4640,[[C+"CryonicBar",10],[T+"175",10],[T+"520",10]],"Terraria/MythrilAnvil",W+"Flarefrost_Blade","실제 도감 제작식 4640 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"PlanetaryAnnihilation",4789,[[C+"VernalBolter",1],[T+"3029",1],[T+"3467",5],[C+"LifeAlloy",5],[T+"3456",5]],"Terraria/MythrilAnvil",W+"Planetary_Annihilation","실제 도감 제작식 4789 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"VernalBolter",4825,[[C+"LunarianBow",1],[T+"578",1],[C+"LivingShard",12]],"Terraria/MythrilAnvil",W+"Vernal_Bolter","실제 도감 제작식 4825 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"TheBallista",4814,[[T+"682",1],[T+"3783",1],[T+"1508",5]],"Terraria/MythrilAnvil",W+"The_Ballista","실제 도감 제작식 4814 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"Nucleosynthesis",4562,[[C+"Photosynthesis",1],[T+"3467",5],[C+"LifeAlloy",5],[T+"3457",5]],"Terraria/MythrilAnvil",W+"Nucleosynthesis","실제 도감 제작식 4562 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"Photosynthesis",4566,[[C+"NightsRay",1],[C+"ValkyrieRay",1],[C+"LivingShard",12]],"Terraria/MythrilAnvil",W+"Photosynthesis","실제 도감 제작식 4566 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"PhantasmalFury",4565,[[T+"1446",1],[C+"RuinousSoul",2],[C+"DarkPlasma",1]],"Terraria/MythrilAnvil",W+"Phantasmal_Fury","실제 도감 제작식 4565 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"ShadowboltStaff",4575,[[T+"1444",1],[C+"RuinousSoul",2],[C+"ArmoredShell",1]],"Terraria/MythrilAnvil",W+"Shadowbolt_Staff","실제 도감 제작식 4575 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"UltraLiquidator",4592,[[C+"InfernalRift",1],[T+"157",1],[T+"3467",5],[T+"3457",5]],"Terraria/MythrilAnvil",W+"Ultra_Liquidator","실제 도감 제작식 4592 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"InfernalRift",4546,[[T+"3787",1],[C+"ScoriaBar",10]],"Terraria/MythrilAnvil",W+"Infernal_Rift","실제 도감 제작식 4546 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"LegionofCelestia",4938,[[C+"PlantationStaff",1],[T+"4758",1],[T+"3467",5],[C+"LifeAlloy",5],[T+"3459",5]],"Terraria/MythrilAnvil",W+"Legion_of_Celestia","실제 도감 제작식 4938 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"PlantationStaff",4942,[[C+"EyeOfNight",1],[C+"LivingShard",12]],"Terraria/MythrilAnvil",W+"Plantation_Staff","실제 도감 제작식 4942 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"ReboundingRainbow",4884,[[C+"SamsaraSlicer",1],[T+"3467",5],[C+"LifeAlloy",5],[C+"MeldBlob",5]],"Terraria/MythrilAnvil",W+"Rebounding_Rainbow","실제 도감 제작식 4884 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"SamsaraSlicer",4885,[[C+"Equanimity",1],[C+"Brimblade",1],[C+"LivingShard",12]],"Terraria/MythrilAnvil",W+"Samsara_Slicer","실제 도감 제작식 4885 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"IronFrancisca",4862,[[T+"22",7]],"Terraria/Anvils",W+"Iron_Francisca","실제 도감 제작식 4862 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"LeadTomahawk",4865,[[T+"704",7]],"Terraria/Anvils",W+"Lead_Tomahawk","실제 도감 제작식 4865 · 하위 재료 및 획득 조건 재귀 확인");
+recipe(C+"Exoblade",4636,[[C+"Terratomere",1],[C+"Lightspeed",1],[C+"EntropicClaymore",1],[C+"FlarefrostBlade",1],[C+"MiracleMatter",1]],"CalamityMod/CalamityMod/DraedonsForge",W+"Exoblade","엑소 메카 선행 처치 · 드레이돈의 대장간 · 하위 재료 및 획득 조건 재귀 확인",[exo]);proofs[C+"Exoblade"].requiresAny=[C+"DraedonsForge"];
+recipe(C+"HeavenlyGale",4762,[[C+"PlanetaryAnnihilation",1],[C+"TelluricGlare",1],[C+"ClockworkBow",1],[C+"TheBallista",1],[C+"MiracleMatter",1]],"CalamityMod/CalamityMod/DraedonsForge",W+"Heavenly_Gale","엑소 메카 선행 처치 · 드레이돈의 대장간 · 하위 재료 및 획득 조건 재귀 확인",[exo]);proofs[C+"HeavenlyGale"].requiresAny=[C+"DraedonsForge"];
+recipe(C+"VividClarity",4599,[[C+"Nucleosynthesis",1],[C+"PhantasmalFury",1],[C+"ShadowboltStaff",1],[C+"UltraLiquidator",1],[C+"MiracleMatter",1]],"CalamityMod/CalamityMod/DraedonsForge",W+"Vivid_Clarity","엑소 메카 선행 처치 · 드레이돈의 대장간 · 하위 재료 및 획득 조건 재귀 확인",[exo]);proofs[C+"VividClarity"].requiresAny=[C+"DraedonsForge"];
+recipe(C+"CosmicImmaterializer",4921,[[C+"LegionofCelestia",1],[C+"EtherealSubjugator",1],[C+"Cosmilamp",1],[C+"CalamarisLament",1],[C+"MiracleMatter",1]],"CalamityMod/CalamityMod/DraedonsForge",W+"Cosmic_Immaterializer","엑소 메카 선행 처치 · 드레이돈의 대장간 · 하위 재료 및 획득 조건 재귀 확인",[exo]);proofs[C+"CosmicImmaterializer"].requiresAny=[C+"DraedonsForge"];
+recipe(C+"Celestus",4836,[[C+"ReboundingRainbow",1],[C+"MoltenAmputator",1],[C+"SubductionSlicer",1],[C+"EnchantedAxe",1],[C+"MiracleMatter",1]],"CalamityMod/CalamityMod/DraedonsForge",W+"Celestus","엑소 메카 선행 처치 · 드레이돈의 대장간 · 하위 재료 및 획득 조건 재귀 확인",[exo]);proofs[C+"Celestus"].requiresAny=[C+"DraedonsForge"];
+hardRecords[scal].revision="V139-D";hardRecords[exo].revision="V139-D";
+hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 제작 무기 5종의 제작식과 중간 제작식 20종을 확인했으며, 전체 하위 획득 경로 검증 전까지 추천을 보류합니다.";
 
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
