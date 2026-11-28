@@ -3,6 +3,7 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ bloodMoon:{label:"블러드 문 이벤트 이용 가능",source:V+"Blood_Moon"},
  frostMoon:{label:"서리 달 이벤트 진행 가능",source:V+"Frost_Moon"},
  pumpkinMoon:{label:"호박 달 이벤트 진행 가능",source:V+"Pumpkin_Moon"},
  jungleWitchDoctor:{label:"정글에서 주술사에게 구매 가능",source:V+"Hercules_Beetle"},
@@ -167,7 +168,7 @@ function create(D,legacy,index){
   const p=legacy.proofs[id];if(!p||seen.has(id))return [];
   const next=new Set(seen).add(id);
   const base={item:id,kind:p.kind,source:p.source,allBosses:arr(p.prerequisites),anyBosses:arr(p.any),minMechs:p.minMechs||0,worlds:p.worlds||legacy.worlds,
-   flags:uniq([...(localFlags[id]||[]),...(arr(p.tiles).includes("Terraria/TinkerersWorkbench")?["goblinArmy","tinkerer","workshop"]:[])]),evil:localEvil[id]||null,lootConditions:p.exactConditions||null,materials:[],recipe:null,note:p.note};
+   flags:uniq([...(localFlags[id]||[]),...(gear&&id===C+"BloodOrb"?["bloodMoon"]:[]),...(arr(p.tiles).includes("Terraria/TinkerersWorkbench")?["goblinArmy","tinkerer","workshop"]:[])]),evil:localEvil[id]||null,lootConditions:p.exactConditions||null,materials:[],recipe:null,note:p.note};
   const conversion=p.conversion?[{...base,kind:"conversion",source:p.conversion.source,allBosses:[],anyBosses:[],minMechs:0,flags:["goblinArmy","tinkerer","workshop","graveyard"],recipe:p.conversion.rid,materials:[{quantity:1,choices:[{id:p.conversion.material,routes:routes(p.conversion.material,next,gear)}]}]}]:[];
   if(gear&&p.requiresAny?.length)base.materials.push({quantity:null,choices:p.requiresAny.map(k=>({id:k,routes:routes(k,next,gear)}))});
   if(p.kind!=="recipe")return [base,...conversion];

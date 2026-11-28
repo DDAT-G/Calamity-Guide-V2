@@ -945,6 +945,23 @@ function finalRecord(id,other,details){
 finalRecord(exo,scal,{source:W+"Exo_Mechs",spawn:"해독 컴퓨터와 오릭 양자 냉각 셀까지 설치한 코드브레이커로 드레이돈에게 연락합니다. 야론 처치 이후 권장.",route:"야론 이후 최종 보스. 칼라미타스와 공략 순서는 선택 가능. 상대 최종 보스 보상 및 오릭 제작 장비는 별도 경로 검증 전 추천하지 않습니다.",pattern:["선택한 기체에 따라 전투가 시작됩니다. 여러 기체가 등장할 때 각각의 공격을 함께 살피세요.","아레스의 무장별 공격과 아르테미스·아폴로의 이동 경로를 확인하세요.","타나토스의 몸체를 무조건 따라가지 말고 공격 가능 상태와 회피 공간을 확인하세요."],arena:"넓은 수평·수직 이동 공간을 확보하고 비행 및 방향 전환을 연습하세요.",revenge:"여러 기체의 공격이 겹치는 상황을 우선 대비하세요.",death:"회피 경로를 미리 확보하고 공격에 오래 고정되지 않도록 합니다.",classTips:{melee:"기체별 사거리와 관통 공격의 효용을 비교하세요.",ranged:"빠른 표적에 대한 명중과 탄약 소모를 비교하세요.",magic:"이동 중 명중률과 마나 유지력을 비교하세요.",summon:"추적형 소환수와 회피 위주 운용을 비교하세요.",rogue:"스텔스 일격과 연속 공격을 기체별로 비교하세요."}});
 finalRecord(scal,exo,{source:W+"Supreme_Calamitas",spawn:"저주받은 제단에서 칼라미타스의 재 또는 의식용 항아리로 소환합니다.",route:"야론 이후 최종 보스. 엑소 메카 선행 처치는 필수 아님. 상대 최종 보스 보상 및 오릭 제작 장비는 별도 경로 검증 전 추천하지 않습니다.",pattern:["제한된 전투 공간에서 탄막 사이의 안전한 이동 경로를 확보하세요.","소환되는 적과 브림스톤 심장 등 전투 단계별 목표를 확인하세요.","탄막 집중 구간에는 공격보다 회피와 위치 조정을 우선하세요."],arena:"제단을 중심으로 생성되는 전투 공간을 고려해 장애물을 정리하고 회피 공간을 확보하세요.",revenge:"탄막이 겹치는 구간에서 작은 이동과 방향 전환을 연습하세요.",death:"공격 기회와 회피 구간을 분리하고 무리한 접근을 피하세요.",classTips:{melee:"제한된 공간에서 안전하게 명중할 수 있는 무기를 비교하세요.",ranged:"이동 중 명중과 탄약 공급을 확인하세요.",magic:"탄막 회피 중 마나와 공격 유지력을 비교하세요.",summon:"소환수의 표적 선택을 확인하며 회피를 우선하세요.",rogue:"안전한 공격 기회에 스텔스 일격을 비교하세요."}});
 
+/* V138-B: Auric Tesla armor with exact recipes and mining tool/forge dependency. */
+natural(T+"221",V+"Hellforge","지하세계 지옥 용광로 회수");
+recipe(T+"524",2442,[[T+"366",30],[T+"221",1]],"Terraria/MythrilAnvil",V+"Hardmode_Forges","아다만타이트 광석 30 + 지옥 용광로",[wall]);proofs[T+"524"].minMechs=2;
+recipe(T+"1221",2456,[[T+"1106",30],[T+"221",1]],"Terraria/MythrilAnvil",V+"Hardmode_Forges","티타늄 광석 30 + 지옥 용광로",[wall]);proofs[T+"1221"].minMechs=2;
+drop(T+"323",N+"69",V+"Antlion_Mandible","사막 개미귀신 드롭");
+recipe(T+"934",3098,[[T+"225",10],[T+"323",2],[C+"PearlShard",5]],L,W+"Vanilla_item_recipes","비단 10 + 아래턱 칼날 2 + 진주 조각 5 · 베틀에서 비행 양탄자 제작",[desert]);
+recipe(C+"BlossomPickaxe",4449,[[C+"UelibloomBar",18]],"Terraria/MythrilAnvil",W+"Blossom_Pickaxe","율리블룸 주괴 18 · 오릭 광석 채굴용",[prov]);proofs[C+"BlossomPickaxe"].requiresAny=[T+"525",T+"1220"];
+natural(C+"AuricOre",W+"Auric_Ore","야론 처치 후 동굴층에 생성 · 꽃 곡괭이 이상으로 채굴");proofs[C+"AuricOre"].prerequisites=[yharon];proofs[C+"AuricOre"].requiresAny=[C+"BlossomPickaxe"];
+recipe(C+"AuricBar",3533,[[C+"AuricOre",50],[C+"YharonSoulFragment",1]],"Terraria/AdamantiteForge",W+"Auric_Bar","오릭 광석 50 + 야론 영혼 조각 1 → 오릭 주괴 5 · 하드모드 용광로",[yharon],5);proofs[C+"AuricBar"].requiresAny=[T+"524",T+"1221"];
+const auricHeads=[["melee","Melee","GodSlayerHeadMelee",3265],["ranged","Ranged","GodSlayerHeadRanged",3266],["magic","Magic","SilvaHeadMagic",3267],["summon","Summon","SilvaHeadSummon",3268],["rogue","Rogue","GodSlayerHeadRogue",3269]];
+function auricArmor(k,rid,ingredients,note,alt=null){recipe(C+k,rid,ingredients,cosmicStation,W+"Auric_Tesla_armor",note,[yharon]);proofs[C+k].requiresAny=[C+"CosmicAnvilItem"];if(alt)proofs[C+k].alternate=alt;}
+for(const [j,suffix,head,rid] of auricHeads)auricArmor("AuricTeslaHead"+suffix,rid,[[C+head,1],[C+"BloodflareHead"+suffix,1],[C+"TarragonHead"+suffix,1],[C+"AuricBar",10]],"직업별 신살자 또는 실바 투구 + 선혈불·타라곤 투구 + 오릭 주괴 10");
+const chestTail=[[C+"BloodflareBodyArmor",1],[C+"TarragonBreastplate",1],[C+"AuricBar",20]],legTail=[[C+"BloodflareCuisses",1],[C+"TarragonLeggings",1],[T+"934",1],[C+"AuricBar",15]];
+auricArmor("AuricTeslaBodyArmor",3270,[[C+"GodSlayerChestplate",1],...chestTail],"신살자 또는 실바 몸통 + 선혈불·타라곤 몸통 + 오릭 주괴 20",{rid:3271,ingredients:[[C+"SilvaArmor",1],...chestTail]});
+auricArmor("AuricTeslaCuisses",3272,[[C+"GodSlayerLeggings",1],...legTail],"신살자 또는 실바 하의 + 선혈불·타라곤 하의 + 비행 양탄자 + 오릭 주괴 15",{rid:3273,ingredients:[[C+"SilvaLeggings",1],...legTail]});
+for(const id of [exo,scal]){const r=hardRecords[id];r.revision="V138-B";r.route=r.route.replace("상대 최종 보스 보상 및 오릭 제작 장비는 별도 경로 검증 전 추천하지 않습니다.","야론 이후 오릭 테슬라 세트 추가. 상대 최종 보스 보상은 별도 검증 전 추천하지 않습니다.");for(const [j,suffix] of auricHeads)r.armor[j].unshift({label:"오릭 테슬라 세트 · 야론 이후 · 오릭 주괴 총 45",ids:[C+"AuricTeslaHead"+suffix,C+"AuricTeslaBodyArmor",C+"AuricTeslaCuisses"]});}
+
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],
