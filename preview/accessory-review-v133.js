@@ -1,4 +1,4 @@
-/* V133-B2: structured conditions for existing accessory routes; qualitative effect evidence separated. */
+/* V133-B3: structured conditions for existing accessory routes; qualitative effect evidence separated. */
 (function(root){
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
@@ -8,10 +8,11 @@ const flagInfo={
  workshop:{label:"땜장이의 작업대 확보",source:V+"Tinkerer's_Workshop"},
  merchant:{label:"상인 입주",source:V+"Merchant"},
  witchDoctor:{label:"주술사 입주",source:V+"Witch_Doctor"},
- night:{label:"밤에 구매",source:V+"Pygmy_Necklace"}
+ night:{label:"밤에 구매",source:V+"Pygmy_Necklace"},
+ graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
- [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
+ [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
 const localEvil={[T+"111"]:"corruption"};
 const effects={
@@ -68,7 +69,11 @@ const effects={
  [C+"RottenBrain"]:["피격 시 공격하는 크리퍼 생성",["onHitRetaliation"],W+"Rotten_Brain"],
  [C+"BloodyWormTooth"]:["근접 공격력 증가",["meleeDamage"],W+"Bloody_Worm_Tooth"],
  [T+"785"]:["비행 및 낙하 제어",["wingFlight"],W+"Wings"],
- [T+"397"]:["넉백과 뜨거운 블록 접촉 피해 방지",["knockbackImmunity","burningImmunity"],V+"Obsidian_Shield"]
+ [T+"397"]:["넉백과 뜨거운 블록 접촉 피해 방지",["knockbackImmunity","burningImmunity"],V+"Obsidian_Shield"],
+ [T+"2423"]:["점프 및 상승 기동성 보조",["jumpHeight","ascent"],V+"Frog_Leg"],
+ [C+"RuinMedallion"]:["스텔스 일격에 필요한 스텔스 감소",["stealthCost"],W+"Ruin_Medallion"],
+ [C+"BloodyWormScarf"]:["근접 공격 및 피해 감소 보조",["meleeDamage","damageReduction"],W+"Bloody_Worm_Scarf"],
+ [C+"AmalgamatedBrain"]:["피격 대응 효과",["onHitRetaliation"],W+"Amalgamated_Brain"]
 
 };
 const sharedSource=W+"Vanilla_changes";
@@ -83,7 +88,8 @@ function create(D,legacy,index){
   const next=new Set(seen).add(id);
   const base={item:id,kind:p.kind,source:p.source,allBosses:arr(p.prerequisites),anyBosses:arr(p.any),minMechs:p.minMechs||0,worlds:p.worlds||legacy.worlds,
    flags:uniq([...(localFlags[id]||[]),...(arr(p.tiles).includes("Terraria/TinkerersWorkbench")?["goblinArmy","tinkerer","workshop"]:[])]),evil:localEvil[id]||null,lootConditions:p.exactConditions||null,materials:[],recipe:null,note:p.note};
-  if(p.kind!=="recipe")return [base];
+  const conversion=p.conversion?[{...base,kind:"conversion",source:p.conversion.source,allBosses:[],anyBosses:[],minMechs:0,flags:["goblinArmy","tinkerer","workshop","graveyard"],recipe:p.conversion.rid,materials:[{quantity:1,choices:[{id:p.conversion.material,routes:routes(p.conversion.material,next)}]}]}]:[];
+  if(p.kind!=="recipe")return [base,...conversion];
   return [p,...(p.alternate?[p.alternate]:[])].map(q=>{
    const recipe=D.recipes[q.rid];
    if(!recipe||!D.items[id]?.recipes.includes(q.rid)||!exact(recipe.ingredients.map(i=>[i.id,i.stack]),q.ingredients))throw Error("Recipe mismatch "+id+"/"+q.rid);
@@ -123,6 +129,7 @@ function create(D,legacy,index){
  const held=Object.create(null);
  for(const [id,e] of Object.entries(heldEffects)){
   if(!index.nodes[id]?.isAccessory)throw Error("Held effect ID not in catalog: "+id);
+  if(records[id])continue;
   held[id]={id,effect:{summary:e[0],tags:e[1],sources:[e[2]],values:null,versionExact:false},recommendationStatus:"hold",routeStatus:"unreviewed"};
  }
  for(const q of relationships)if(q.a===q.b||!index.nodes[q.a]?.isAccessory||!index.nodes[q.b]?.isAccessory)throw Error("Relationship endpoint not in catalog");
@@ -133,8 +140,11 @@ function create(D,legacy,index){
  function evaluate(id,ctx){
   const rec=records[id];if(!rec)return {state:"unreviewed",missing:[],unknown:[]};
   if(!legacy.worlds.includes(ctx.world)||!ctx.boss||!legacy.proof(D,ctx.boss,id,ctx.world,new Set(),new Set(ctx.cleared||[])))return {state:"blocked",missing:["선행 보스·난이도·도감 경로"],unknown:[]};
+  const bossRecord=legacy.records[ctx.boss]||legacy.hardRecords[ctx.boss],clearedSet=new Set(ctx.cleared||[]);
+  const permitted=k=>k!==ctx.boss&&bossRecord.allowed.includes(k)&&!!D.npcs?.[k]&&(clearedSet.has(k)||(bossRecord.hardmode&&k==="Terraria/npcs/113"));
   function one(route){
    let missing=[],unknown=[];
+   if(!route.worlds.includes(ctx.world)||route.allBosses.some(k=>!permitted(k))||(route.anyBosses.length&&!route.anyBosses.some(permitted))||(route.minMechs&&legacy.mechs.filter(permitted).length<route.minMechs))missing.push("boss-route");
    for(const f of route.flags){const val=ctx.flags?.[f];if(val===false)missing.push(f);else if(val!==true)unknown.push(f);}
    if(route.evil&&ctx.evil!==route.evil&&ctx.evil!=="both"){if(!ctx.evil||ctx.evil==="unknown")unknown.push("evil:"+route.evil);else missing.push("evil:"+route.evil);}
    for(const mat of route.materials){
@@ -144,13 +154,14 @@ function create(D,legacy,index){
    return {state:missing.length?"blocked":unknown.length?"conditional":"route-ready",missing:uniq(missing),unknown:uniq(unknown)};
   }
   function choose(choices){
-   if(!choices.length)return {state:"conditional",missing:[],unknown:["material-route"]};
+   if(!choices.length)return {state:"blocked",missing:["material-route"],unknown:[]};
    return choices.sort((a,b)=>({"route-ready":0,conditional:1,blocked:2}[a.state]-{"route-ready":0,conditional:1,blocked:2}[b.state])||a.unknown.length-b.unknown.length||a.missing.length-b.missing.length)[0];
   }
   return choose(rec.routes.map(one));
  }
- function label(k){return flagInfo[k]?.label||(k==="evil:corruption"?"오염지대 그림자 구체 획득 경로":k==="material-route"?"재료 세부 획득 경로":k);}
- return {records,held,relationships,pair,details,evaluate,label,flags:flagInfo};
+ function label(k){return flagInfo[k]?.label||(k==="boss-route"?"선행 보스 조건":null)||(k==="evil:corruption"?"오염지대 그림자 구체 획득 경로":k==="material-route"?"재료 세부 획득 경로":k);}
+ function weaponFit(id,job,type="any"){if(type==="any")return true;if(job==="ranged"&&id===T+"1321")return type==="arrow"||type==="stake";return true;}
+ return {records,held,relationships,pair,details,evaluate,label,weaponFit,flags:flagInfo};
 }
 root.accessoryReviewV133={create};
 })(typeof window==="undefined"?globalThis:window);
