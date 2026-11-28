@@ -162,7 +162,7 @@ jobs:
                       page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
                       audit=page.evaluate('window.bossCombatV128.audit()')
                       assert audit['bosses']>=40 and not audit['missingItems'] and not audit['missingParts'],audit
-                      assert audit['acquisition']['checked']==55 and not audit['acquisition']['failures'],audit
+                      assert audit['acquisition']['checked']==62 and not audit['acquisition']['failures'],audit
                       assert page.evaluate("window.bossCombatV128.acquisitionProof('CalamityMod/DevourerofGodsHead','CalamityMod/VoidStriders','expert')===null")
                       nav('bosscombat')
                       assert page.locator('[data-combat-boss]').count()==audit['bosses']
@@ -287,7 +287,7 @@ jobs:
                         for(const [w,lo,hi] of [['classic',5,6],['expert',5,7],['master',6,7]])for(const job of ['melee','ranged','magic','summon','rogue'])for(const profile of ['standard','farm','alternative'])for(let n=lo;n<=hi;n++){
                           checked++;
                           const plan=api.slotPlan(b,w,job,profile,n),ids=plan?.map(x=>x.id).filter(Boolean)||[];
-                          if(!plan||plan.length!==n||plan.some((x,i)=>x.slot!==i+1||!x.role)||new Set(ids).size!==ids.length||ids.some(id=>!api.acquisitionProof(b,id,w))||groups.some(g=>g.filter(id=>ids.includes(id)).length>1)||(w==='classic'&&[c+'Affliction',c+'WarbanneroftheRighteous',c+'SpectralVeil'].some(id=>ids.includes(id))))failures.push({w,job,profile,n,ids});
+                          if(!plan||plan.length!==n||ids.length!==n||plan.some((x,i)=>x.slot!==i+1||!x.role)||new Set(ids).size!==ids.length||ids.some(id=>!api.acquisitionProof(b,id,w))||groups.some(g=>g.filter(id=>ids.includes(id)).length>1)||(w==='classic'&&[c+'Affliction',c+'WarbanneroftheRighteous',c+'SpectralVeil'].some(id=>ids.includes(id))))failures.push({w,job,profile,n,ids});
                         }
                         const invalid=[api.slotPlan(b,'classic','melee','standard',7),api.slotPlan(b,'master','melee','standard',5),api.slotPlan(b,'expert','unknown','standard',6),api.slotPlan(b,'expert','melee','unknown',6),api.slotPlan(b,'expert','melee','standard',6.5),api.slotPlan(b,'unknown','melee','standard',6)];
                         return {checked,failures,invalid:invalid.every(x=>x===null)};
@@ -357,13 +357,13 @@ jobs:
                       result=page.evaluate("""() => {
                         const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead';
                         let n=0;const issues=[];
-                        for(const w of ['classic','expert','master'])for(const [job,count] of [['melee',2],['ranged',2],['magic',2],['summon',3],['rogue',2]]){
+                        for(const w of ['classic','expert','master'])for(const [job,count] of [['melee',3],['ranged',3],['magic',3],['summon',4],['rogue',3]]){
                           const rows=api.weaponComparison(b,job,w);n+=rows.length;
                           if(rows.length!==count||rows.some(x=>!x.damage||!x.source||!api.acquisitionProof(b,x.id,w)))issues.push({w,job});
                         }
                         return {n,issues};
                       }""")
-                      assert result['n']==33 and not result['issues'],result
+                      assert result['n']==48 and not result['issues'],result
                       for job in ['근접','원거리','마법','소환','로그']:
                           page.get_by_role('group',name='직업',exact=True).get_by_role('button',name=job,exact=True).click()
                           panel=page.locator('.bc-weapon-comparison')
