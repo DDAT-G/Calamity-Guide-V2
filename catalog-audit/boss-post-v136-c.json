@@ -1,0 +1,38 @@
+{
+  "version": "V136-C",
+  "catalog": "2.2.4",
+  "items": [
+    "Terraria/items/1845",
+    "Terraria/items/1167",
+    "Terraria/items/1864",
+    "CalamityMod/StatisBlessing",
+    "CalamityMod/StatisCurse",
+    "CalamityMod/SilencingSheath",
+    "CalamityMod/DarkMatterSheath",
+    "Terraria/items/936",
+    "Terraria/items/1343",
+    "Terraria/items/3015",
+    "Terraria/items/4005"
+  ],
+  "accessoryCandidates": 118,
+  "checks": 113,
+  "actualCatalogItems": 8126,
+  "previousCI": {
+    "run": 46182349409,
+    "individual": "all completed success; full preference check pending"
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Statis%27_Curse",
+    "https://calamitymod.wiki.gg/wiki/Statis%27_Blessing",
+    "https://calamitymod.wiki.gg/wiki/Dark_Matter_Sheath",
+    "https://terraria.wiki.gg/wiki/Hercules_Beetle",
+    "https://terraria.wiki.gg/wiki/Hallowed_Seeds",
+    "https://terraria.wiki.gg/wiki/Rifle_Scope",
+    "https://calamitymod.wiki.gg/wiki/Vanilla_changes"
+  ],
+  "pending": [
+    "full CI",
+    "browser and in-game checks",
+    "exact quantitative effect stacking"
+  ]
+}

@@ -863,6 +863,38 @@ recipe(C+"VampiricTalisman",3217,[[C+"RaidersTalisman",1],[C+"RottenDogtooth",1]
 meta(C+"VampiricTalisman","offense",["rogue"],"로그 치명타 생명력 흡수 및 스텔스 일격 이후 치명타 보조","farm","vampiric");accessoryMeta[C+"VampiricTalisman"].secondaryRoles=["survival"];
 dogRecord.revision="V136-B1";
 
+
+/* V136-C: remaining specialist chains. */
+drop(T+"1845",N+"325",V+"Necromantic_Scroll","플랜테라 이후 호박 달 이벤트 탄식하는 나무 드롭 · 웨이브별 확률",false,[plantera]);proofs[T+"1845"].exactConditions=["Drop rate varies by Wave"];
+natural(T+"1167",V+"Hercules_Beetle","플랜테라 이후 정글에서 주술사에게 구매");proofs[T+"1167"].prerequisites=[bee,plantera];
+recipe(T+"1864",2892,[[T+"1845",1],[T+"1167",1]],"Terraria/TinkerersWorkbench",V+"Papyrus_Scarab","강령술 두루마리 + 헤라클레스 장수풍뎅이",[plantera,bee]);
+natural(T+"369",V+"Hallowed_Seeds","하드모드 드라이어드 구매");proofs[T+"369"].prerequisites=[wall];
+recipe(T+"422",176,[[T+"126",10],[T+"501",2],[T+"369",1]],null,V+"Holy_Water","물병 10 + 픽시 가루 2 + 신성한 씨앗 1 → 신성한 물 10",[wall],10);
+drop(C+"EssenceofSunlight",N+"87",W+"Essence_of_Sunlight","하드모드 하늘 와이번 사냥",true,[wall]);
+recipe(C+"StatisBlessing",3200,[[T+"1864",1],[T+"1158",1],[T+"2998",1],[T+"422",30],[C+"EssenceofSunlight",5]],"Terraria/MythrilAnvil",W+"Statis%27_Blessing","파피루스 스카라브 + 피그미 목걸이 + 소환사 문장 + 신성한 물 30 + 햇빛의 정수 5",[plantera,bee]);proofs[C+"StatisBlessing"].minMechs=1;
+recipe(C+"StatisCurse",3201,[[C+"StatisBlessing",1],[C+"TheFirstShadowflame",1],[T+"3459",6]],"Terraria/LunarCraftingStation",W+"Statis%27_Curse","스태티스의 축복 + 최초의 그림자불꽃 + 소용돌이 아닌 스타더스트 파편 6 · 고대의 머니퓰레이터",[cult,N+"493"]);
+recipe(C+"SilencingSheath",3194,[[T+"57",8],[T+"225",10],[T+"86",3]],"Terraria/TinkerersWorkbench",W+"Silencing_Sheath","데모나이트/크림테인 주괴 8 + 비단 10 + 그림자 비늘/조직 샘플 3");proofs[C+"SilencingSheath"].groups=[31,38];proofs[C+"SilencingSheath"].groupAlternatives={31:[T+"1257"],38:[T+"1329"]};
+recipe(C+"DarkMatterSheath",3141,[[C+"SilencingSheath",1],[C+"RuinMedallion",1],[C+"MeldBlob",14]],"Terraria/LunarCraftingStation",W+"Dark_Matter_Sheath","침묵의 칼집 + 파멸의 메달 + 멜드 덩어리 14 · 고대의 머니퓰레이터",[cult]);
+recipe(T+"936",2890,[[T+"897",1],[T+"935",1]],"Terraria/TinkerersWorkbench",V+"Mechanical_Glove","파워 글러브 + 복수자 문장",[wall,...mechs]);
+recipe(T+"1343",2891,[[T+"1322",1],[T+"936",1],[C+"ScoriaBar",8]],"Terraria/TinkerersWorkbench",W+"Vanilla_item_recipes","마그마 스톤 + 기계 장갑 + 스코리아 주괴 8 · 골렘 이후",[golem]);
+drop(T+"1300",N+"291",V+"Rifle_Scope","플랜테라 이후 던전 스켈레톤 저격수 드롭",true,[plantera]);
+drop(T+"3015",N+"473",V+"Putrid_Scent","하드모드 오염지대 미믹 드롭",false,[wall]);proofs[T+"3015"].conversion={rid:3060,material:T+"3016",station:"Terraria/TinkerersWorkbench",conditions:["In a Graveyard biome"],source:W+"Vanilla_item_recipes"};
+recipe(T+"4005",3110,[[T+"1300",1],[T+"3015",1]],"Terraria/TinkerersWorkbench",W+"Vanilla_item_recipes","라이플 스코프 + 부패한 향기 · 플랜테라 이후",[plantera]);
+for(const [id,role,js,note,family,rank] of [
+ [T+"1845","summon",["summon"],"미니언 슬롯 및 소환 피해 보조","statis",1],
+ [T+"1167","offense",["summon"],"소환 피해 및 넉백 보조","statis",1],
+ [T+"1864","summon",["summon"],"미니언 슬롯 및 소환 피해·넉백 보조","statis",2],
+ [C+"StatisBlessing","summon",["summon"],"미니언 슬롯 및 소환 피해·넉백 보조","statis",3],
+ [C+"StatisCurse","summon",["summon"],"미니언 슬롯 및 소환 피해 보조 · 그림자불꽃 부여와 면역 · 하위 효과 중첩 제한","statis",4],
+ [C+"SilencingSheath","offense",["rogue"],"최대 스텔스 및 스텔스 재생 보조 · 로그 방어구 필요","stealthSheath",1],
+ [C+"DarkMatterSheath","offense",["rogue"],"스텔스 최대치·재생 및 스텔스 일격 운용 보조 · 로그 방어구 필요","stealthSheath",2],
+ [T+"936","offense",["melee"],"근접 공격력·공격 속도·넉백 보조","glove",4],
+ [T+"1343","offense",["melee"],"근접 공격력·공격 속도 및 화염 효과 보조","glove",5],
+ [T+"3015","offense",["melee","ranged","magic","rogue"],"공격 보조 및 적 어그로 감소","scope",1],
+ [T+"4005","offense",["ranged"],"원거리 피해 증가 및 총기 조준 보조 · 적 어그로 감소","scope",2]
+]){meta(id,role,js,note,"farm",family);accessoryMeta[id].upgrade=rank>1;accessoryMeta[id].upgradeRank=rank;}
+dogRecord.revision="V136-C";
+
 const accessoryFocus={
  [dog]:["flight","dash","speed","survival","offense"],
  [oldDuke]:["flight","dash","speed","survival","offense"],

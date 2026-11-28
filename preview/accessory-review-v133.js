@@ -3,6 +3,9 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ pumpkinMoon:{label:"호박 달 이벤트 진행 가능",source:V+"Pumpkin_Moon"},
+ jungleWitchDoctor:{label:"정글에서 주술사에게 구매 가능",source:V+"Hercules_Beetle"},
+ dryad:{label:"드라이어드 입주",source:V+"Dryad"},
  greatSandShark:{label:"거대 모래 상어 파밍 가능",source:W+"Great_Sand_Shark"},
  abyssHunt:{label:"심연 하층 탐험·사냥 가능",source:W+"Abyss"},
  eclipse:{label:"일식 이벤트 이용 가능",source:V+"Solar_Eclipse"},
@@ -17,13 +20,25 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"1845"]:["pumpkinMoon"],[T+"1167"]:["witchDoctor","jungleWitchDoctor"],[T+"369"]:["dryad"],
  [C+"GrandScale"]:["greatSandShark"],[C+"DepthCells"]:["abyssHunt"],[C+"ReaperTooth"]:["abyssHunt"],[T+"1520"]:["eclipse"],[C+"SolarVeil"]:["eclipse"],
  [C+"TheFirstShadowflame"]:["hardGoblinArmy"],
  [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
-const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
+const localEvil={[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [T+"1845"]:["미니언 슬롯 및 소환 피해 보조",["minionCapacity","summonDamage"],V+"Necromantic_Scroll"],
+ [T+"1167"]:["소환 피해 및 넉백 보조",["summonDamage","summonKnockback"],V+"Hercules_Beetle"],
+ [T+"1864"]:["미니언 슬롯 및 소환 피해·넉백 보조",["minionCapacity","summonDamage"],V+"Papyrus_Scarab"],
+ [C+"StatisBlessing"]:["미니언 슬롯 및 소환 피해·넉백 보조",["minionCapacity","summonDamage"],W+"Statis%27_Blessing"],
+ [C+"StatisCurse"]:["미니언 슬롯 및 소환 피해 보조 · 그림자불꽃 공격과 면역",["minionCapacity","summonDamage","minionDebuff"],W+"Statis%27_Curse"],
+ [C+"SilencingSheath"]:["최대 스텔스 및 스텔스 재생 보조",["maxStealth","stealthRegen"],W+"Silencing_Sheath"],
+ [C+"DarkMatterSheath"]:["스텔스 최대치·재생 및 스텔스 일격 운용 보조",["maxStealth","stealthRegen","stealthCost"],W+"Dark_Matter_Sheath"],
+ [T+"936"]:["근접 피해·공격 속도·넉백 보조",["meleeDamage","meleeSpeed"],W+"Vanilla_changes"],
+ [T+"1343"]:["근접 피해·공격 속도 및 화염 효과",["meleeDamage","meleeSpeed"],W+"Vanilla_changes"],
+ [T+"3015"]:["공격 보조 및 적 어그로 감소",["damage","aggro"],V+"Putrid_Scent"],
+ [T+"4005"]:["원거리 피해 및 총기 조준 보조",["rangedDamage","zoom"],W+"Vanilla_changes"],
  [T+"935"]:["모든 공격 피해 증가",["damage"],V+"Avenger_Emblem"],
  [C+"SandSharkToothNecklace"]:["피해 및 방어 관통 증가",["damage","armorPen"],W+"Sand_Shark_Tooth_Necklace"],
  [C+"ReaperToothNecklace"]:["피해·방어 관통 증가 및 방어 부담",["damage","armorPen"],W+"Reaper_Tooth_Necklace"],
@@ -169,6 +184,9 @@ function create(D,legacy,index){
 
  // These are pair-specific statements, not blanket exclusions for all upgrades.
  const relationships=[
+ ...[C+"StatisBlessing",T+"1864",T+"1845",T+"1158",C+"TheFirstShadowflame"].map(b=>({a:C+"StatisCurse",b,kind:"effect-nonstack",effect:"상위 소환 장신구의 하위 미니언 슬롯 또는 그림자불꽃 효과 중첩 제한",source:W+"Statis%27_Curse"})),
+ {a:C+"DarkMatterSheath",b:C+"SilencingSheath",kind:"effect-nonstack",effect:"하위 스텔스 효과 중첩 제한",source:W+"Dark_Matter_Sheath"},
+ {a:C+"DarkMatterSheath",b:C+"RuinMedallion",kind:"effect-nonstack",effect:"하위 스텔스 일격 소모 효과 중첩 제한",source:W+"Dark_Matter_Sheath"},
  {a:C+"StarTaintedGenerator",b:C+"StarbusterCore",kind:"effect-nonstack",effect:"미니언 슬롯 및 하위 효과 중첩 제한",source:W+"Star-Tainted_Generator"},
  {a:C+"StarTaintedGenerator",b:C+"NuclearFuelRod",kind:"effect-nonstack",effect:"하위 배터리 미니언 슬롯 중첩 제한",source:W+"Star-Tainted_Generator"},
  {a:T+"554",b:T+"862",kind:"effect-nonstack",effect:"피격 후 무적 시간 증가 효과 중첩 제한 · 바닐라 참고",source:V+"Star_Veil",scope:"vanilla-reference"},
