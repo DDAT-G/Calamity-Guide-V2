@@ -1,0 +1,97 @@
+name: V126 browser QA
+on:
+  push:
+    branches: ['qa/v126-browser']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Test real catalog and browser interactions
+        shell: bash
+        run: |
+          python -m http.server 8000 > /tmp/guide-server.log 2>&1 &
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          failures=[]
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for url in ['http://127.0.0.1:8000/preview/', 'https://ddat-g.github.io/Calamity-Guide-V2/preview/']:
+                  page=browser.new_page(viewport={'width':1440,'height':900})
+                  errors=[]
+                  page.on('pageerror', lambda e: errors.append(str(e)))
+                  page.on('console', lambda m: errors.append(m.text) if m.type=='error' else None)
+                  page.on('response', lambda r: errors.append(str(r.status)+' '+r.url) if r.status>=400 and r.request.resource_type in ('script','fetch','xhr','stylesheet') else None)
+                  def check(label, fn):
+                      try:
+                          result=fn()
+                          if result is False: raise AssertionError(label)
+                          print('PASS',url,label,flush=True)
+                      except Exception as e:
+                          failures.append((url,label,str(e)))
+                          print('FAIL',url,label,str(e),flush=True)
+                  try:
+                      page.goto(url,wait_until='domcontentloaded',timeout=120000)
+                      page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
+                  except Exception as e:
+                      failures.append((url,'startup',str(e)))
+                      page.close()
+                      continue
+                  check('V125 version',lambda: 'V125 RC14' in page.title())
+                  check('real catalog counts',lambda: page.evaluate("Object.keys(D.items).length===8126 && Object.keys(D.npcs).length===1058 && Object.keys(D.recipes).length===4960"))
+                  def audit():
+                      r=page.evaluate("window.guideReleaseAuditV111()")
+                      print(json.dumps([{'name':c['name'],'ok':c['ok']} for c in r['checks']],ensure_ascii=False),flush=True)
+                      return r['status']=='pass'
+                  check('release audit',audit)
+                  def catalog():
+                      page.locator('#sidebar button[data-view="catalog"][data-catalog="items"]').click()
+                      page.locator('#view-catalog').wait_for(state='visible')
+                      page.locator('#query').fill('티타늄')
+                      page.wait_for_timeout(700)
+                      return page.locator('#results').inner_text().strip()!='' and '티타늄' in page.locator('#results').inner_text()
+                  check('Korean item search',catalog)
+                  def filter_test():
+                      page.locator('#resetFilters').click()
+                      page.locator('[data-item-kind="weapon"]').click()
+                      return page.locator('[data-item-kind="weapon"]').get_attribute('aria-pressed')=='true'
+                  check('item filter',filter_test)
+                  def npc_test():
+                      page.locator('#npcs').click()
+                      page.locator('[data-npc-kind="boss"]').click()
+                      return page.locator('[data-npc-kind="boss"]').get_attribute('aria-pressed')=='true'
+                  check('NPC boss filter',npc_test)
+                  for mode in ['beginner','normal','advanced']:
+                      def route(mode=mode):
+                          page.locator('#sidebar button[data-route="'+mode+'"]').click()
+                          page.locator('#view-guides').wait_for(state='visible')
+                          return bool(page.locator('#guideChaptersV43').inner_text().strip())
+                      check('guide '+mode,route)
+                  def mini_test():
+                      for mode in ['beginner','normal','advanced']:
+                          page.locator('#sidebar button[data-route="'+mode+'"]').click()
+                          buttons=page.locator('#view-guides button[data-mini-id]:visible')
+                          if buttons.count():
+                              b=buttons.first
+                              b.click()
+                              page.wait_for_timeout(300)
+                              return page.evaluate("!!document.querySelector('[role=dialog]:not([hidden]),dialog[open]')")
+                      raise AssertionError('No visible mini link on tested guide entry pages')
+                  check('real mini popup click',mini_test)
+                  check('console and resource errors',lambda: not errors)
+                  print('ERRORS',json.dumps(errors,ensure_ascii=False),flush=True)
+                  page.close()
+              browser.close()
+          print('FAILURES',json.dumps(failures,ensure_ascii=False),flush=True)
+          if failures: raise SystemExit(1)
+          PY
