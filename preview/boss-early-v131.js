@@ -213,6 +213,64 @@ for(const [id,slug,spawn,pattern,arena] of hardDefs){
  if(id!==queen)for(const job of jobs)armor[job].unshift({label:"크리스탈 어쌔신 방어구 · 퀸 슬라임 이후",ids:["4982","4983","4984"].map(k=>T+k)});
  hardRecords[id]={revision:"V132-A",version:"2.2.4",hardmode:true,source:W+slug,allowed:[wall,...mechs,queen].filter(k=>k!==id),gateLabels:labels,spawn,route:"월 오브 플레시 처치 후 · 초기 하드모드 진행 개편 활성화 기준. "+(id===aquatic||id===brim?"권장 시기: 기계 보스 1종 이후.":"기계 보스 순서는 고정하지 않습니다."),pattern:[pattern],arena,revenge:modesUnknown,death:modesUnknown,weapons,armor,accessories:[T+"54",T+"53",T+"49"],buffs:[T+"289",T+"290",T+"292"],healing:[T+"188"],classTips:{...classTips}};
 }
+/* V132-B: source-gated optional boss rewards, ranged alternatives and Cryonic armor. */
+const hardDrop=(id,npc,slug,note,mode=false)=>drop(T+id,N+npc,V+slug,note,mode,[wall]);
+hardDrop("3030","475","Flying_Knife","하드모드 신성지대 미믹 사냥 · 직접 접촉 없이 조작 가능한 근접 무기");
+hardDrop("3029","475","Daedalus_Stormbow","하드모드 신성지대 미믹 사냥 · 위에서 화살이 내려오는 활");
+hardDrop("1244","250","Nimbus_Rod","하드모드 비 오는 날 앵그리 님버스 사냥 · 구름을 설치해 관통 빗방울 공격");
+hardDrop("1306","169","Ice_Sickle","하드모드 지하 얼음 지대 얼음 거북 사냥 · 투사체를 활용하는 근접 후보");
+hardDrop("3007","474","Dart_Pistol","하드모드 진홍지대 미믹 사냥 · 진홍지대 접근 필요");
+hardDrop("3008","473","Dart_Rifle","하드모드 오염지대 미믹 사냥 · 오염지대 접근 필요");
+hardDrop("575","87","Soul_of_Flight","하드모드 하늘 와이번 사냥",true);
+drop(T+"1516",N+"48",V+"Giant_Harpy_Feather","하늘 하피 희귀 드롭",false);
+recipe(T+"785",2611,[[T+"575",20],[T+"1516",1]],"Terraria/MythrilAnvil",V+"Harpy_Wings","비행의 영혼 20 + 거대 하피 깃털 1 · 기계 보스 1종 후 하드모드 모루 필요",[wall]);proofs[T+"785"].minMechs=1;
+hardDrop("501","75","Pixie_Dust","하드모드 신성지대 픽시 사냥");
+natural(T+"502",V+"Crystal_Shard","하드모드 지하 신성지대 수정 파편 채집");proofs[T+"502"].prerequisites=[wall];
+recipe(T+"499",182,[[T+"126",3],[T+"501",3],[T+"502",1]],B,V+"Greater_Healing_Potion","병에 담은 물 3 + 픽시 가루 3 + 수정 파편 1 · 설치한 병 · 3개 제작",[wall],3);
+natural(C+"CryonicOre",W+"Cryonic_Ore","크라이오젠 처치 후 설원 지하 생성 · 아다만타이트/티타늄 곡괭이 필요 · 기계 보스 2종 이후 채굴 경로만 사용");
+proofs[C+"CryonicOre"].prerequisites=[wall,cryo];proofs[C+"CryonicOre"].minMechs=2;
+recipe(C+"CryonicBar",3535,[[C+"CryonicOre",4]],"Terraria/AdamantiteForge",W+"Cryonic_Bar","크라이오닉 광석 4 · 하드모드 용광로",[wall,cryo]);proofs[C+"CryonicBar"].minMechs=2;
+for(const [key,rid,n] of [["DaedalusHeadMelee",3284,12],["DaedalusHeadRanged",3285,12],["DaedalusHeadMagic",3286,12],["DaedalusHeadSummon",3287,12],["DaedalusHeadRogue",3288,12],["DaedalusBreastplate",3289,24],["DaedalusLeggings",3290,18]]){
+ recipe(C+key,rid,[[C+"CryonicBar",n]],"Terraria/MythrilAnvil",W+"Daedalus_armor","크라이오닉 주괴 "+n+" · 크라이오젠 및 기계 보스 2종 처치 후 채굴하는 경로",[wall,cryo]);proofs[C+key].minMechs=2;
+}
+const hardRewardPacks=[
+ [cryo,"CryogenBag",["melee:Avalanche","ranged:HoarfrostBow","magic:SnowstormStaff","rogue:Icebreaker"]],
+ [aquatic,"AquaticScourgeBag",["melee:SubmarineShocker","ranged:Barinautical","magic:Downpour","summon:DeepseaStaff"]],
+ [brim,"BrimstoneElementalBag",["melee:Brimlance","ranged:Hellborn","magic:SeethingDischarge","summon:DormantBrimseeker"]]
+];
+for(const [boss,bag,rows] of hardRewardPacks)for(const row of rows){
+ const [job,key]=row.split(":"),slug=key.replace(/([a-z])([A-Z])/g,"$1_$2");
+ bossdrop(C+key,boss,C+bag,W+slug,labels[boss]+" 선행 처치 · 개별 드롭 확정 아님");
+ // Conservative intended route for aquatic/brimstone after one distinct mechanical boss.
+ if(boss!==cryo)proofs[C+key].minMechs=1;
+}
+const hardTips={
+ [queen]:["공중 페이즈에서 검 접촉보다 비행 중 명중할 수 있는 투사체를 비교.","공중 이동을 따라 조준하고 지상 소환체와 본체를 구분.","이동 중에도 공격이 유지되는 무기와 구름 위치를 비교.","공중의 본체를 실제로 따라잡는 소환체를 우선 비교.","스텔스 충전 중에도 공중 슬라임과 투사체를 회피."],
+ [cryo]:["접근이 위험할 때 비접촉 투사체 후보를 비교.","빙결 투사체 사이 이동 중 명중을 유지.","돌진 중 마나와 회피를 우선하며 연속 공격은 안전할 때.","고속 이동을 따라가는지 거미와 원거리 소환체를 비교.","스텔스 일격을 위해 정지하지 말고 안전한 경로에서 투척."],
+ [mechs[0]]:["두 눈과 거리를 유지하고 접근 의존 무기는 위험 구간에서 피함.","집중 공격할 눈을 정하고 수평 이동 중 명중 유지.","빠른 눈에는 설치형 구름만 의존하지 않고 직접 명중 후보 비교.","미니언 공격 대상이 분산되는지 확인.","돌진을 피해 스텔스 일격을 던질 수 있는 거리 확보."],
+ [mechs[1]]:["얼음 낫·날아다니는 칼처럼 사거리가 있는 후보와 몸통 명중을 비교.","다이달로스 폭풍궁의 낙하 화살이 몸통에 닿는 위치 확보.","님버스 로드의 구름을 몸통이 지나가는 지점에 배치. 칼라미티의 관통 보정으로 실제 피해량은 달라질 수 있음.","프로브와 본체를 구분하고 미니언의 실제 타격 대상을 확인.","로그의 관통·다중 명중 후보를 실제 타격 기준으로 비교."],
+ [mechs[2]]:["회전 중에는 무리한 접촉보다 사거리 있는 후보.","이동 중 머리와 팔을 구분해 조준.","팔의 공격을 피하며 지속 공격의 명중을 비교.","공중의 머리를 따라가는지 확인.","회전 돌진 직전에 투척하고 회피 경로 확보."],
+ [aquatic]:["머리 접촉을 피하고 몸통 관통 후보 비교.","수평·상하 이동 중 몸통에 명중하는지 확인.","설치형 공격은 몸통 이동 경로에 배치. 실제 관통 보정은 미측정.","지상 의존 미니언보다 바다 위에서 추적 가능한 후보 비교.","독성 투사체를 피하면서 몸통 타격을 유지."],
+ [brim]:["방어 자세 중 근접 접근을 자제하고 사거리 확보.","상대의 이동과 방어 자세를 구분해 조준.","투사체와 광선 회피를 우선하고 공격 지속력 비교.","방어 자세 중 무리하지 않고 소환체 추적 유지.","회피하면서 스텔스 충전하고 안전한 공격 구간 선택."]
+};
+for(const [id,r] of Object.entries(hardRecords)){
+ r.revision="V132-B";
+ r.allowed=[...new Set([...r.allowed,cryo,aquatic,brim])].filter(k=>k!==id);
+ const add=(job,ids)=>r.weapons[job].farm=[...new Set([...ids,...r.weapons[job].farm])];
+ add("melee",[T+"3030",T+"1306"]);
+ add("ranged",[T+"3029",T+"3007",T+"3008"]);
+ if(id===mechs[1]||id===aquatic)add("magic",[T+"1244"]);
+ for(const [boss,bag,rows] of hardRewardPacks)if(id!==boss)for(const row of rows){
+  const [job,key]=row.split(":");add(job,[C+key]);
+ }
+ if(id!==cryo)for(const job of jobs){
+  const head=job[0].toUpperCase()+job.slice(1);
+  r.armor[job].unshift({label:"다이달로스 직업별 세트 · 크라이오젠 + 기계 보스 2종 이후",ids:[C+"DaedalusHead"+head,C+"DaedalusBreastplate",C+"DaedalusLeggings"]});
+ }
+ r.accessories.unshift(T+"785");
+ r.healing.unshift(T+"499");
+ r.classTips=Object.fromEntries(jobs.map((job,i)=>[job,hardTips[id][i]+" "+classTips[job]]));
+}
 function proof(D,boss,id,w,seen=new Set(),cleared=null){
  const rec=records[boss]||hardRecords[boss],p=proofs[id],x=D?.items?.[id];if(!rec||D.version!==rec.version||!worlds.includes(w)||!p||!x||seen.has(id)||p.worlds&&!p.worlds.includes(w))return null;const permitted=k=>k!==boss&&rec.allowed.includes(k)&&!!D.npcs?.[k]&&(!cleared||cleared.has(k)||(rec.hardmode&&k===wall));if(p.minMechs!=null&&(!rec.hardmode||mechs.filter(permitted).length<p.minMechs))return null;if(p.prerequisites.some(k=>!permitted(k))||p.any&&!p.any.some(permitted))return null;
  const next=new Set(seen).add(id),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),loot=(item,source,kind,cond)=>item?.loot?.some(l=>l.kind===kind&&l.source===source&&l.rate>0&&cond(l.conditions||[]));
