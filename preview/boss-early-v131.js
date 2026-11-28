@@ -538,7 +538,28 @@ for(const [id,slug,spawn,pattern,arena,tips] of [
  hardRecords[id]=r;
 }
 
+/* V134-C: Golem and Plaguebringer Goliath first-clear records. */
+const golem=N+"245",pbg=C+"PlaguebringerGoliath";
+Object.assign(labels,{[golem]:"골렘",[pbg]:"역병인도자 골리앗"});
+natural(C+"HeavenfallenStardisk",W+"Heavenfallen_Stardisk","아스트럼 아우레우스 처치 후 던전의 아스트랄 상자에서 획득 · 상자 접근 필요");
+proofs[C+"HeavenfallenStardisk"].prerequisites=[aureus,skel];
+for(const [id,slug] of [["1122","Possessed_Hatchet"],["1258","Stynger"],["1295","Heat_Ray"],["1248","Eye_of_the_Golem"]])bossdrop(T+id,golem,T+"3329",V+slug,"골렘 선행 처치 보상 · 개별 아이템 획득 확정 아님");
+expertBag(T+"3337",golem,T+"3329",V+"Shiny_Stone","골렘 전문가 이상 보물 가방");
+meta(T+"1248","offense",["melee","ranged","magic","rogue"],"치명타 확률 증가 · 소환 공격에는 일반 치명타 효과를 가정하지 않음","farm","golemEye");
+meta(T+"3337","survival",all,"정지 중 체력 재생 증가 · 전투 중 계속 움직여야 하는 상황에서는 효율이 낮음","alternative","shinyStone");
+for(const [id,slug,spawn,pattern,arena,tips] of [
+ [golem,"Golem","플랜테라 처치 후 정글 사원 내부의 리자드 제단에 리자드 동력 전지를 사용.",["주먹과 머리의 공격을 구분하고 점프 착지 및 반사되는 화염구의 이동 경로에서 벗어나세요.","머리가 분리되면 몸체를 공격하면서 머리의 레이저를 회피하세요. 난이도별 추가 공격은 별도 확인이 필요합니다."],"정글 사원 내부에서 함정과 장애물을 정리하고 가능한 범위에서 상하 회피 공간을 확보하세요.",["접촉을 피하고 투사체가 있는 근접 무기를 비교.","좁은 공간에서 주먹과 본체의 위치를 구분해 조준.","관통과 유도 후보를 비교하면서 마나 관리.","본체 추적이 가능한 소환체와 채찍을 비교.","짧은 이동 공간에서 스텔스 일격을 안전하게 사용."]],
+ [pbg,"The_Plaguebringer_Goliath","골렘 처치 후 정글의 역병 관련 적을 통해 소환 재료를 확보하고 정글 또는 지하 정글에서 Abombination 사용. 전체 제작식은 별도 검증 대상.",["수평 및 대각 돌진 경로를 피하고 미사일과 소환 적을 구분하세요.","역병 미사일 집중 공격 구간에는 딜 욕심보다 회피를 우선하고 안전한 이동 경로를 유지하세요."],"정글 판정이 유지되는 넓은 수평 플랫폼과 상하 회피 공간을 준비하세요. 좁은 지하 공간은 피하세요.",["유도 또는 원거리 투사체 근접 무기 비교.","돌진 방향과 미사일 경로를 피해 이동하며 조준.","유도·지속 피해 후보를 비교하고 마나 관리.","빠른 공중 이동을 추적하는 미니언 비교.","돌진 경로를 벗어난 뒤 스텔스 일격 사용."]]
+]){
+ const r=JSON.parse(JSON.stringify(hardRecords[aureus]));
+ Object.assign(r,{revision:"V134-C",source:W+slug,allowed:[...new Set([...hardRecords[aureus].allowed,aureus,skel,...(id===pbg?[golem]:[])])],gateLabels:labels,spawn,route:id===golem?"필수 선행: 플랜테라 · 레비아탄 및 아스트럼 아우레우스는 추천 경로상의 선택 보스.":"권장 진행: 골렘 이후 · 스코리아 및 역병 재료는 골렘 처치 후 해금. 골렘 선행 드롭을 비교하세요.",pattern,arena,classTips:Object.fromEntries(jobs.map((j,i)=>[j,tips[i]+" "+classTips[j]]))});
+ r.weapons.rogue.farm.unshift(C+"HeavenfallenStardisk");
+ if(id===pbg)for(const [job,item] of [["melee","1122"],["ranged","1258"],["magic","1295"]])r.weapons[job].farm.unshift(T+item);
+ hardRecords[id]=r;
+}
+
 const accessoryFocus={
+ [golem]:["survival","dash","offense","speed","flight"],[pbg]:["flight","speed","dash","survival","offense"],
  [lev]:["flight","speed","dash","survival","offense"],[aureus]:["flight","speed","survival","dash","offense"],
  [clone]:["flight","speed","dash","offense","survival"],[plantera]:["flight","speed","survival","offense","dash"],
  [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],

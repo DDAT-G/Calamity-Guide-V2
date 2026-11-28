@@ -20,6 +20,8 @@ const localFlags={
 };
 const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [T+"1248"]:["치명타 확률 증가 · 소환 공격의 일반 치명타는 가정하지 않음",["criticalChance"],V+"Eye_of_the_Golem"],
+ [T+"3337"]:["정지 중 체력 재생 증가 · 이동 중 효율 제한",["lifeRegen"],V+"Shiny_Stone"],
  [T+"3336"]:["주변에 생성되는 포자가 적을 추적해 공격",["extraProjectile"],V+"Spore_Sac"],
  [C+"PearlofEnthrallment"]:["물의 정령 소환 공격 · 소환 피해 보너스 적용",["extraMinion"],W+"Pearl_of_Enthrallment"],
  [C+"TheCommunity"]:["선행 보스 처치 진행도에 따른 공격·생존·이동 능력 보조",["damage","defense","speed","flight"],W+"The_Community"],

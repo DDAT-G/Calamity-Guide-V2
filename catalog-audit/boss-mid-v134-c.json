@@ -1,0 +1,22 @@
+{
+  "version": "V134-C",
+  "bosses": [
+    "Terraria/npcs/245",
+    "CalamityMod/PlaguebringerGoliath"
+  ],
+  "status": "actual-catalog CI pending",
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Mod_progression",
+    "https://calamitymod.wiki.gg/wiki/Golem",
+    "https://calamitymod.wiki.gg/wiki/The_Plaguebringer_Goliath",
+    "https://calamitymod.wiki.gg/wiki/Heavenfallen_Stardisk",
+    "https://terraria.wiki.gg/wiki/Treasure_Bag_(Golem)",
+    "https://terraria.wiki.gg/wiki/Eye_of_the_Golem",
+    "https://terraria.wiki.gg/wiki/Shiny_Stone"
+  ],
+  "deferred": [
+    "Scoria gear exact recipe",
+    "summoning item recipe chain",
+    "game and browser test"
+  ]
+}
