@@ -20,6 +20,9 @@ const localFlags={
 };
 const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [T+"3336"]:["주변에 생성되는 포자가 적을 추적해 공격",["extraProjectile"],V+"Spore_Sac"],
+ [C+"PearlofEnthrallment"]:["물의 정령 소환 공격 · 소환 피해 보너스 적용",["extraMinion"],W+"Pearl_of_Enthrallment"],
+ [C+"TheCommunity"]:["선행 보스 처치 진행도에 따른 공격·생존·이동 능력 보조",["damage","defense","speed","flight"],W+"The_Community"],
  [C+"HallowedRune"]:["미니언 공격으로 발동하는 버프와 별 공격 보조",["summonBuff","extraProjectile"],W+"Hallowed_Rune"],
  [C+"RoverDrive"]:["피해를 흡수하는 재충전 보호막 · 상시 방어력 증가가 아님",["barrier"],W+"Rover_Drive"],
  [T+"3200"]:["달리기 속도 보조",["sprint"],V+"Sailfish_Boots"],

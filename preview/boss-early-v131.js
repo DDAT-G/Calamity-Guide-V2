@@ -502,7 +502,44 @@ for(const [id,slug,spawn,pattern,arena,tips] of [
  hardRecords[id]=r;
 }
 
+/* V134-B: post-Plantera recommendations, paired encounter completion. */
+const lev=C+"Anahita",aureus=C+"AstrumAureus";
+Object.assign(labels,{[lev]:"레비아탄과 아나히타",[aureus]:"아스트럼 아우레우스"});
+natural(C+"PerennialOre",W+"Perennial_Ore","플랜테라 처치 후 지하 동굴층 생성 · 곡괭이 도끼 또는 드랙스로 채굴");
+proofs[C+"PerennialOre"].prerequisites=[wall,plantera];proofs[C+"PerennialOre"].minMechs=3;
+recipe(C+"PerennialBar",3538,[[C+"PerennialOre",4]],"Terraria/AdamantiteForge",W+"Perennial_Bar","다년생 광석 4 · 하드모드 용광로",[wall,plantera]);proofs[C+"PerennialBar"].minMechs=3;
+for(const [key,rid,n] of [["ReaverHeadTank",3343,10],["ReaverHeadMobility",3344,10],["ReaverScaleMail",3346,20],["ReaverCuisses",3347,15]]){
+ recipe(C+key,rid,[[C+"PerennialBar",n]],"Terraria/MythrilAnvil",W+"Reaver_armor","다년생 주괴 "+n+" · 하드모드 모루 · 플랜테라 이후",[wall,plantera]);proofs[C+key].minMechs=3;
+}
+recipe(T+"674",2371,[[T+"368",1],[T+"1006",12]],"Terraria/MythrilAnvil",V+"True_Excalibur","엑스칼리버 + 녹조류 주괴 12 · 기계 보스 3종 이후",[wall]);proofs[T+"674"].minMechs=3;
+for(const [id,slug] of [["3018","Seedler"],["1255","Venus_Magnum"],["758","Grenade_Launcher"],["1155","Wasp_Gun"],["1178","Leaf_Blower"],["1157","Pygmy_Staff"]])bossdrop(T+id,plantera,T+"3328",V+slug,"플랜테라 선행 처치 보상 · 개별 드롭 확정 아님");
+bossdrop(C+"LivingShard",plantera,T+"3328",W+"Living_Shard","플랜테라 선행 처치 보상");
+expertBag(T+"3336",plantera,T+"3328",V+"Spore_Sac","플랜테라 전문가 이상 보물 가방");
+meta(T+"3336","offense",all,"주변 적을 추적하는 포자 공격 · 보스 이동 속도와 실제 명중에 따라 비교","farm","spore");
+for(const [key,slug] of [["Greentide","Greentide"],["Leviatitan","Leviatitan"],["Atlantis","Atlantis"],["GastricBelcherStaff","Gastric_Belcher_Staff"],["LeviathanTeeth","Leviathan_Teeth"],["PearlofEnthrallment","Pearl_of_Enthrallment"],["TheCommunity","The_Community"]]){
+ bossdrop(C+key,lev,C+"LeviathanBag",W+slug,"레비아탄과 아나히타 모두 선행 처치 · 마지막 처치 개체가 보상 드롭");
+ proofs[C+key].pairedEncounter=true;
+}
+meta(C+"PearlofEnthrallment","summon",["summon"],"물의 정령 추가 공격 · 소환 피해 보너스와 비교","farm","waterElemental");
+meta(C+"TheCommunity","survival",all,"보스 처치 진행도에 따라 공격·방어·이동 성능 증가 · 현재 효과 수치는 별도 확인","farm","community");
+accessoryMeta[C+"TheCommunity"].secondaryRoles=["offense","speed"];
+for(const [id,slug,spawn,pattern,arena,tips] of [
+ [lev,"Leviathan_and_Anahita","바다에서 등장하는 ???를 처치해 전투 시작. 플랜테라 이후 권장이나 필수 소환 조건은 아님.",["아나히타의 원거리 공격과 돌진, 얼음 방패를 구분해 대응하세요. 방패가 있는 동안 안전한 공격 경로를 확보합니다.","레비아탄이 등장하면 큰 몸체와 소환 적을 경계합니다. 두 보스가 함께 공격하는 구간에서는 접근 경로를 분리해 회피하고 둘 모두 처치해야 합니다."],"바다 판정이 유지되는 넓은 수평 플랫폼과 상하 이동 공간. 바다 밖으로 이탈하면 격노할 수 있으므로 피하세요.",["레비아탄의 큰 몸체에 사거리 있는 근접 무기 비교.","두 본체 중 현재 공격 가능한 대상을 구분해 조준.","유도/지속 공격을 비교하며 투사체 회피 우선.","공중 이동을 따라갈 수 있는 소환체 비교.","돌진 방향을 피해 스텔스 일격을 투척."]],
+ [aureus,"Astrum_Aureus","지표 아스트랄 감염지에서 아스트랄 덩어리 사용. 하늘의 큰 소행성 연구소 설계도 해독 및 하드모드 모루 제작 필요. 기계 보스 1종 이후 도전 가능, 플랜테라 이후 권장.",["큰 점프와 착지 경로를 피하고 레이저 및 아스트랄 불꽃 수정 투사체 사이 이동 공간 확보.","충전/정지 구간과 공격 구간을 구분하고 소환된 아우레우스 스폰을 경계. 난이도별 공격 횟수는 고정하지 않습니다."],"지표 아스트랄 감염지에 넓은 왕복 플랫폼을 구성하고 착지 지점과 상하 회피 공간 확보.",["점프 착지 경로에 들어가지 않는 사거리 근접 후보.","수평 이동을 유지하며 본체와 소환 적을 구분.","이동 중 유도 공격과 지속 공격을 비교.","점프하는 본체를 추적하는 미니언을 우선 비교.","착지 직전 이동 방향을 확보한 뒤 스텔스 투척."]]
+]){
+ const r=JSON.parse(JSON.stringify(hardRecords[plantera]));
+ Object.assign(r,{revision:"V134-B",source:W+slug,allowed:[...new Set([wall,...mechs,queen,cryo,aquatic,brim,clone,plantera,...(id===aureus?[lev]:[])])],gateLabels:labels,spawn,route:"권장 진행: 플랜테라 이후 · 실제 소환 조건과 권장 시점은 구분합니다."+ (id===aureus?" 레비아탄과 아나히타 선행 처치 시 해양 보상 추가.":""),pattern,arena,classTips:Object.fromEntries(jobs.map((j,i)=>[j,tips[i]+" "+classTips[j]]))});
+ for(const [job,items] of Object.entries({melee:[T+"674",T+"3018"],ranged:[T+"1255",T+"758"],magic:[T+"1155",T+"1178"],summon:[T+"1157"],rogue:[C+"SpearofPaleolith"]})){
+  r.weapons[job].standard=[...new Set([...items,...r.weapons[job].standard])];
+  r.weapons[job].farm=[...new Set([...items,...r.weapons[job].farm])];
+ }
+ if(id===aureus)for(const [job,key] of [["melee","Greentide"],["ranged","Leviatitan"],["magic","Atlantis"],["summon","GastricBelcherStaff"],["rogue","LeviathanTeeth"]])r.weapons[job].farm.unshift(C+key);
+ for(const job of jobs.filter(k=>k!=="rogue"))for(const [head,label] of [["ReaverHeadTank","강탈자 생존형 · 직업 공격 세트와 비교"],["ReaverHeadMobility","강탈자 기동형 · 직업 공격 세트와 비교"]])r.armor[job].unshift({label,ids:[C+head,C+"ReaverScaleMail",C+"ReaverCuisses"]});
+ hardRecords[id]=r;
+}
+
 const accessoryFocus={
+ [lev]:["flight","speed","dash","survival","offense"],[aureus]:["flight","speed","survival","dash","offense"],
  [clone]:["flight","speed","dash","offense","survival"],[plantera]:["flight","speed","survival","offense","dash"],
  [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],
  [eow]:["vertical","speed","offense","survival"],[brain]:["dash","vertical","offense","survival","speed"],[hive]:["speed","vertical","offense","survival"],[perf]:["vertical","survival","speed","offense"],
@@ -577,6 +614,7 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  if(p.kind==="enemy")return [p.npc,...(p.npcAlternatives||[])].some(n=>n!==boss&&D.npcs?.[n]&&loot(x,n,"npc",p.exactConditions?c=>eq(c,p.exactConditions):p.mode?mode:c=>!c.length))?p:null;
  if(p.kind==="segment")return D.npcs?.[p.npc]&&loot(x,p.npc,"npc",c=>w==="master"?eq(c,["This is a Master Mode drop rate"]):c.length===2&&c.some(t=>t.endsWith("+NotMasterMode"))&&c.some(t=>w==="classic"?t.endsWith("+NotExpert"):t==="This is an Expert Mode drop rate"))?p:null;
  if(p.kind==="bossDrop"){
+ if(p.pairedEncounter){const both=[C+"Anahita",C+"Leviathan"];const dual=(c,expert)=>c.length===2&&c.includes("CalamityMod.DropHelper+LambdaDropRuleCondition")&&(expert?c.includes("This is an Expert Mode drop rate"):c.some(k=>k.endsWith("+NotExpert")));return w==="classic"?both.every(n=>loot(x,n,"npc",c=>dual(c,false)))?p:null:loot(x,p.bag,"item",c=>!c.length)&&both.every(n=>loot(D.items[p.bag],n,"npc",c=>dual(c,true)))?p:null;}
  if(p.twinSoul){const twinLoot=c=>c.length===2&&c.some(k=>k.endsWith("+MissingTwin"))&&c.some(k=>k.endsWith("+NotExpert"));return w==="classic"?loot(x,p.npc,"npc",twinLoot)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",c=>mode(c)||c.length===2&&c.some(k=>k.endsWith("+MissingTwin"))&&c.includes("This is an Expert Mode drop rate"))?p:null;}
  return w==="classic"?loot(x,p.npc,"npc",mode)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;
  }

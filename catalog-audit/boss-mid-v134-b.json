@@ -1,0 +1,33 @@
+{
+  "version": "V134-B",
+  "bosses": [
+    "CalamityMod/Anahita",
+    "CalamityMod/AstrumAureus"
+  ],
+  "candidates": 82,
+  "checks": 40,
+  "errors": 0,
+  "previousCI": {
+    "run": 46176054413,
+    "plans": 208440,
+    "newBossChecks": 900,
+    "empty": 0,
+    "errors": 0
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Mod_progression",
+    "https://calamitymod.wiki.gg/wiki/Leviathan_and_Anahita",
+    "https://calamitymod.wiki.gg/wiki/Astrum_Aureus",
+    "https://calamitymod.wiki.gg/wiki/Perennial_Ore",
+    "https://calamitymod.wiki.gg/wiki/Reaver_armor",
+    "https://calamitymod.wiki.gg/wiki/The_Community",
+    "https://calamitymod.wiki.gg/wiki/Pearl_of_Enthrallment",
+    "https://terraria.wiki.gg/wiki/Spore_Sac"
+  ],
+  "limits": [
+    "Actual split catalog records inspected; current full catalog CI and browser pending.",
+    "Paired boss lambda interpreted from official encounter completion documentation, not simulated.",
+    "Reaver sets are alternatives for four classes, rogue retains prior stealth-compatible sets; no best-DPS ranking.",
+    "Astral Chunk schematic described, not full crafting chain proof; no exact difficulty stats or in-game testing."
+  ]
+}
