@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -85,7 +85,7 @@ jobs:
                               b=buttons.first
                               b.click()
                               page.wait_for_timeout(300)
-                              return page.evaluate("!!document.querySelector('[role=dialog]:not([hidden]),dialog[open]')")
+                              return page.evaluate("document.getElementById('miniCatalogV58')?.hidden===false")
                       raise AssertionError('No visible mini link on tested guide entry pages')
                   check('real mini popup click',mini_test)
                   check('console and resource errors',lambda: not errors)
