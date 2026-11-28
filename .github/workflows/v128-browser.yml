@@ -162,6 +162,8 @@ jobs:
                       page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
                       audit=page.evaluate('window.bossCombatV128.audit()')
                       assert audit['bosses']>=40 and not audit['missingItems'] and not audit['missingParts'],audit
+                      assert audit['acquisition']['checked']==12 and not audit['acquisition']['failures'],audit
+                      assert page.evaluate("window.bossCombatV128.acquisitionProof('CalamityMod/DevourerofGodsHead','CalamityMod/HolyCollider','expert')===null")
                       nav('bosscombat')
                       assert page.locator('[data-combat-boss]').count()==audit['bosses']
                       page.get_by_role('searchbox',name='보스 전투 공략 검색').fill('신들의 포식자')
