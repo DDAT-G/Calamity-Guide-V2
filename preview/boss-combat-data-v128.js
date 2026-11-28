@@ -37,3 +37,28 @@ window.bossCombatDataV128={
    p[id]={kind:"recipe",recipe:rid,ingredients:[["CalamityMod/Bloodstone",a],["CalamityMod/BloodOrb",b],["CalamityMod/RuinousSoul",c]],station:"Terraria/MythrilAnvil",prerequisites:["CalamityMod/Providence","CalamityMod/Polterghast","Terraria/npcs/4"],source:"https://calamitymod.wiki.gg/wiki/Bloodflare_armor",note:"프로비던스 이후 Bloodstone, 크툴루의 눈 이후 블러드 문 Blood Orb, 폴터가스트 Ruinous Soul · 하드모드 모루",review:"acquisition-only"};
  }
 })();
+
+// Document-reviewed facts, not runtime measurements. Do not extrapolate to secret seeds, Boss Rush, multiplayer or configuration overrides.
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"];
+ d.combat={
+   version:"2.2.4",scope:"일반 월드·기본 설정 기준 문서값. 실제 게임 및 난이도 조합별 소스 검증 전.",
+   source:"https://calamitymod.wiki.gg/wiki/The_Devourer_of_Gods",
+   patch:"https://calamitymod.wiki.gg/wiki/2.2.0",
+   drSource:"https://calamitymod.wiki.gg/wiki/Damage_reduction",
+   spawn:{item:"CalamityMod/CosmicWorm",description:"우주 벌레로 소환. 시간대·장소 제한 없음.",route:"센티널 3종·폴터가스트 이후 권장. 권장 진행 순서는 필수 소환 조건과 다름."},
+   normalLife:{classic:750000,expert:1200000,master:1530000},
+   parts:{
+     DevourerofGodsHead:{contact:{classic:235,expert:470,master:705},defense:50},
+     DevourerofGodsBody:{contact:{classic:120,expert:240,master:360},defense:70,dr:92.5},
+     DevourerofGodsTail:{contact:{classic:100,expert:200,master:300},defense:50}
+   },
+   phases:[
+     {id:"first",label:"1페이즈",text:"소환 직후에는 공중을 선회하는 상태로 시작하며 이후 공격적으로 돌진하는 상태와 교대합니다."},
+     {id:"transition",label:"전환 구간",text:"포털을 통한 전환이 있습니다. 전환 체력과 무적 시간은 버전별 자료 대조가 끝날 때까지 표시하지 않습니다."},
+     {id:"final",label:"2페이즈",text:"포털에서 돌진하는 공격과 투사체·레이저 공격에 대응해야 합니다. 세부 반복 횟수와 체력별 변화는 검증 중입니다."}
+   ],
+   limitations:["공식 전략 문서는 현재 버전 미갱신 경고가 있어 전환 체력·최적 세팅 근거에서 제외.","부위별 등록 체력은 공유 보스 체력과 다르므로 합산하지 않음.","리벤전스·데스의 월드 조합별 수치는 미확정.","비밀 시드·보스 러시·멀티플레이 및 설정에 따른 보정은 별도."]
+ };
+ d.weakness="몸통은 기본 문서 기준 피해 감소율 92.5%이며 머리와 꼬리를 우선 조준하는 것이 유리합니다. 면역 및 무기별 별도 피해 보정은 검증 중입니다.";
+})();
