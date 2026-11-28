@@ -162,7 +162,7 @@ jobs:
                       page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
                       audit=page.evaluate('window.bossCombatV128.audit()')
                       assert audit['bosses']>=40 and not audit['missingItems'] and not audit['missingParts'],audit
-                      assert audit['acquisition']['checked']==42 and not audit['acquisition']['failures'],audit
+                      assert audit['acquisition']['checked']==48 and not audit['acquisition']['failures'],audit
                       assert page.evaluate("window.bossCombatV128.acquisitionProof('CalamityMod/DevourerofGodsHead','CalamityMod/VoidStriders','expert')===null")
                       nav('bosscombat')
                       assert page.locator('[data-combat-boss]').count()==audit['bosses']
@@ -259,6 +259,26 @@ jobs:
                       page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
                       page.get_by_role('group',name='세팅 유형').get_by_role('button',name='표준 추천').click()
                   check('chained accessories and slot capacity',slot_chain)
+                  def class_accessories():
+                      assert page.evaluate("""() => {
+                       const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead',c='CalamityMod/',t='Terraria/items/';
+                       return ['classic','expert','master'].every(w=>[c+'BadgeofBravery',t+'1321',t+'2220',t+'1845'].every(id=>!!api.acquisitionProof(b,id,w))) &&
+                         [c+'WarbanneroftheRighteous',c+'SpectralVeil'].every(id=>!api.acquisitionProof(b,id,'classic')&&!!api.acquisitionProof(b,id,'expert')&&!!api.acquisitionProof(b,id,'master')) &&
+                         !api.acquisitionProof(b,c+'PlanebreakersPouch','expert');
+                      }""")
+                      cases=[('근접','CalamityMod/BadgeofBravery'),('원거리','Terraria/items/1321'),('마법','Terraria/items/2220'),('소환','Terraria/items/1845'),('로그','CalamityMod/SpectralVeil')]
+                      for job,id in cases:
+                          page.get_by_role('group',name='직업',exact=True).get_by_role('button',name=job,exact=True).click()
+                          assert page.locator('.bc-gear button[data-mini-id="'+id+'"]').count()==1
+                          assert page.locator('.bc-slot button[data-mini-id="'+id+'"]').count()==1
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='클래식').click()
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/SpectralVeil"]').count()==0
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
+                      assert page.locator('.bc-slot button[data-mini-id="CalamityMod/BadgeofBravery"]').count()==1
+                      assert page.locator('.bc-slot button[data-mini-id="Terraria/items/490"]').count()==0
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/WarbanneroftheRighteous"]').count()==0
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
+                  check('class-specific accessory paths and slot choices',class_accessories)
                   def mini():
                       page.locator('.bc-gear button[data-mini-id]').first.click()
                       pop=page.locator('#miniCatalogV58')
