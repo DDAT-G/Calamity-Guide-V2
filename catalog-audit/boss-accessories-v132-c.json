@@ -1,0 +1,36 @@
+{
+  "version": "V132-C",
+  "catalogVersion": "2.2.4",
+  "bosses": 20,
+  "accessoryCandidates": 44,
+  "proofCount": 337,
+  "newProofs": 32,
+  "checks": {
+    "accessoryReferences": 1872,
+    "accessoryFailures": 0,
+    "slotPlans": 2220,
+    "slotPlanFailures": 0,
+    "emptySlots": 0,
+    "preHardmodeReferenceRegression": 2958,
+    "hardmodeReferenceRegression": 1977,
+    "unexpectedRegressionFailures": 0
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Accessories",
+    "https://calamitymod.wiki.gg/wiki/Guide:Class_setups/Pre-Hardmode",
+    "https://calamitymod.wiki.gg/wiki/Guide:Class_setups/Hardmode",
+    "https://calamitymod.wiki.gg/wiki/Scions_Curio",
+    "https://calamitymod.wiki.gg/wiki/Spirit_Glyph",
+    "https://calamitymod.wiki.gg/wiki/Voltaic_Jelly",
+    "https://calamitymod.wiki.gg/wiki/Jelly_Charged_Battery",
+    "https://calamitymod.wiki.gg/wiki/Wings",
+    "https://terraria.wiki.gg/wiki/Pygmy_Necklace"
+  ],
+  "limits": [
+    "Role-priority preliminary loadouts, not measured DPS or best-in-slot.",
+    "Slot plans tested with no/all selectable boss gates; not exhaustive subsets.",
+    "Natural or vendor acquisition documentary, not simulated. Rare drops and chest availability not guaranteed.",
+    "Duplicate item and defined family exclusion only; actual simultaneous equipment restrictions and full upgrade paths still require review.",
+    "Browser tests added, execution result not retrieved."
+  ]
+}
