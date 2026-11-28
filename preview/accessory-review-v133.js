@@ -3,6 +3,7 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ sandstorm:{label:"하드모드 사막 모래폭풍 사냥 가능",source:V+"Sandstorm"},
  lavaBootMaterials:{label:"용암 부적·물 위를 걷는 부츠 등 탐색·낚시 재료 확보 가능",source:V+"Guide:Crafting_Terraspark_Boots"},
  steampunker:{label:"스팀펑커 입주 및 제트팩 구매 가능",source:V+"Jetpack"},
  balloonMaterials:{label:"풍선 묶음용 붉은 풍선 3개 및 점프 병 재료 확보 가능",source:W+"Vanilla_item_recipes"},
@@ -26,6 +27,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"3783"]:["sandstorm"],[T+"1344"]:["steampunker"],[C+"CalamarisLament"]:["abyssHunt"],
  [T+"863"]:["lavaBootMaterials"],[T+"906"]:["lavaBootMaterials"],
  [T+"398"]:["goblinArmy","tinkerer","workshop"],
  [T+"748"]:["steampunker"],[T+"1164"]:["balloonMaterials"],

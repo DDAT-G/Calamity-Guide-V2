@@ -1078,8 +1078,37 @@ recipe(C+"HeavenlyGale",4762,[[C+"PlanetaryAnnihilation",1],[C+"TelluricGlare",1
 recipe(C+"VividClarity",4599,[[C+"Nucleosynthesis",1],[C+"PhantasmalFury",1],[C+"ShadowboltStaff",1],[C+"UltraLiquidator",1],[C+"MiracleMatter",1]],"CalamityMod/CalamityMod/DraedonsForge",W+"Vivid_Clarity","엑소 메카 선행 처치 · 드레이돈의 대장간 · 하위 재료 및 획득 조건 재귀 확인",[exo]);proofs[C+"VividClarity"].requiresAny=[C+"DraedonsForge"];
 recipe(C+"CosmicImmaterializer",4921,[[C+"LegionofCelestia",1],[C+"EtherealSubjugator",1],[C+"Cosmilamp",1],[C+"CalamarisLament",1],[C+"MiracleMatter",1]],"CalamityMod/CalamityMod/DraedonsForge",W+"Cosmic_Immaterializer","엑소 메카 선행 처치 · 드레이돈의 대장간 · 하위 재료 및 획득 조건 재귀 확인",[exo]);proofs[C+"CosmicImmaterializer"].requiresAny=[C+"DraedonsForge"];
 recipe(C+"Celestus",4836,[[C+"ReboundingRainbow",1],[C+"MoltenAmputator",1],[C+"SubductionSlicer",1],[C+"EnchantedAxe",1],[C+"MiracleMatter",1]],"CalamityMod/CalamityMod/DraedonsForge",W+"Celestus","엑소 메카 선행 처치 · 드레이돈의 대장간 · 하위 재료 및 획득 조건 재귀 확인",[exo]);proofs[C+"Celestus"].requiresAny=[C+"DraedonsForge"];
-hardRecords[scal].revision="V139-D";hardRecords[exo].revision="V139-D";
-hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 제작 무기 5종의 제작식과 중간 제작식 20종을 확인했으며, 전체 하위 획득 경로 검증 전까지 추천을 보류합니다.";
+
+// V139-E: verified deeper recipes, normal collection and gated enemy routes.
+natural(T+"75",V+"Fallen_Star","밤에 지표로 떨어진 별 채집");
+recipe(T+"273",2368,[[T+"46",1],[T+"155",1],[T+"190",1],[T+"121",1],[C+"PurifiedGel",10]],"Terraria/DemonAltar",W+"Vanilla_item_recipes","악 지형 검 + 무라마사 + 풀의 칼날 + 볼케이노 + 정화된 젤 10",[slime,skel]);
+proofs[T+"273"].alternate={rid:2369,ingredients:[[T+"795",1],[T+"155",1],[T+"190",1],[T+"121",1],[C+"PurifiedGel",10]]};
+recipe(T+"675",2370,[[T+"273",1],[T+"547",3],[T+"548",3],[T+"549",3]],"Terraria/MythrilAnvil",V+"True_Night%27s_Edge","밤의 칼날 + 기계 보스 영혼 각 3",[wall,...mechs]);
+recipe(T+"757",2372,[[T+"675",1],[T+"674",1],[T+"1570",1],[C+"LivingShard",12]],"Terraria/MythrilAnvil",W+"Vanilla_item_recipes","진정한 밤의 칼날 + 진정한 엑스칼리버 + 부러진 영웅의 검 + 생명의 파편 12",[plantera]);
+recipe(C+"LunarianBow",4768,[[T+"44",1],[T+"2888",1],[T+"120",1],[C+"PurifiedGel",10]],"Terraria/DemonAltar",W+"Lunarian_Bow","악 지형 활 + 여왕벌 활 + 몰튼 퓨리 + 정화된 젤 10",[bee,slime]);
+proofs[C+"LunarianBow"].alternate={rid:4769,ingredients:[[T+"796",1],[T+"2888",1],[T+"120",1],[C+"PurifiedGel",10]]};
+drop(T+"682",N+"110",V+"Marrow","하드모드 지하 스켈레톤 궁수 사냥 · 2%",false,[wall]);
+drop(T+"527",N+"79",V+"Dark_Shard","하드모드 악 지형 사막의 어둠의 미라 사냥",false,[wall]);
+drop(T+"528",N+"80",V+"Light_Shard","하드모드 신성 사막의 빛의 미라 사냥",false,[wall]);
+recipe(C+"FishboneBoomerang",4853,[[C+"SeaRemains",2]],A,W+"Fishbone_Boomerang","바다 잔해 2",[desert]);
+recipe(C+"Equanimity",4848,[[C+"FishboneBoomerang",1],[T+"527",1],[T+"528",1],[T+"520",7],[T+"521",7]],A,W+"Equanimity","피시본 부메랑 + 어둠·빛의 조각 + 빛·밤의 영혼 각 7",[wall]);
+recipe(C+"Brimblade",4835,[[C+"UnholyCore",8]],"Terraria/MythrilAnvil",W+"Brimblade","부정한 코어 8 · 하드모드 모루",[wall]);
+recipe(C+"EnchantedAxe",4845,[[C+"IronFrancisca",1],[T+"75",5],[C+"PearlShard",10],[T+"154",30]],A,W+"Enchanted_Axe","철 프란시스카 또는 납 토마호크 + 별 5 + 진주 조각 10 + 뼈 30",[skel,desert]);
+proofs[C+"EnchantedAxe"].alternate={rid:4846,ingredients:[[C+"LeadTomahawk",1],[T+"75",5],[C+"PearlShard",10],[T+"154",30]]};
+drop(T+"1446",N+"281",V+"Spectre_Staff","플랜테라 이후 던전 누더기 캐스터 드롭",true,[plantera]);
+drop(T+"1444",N+"283",V+"Shadowbeam_Staff","플랜테라 이후 던전 강령술사 드롭",true,[plantera]);
+bossdrop(T+"4758",queen,T+"4957",V+"Blade_Staff","퀸 슬라임 선행 처치 보상 · 개별 드롭 확정 아님");
+bossdrop(C+"Cosmilamp",signus,C+"SignusBag",W+"Cosmilamp","시그너스 선행 처치 보상 · 개별 드롭 확정 아님");
+drop(C+"StaffOfNecrosteocytes",N+"32",W+"Staff_of_Necrosteocytes","스켈레트론 이후 던전 어둠의 캐스터 사냥",true,[skel]);
+recipe(C+"VileFeeder",4957,[[T+"57",5],[T+"86",9],[T+"619",20]],A,W+"Vile_Feeder","데모나이트 5 + 그림자 비늘 9 + 에본우드 20",[eow]);
+recipe(C+"ScabRipper",4946,[[T+"1257",5],[T+"1329",9],[T+"911",20]],A,W+"Scab_Ripper","크림테인 5 + 조직 샘플 9 + 쉐이드우드 20",[brain]);
+recipe(C+"BelladonnaSpiritStaff",4916,[[T+"210",4],[T+"331",5],[T+"209",8],[T+"620",25]],A,W+"Belladonna_Spirit_Staff","정글 재료 및 리치 마호가니");
+recipe(C+"EyeOfNight",4928,[[C+"VileFeeder",1],[C+"StaffOfNecrosteocytes",1],[C+"BelladonnaSpiritStaff",1],[T+"2365",1],[C+"PurifiedGel",10]],"Terraria/DemonAltar",W+"Eye_of_Night","악 지형 소환 무기 + 던전·정글·임프 소환 무기 + 정화된 젤 10",[slime,skel]);
+proofs[C+"EyeOfNight"].alternate={rid:4929,ingredients:[[C+"ScabRipper",1],[C+"StaffOfNecrosteocytes",1],[C+"BelladonnaSpiritStaff",1],[T+"2365",1],[C+"PurifiedGel",10]]};
+// Keep candidates fail-closed pending actual proof matrix. Do not assume seed-specific magic recipes.
+for(const k of [T+"675",T+"757",C+"Terratomere",C+"Lightspeed",C+"Lucrecia",C+"FlarefrostBlade",C+"PlanetaryAnnihilation",C+"VernalBolter",C+"TheBallista",C+"Nucleosynthesis",C+"Photosynthesis",C+"PhantasmalFury",C+"ShadowboltStaff",C+"UltraLiquidator",C+"InfernalRift",C+"LegionofCelestia",C+"PlantationStaff",C+"ReboundingRainbow",C+"SamsaraSlicer",C+"Brimblade"])proofs[k].requiresAny=[T+"525",T+"1220"];
+hardRecords[scal].revision="V139-E";hardRecords[exo].revision="V139-E";
+hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 제작 무기의 하위 제작·드롭 경로를 추가 검증 중이며, 실제 전체 경로 확인 전까지 추천을 보류합니다.";
 
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],

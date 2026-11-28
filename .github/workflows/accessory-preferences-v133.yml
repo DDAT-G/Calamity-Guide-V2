@@ -76,3 +76,23 @@ jobs:
           const ids=['AngelTreads','MoonWalkers','VoidStriders','SeraphTracers','Exoblade','HeavenlyGale','VividClarity','CosmicImmaterializer','Celestus'].map(k=>'CalamityMod/'+k);
           const seen=new Map();function show(id,depth){if(depth<0||(seen.get(id)??-1)>=depth)return;seen.set(id,depth);const item=D.items[id],recipes=item?.recipes?.map(rid=>({rid,recipe:D.recipes[rid]}));console.log(JSON.stringify({id,item:item?.en,recipes,loot:recipes?.length?undefined:item?.loot?.slice(0,8)}));if(depth)for(const {recipe} of recipes||[])for(const i of recipe?.ingredients||[])show(i.id,depth-1);}for(const id of ids)show(id, id.includes('Tracers')||id.includes('Treads')||id.includes('Walkers')||id.includes('Striders')?0:4);
           NODE
+
+  exo-acquisition-matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';import vm from 'node:vm';
+          const D=JSON.parse(fs.readFileSync('preview/catalog-data.json','utf8')),s={window:{},console};vm.createContext(s);
+          for(const f of ['boss-early-v131.js','accessory-knowledge-v133.js','accessory-review-v133.js'])vm.runInContext(fs.readFileSync('preview/'+f,'utf8'),s,{filename:f});
+          const L=s.window.bossEarlyV131,C='CalamityMod/',boss=C+'SupremeCalamitas',rec=L.hardRecords[boss],R=s.window.accessoryReviewV133.create(D,L,s.window.accessoryKnowledgeV133.build(D,L));
+          const cleared=new Set(rec.allowed),flags=Object.fromEntries(Object.keys(R.flags).map(k=>[k,true]));
+          for(const world of L.worlds)for(const k of ['Exoblade','HeavenlyGale','VividClarity','CosmicImmaterializer','Celestus']){
+            const id=C+k,seen=new Set(),missing=[];
+            function walk(id){if(seen.has(id)||L.proof(D,boss,id,world,new Set(),cleared))return;seen.add(id);const p=L.proofs[id];if(!p){missing.push({id,why:'no-proof',recipes:D.items[id]?.recipes?.map(rid=>({rid,recipe:D.recipes[rid]})),loot:D.items[id]?.loot?.slice(0,4)});return;}const children=[...(p.ingredients||[]).map(x=>x[0]),...(p.alternate?.ingredients||[]).map(x=>x[0]),...(p.requiresAny||[])];const failed=children.filter(x=>!L.proof(D,boss,x,world,new Set(),cleared));if(!failed.length)missing.push({id,why:'proof-rejected',p});else failed.forEach(walk);}
+            walk(id);let gear;try{gear=R.evaluateGear(id,{boss,world,cleared,flags,evil:'both'}).state}catch(e){gear=String(e)}
+            console.log(JSON.stringify({world,id,proof:!!L.proof(D,boss,id,world,new Set(),cleared),gear,missing}));
+          }
+          NODE
