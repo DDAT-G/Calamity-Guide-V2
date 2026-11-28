@@ -15,5 +15,8 @@
     "Wiki index evidence, some full pages returned 403. No numeric values or exact patch verification claimed.",
     "route-ready means selected documented gates met, not owned, guaranteed drop, or exhaustive world conditions.",
     "Legacy proof still enforces boss gates; no special seed support beyond existing routes."
-  ]
+  ],
+  "planChecks": 6660,
+  "plansWithEmptySlots": 0,
+  "planErrors": 0
 }
