@@ -307,9 +307,24 @@ function renderEarly(p,r,e){
  const raw=add(stats,'div',undefined,'bc-stat-grid');for(const label of ['기본 체력','기본 공격력','기본 방어력'])stat(raw,label,r.x.stats?.[label], '도감 등록값 · 실전 최종 능력치 아님');
  const gear=section(p,'직업별 추천 장비 세트');tabs(gear,'직업',jobs,state.job,v=>choose('job',v));tabs(gear,'세팅 유형',profiles,state.profile,v=>choose('profile',v));
  const selected=e.weapons[state.job][state.profile],cleared=new Set(state.earlyCleared),allowed=id=>!!early.proof(D,r.id,id,state.world,new Set(),cleared);
- const actual=selected.filter(allowed),fallback=e.weapons[state.job].standard.filter(allowed);
+ const actual=[...new Set(selected.filter(allowed))],baseline=[...new Set(e.weapons[state.job].standard.filter(allowed))];
  const gg=add(gear,'div',undefined,'bc-gear-grid');add(gear,'p','초기 구간 획득 경로 확인 후보 · 실제 DPS 및 최적 조합 미검증. 금/백금, 구리/주석은 월드별 대체 광석입니다.','bc-note');
- card(gg,state.profile==='farm'?'추가 탐험·파밍 무기':state.profile==='alternative'?'기존 장비 대안':'기준 무기 후보',actual.length?actual:fallback,'희귀 무기는 필수가 아니며 안전한 거리와 실제 명중을 비교하세요.');
+ const randomRoute=id=>['bossDrop','enemy','natural'].includes(early.proofs[id]?.kind);
+ if(state.profile==='farm'){
+  const extra=actual.filter(id=>!baseline.includes(id)||randomRoute(id));
+  const common=baseline.filter(id=>!extra.includes(id));
+  if(extra.length)card(gg,'추가 탐험·파밍 무기',extra,'추가 탐색·드롭 또는 별도 제작 후보입니다. 높은 DPS나 희귀도 순위를 확정한 것은 아닙니다.');
+  else add(gear,'p','현재 선행 처치 상태에서 별도 파밍 후보가 확인되지 않았습니다. 기준 무기를 확인하세요.','bc-note');
+  if(common.length)card(gg,'함께 고려할 기준 무기',common,'표준 추천에도 포함되는 후보 · 별도 파밍 등급 아님');
+ }else if(state.profile==='alternative'){
+  if(actual.length)card(gg,'기존 장비 대안',actual,'추가 파밍 부담을 줄이려는 후보입니다. 표준 추천과 일부 중복될 수 있습니다.');
+  else {add(gear,'p','현재 조건에서 별도 대체 무기가 확인되지 않았습니다.','bc-note');if(baseline.length)card(gg,'기준 무기 참고',baseline,'대체 장비로 검증한 목록은 아닙니다.');}
+ }else{
+  card(gg,'기준 무기 후보',actual,'첫 처치 전 획득 경로가 확인된 후보입니다. 보스 드롭이나 상자 발견은 확정 획득이 아닙니다.');
+ }
+ if(!actual.length&&!baseline.length)add(gear,'p','현재 조건에서 검증된 무기가 없습니다. 선행 처치 상태와 월드 난이도를 확인하세요.','bc-note');
+ add(gear,'p','공식 직업별 추천은 비교 참고용이며 현재 목록은 2.2.4 도감에서 검증된 경로로 제한합니다.','bc-note');
+ sourceLink(gear,'공식 하드모드 이전 직업별 세팅 참고','https://calamitymod.wiki.gg/wiki/Guide:Class_setups/Pre-Hardmode');
  for(const armor of e.armor[state.job]){
   if(!armor.ids.every(allowed))continue;
   card(gg,armor.label,armor.ids,'세트 단위 선택 · 서로 다른 세트를 섞어 완성 세트로 간주하지 않음');
