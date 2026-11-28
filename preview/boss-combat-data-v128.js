@@ -285,3 +285,44 @@ window.bossCombatDataV128={
  d.classUpgrades.rogue.push(C+"VampiricTalisman");
  d.specialistReview.rogue.find(x=>x.en==="Vampiric Talisman").pending="분할 도감 및 문서에서 제작·드롭 경로 확인. 자연 채굴·일식 조건은 문서 근거이며 실제 게임 플레이 검증은 별도.";
 })();
+
+/* V129-6: reviewed acquisition routes, not best-in-slot rankings.
+ * Optional bosses are listed explicitly; the actual player's flags are not known.
+ */
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"],C="CalamityMod/",T="Terraria/items/",N="Terraria/npcs/";
+ const mech=[N+"113",N+"134",N+"125",N+"127"],golem=[...mech,N+"262",N+"245"],lunar=[...golem,N+"439",N+"35"];
+ const add=(id,job,prerequisites,source,note,role,reason,sources)=>{
+  const k=id.startsWith(C)?id.slice(C.length):id;
+  d.acquisition.prerequisiteBosses.push(...prerequisites.filter(x=>!d.acquisition.prerequisiteBosses.includes(x)));
+  d.acquisition.proofs[k]={kind:"specialistRoute",prerequisites,source,note,sources,review:"acquisition-only"};
+  d.gearReview[k]={role,reason,source};
+  d.classUpgrades[job].push(id);
+ };
+ add(T+"1343","melee",golem,"https://calamitymod.wiki.gg/wiki/Recipes/Tinkerer%27s_Workshop",
+ "기계 장갑(힘의 장갑+복수자의 휘장), 마그마 스톤, 화산암 주괴 8개. 정글 낚시 크레이트의 야수의 발톱, 하드모드 미믹의 거인의 장갑, 지옥 박쥐의 마그마 스톤, 골렘 보상 픽쏘로 심연 광석 32개 채굴·제련. 고블린 땜장이 작업대 필요.",
+ "근접 공격·속도 보조","근접 공격에 쓰는 장신구. 기존 전사의 휘장/기계 장갑과의 재료 중복 및 생존 슬롯을 고려.",
+ ["https://terraria.wiki.gg/wiki/Feral_Claws","https://terraria.wiki.gg/wiki/Titan_Glove","https://calamitymod.wiki.gg/wiki/Scoria_Ore"]);
+ add(T+"4005","ranged",[...mech,N+"262"],"https://calamitymod.wiki.gg/wiki/2.2.0",
+ "플랜테라 이후 던전 스켈레톤 저격수의 소총 조준경 + 부패한 냄새. 오염 미믹 드롭 또는 진홍 미믹의 살점 너클을 묘지에서 합성 교환. 고블린 땜장이 작업대 필요.",
+ "원거리 공격 보조","활 이외에도 비교할 공격 보조 후보. 조준경의 줌 기능이 모든 무기에 동일하게 적용되는 것은 아님.",
+ ["https://terraria.wiki.gg/wiki/Skeleton_Sniper","https://terraria.wiki.gg/wiki/Putrid_Scent","https://calamitymod.wiki.gg/wiki/History:Vanilla_item_recipes"]);
+ add(C+"SigilofCalamitas","magic",[...golem,C+"CalamitasClone"],"https://calamitymod.wiki.gg/wiki/Sigil_of_Calamitas",
+ "천상의 휘장 + 화산암 주괴 8개 + 재앙의 잿가루 15개. 천상의 자석은 하늘 낚시 크레이트, 복수자의 휘장은 기계 보스 영혼 3종, 화산암은 골렘 이후 심연 채굴, 잿가루는 칼라미타스 클론 보상. 하드모드 모루.",
+ "마법 공격·최대 마나 보조","2.2.0 이후 문서 기준 최대 마나 +60, 마법 피해 +15%. 천상의 휘장과 동시에 기본 구성에 넣지 않음.",
+ ["https://calamitymod.wiki.gg/wiki/2.2.0","https://calamitymod.wiki.gg/wiki/Scoria_Ore","https://calamitymod.wiki.gg/wiki/Ashes_of_Calamity"]);
+ add(C+"StatisCurse","summon",[...lunar,N+"222"],"https://calamitymod.wiki.gg/wiki/Statis%27_Curse",
+ "스태티스의 축복 + 최초의 그림자불꽃 + 소성단 파편 6개. 축복: 파피루스 풍뎅이(강령술서+헤라클레스 딱정벌레), 피그미 목걸이, 소환사의 휘장, 성수 30, 태양광 정수 5. 플랜테라 이후 호박 달, 여왕벌 이후 주술사(정글에서 딱정벌레 구매, 밤에 목걸이 구매), 하드모드 드라이어드 씨앗·픽시 가루·물병, 와이번, 하드모드 고블린 부대, 광신도 이후 소성단 기둥 및 천체 조작기.",
+ "소환 슬롯·공격 보조","문서 기준 미니언 +3. 축복과 강령술서 등 하위 장신구의 슬롯 증가를 중복 합산하지 않음.",
+ ["https://calamitymod.wiki.gg/wiki/Statis%27_Blessing","https://terraria.wiki.gg/wiki/Hercules_Beetle","https://terraria.wiki.gg/wiki/Pygmy_Necklace","https://terraria.wiki.gg/wiki/Hallowed_Seeds","https://terraria.wiki.gg/wiki/Lunatic_Cultist"]);
+ add(C+"StarTaintedGenerator","summon",[...golem,C+"Cryogen",C+"DesertScourgeHead",C+"SlimeGodCore",C+"AquaticScourgeHead",C+"AstrumAureus"],"https://calamitymod.wiki.gg/wiki/Star-Tainted_Generator",
+ "젤리 충전 배터리(울프럼 배터리, 전기의 젤리, 정제된 젤, 스톰라이언 턱뼈) + 핵연료봉(아쿠아틱 스커지 이후 산성비) + 스타버스터 코어(아스트룸 아우레우스 이후 Stellar Culex) + 생명 합금괴 3. 냉동석은 크라이오젠과 기계 보스 2종 이후, 다년생은 플랜테라 이후 슬라임 드롭, 화산암은 골렘 이후 심연 채굴. 하드모드 모루 및 용광로.",
+ "소환 슬롯·추가 공격 보조","문서 기준 미니언 +2. 하위 배터리·핵연료봉·스타버스터 코어의 대체 효과를 중복 합산하지 않음.",
+ ["https://calamitymod.wiki.gg/wiki/Cryo_Slime","https://calamitymod.wiki.gg/wiki/Perennial_Slime","https://calamitymod.wiki.gg/wiki/Starbuster_Core","https://calamitymod.wiki.gg/wiki/Acid_Rain","https://calamitymod.wiki.gg/wiki/Scoria_Ore"]);
+ add(C+"DarkMatterSheath","rogue",[...lunar,C+"BrimstoneElemental"],"https://calamitymod.wiki.gg/wiki/Dark_Matter_Sheath",
+ "침묵의 칼집 + 파멸의 메달리온 + 멜드 점액질 14개. 칼집과 속임수 동전의 악성 지형 재료 그룹은 오염/진홍 각각의 재료로 제작 가능. 구리/주석 주괴 12, 악성 주괴 총 16, 비단 10, 그림자 비늘/조직 샘플 3. 부정한 코어 4(불지옥의 수베이트 12, 지옥석 8), 대혼란의 정수 2, 광신도 이후 천체 기둥 적의 멜드 점액질. 고블린 땜장이 작업대·모루·베틀·지옥 용광로·천체 조작기.",
+ "로그 스텔스 일격 보조","스텔스 일격이 최대 스텔스의 절반을 사용. 일반 투척만 하는 운용과 구분.",
+ ["https://calamitymod.wiki.gg/wiki/Silencing_Sheath","https://calamitymod.wiki.gg/wiki/Coin_of_Deceit","https://calamitymod.wiki.gg/wiki/Unholy_Core","https://calamitymod.wiki.gg/wiki/Infernal_Congealment","https://terraria.wiki.gg/wiki/Hellstone","https://terraria.wiki.gg/wiki/Lunatic_Cultist"]);
+ d.specialistGroups.push(["Fire Gauntlet","Power Glove","Avenger Emblem"],["Statis' Blessing","Papyrus Scarab","Necromantic Scroll","Pygmy Necklace"],["Dark Matter Sheath","Coin of Deceit"]);
+ for(const c of Object.values(d.specialistReview).flat())if(c.en!=="Vampiric Talisman")c.pending="문서와 분할 도감에서 지정 획득 경로가 일치할 경우 표시. NPC 판매·자연 채굴·이벤트 시작 조건은 문서 근거이며 실제 게임 플레이 검증은 별도.";
+})();
