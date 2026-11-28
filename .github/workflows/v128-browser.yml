@@ -162,7 +162,7 @@ jobs:
                       page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
                       audit=page.evaluate('window.bossCombatV128.audit()')
                       assert audit['bosses']>=40 and not audit['missingItems'] and not audit['missingParts'],audit
-                      assert audit['acquisition']['checked']==39 and not audit['acquisition']['failures'],audit
+                      assert audit['acquisition']['checked']==42 and not audit['acquisition']['failures'],audit
                       assert page.evaluate("window.bossCombatV128.acquisitionProof('CalamityMod/DevourerofGodsHead','CalamityMod/VoidStriders','expert')===null")
                       nav('bosscombat')
                       assert page.locator('[data-combat-boss]').count()==audit['bosses']
@@ -241,6 +241,24 @@ jobs:
                       assert page.get_by_text('장신구 재련 방향',exact=True).count()==1
                       page.screenshot(path=f'qa-v128/supplies-{width}.png')
                   check('verified supply recipes, class fallback and buff visibility',supplies)
+                  def slot_chain():
+                      assert page.evaluate("""() => {
+                       const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead';
+                       return ['classic','expert','master'].every(w=>['Terraria/items/935','CalamityMod/SandSharkToothNecklace','CalamityMod/ReaperToothNecklace'].every(id=>!!api.acquisitionProof(b,id,w)));
+                      }""")
+                      page.get_by_role('group',name='세팅 유형').get_by_role('button',name='고성능 파밍').click()
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/ReaperToothNecklace"]').count()==1
+                      select=page.get_by_role('combobox',name='현재 사용 가능한 장신구 슬롯 수')
+                      select.select_option('7')
+                      assert page.locator('.bc-slot').count()==7
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='클래식').click()
+                      assert select.locator('option').count()==2
+                      assert page.locator('.bc-slot button[data-mini-id="CalamityMod/Affliction"]').count()==0
+                      select.select_option('6')
+                      assert page.locator('.bc-slot').count()==6
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
+                      page.get_by_role('group',name='세팅 유형').get_by_role('button',name='표준 추천').click()
+                  check('chained accessories and slot capacity',slot_chain)
                   def mini():
                       page.locator('.bc-gear button[data-mini-id]').first.click()
                       pop=page.locator('#miniCatalogV58')
