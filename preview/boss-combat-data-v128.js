@@ -97,3 +97,48 @@ window.bossCombatDataV128={
  d.readiness="프로비던스·폴터가스트 처치 이후, 신들의 포식자 첫 처치 전 기준 · 획득 경로 확인 / 최적 성능은 검증 중";
  d.dropRateReview="폴터가스트/프로비던스 선택 무기 확률: 공식 위키 25%·33.33%, 도감 추출값 약 26.91%·34.17%로 불일치. 확정 확률 표기 보류.";
 })();
+
+// V128: accessible fallback class accessories and preparation supplies.
+// Full ID keys for vanilla items; short keys remain supported for Calamity.
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"],p=d.acquisition.proofs,C="CalamityMod/",T="Terraria/items/",N="Terraria/npcs/";
+ const eye=N+"4",wall=N+"113",skeletron=N+"35",moon=N+"396",prov=C+"Providence";
+ d.acquisition.prerequisiteBosses.push(wall,skeletron,moon);
+ const emblem={melee:[T+"490","근접"],ranged:[T+"491","원거리"],magic:[T+"489","마법"],summon:[T+"2998","소환"],rogue:[C+"RogueEmblem","로그"]};
+ d.classFallbacks={};
+ for(const [job,[id,label]] of Object.entries(emblem)){
+   const k=id.startsWith(C)?id.slice(C.length):id;
+   d.classFallbacks[job]=[id];
+   p[k]={kind:"drop",prerequisites:[wall],npc:wall,bag:T+"3324",source:job==="rogue"?"https://calamitymod.wiki.gg/wiki/Rogue_Emblem":"https://calamitymod.wiki.gg/wiki/Wall_of_Flesh",note:"월 오브 플레시 직접 드롭(클래식) 또는 보물 가방(전문가 이상) · 이미 보유한 직업 문장을 활용",review:"acquisition-only"};
+   d.gearReview[k]={role:label+" 공격 보조 대안",reason:"해당 직업 공격력 보조. 현 시점 최종 장신구가 아니라 더 좋은 장신구가 준비되지 않았을 때 사용하는 기존 장비 대안.",source:p[k].source};
+ }
+ const buffs=[
+  ["292",198,5,"방어 보조","방어력 보조로 피격 피해를 줄이는 준비 물약."],
+  ["289",192,5,"체력 재생","회피 중 체력 재생을 보조."],
+  ["290",194,5,"이동 보조","지상 이동 보조. 실제 이동 속도는 장비와 지형에 따라 다름."],
+  ["2346",255,15,"피해 감소","피격 피해 완화. 칼라미티 피해 감소의 실제 합산 방식과 구분."],
+  ["2345",253,15,"최대 체력","최대 체력 보조. 보스 공격 자체를 회피하는 것을 대체하지 않음."],
+  ["2349",261,15,"공격력 보조","공격력 강화용. 블러드 오브 제작 경로는 월드 악성 지형에 따른 낚시 재료를 우회."],
+  ["2347",259,15,"치명타 보조","치명타가 적용되는 공격에 사용. 일반 소환 미니언에는 일괄 추천하지 않음."],
+  ["293",201,10,"마나 재생","마법 직업의 지속 공격 보조."],
+  ["294",203,10,"마법 공격","마법 공격력 보조."],
+  ["303",223,10,"활 공격","활과 화살 사용 시 후보. 총기에는 해당 효과를 기대하지 않음."],
+  ["2344",251,5,"탄약 절약","탄약 소모 감소. 탄약 사용 무기에서 선택."],
+  ["2328",249,15,"소환 슬롯","미니언 수 보조. 현재 소환 슬롯에 맞춰 다시 소환."]
+ ];
+ for(const [id,recipe,orbs,role,reason] of buffs){
+   p[T+id]={kind:"bloodOrbPotion",recipe,orbs,prerequisites:[eye,skeletron],source:"https://calamitymod.wiki.gg/wiki/Blood_Orb",note:"병에 담은 물 1개 + 블러드 오브 "+orbs+"개 · 던전에서 확보하는 연금술 탁자 · 크툴루의 눈 이후 블러드 문 드롭 경로",review:"acquisition-only"};
+   d.gearReview[T+id]={role,reason,source:"https://terraria.wiki.gg/wiki/Buff_potions"};
+ }
+ d.buffCommon=["292","289","290","2346","2345","2349"].map(x=>T+x);
+ d.buffByClass={melee:[T+"2347"],ranged:[T+"2347",T+"303",T+"2344"],magic:[T+"2347",T+"293",T+"294"],summon:[T+"2328"],rogue:[T+"2347"]};
+ p.SupremeHealingPotion={kind:"supremePotion",recipe:4409,prerequisites:[moon,prov],source:"https://calamitymod.wiki.gg/wiki/Supreme_Healing_Potion",note:"슈퍼 치유 물약 4 + Bloodstone 3 → 4개 · 설치된 병. 슈퍼 치유 물약은 상급 치유 물약과 천체 파편 4종으로 제작, Bloodstone은 프로비던스 이후 획득.",review:"acquisition-only"};
+ d.gearReview.SupremeHealingPotion={role:"회복 물약",reason:"체력 250 회복. 피격 위험이 큰 전투에서 준비할 회복 수단. 회복 재사용 대기시간을 고려.",source:"https://calamitymod.wiki.gg/wiki/Recovery_potions"};
+ d.healing=[C+"SupremeHealingPotion"];
+ d.reforge={
+ source:"https://calamitymod.wiki.gg/wiki/Modifiers",
+ common:["피격으로 사망한다면 방어를 보조하는 Warding부터 비교.","회피가 안정적이면 Menacing의 공격력 보조를 비교. 모든 슬롯을 같은 옵션으로 맞추는 것을 강제하지 않음.","Lucky는 치명타 적용 공격에 한해 비교. 일반 소환 미니언에 일괄 적용하지 않음."],
+ rogue:"스텔스 일격 위주라면 Silent 계열의 효과도 비교할 수 있음. 정확한 최적 비율은 실측 전 확정하지 않음.",
+ note:"무기별 최고 수식어는 무기 유형 및 적용 가능한 옵션 검증 후 등록. 단일 재련을 최적으로 단정하지 않음."
+ };
+})();
