@@ -325,6 +325,34 @@ jobs:
                       # Report discrepancies as failures rather than silently declaring completion.
                       assert all(set(x['matched'])==set(x['expected']) for x in review if not x['hold']),review
                   check('optional accessory live catalog paths and class restrictions',optional_accessory_paths)
+                  def specialist_accessories():
+                      result=page.evaluate("""() => {
+                        const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead',audit=api.specialistAudit();
+                        const pending=[...audit.rows,...audit.blocked],failures=[];let checked=0;
+                        if(audit.rows.length!==4||audit.rows.some(r=>r.ready||!r.id||!r.recipes.length)||audit.blocked.length!==3)failures.push('incomplete review registration');
+                        for(const w of ['classic','expert','master'])for(const c of pending)if(c.id&&api.acquisitionProof(b,c.id,w))failures.push('unverified or post-target accepted: '+c.en+' '+w);
+                        for(const [w,lo,hi] of [['classic',5,6],['expert',5,7],['master',6,7]])for(const job of ['melee','ranged','magic','summon','rogue'])for(const profile of ['standard','farm','alternative'])for(let n=lo;n<=hi;n++){
+                          checked++;
+                          const ids=api.slotPlan(b,w,job,profile,n).map(x=>x.id).filter(Boolean);
+                          if(ids.some((id,i)=>ids.slice(i+1).some(k=>api.specialistConflict(b,id,k))))failures.push('downgrade conflict '+w+' '+job+' '+profile+' '+n);
+                          if(ids.some(id=>pending.some(c=>c.id===id)))failures.push('pending accessory in slot');
+                          if(ids.some(id=>audit.drops.some(c=>c.id===id&&(c.job!==job||profile!=='alternative'||!c.matched.includes(w)))))failures.push('invalid fallback '+w+' '+job+' '+profile);
+                        }
+                        return {checked,failures,audit};
+                      }""")
+                      print('SPECIALIST REVIEW',json.dumps(result,ensure_ascii=False),flush=True)
+                      assert result['checked']==105 and not result['failures'],result['failures']
+                      for job in ['소환','로그']:
+                          page.get_by_role('group',name='직업',exact=True).get_by_role('button',name=job,exact=True).click()
+                          panel=page.locator('.bc-specialist-review')
+                          assert panel.count()==1
+                          panel.locator('summary').click()
+                          assert panel.is_visible() and '전체 획득 경로 미확정' in panel.inner_text()
+                          shown=page.locator('.bc-gear button[data-mini-id],.bc-slot button[data-mini-id]').evaluate_all('(nodes)=>nodes.map(x=>x.dataset.miniId)')
+                          assert not any(c['id'] in shown for c in result['audit']['rows']+result['audit']['blocked'])
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
+                      # Recipe mismatches are diagnostic, not permission to publish unreviewed gear.
+                  check('specialist recipe diagnostics and 105 combination safety checks',specialist_accessories)
                   def mini():
                       page.locator('.bc-gear button[data-mini-id]').first.click()
                       pop=page.locator('#miniCatalogV58')
