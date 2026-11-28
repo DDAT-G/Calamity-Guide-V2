@@ -401,3 +401,38 @@ window.bossCombatDataV128={
  c.arenaReview.status="준비 및 회피 연습 제안. 고정 블록 수, 무적 대시, 특정 설치물의 필수 여부는 실전 검증 전 확정하지 않습니다.";
  c.limitations.push("공식 문서 검색 결과에서 확인한 패턴 및 운용 제안. 직접 문서 접근 제한과 구버전 전략 문서의 차이로 세부 수치·타이밍은 보류.");
 })();
+
+/* V130-2: classic survival alternatives and optional pre-DoG farming.
+   These are acquisition-reviewed candidates, not a measured performance ranking. */
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"],C="CalamityMod/",T="Terraria/items/",N="Terraria/npcs/",wiki="https://calamitymod.wiki.gg/wiki/";
+ d.commonFallbacks=[T+"860",T+"862"];
+ const addSurvival=(id,source,note,role,reason)=>{
+  d.acquisition.proofs[id]={kind:"classicSurvivalChain",prerequisites:[N+"113"],source,note,review:"acquisition-only"};
+  d.gearReview[id]={role,reason,source};
+ };
+ addSurvival(T+"860","https://terraria.wiki.gg/wiki/Charm_of_Myths","재생의 밴드(티타늄 크레이트 또는 지하 상자) + 현자의 돌(하드모드 미믹) · 고블린 땜장이 작업대","체력 회복 보조","체력 재생과 회복 물약 재사용 대기시간을 보조. 칼라미티 설정별 실제 회복량은 실측 전입니다.");
+ addSurvival(T+"862","https://terraria.wiki.gg/wiki/Star_Veil","별의 망토 + 십자가 목걸이 · 일반 월드 하드모드 미믹 드롭 · 고블린 땜장이 작업대","피격 후 생존 보조","피격 후 무적 시간 및 별 공격을 활용하는 기존 장비 대안. 칼라미티의 별도 무적 시간 보정과 중첩 효과는 실측 전이며 연속 충돌을 허용한다는 뜻이 아닙니다.");
+ d.specialistGroups.push(["Charm of Myths","Band of Regeneration","Philosopher's Stone"],["Star Veil","Cross Necklace","Star Cloak"]);
+ const duke=C+"OldDuke",polt=C+"Polterghast",aqua=C+"AquaticScourgeHead";
+ d.acquisition.prerequisiteBosses.push(...[duke,polt,aqua].filter(x=>!d.acquisition.prerequisiteBosses.includes(x)));
+ const weapons=[
+ ["melee","InsidiousImpaler","Insidious_Impaler",250,"늙은 공작의 근접 무기입니다.","공격 범위와 안전한 접근 기회를 확인하세요.","머리·꼬리 명중 및 접근 중 피격 횟수"],
+ ["ranged","SepticSkewer","Septic_Skewer",933,"작살이 적에 박혔다가 빠져나오며 추가 공격을 일으키는 원거리 무기입니다.","이동 중 작살이 원하는 부위에 명중하는지 비교하세요.","동일 탄약 조건에서 명중 및 추가 공격 유지"],
+ ["magic","VitriolicViper","Vitriolic_Viper",2626,"충전 후 짧은 사거리의 다수 송곳니를 발사하는 마법 무기입니다.","높은 등록 공격력만 보고 위험하게 접근하지 말고 충전 기회와 마나를 고려하세요.","충전 시간·마나·실제 명중을 포함한 성능"],
+ ["summon","MutatedTruffle","Mutated_Truffle",250,"늙은 공작 보상의 소환 무기입니다. 문서 목록의 공격력과 도감 등록값은 일치하지 않아 등록값만 별도 표기합니다.","같은 소환 슬롯으로 기존 소환 구성과 비교하세요.","소환 슬롯당 공격 지속과 표적 추적"],
+ ["rogue","TheOldReaper","The_Old_Reaper",1420,"늙은 공작의 희귀 로그 무기. 도감 및 변경 기록 기준 드롭률 10%, 2.2.1 이후 스텔스 일격 피해 배율 50%.","등록 공격력과 스텔스 일격 배율은 실제 보스 피해와 다릅니다. 연속 투척과 스텔스 일격을 비교하세요.","파밍 시간과 스텔스 대기를 포함한 실제 공격 효율"]
+ ];
+ for(const [job,id,url,damage,mechanic,tactic,measure] of weapons){
+  d.acquisition.proofs[id]={kind:"drop",prerequisites:[polt,aqua,duke],npc:duke,bag:C+"OldDukeBag",source:wiki+url,note:"선택 파밍: 폴터가스트 이후 산성비 3단계 완료로 늙은 공작 소환 · 클래식 직접 드롭 / 전문가 이상 보물 가방"+(id==="TheOldReaper"?" · 도감 기준 10% 희귀 드롭":""),review:"acquisition-only"};
+  d.gearReview[id]={role:id==="TheOldReaper"?"희귀 선택 파밍 무기":"선택 보스 파밍 무기",reason:mechanic+" "+tactic,source:wiki+url};
+  d.weaponComparison[job].push([id,wiki+url,damage,mechanic,tactic,measure]);
+  d.buildProfiles[job].farm=[...new Set([...(job==="summon"?d.buildProfiles[job].farm:[]),id,...d.buildProfiles[job].standard])];
+ }
+ d.farmWeaponJobs=Object.keys(d.buildProfiles);
+ d.profileReview.farm="선택 보스 늙은 공작 또는 심연 추가 파밍으로 얻는 무기·상위 장신구 후보. 기존 기준 무기도 유지합니다. 희귀 드롭은 필수가 아니며 최상급 성능 인증이 아닙니다.";
+ d.farmRouteNote="늙은 공작은 폴터가스트 이후 도전 가능한 선택 보스입니다. 신들의 포식자 소환의 필수 조건으로 오해하지 마세요.";
+ d.combat.difficultyReview.revengeance={label:"리벤전스",text:"구버전 전략 문서에는 추가 화염 공격이 기록되어 있으나 현재 AI와 동일하다고 단정하지 않습니다. 머리 추격과 투사체를 분리해 회피하고 실제 추가 공격 여부를 확인하세요.",source:wiki+"Guide:The_Devourer_of_Gods_strategies"};
+ d.combat.difficultyReview.death={label:"데스",text:"구버전 변경 기록에는 레이저 배열 밀도 및 반복 공격의 차이가 있습니다. 2.2.4의 정확한 반복 횟수와 순서는 미확정이므로 첫 회피 후 다음 예고까지 확인하세요.",source:wiki+"History:The_Devourer_of_Gods"};
+ d.combat.arenaReview.steps.push("같은 난이도와 장비를 유지하며 첫 사망 원인을 머리 충돌, 투사체, 레이저, 이동 공간 부족으로 구분하세요. 한 번에 한 요소만 조정하면 개선 효과를 비교하기 쉽습니다.");
+})();
