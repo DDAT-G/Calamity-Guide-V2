@@ -457,7 +457,7 @@ jobs:
                   check('guide reader link and precise return',guides)
                   def early_boss_batch():
                       result=page.evaluate('window.bossCombatV128.earlyAudit()')
-                      assert result['checks']==2928 and result['worldExclusions']==32 and not result['failures'],result
+                      assert result['checks']==2958 and result['worldExclusions']==32 and not result['failures'],result
                       bosses=['Terraria/npcs/50','CalamityMod/DesertScourgeHead','Terraria/npcs/4','CalamityMod/Crabulon']
                       for boss in bosses:
                           assert page.evaluate('(id)=>window.bossCombatV128.open(id,false)',boss)
@@ -549,6 +549,33 @@ jobs:
                       assert weapon.count()==0
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
                   check('V131-C truthful farming fallback and no duplicate weapon cards',prehardmode_profile_presentation)
+                  def abyss_weapon_gate():
+                      result=page.evaluate("""() => {
+                        const a=window.bossEarlyV131,C='CalamityMod/',N='Terraria/npcs/';
+                        const ids=['BallOFugu','Archerfish','BlackAnurian','HerringStaff','Lionfish'].map(k=>C+k);
+                        const sk=N+'35',targets=[C+'SlimeGodCore',N+'113'];
+                        let checks=0,failures=[];
+                        for(const id of ids) for(const w of a.worlds) for(const boss of targets){
+                          const ok=(gates)=>!!a.proof(D,boss,id,w,new Set(),new Set(gates));
+                          for(const [label,actual,expected] of [['locked',ok([]),false],['unlocked',ok([sk]),true],['self',!!a.proof(D,sk,id,w,new Set(),new Set([sk])),false]]){
+                            checks++;if(actual!==expected)failures.push({id,w,boss,label});
+                          }
+                        }
+                        return {checks,failures};
+                      }""")
+                      assert result['checks']==90 and not result['failures'],result
+                      assert page.evaluate("()=>window.bossCombatV128.open('Terraria/npcs/113',false)")
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='로그',exact=True).click()
+                      page.get_by_role('group',name='세팅 유형').get_by_role('button',name='고성능 파밍').click()
+                      gate=page.get_by_role('checkbox',name='스켈레트론 선행 처치 완료')
+                      weapon=page.locator('.bc-gear button[data-mini-id="CalamityMod/Lionfish"]')
+                      gate.uncheck()
+                      assert weapon.count()==0
+                      gate.check()
+                      assert weapon.count()==1
+                      gate.uncheck()
+                      assert weapon.count()==0
+                  check('V131-C2 Abyss five class weapons and Skeletron gate',abyss_weapon_gate)
                   check('console errors',lambda: (_ for _ in ()).throw(AssertionError(errors)) if errors else None)
                   page.close()
               browser.close()
