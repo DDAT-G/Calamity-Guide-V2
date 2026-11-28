@@ -1,0 +1,100 @@
+{
+  "version": 124,
+  "sourceCommit": "19924ac4afa3563da47108c7fe4714a76d460ed6",
+  "method": "Executed extracted actual V123 and V124 matcher on 4835 active guide fields with actual V118 item/NPC indexes and NPC root dictionaries. Structural check executed on same source before matcher-only changes.",
+  "structural": {
+    "chapters": 18,
+    "steps": 143,
+    "topics": 454,
+    "structured": 144,
+    "anchors": 215,
+    "refs": 762,
+    "targets": 277,
+    "issues": 0
+  },
+  "fields": 4835,
+  "linksBefore": 3602,
+  "linksAfter": 3734,
+  "netAdded": 132,
+  "newSpans": 136,
+  "replacedSpans": 4,
+  "replacedReason": "Rock → The Rock, identical CalamityMod/Rock target in all four instances",
+  "existingSameSpanTargetChanges": 0,
+  "counts": {
+    "Victide": 8,
+    "Stormbow": 2,
+    "Daedalus 방어구": 1,
+    "Daedalus": 14,
+    "Sigil": 3,
+    "Tarragon": 13,
+    "Bloodflare": 14,
+    "던전 유령": 2,
+    "Auric Tesla": 33,
+    "Gem Tech": 2,
+    "Demonshade": 10,
+    "Rod of Discord": 2,
+    "The Rock": 4,
+    "Aerospec": 7,
+    "Statigel": 6,
+    "Empyrean": 3,
+    "God Slayer": 4,
+    "Snow Ruffian": 2,
+    "Silva": 2,
+    "Onion": 4
+  },
+  "tests": {
+    "passed": 11,
+    "total": 11,
+    "explicit": [
+      [
+        "Stormbow는 신성 미믹 보상",
+        [
+          "Terraria/items/3029"
+        ]
+      ],
+      [
+        "Rod of Discord뿐 아니라",
+        [
+          "Terraria/items/1326"
+        ]
+      ],
+      [
+        "던전 유령을 사냥",
+        [
+          "Terraria/npcs/288"
+        ]
+      ],
+      [
+        "The Rock입니다",
+        [
+          "CalamityMod/Rock"
+        ]
+      ],
+      [
+        "Onion은",
+        [
+          "CalamityMod/CelestialOnion"
+        ]
+      ],
+      [
+        "Sigil 사용",
+        [
+          "Terraria/items/3601"
+        ]
+      ]
+    ],
+    "sets": [
+      "Auric Tesla",
+      "Tarragon",
+      "Bloodflare",
+      "Daedalus",
+      "Snow Ruffian"
+    ]
+  },
+  "syntax": "passed",
+  "limitations": [
+    "Actual name-index and guide-data matcher execution, not browser DOM.",
+    "Generic mimic references and mixed-material groups not forced to single items.",
+    "Unmatched legacy or abbreviated names without verified IDs remain for editorial review."
+  ]
+}
