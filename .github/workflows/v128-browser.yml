@@ -457,7 +457,7 @@ jobs:
                   check('guide reader link and precise return',guides)
                   def early_boss_batch():
                       result=page.evaluate('window.bossCombatV128.earlyAudit()')
-                      assert result['checks']==540 and not result['failures'],result
+                      assert result['checks']==2928 and result['worldExclusions']==32 and not result['failures'],result
                       bosses=['Terraria/npcs/50','CalamityMod/DesertScourgeHead','Terraria/npcs/4','CalamityMod/Crabulon']
                       for boss in bosses:
                           assert page.evaluate('(id)=>window.bossCombatV128.open(id,false)',boss)
@@ -482,6 +482,53 @@ jobs:
                           assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
                       page.screenshot(path=f'qa-v128/early-boss-{width}.png',full_page=True)
                   check('V131-A four early bosses, class profile UI and progression gate',early_boss_batch)
+                  def prehardmode_branch_batch():
+                      assert page.evaluate("""() => {
+                        const a=window.bossEarlyV131,C='CalamityMod/',N='Terraria/npcs/',T='Terraria/items/';
+                        const h=C+'HiveMind',p=C+'PerforatorHive',e=N+'13',b=N+'266',s=C+'SlimeGodCore',k=N+'50',bee=N+'222',wall=N+'113';
+                        const check=(boss,item,gates,world='expert')=>!!a.proof(D,boss,item,world,new Set(),new Set(gates));
+                        const armor=C+'AerospecBreastplate',stat=C+'StatigelArmor';
+                        return Object.keys(a.records).length===13 &&
+                          !check(bee,armor,[]) && check(bee,armor,[h]) && check(bee,armor,[p]) &&
+                          !check(h,armor,[h]) && !check(p,armor,[p]) &&
+                          check(h,T+'101',[e]) && !check(h,T+'793',[b]) &&
+                          check(p,T+'793',[b]) && !check(p,T+'101',[e]) &&
+                          check(bee,C+'PerfectDark',[h]) && !check(bee,C+'PerfectDark',[p]) &&
+                          check(bee,C+'Aorta',[p]) && !check(bee,C+'Aorta',[h]) &&
+                          !check(wall,stat,[s]) && !check(wall,stat,[k]) && check(wall,stat,[k,s]) &&
+                          !check(s,stat,[k,s]) && !check(wall,T+'3097',[N+'4'],'classic') &&
+                          check(wall,T+'3097',[N+'4'],'expert');
+                      }""")
+                      assert page.evaluate("()=>window.bossCombatV128.open('Terraria/npcs/222',false)")
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
+                      page.get_by_role('group',name='세팅 유형').get_by_role('button',name='표준 추천').click()
+                      aero=page.locator('.bc-gear button[data-mini-id="CalamityMod/AerospecBreastplate"]')
+                      hive=page.get_by_role('checkbox',name='하이브 마인드 선행 처치 완료')
+                      perf=page.get_by_role('checkbox',name='퍼포레이터 선행 처치 완료')
+                      assert aero.count()==0
+                      hive.check()
+                      assert aero.count()==1
+                      hive.uncheck()
+                      assert aero.count()==0
+                      perf.check()
+                      assert aero.count()==1
+                      perf.uncheck()
+                      assert aero.count()==0
+                      assert page.evaluate("()=>window.bossCombatV128.open('Terraria/npcs/113',false)")
+                      king=page.get_by_role('checkbox',name='킹 슬라임 선행 처치 완료')
+                      slime=page.get_by_role('checkbox',name='슬라임 갓 선행 처치 완료')
+                      stat=page.locator('.bc-gear button[data-mini-id="CalamityMod/StatigelArmor"]')
+                      slime.check()
+                      assert stat.count()==0
+                      king.check()
+                      assert stat.count()==1
+                      king.uncheck()
+                      assert stat.count()==0
+                      slime.uncheck()
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                      page.screenshot(path=f'qa-v128/prehardmode-{width}.png',full_page=True)
+                  check('V131-B pre-hardmode independent and alternative progression gates',prehardmode_branch_batch)
                   check('console errors',lambda: (_ for _ in ()).throw(AssertionError(errors)) if errors else None)
                   page.close()
               browser.close()
