@@ -20,6 +20,8 @@ const localFlags={
 };
 const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [T+"4954"]:["비행 및 호버 이동",["flight"],W+"Wings"],
+ [C+"WarbanneroftheRighteous"]:["가까운 적에 대한 피해 보조",["damage"],W+"Warbanner_of_the_Righteous"],
  [C+"HideofAstrumDeus"]:["트루 밀리 타격 시 별 공격 · 피격 시 폭발 및 트루 밀리 강화",["trueMelee","extraProjectile"],W+"Hide_of_Astrum_Deus"],
  [T+"2609"]:["비행 이동 및 느린 낙하",["flight"],W+"Wings"],
  [C+"BloodPact"]:["최대 체력 및 회복 물약 회복량 증가 · 출혈 계열 면역",["maxLife","healing"],W+"Blood_Pact"],
@@ -165,7 +167,7 @@ function create(D,legacy,index){
  {a:T+"3224",b:C+"BloodyWormScarf",kind:"effect-stacks",effect:"피해 감소 효과 중첩 가능 · 칼라미티 피해 감소 계산 규칙 별도",source:W+"Bloody_Worm_Scarf"},
  {a:T+"159",b:T+"2423",kind:"effect-stacks",effect:"점프 보너스 중첩 (바닐라 문서 기준)",source:V+"Shiny_Red_Balloon",scope:"vanilla-reference"}
  ];
- const wings=[C+"SkylineWings",T+"761",T+"785",C+"HadalMantle",T+"2609"];
+ const wings=[C+"SkylineWings",T+"761",T+"785",C+"HadalMantle",T+"2609",T+"4954"];
  for(let i=0;i<wings.length;i++)for(let j=i+1;j<wings.length;j++)relationships.push({a:wings[i],b:wings[j],kind:"equip-conflict",effect:"날개 동시 장착 제한",source:W+"Wings"});
  const heldEffects={
  [C+"RuinMedallion"]:["스텔스 일격에 필요한 스텔스 감소",["stealthCost"],W+"Ruin_Medallion"],
@@ -196,7 +198,7 @@ function create(D,legacy,index){
   const rec=records[id];if(!rec)return {state:"unreviewed",missing:[],unknown:[]};
   if(!legacy.worlds.includes(ctx.world)||!ctx.boss||!legacy.proof(D,ctx.boss,id,ctx.world,new Set(),new Set(ctx.cleared||[])))return {state:"blocked",missing:["선행 보스·난이도·도감 경로"],unknown:[]};
   const bossRecord=legacy.records[ctx.boss]||legacy.hardRecords[ctx.boss],clearedSet=new Set(ctx.cleared||[]);
-  const permitted=k=>k!==ctx.boss&&bossRecord.allowed.includes(k)&&!!D.npcs?.[k]&&(clearedSet.has(k)||(bossRecord.hardmode&&k==="Terraria/npcs/113"));
+  const permitted=k=>k!==ctx.boss&&bossRecord.allowed.includes(k)&&!!D.npcs?.[k]&&(clearedSet.has(k)||(bossRecord.hardmode&&k==="Terraria/npcs/113")||(bossRecord.postMoon&&k==="Terraria/npcs/396"));
   function one(route){
    let missing=[],unknown=[];
    if(!route.worlds.includes(ctx.world)||route.allBosses.some(k=>!permitted(k))||(route.anyBosses.length&&!route.anyBosses.some(permitted))||(route.minMechs&&legacy.mechs.filter(permitted).length<route.minMechs))missing.push("boss-route");

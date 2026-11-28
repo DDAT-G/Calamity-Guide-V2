@@ -663,7 +663,41 @@ for(const [job,key] of [["melee","AstralPike"],["ranged","AstralBlaster"],["magi
 for(const job of jobs)moonRecord.armor[job].unshift({label:"아스트랄 공용 방어구 · 데우스·광신도 이후",ids:[C+"AstralHelm",C+"AstralBreastplate",C+"AstralLeggings"]});
 hardRecords[moon]=moonRecord;
 
+/* V135-A: post-Moon Lord records and stage-aware slots. */
+const guardians=C+"ProfanedGuardianCommander",folly=C+"Dragonfolly";
+Object.assign(labels,{[guardians]:"불경한 수호자",[folly]:"드래곤폴리 (어리석은 용)"});
+for(const [id,slug] of [["3460","Luminite"],["3063","Meowmere"],["3065","Star_Wrath"],["3389","Terrarian"],["1553","S.D.M.G."],["3930","Celebration_Mk2"],["3541","Last_Prism"],["3570","Lunar_Flare"],["3569","Lunar_Portal_Staff"],["3571","Rainbow_Crystal_Staff"]]){
+ bossdrop(T+id,N+"398",T+"3332",V+slug,"문 로드 핵 처치 보상 · 개별 드롭 확정 아님");proofs[T+id].prerequisites=[moon];
+}
+bossdrop(C+"UtensilPoker",N+"398",T+"3332",W+"Utensil_Poker","문 로드 선행 처치 로그 무기");proofs[C+"UtensilPoker"].prerequisites=[moon];
+expertBag(T+"4954",N+"398",T+"3332",V+"Celestial_Starboard","문 로드 전문가 이상 보물 가방");proofs[T+"4954"].prerequisites=[moon];
+meta(T+"4954","flight",all,"문 로드 이후 비행 및 호버 이동 · 날개 교체 후보","farm","wings");accessoryMeta[T+"4954"].upgrade=true;
+recipe(T+"3467",2540,[[T+"3460",4]],"Terraria/LunarCraftingStation",V+"Luminite_Bar","루미나이트 4 · 고대의 머니퓰레이터",[moon,cult]);proofs[T+"3467"].requiresAny=[T+"3549"];
+const lunarArmor={melee:["태양의 갑옷",2763,2547,"3458"],ranged:["소용돌이 갑옷",2757,2557,"3456"],magic:["성운 갑옷",2760,2567,"3457"],summon:["소성단 갑옷",3381,2577,"3459"]};
+for(const [job,[label,id,rid,frag]] of Object.entries(lunarArmor)){
+ const slug={melee:"Solar_Flare_armor",ranged:"Vortex_armor",magic:"Nebula_armor",summon:"Stardust_armor"}[job];
+ for(const [i,n,b] of [[0,10,8],[1,20,16],[2,15,12]]){
+  recipe(T+String(id+i),rid+i,[[T+frag,n],[T+"3467",b]],"Terraria/LunarCraftingStation",V+slug,"해당 천체 파편 "+n+" + 루미나이트 주괴 "+b+" · 고대의 머니퓰레이터",[moon,cult]);
+  proofs[T+String(id+i)].requiresAny=[T+"3549"];
+ }
+}
+drop(C+"UnholyEssence",C+"ImpiousImmolator",W+"Unholy_Essence","문 로드 이후 신성지대·지하세계 불경한 적 처치",false,[moon]);
+recipe(C+"ProfanedShard",4434,[[T+"3467",5],[C+"UnholyEssence",25]],"Terraria/MythrilAnvil",W+"Profaned_Shard","루미나이트 주괴 5 + 불경한 정수 25 · 하드모드 모루",[moon,cult]);
+drop(C+"WarbanneroftheRighteous",guardians,W+"Warbanner_of_the_Righteous","불경한 수호자 사령관 전문가 이상 보상 · 가까운 적에 대한 피해 보조",true,[guardians]);proofs[C+"WarbanneroftheRighteous"].worlds=["expert","master"];
+meta(C+"WarbanneroftheRighteous","offense",all,"적과 가까울수록 피해 보조 · 근접 위험 및 사거리 운용과 비교","farm","warbanner");
+for(const [id,slug,spawn,pattern,arena,focus] of [
+ [guardians,"Profaned_Guardians","신성지대 또는 지하세계에서 불경한 파편 사용. 문 로드 이후 불경한 적을 처치해 정수를 확보하세요.",["치유·방어·사령관 개체의 역할을 구분하고 공격 가능한 대상을 먼저 처리하세요.","수호자의 돌진과 투사체를 구분하고 이동 경로를 겹치지 않게 유지하세요. 세 개체 전투가 완료되어야 다음 진행 보상을 확보할 수 있습니다."],"신성지대 또는 지하세계 판정이 유지되는 넓은 이동 공간. 좁은 통로를 피하고 상하 회피 지점 확보.",["flight","speed","survival","dash","offense"]],
+ [folly,"Dragonfolly","정글 또는 지하 정글에서 이국적인 페로몬 사용. 고대의 머니퓰레이터에서 생명의 합금 5 + 태양의 파편 20으로 제작.",["빠른 돌진의 경로를 먼저 벗어나고 반대 방향으로 급하게 충돌하지 않도록 주의하세요.","붉은 번개 깃털과 번개 구체가 만드는 기둥형 오라를 구분하고 오라가 생긴 자리에 오래 머물지 마세요."],"정글 판정이 유지되는 넓은 왕복 플랫폼과 상하 이동 공간. 번개 오라를 우회할 경로 확보.",["flight","dash","speed","survival","offense"]]
+]){
+ const r=JSON.parse(JSON.stringify(hardRecords[moon]));
+ Object.assign(r,{postMoon:true,revision:"V135-A",source:W+slug,allowed:[...new Set([...hardRecords[moon].allowed,moon,...(id===folly?[guardians]:[])])],gateLabels:labels,spawn,route:"문 로드 처치 이후 · "+(id===folly?"불경한 수호자 선택 선행.":"프로비던스 이전.")+" 천상의 양파와 악마의 심장 사용 여부를 선택하세요.",pattern,arena,classTips:{melee:"돌진과 접촉을 피하며 문 로드 보상 및 천체 근접 무기 비교.",ranged:"빠른 이동 중 실제 명중률과 탄약을 비교.",magic:"유도 마법과 마나 유지·회피를 병행.",summon:"추적형 미니언과 설치형 센트리의 역할을 구분하여 비교.",rogue:"문 로드 로그 보상과 아스트랄 장비를 비교하고 스텔스 충전 중 회피 우선."}});
+ for(const [job,ids] of Object.entries({melee:[T+"3063",T+"3065",T+"3389"],ranged:[T+"1553",T+"3930"],magic:[T+"3541",T+"3570"],summon:[T+"3569",T+"3571"],rogue:[C+"UtensilPoker"]}))r.weapons[job].farm.unshift(...ids);
+ for(const [job,[label,id]] of Object.entries(lunarArmor))r.armor[job].unshift({label:label+" · 문 로드 이후",ids:[T+String(id),T+String(id+1),T+String(id+2)]});
+ hardRecords[id]=r;
+}
+
 const accessoryFocus={
+ [guardians]:["flight","speed","survival","dash","offense"],[folly]:["flight","dash","speed","survival","offense"],
  [moon]:["flight","speed","dash","survival","offense"],
  [rav]:["flight","speed","survival","dash","offense"],[cult]:["flight","speed","dash","offense","survival"],[deus]:["flight","speed","dash","offense","survival"],
  [empress]:["flight","speed","dash","survival","offense"],[fishron]:["dash","flight","speed","survival","offense"],
@@ -694,7 +728,7 @@ function slotOptions(w,stage){
  const variants=[{},...(rule.heartAvailable?[{heart:true}]:[]),...(rule.onionAvailable?[{onion:true}]:[]),...(rule.heartAvailable&&rule.onionAvailable&&w==="expert"?[{heart:true,onion:true}]:[])];
  return variants.map(used=>{const x=slotRules(w,stage,used);const label=x.heart&&x.onion?"악마의 심장 + 천상의 양파 사용":x.heart?"악마의 심장 사용":x.onion?(w==="master"?"천상의 양파로 미해금 심장 슬롯 해금":"천상의 양파 사용"):"추가 슬롯 미해금";return {value:String(x.count)+(x.onion&&!x.heart&&w!=="classic"?"-onion":""),count:x.count,label,heart:x.heart,onion:x.onion};});
 }
-function accessoryBounds(boss,w){const r=records[boss]||hardRecords[boss];if(!r)return null;const x=slotRules(w,r.hardmode?"hard":"pre");return x?[x.base,x.max]:null}
+function accessoryBounds(boss,w){const r=records[boss]||hardRecords[boss];if(!r)return null;const x=slotRules(w,r.postMoon?"postMoon":r.hardmode?"hard":"pre");return x?[x.base,x.max]:null}
 function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set(),eligible=null,pairPolicy=null,preferences=null){
  const r=records[boss]||hardRecords[boss],bounds=accessoryBounds(boss,w);
  if(!r||!bounds||!jobs.includes(job)||!["standard","farm","alternative"].includes(profile)||!Number.isInteger(n)||n<bounds[0]||n>bounds[1])return null;
@@ -735,7 +769,7 @@ function proof(D,boss,id,w,seen=new Set(),cleared=null){
  return proof(D,boss,c.material,w,new Set(seen).add(id),cleared)?{...p,kind:'conversion',source:c.source,note:'묘지의 땜장이 작업대에서 반대 악 지형 장신구 변환'}:null;
 }
 function directProof(D,boss,id,w,seen=new Set(),cleared=null){
- const rec=records[boss]||hardRecords[boss],p=proofs[id],x=D?.items?.[id];if(!rec||D.version!==rec.version||!worlds.includes(w)||!p||!x||seen.has(id)||p.worlds&&!p.worlds.includes(w))return null;const permitted=k=>k!==boss&&rec.allowed.includes(k)&&!!D.npcs?.[k]&&(!cleared||cleared.has(k)||(rec.hardmode&&k===wall));if(p.minMechs!=null&&(!rec.hardmode||mechs.filter(permitted).length<p.minMechs))return null;if(p.prerequisites.some(k=>!permitted(k))||p.any&&!p.any.some(permitted))return null;
+ const rec=records[boss]||hardRecords[boss],p=proofs[id],x=D?.items?.[id];if(!rec||D.version!==rec.version||!worlds.includes(w)||!p||!x||seen.has(id)||p.worlds&&!p.worlds.includes(w))return null;const permitted=k=>k!==boss&&rec.allowed.includes(k)&&!!D.npcs?.[k]&&(!cleared||cleared.has(k)||(rec.hardmode&&k===wall)||(rec.postMoon&&k===moon));if(p.minMechs!=null&&(!rec.hardmode||mechs.filter(permitted).length<p.minMechs))return null;if(p.prerequisites.some(k=>!permitted(k))||p.any&&!p.any.some(permitted))return null;
  const next=new Set(seen).add(id),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),loot=(item,source,kind,cond)=>item?.loot?.some(l=>l.kind===kind&&l.source===source&&l.rate>0&&cond(l.conditions||[]));
  const mode=c=>c.length===1&&(w==="classic"?c[0].endsWith("+NotExpert"):c[0]==="This is an Expert Mode drop rate");
  if(p.requiresAny&&!p.requiresAny.some(k=>proof(D,boss,k,w,next,cleared)))return null;
