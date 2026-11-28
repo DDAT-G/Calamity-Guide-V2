@@ -156,3 +156,29 @@ window.bossCombatDataV128={
  d.gearReview.ReaperToothNecklace={role:"추가 파밍 공격 장신구",reason:"문서 및 2.1.0·2.2.0 패치 기준 공격력 20% 증가, 방어 관통 30. 방어 관통이 보스의 피해 감소율을 제거한다는 뜻은 아님. 2.2.2부터 Depth Cells 20개로 변경. 심연 탐사 비용과 생존 슬롯을 비교.",source:"https://calamitymod.wiki.gg/wiki/RTN"};
  d.slotGuide={sources:["https://calamitymod.wiki.gg/wiki/Accessories","https://calamitymod.wiki.gg/wiki/Celestial_Onion"],note:"일반 캐릭터·월드 기준. 실제 해금된 슬롯 수를 직접 선택하세요. 클래식 5~6, 전문가 5~7, 마스터 6~7. Demon Heart 또는 Celestial Onion 사용 여부에 따라 달라집니다.",roles:["비행","대시","직업 공격","추가 공격 또는 생존","생존 보조","추가 역할","추가 역할"],offense:[T+"935",C+"SandSharkToothNecklace",C+"ReaperToothNecklace"]};
 })();
+
+// V128 class-specific accessory candidates, independently reviewed acquisition routes.
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"],p=d.acquisition.proofs,C="CalamityMod/",T="Terraria/items/",N="Terraria/npcs/";
+ const mech=[N+"113",N+"134",N+"125",N+"127"];
+ const guardian=C+"ProfanedGuardianCommander",signus=C+"Signus",provi=C+"Providence";
+ d.acquisition.prerequisiteBosses.push(...[guardian].filter(x=>!d.acquisition.prerequisiteBosses.includes(x)));
+ const proof=(id,kind,prerequisites,source,note,extra={})=>p[id]={kind,prerequisites,source,note,review:"acquisition-only",...extra};
+ proof("BadgeofBravery","badgeChain",[...mech,provi],"https://calamitymod.wiki.gg/wiki/Badge_of_Bravery","전사의 문장 1 + Uelibloom Bar 12 · 하드모드 모루. 프로비던스 이후 블룸 슬라임으로 광석 48개 확보 가능, 아다만타이트/티타늄 용광로에서 제련.");
+ proof("WarbanneroftheRighteous","expertDirect",[guardian],"https://calamitymod.wiki.gg/wiki/Warbanner_of_the_Righteous","부정한 수호자 명령의 수호자 드롭 · 전문가 이상 전용.",{npc:guardian,worlds:["expert","master"]});
+ proof(T+"1321","quiver",[N+"113"],"https://calamitymod.wiki.gg/wiki/Vanilla_changes","하드모드 스켈레톤 궁수 드롭. 칼라미티 변경표와 도감 등록값 5% 일치. 활 사용 시에만 선택.");
+ proof(T+"2220","celestialChain",mech,"https://terraria.wiki.gg/wiki/Celestial_Emblem","천상의 자석(하늘/창공 크레이트) + 복수자의 문장 · 땜장이 작업대. 기계 보스 3종 처치 및 고블린 땜장이 확보.");
+ proof(T+"1845","pumpkinScroll",[N+"262"],"https://terraria.wiki.gg/wiki/Necromantic_Scroll","플랜테라 이후 호박 달 이벤트 탄식하는 나무 드롭. 호박 30 + 엑토플라즘 5로 이벤트 소환 아이템 제작(2.2.4 등록법). 밤에 사용. 웨이브별 확률 차이로 고정 확률 미표기.");
+ proof("SpectralVeil","expertBag",[signus],"https://calamitymod.wiki.gg/wiki/Spectral_Veil","시그너스 보물 가방 · 전문가 이상 전용.",{npc:signus,bag:C+"SignusBag",worlds:["expert","master"]});
+ const r=d.gearReview;
+ r.BadgeofBravery={role:"근접 공격 후보",reason:"근접 공격력과 치명타 확률을 각각 10% 보조하는 문서값. 전사의 문장을 소비하여 제작하므로 두 장비를 동시에 기본 구성에 넣지 않음.",source:p.BadgeofBravery.source};
+ r.WarbanneroftheRighteous={role:"근거리 전투 선택 후보",reason:"적과의 거리에 따라 피해 보조 효과가 달라짐. 머리 충돌 회피를 우선하고 근접 유지가 불안정하면 다른 장신구 선택.",source:p.WarbanneroftheRighteous.source};
+ r[T+"1321"]={role:"활 특화 공격 보조",reason:"화살을 쓰는 무기에 적용. 활이 아닌 원거리 무기를 사용하면 원거리 문장 등으로 교체.",source:"https://terraria.wiki.gg/wiki/Magic_Quiver"};
+ r[T+"2220"]={role:"마법 공격·마나 별 회수",reason:"마법 공격 보조와 마나 별 회수 범위를 제공. 직접적인 회복이나 마나 무한 효과는 아님.",source:p[T+"2220"].source};
+ r[T+"1845"]={role:"소환 슬롯·공격 보조",reason:"추가 미니언 슬롯을 사용하는 소환 직업 후보. 호박 달 파밍 비용을 고려.",source:p[T+"1845"].source};
+ r.SpectralVeil={role:"로그 회피 선택 후보",reason:"전용 키로 최대 스텔스의 25%를 사용해 순간이동. 스텔스 공격과 자원을 공유하므로 무조건 사용할 장비는 아님.",source:p.SpectralVeil.source};
+ d.classUpgrades={melee:[C+"BadgeofBravery",C+"WarbanneroftheRighteous"],ranged:[T+"1321"],magic:[T+"2220"],summon:[T+"1845"],rogue:[C+"SpectralVeil"]};
+ d.slotGuide.roleNote="직업 공격 슬롯은 조건을 충족하는 전용 장신구 또는 기존 문장 중 하나를 선택. 추가 공격 슬롯에서 합성 하위 장비를 중복 권장하지 않으며, 빈 칸은 확정되지 않은 역할입니다.";
+ d.combat.phases[2].text="포털 돌진과 투사체에 대응합니다. 레이저 공격 구간에는 어두운 보라색 배경 및 파란 예고 표식이 나타납니다. 표식이 예고하는 경로에서 벗어나는 것을 우선하고, 구체적 타이밍은 실측 전 확정하지 않습니다.";
+ d.combat.arenaReview={source:"https://calamitymod.wiki.gg/wiki/Guide:The_Devourer_of_Gods_strategies",status:"설계 제안 · 구버전 전략 문서의 수치/패턴은 근거에서 제외 · 실제 플레이 미검증",steps:["좌우와 위아래로 이동할 수 있는 공간을 확보하고 충돌을 일으키는 지형을 정리합니다.","머리의 접근 방향을 살펴 반대편으로 이동할 공간을 남겨 두고, 무리하게 접근하여 공격하지 않습니다.","레이저 예고 표식을 볼 수 있도록 시야를 확보하고 장식이나 블록이 회피에 방해되지 않게 합니다.","보스의 실전 이동 범위 및 캐릭터 장비에 맞춰 공간을 넓힙니다. 검증되지 않은 고정 블록 수는 권장하지 않습니다."]};
+})();
