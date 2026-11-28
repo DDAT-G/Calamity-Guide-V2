@@ -16,6 +16,11 @@ const localFlags={
 };
 const localEvil={[T+"111"]:"corruption"};
 const effects={
+ [T+"982"]:["최대 마나와 마나 재생 보조",["maxMana","manaRegen"],V+"Mana_Regeneration_Band"],
+ [T+"1595"]:["최대 마나 증가 및 피격 시 마나 회복",["maxMana","manaOnHit"],V+"Magic_Cuffs"],
+ [T+"2221"]:["피격 시 마나 회복과 마나 별 수집 범위 확대",["manaOnHit","manaPickup"],V+"Celestial_Cuffs"],
+ [T+"1132"]:["피격 시 벌 소환 및 꿀 버프 · 칼라미티 2.2.0 이후 벌의 독 부여 없음",["onHitBees","honeyBuff"],W+"2.2.0"],
+ [T+"4007"]:["방어 관통 및 피격 시 벌 소환·꿀 버프",["armorPen","onHitBees","honeyBuff"],V+"Stinger_Necklace"],
  [T+"54"]:["달리기 최고 속도 보조",["sprint"],V+"Hermes_Boots"],
  [T+"53"]:["공중에서 추가 점프",["doubleJump"],V+"Cloud_in_a_Bottle"],
  [T+"158"]:["낙하 피해 방지",["fallImmunity"],V+"Lucky_Horseshoe"],
@@ -111,6 +116,9 @@ function create(D,legacy,index){
 
  // These are pair-specific statements, not blanket exclusions for all upgrades.
  const relationships=[
+ {a:T+"1595",b:T+"2221",kind:"effect-nonstack",effect:"피격 시 마나 회복 효과 중첩 제한(바닐라 참고 · 칼라미티 실측 전 보수적 제외)",source:V+"Celestial_Cuffs",scope:"vanilla-reference"},
+ {a:T+"1132",b:T+"4007",kind:"effect-nonstack",effect:"벌 소환 및 꿀 버프 중첩 제한(바닐라 참고 · 칼라미티 실측 전 보수적 제외)",source:V+"Stinger_Necklace",scope:"vanilla-reference"},
+ {a:T+"3212",b:T+"4007",kind:"effect-stacks",effect:"방어 관통 중첩 가능(바닐라 참고 · 칼라미티 확인 전 같은 계열 제외 유지)",source:V+"Stinger_Necklace",scope:"vanilla-reference"},
  {a:C+"VoltaicJelly",b:C+"JellyChargedBattery",kind:"effect-nonstack",effect:"소환 관련 효과 중첩 제한",source:W+"Jelly-Charged_Battery"},
  {a:C+"VoltaicJelly",b:C+"StarTaintedGenerator",kind:"effect-nonstack",effect:"소환 관련 효과 중첩 제한",source:W+"Voltaic_Jelly"},
  {a:C+"JellyChargedBattery",b:C+"StarTaintedGenerator",kind:"effect-nonstack",effect:"소환 관련 효과 중첩 제한",source:W+"Jelly-Charged_Battery"},

@@ -1,0 +1,26 @@
+{
+  "version": "V133-C1",
+  "candidates": 62,
+  "added": [
+    "Terraria/items/982",
+    "Terraria/items/1595",
+    "Terraria/items/2221",
+    "Terraria/items/1132",
+    "Terraria/items/4007"
+  ],
+  "recipeIDs": [
+    2893,
+    2894,
+    2895,
+    2837
+  ],
+  "checks": 106,
+  "errors": 0,
+  "method": "Inspected actual split catalog item records and recipe entries; executed changed JS with metadata assertions. Full actual-catalog regression configured, not yet completed.",
+  "limits": [
+    "Mana branch only uses previously reviewed Corruption Shadow Orb acquisition; Crimson conversion not approved in this pass.",
+    "Vanilla nonstack evidence treated conservatively; no exact numerical effects or in-game testing.",
+    "Browser verification pending."
+  ],
+  "previousCI": 46174269761
+}

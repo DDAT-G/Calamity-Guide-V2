@@ -390,6 +390,23 @@ for(const [id,rid,mat] of [[T+"3224",3051,T+"3223"],[T+"3223",3050,T+"3224"],[C+
  proofs[id].conversion={rid,material:mat,station:"Terraria/TinkerersWorkbench",conditions:["In a Graveyard biome"],source:W+"Vanilla_item_recipes"};
 }
 
+/* V133-C1: catalog 2.2.4 recipe IDs; conservative Corruption route for starpower. */
+accessoryMeta[T+"111"].family="manaBand";
+for(const [id,rid,ingredients,slug,reason] of [
+ ["982",2893,[["111",1],["49",1]],"Mana_Regeneration_Band","최대 마나 및 마나 재생 보조 · 별의 밴드와 비교"],
+ ["1595",2894,[["982",1],["216",1]],"Magic_Cuffs","피격 시 마나 회복 보조 · 회복을 위해 일부러 피격하지 않기"],
+ ["2221",2895,[["2219",1],["1595",1]],"Celestial_Cuffs","피격 시 마나 회복과 마나 별 수집 범위 보조"]
+]){
+ recipe(T+id,rid,ingredients.map(([k,n])=>[T+k,n]),TW,V+slug,goblin+" · "+ingredients.map(([k,n])=>({"111":"별의 밴드","49":"재생의 밴드","982":"마나 재생 밴드","216":"족쇄","2219":"천상의 자석","1595":"마법의 수갑"}[k])+" "+n).join(" + ")+" · 현재 검토한 별의 밴드 획득 경로는 오염지대 그림자 구체 기준");
+ meta(T+id,"mana",["magic"],reason,"farm","manaBand");
+ accessoryMeta[T+id].upgrade=true;
+}
+bossdrop(T+"1132",bee,T+"3322",V+"Honey_Comb","여왕벌 선행 처치 후 직접 드롭 또는 전문가 이상 보물 가방 · 확정 드롭 아님");
+meta(T+"1132","survival",all,"피격 시 벌 소환 및 꿀 버프 · 2.2.0 이후 벌의 독 부여 제거","farm","honey");
+recipe(T+"4007",2837,[[T+"3212",1],[T+"1132",1]],TW,V+"Stinger_Necklace",goblin+" · 상어 이빨 목걸이 + 허니콤 · 여왕벌 선행 처치 후",[bee]);
+meta(T+"4007","offense",all,"방어 관통 및 피격 시 벌·꿀 버프 · 하위 장신구와 중복 추천 보류","farm","necklace");
+accessoryMeta[T+"4007"].upgrade=true;
+
 const accessoryFocus={
  [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],
  [eow]:["vertical","speed","offense","survival"],[brain]:["dash","vertical","offense","survival","speed"],[hive]:["speed","vertical","offense","survival"],[perf]:["vertical","survival","speed","offense"],
