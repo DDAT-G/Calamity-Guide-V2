@@ -440,6 +440,25 @@ recipe(C+"MirageMirror",3169,[[T+"50",1],[T+"236",1],[T+"154",50]],TW,W+"Mirage_
 proofs[C+"MirageMirror"].alternate={rid:3170,ingredients:[[T+"3199",1],[T+"236",1],[T+"154",50]]};
 meta(C+"MirageMirror","offense",["rogue"],"스텔스 재생 보조 · 로그 방어구 등 스텔스 사용 조건이 필요","farm","mirror");
 
+/* V133-C4: mobility and survival paths, original 2.2.4 recipes. */
+drop(C+"RoverDrive",C+"WulfrumRover",W+"Rover_Drive","지표 울프럼 로버 드롭 · 확정 획득 아님");
+meta(C+"RoverDrive","survival",all,"재충전 가능한 보호막 · 상시 방어력 증가 장비가 아님","farm","barrier");
+accNatural(T+"3200",V+"Sailfish_Boots","낚시로 나무/철 크레이트 확보 · 개봉 시 확률 획득","speed",all,"헤르메스 부츠의 달리기 대안","farm","boots");
+recipe(T+"3990",2838,[[T+"3200",1],[T+"2423",1]],TW,V+"Amphibian_Boots",goblin+" · 돛새치 부츠 + 개구리 다리");
+meta(T+"3990","speed",all,"달리기와 상승 기동성, 안전 낙하 거리 보조 · 탐사용 부츠와 전투 역할 비교","farm","boots");
+accessoryMeta[T+"3990"].upgrade=true;accessoryMeta[T+"3990"].secondaryRoles=["vertical"];accessoryMeta[T+"3990"].upgradeRank=2;
+recipe(T+"399",2845,[[T+"53",1],[T+"159",1]],TW,V+"Cloud_in_a_Balloon",goblin+" · 병 속의 구름 + 빛나는 붉은 풍선");
+meta(T+"399","vertical",all,"공중 추가 점프와 점프 높이 보조 · 같은 점프 효과의 하위 장신구와 비교","farm","jump");
+accessoryMeta[T+"399"].upgrade=true;
+recipe(T+"1250",2850,[[T+"399",1],[T+"158",1]],TW,V+"Blue_Horseshoe_Balloon",goblin+" · 풍선 속의 구름 + 행운의 말굽");
+meta(T+"1250","vertical",all,"추가 점프와 낙하 피해 면역 · 낙하 외 피해를 줄이는 장비는 아님","farm","jump");
+accessoryMeta[T+"1250"].upgrade=true;accessoryMeta[T+"1250"].upgradeRank=1;
+drop(T+"554",N+"85",V+"Cross_Necklace","하드모드 일반 미믹 드롭 · 일반 시드 기준",false,[wall]);proofs[T+"554"].exactConditions=["Terraria.GameContent.ItemDropRules.Conditions+NotRemixSeed"];
+meta(T+"554","survival",all,"피격 후 무적 시간 연장 · 모든 공격이 같은 무적 시간 규칙을 쓰지는 않음","farm","iframes");
+recipe(T+"862",2901,[[T+"532",1],[T+"554",1]],TW,V+"Star_Veil",goblin+" · 별의 망토 + 십자가 목걸이 · 하드모드",[wall]);
+meta(T+"862","survival",all,"피격 후 무적 시간과 별 반격 · 피격을 의도적으로 유도하지 않기","farm","iframes");
+accessoryMeta[T+"862"].upgrade=true;accessoryMeta[T+"862"].secondaryRoles=["offense"];
+
 const accessoryFocus={
  [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],
  [eow]:["vertical","speed","offense","survival"],[brain]:["dash","vertical","offense","survival","speed"],[hive]:["speed","vertical","offense","survival"],[perf]:["vertical","survival","speed","offense"],
@@ -476,7 +495,7 @@ function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set(),eligible=null,pa
  const priority=style==="damage"?attack:style==="survival"?["survival"]:style==="mobility"?mobility:[];
  const preferred=m=>priority.includes(m.role);
  const pool=r.accessoryCandidates.filter(id=>(!eligible||eligible(id))&&accessoryMeta[id].jobs.includes(job)&&D.items[id]?.categories?.includes("accessory")&&proof(D,boss,id,w,new Set(),cleared));
- const weight=id=>{const m=accessoryMeta[id];let s=m.jobs.length===1?35:m.jobs.length<5?18:0;s+=Math.max(0,18-focus.indexOf(m.role)*3);if(!focus.includes(m.role))s-=12;if(m.tier===profile)s+=profile==="alternative"?32:18;if(profile==="alternative"&&m.tier==="farm")s-=16;if(id===T+"761"&&r.hardmode)s+=10;if(id===C+"JellyChargedBattery")s+=25;if(m.upgrade){const early=[king,desert,eye,crab].includes(boss);s+=(m.upgradeRank||1)*(profile==="alternative"?0:5);if(early&&profile!=="farm")s-=25;else if(profile==="standard"&&!early)s+=12;}if(preferred(m))s+=32;if(effort==="low"){if(m.tier==="farm")s-=42;if(m.tier==="alternative")s+=18;if(m.upgrade)s-=15;}else if(effort==="high"&&m.tier==="farm")s+=20;return s};
+ const weight=id=>{const m=accessoryMeta[id];let s=m.jobs.length===1?35:m.jobs.length<5?18:0;s+=Math.max(0,18-focus.indexOf(m.role)*3);if(!focus.includes(m.role))s-=12;if(m.tier===profile)s+=profile==="alternative"?32:18;if(profile==="alternative"&&m.tier==="farm")s-=16;if(id===T+"761"&&r.hardmode)s+=10;if(id===C+"JellyChargedBattery")s+=25;if(m.upgrade){const early=[king,desert,eye,crab].includes(boss);s+=(m.upgradeRank||1)*(profile==="alternative"?0:5);if(early&&profile!=="farm")s-=25;else if(profile==="standard"&&!early)s+=12;}if(preferred(m))s+=32;else if(m.secondaryRoles?.some(role=>priority.includes(role)))s+=12;if(effort==="low"){if(m.tier==="farm")s-=42;if(m.tier==="alternative")s+=18;if(m.upgrade)s-=15;}else if(effort==="high"&&m.tier==="farm")s+=20;return s};
  pool.sort((a,b)=>weight(b)-weight(a)||a.localeCompare(b));
  const selected=[];
  const compatible=(a,b)=>a!==b&&(pairPolicy?pairPolicy(a,b)?.allowed===true:accessoryMeta[a].family!==accessoryMeta[b].family);

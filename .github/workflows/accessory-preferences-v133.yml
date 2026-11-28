@@ -11,6 +11,7 @@ on:
       - 'tools/check-accessory-expansion-v133.mjs'
       - 'tools/check-accessory-expansion-v133-c2.mjs'
       - 'tools/check-accessory-expansion-v133-c3.mjs'
+      - 'tools/check-accessory-expansion-v133-c4.mjs'
       - '.github/workflows/accessory-preferences-v133.yml'
 permissions:
   contents: read
@@ -27,4 +28,5 @@ jobs:
       - run: node tools/check-accessory-expansion-v133.mjs
       - run: node tools/check-accessory-expansion-v133-c2.mjs
       - run: node tools/check-accessory-expansion-v133-c3.mjs
+      - run: node tools/check-accessory-expansion-v133-c4.mjs
       - run: node tools/check-accessory-preferences-v133.mjs

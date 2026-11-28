@@ -1,0 +1,41 @@
+{
+  "version": "V133-C4",
+  "candidates": 78,
+  "added": [
+    "CalamityMod/RoverDrive",
+    "Terraria/items/3200",
+    "Terraria/items/3990",
+    "Terraria/items/399",
+    "Terraria/items/1250",
+    "Terraria/items/554",
+    "Terraria/items/862"
+  ],
+  "checks": 149,
+  "errors": 0,
+  "recipes": [
+    2838,
+    2845,
+    2850,
+    2901
+  ],
+  "previousActualCI": {
+    "run": 46175665800,
+    "conclusion": "success"
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Rover_Drive",
+    "https://terraria.wiki.gg/wiki/Sailfish_Boots",
+    "https://terraria.wiki.gg/wiki/Amphibian_Boots",
+    "https://terraria.wiki.gg/wiki/Cloud_in_a_Balloon",
+    "https://terraria.wiki.gg/wiki/Blue_Horseshoe_Balloon",
+    "https://terraria.wiki.gg/wiki/Cross_Necklace",
+    "https://terraria.wiki.gg/wiki/Star_Veil"
+  ],
+  "limits": [
+    "Actual split catalog checked; JS metadata tests executed; new whole-catalog CI pending.",
+    "Fishing/chest availability not simulated; actual possession separate.",
+    "Secondary roles add smaller non-balanced style weight, not extra slots; no performance measurement.",
+    "Vanilla overlap evidence conservative. Some wiki pages returned 403 on direct open; search indexed official text used. No current browser or game testing.",
+    "Mid-hardmode bosses not added in this version."
+  ]
+}

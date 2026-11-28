@@ -20,6 +20,13 @@ const localFlags={
 };
 const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [C+"RoverDrive"]:["피해를 흡수하는 재충전 보호막 · 상시 방어력 증가가 아님",["barrier"],W+"Rover_Drive"],
+ [T+"3200"]:["달리기 속도 보조",["sprint"],V+"Sailfish_Boots"],
+ [T+"3990"]:["달리기, 점프 속도 및 안전 낙하 거리 보조",["sprint","jumpSpeed","fallDistance"],V+"Amphibian_Boots"],
+ [T+"399"]:["추가 점프 및 점프 높이 보조",["doubleJump","jumpHeight"],V+"Cloud_in_a_Balloon"],
+ [T+"1250"]:["추가 점프, 점프 높이 및 낙하 피해 면역",["doubleJump","jumpHeight","fallImmunity"],V+"Blue_Horseshoe_Balloon"],
+ [T+"554"]:["피격 후 무적 시간 연장",["iframes"],V+"Cross_Necklace"],
+ [T+"862"]:["피격 후 무적 시간 연장 및 별 반격",["iframes","onHitStars"],V+"Star_Veil"],
  [T+"3016"]:["방어력·최대 체력 보조 및 적 어그로 증가",["defense","maxLife","aggro"],V+"Flesh_Knuckles"],
  [T+"3992"]:["근접·채찍 공격 속도 및 방어 보조 · 적 어그로 증가",["meleeSpeed","whipSpeed","defense","aggro"],V+"Berserker%27s_Glove"],
  [T+"4002"]:["화살집 효과 및 칼라미티의 화살 헬파이어 부여",["arrowDamage","arrowVelocity","ammoSave","hellfire"],W+"Vanilla_changes"],
@@ -129,6 +136,11 @@ function create(D,legacy,index){
 
  // These are pair-specific statements, not blanket exclusions for all upgrades.
  const relationships=[
+ {a:T+"554",b:T+"862",kind:"effect-nonstack",effect:"피격 후 무적 시간 증가 효과 중첩 제한 · 바닐라 참고",source:V+"Star_Veil",scope:"vanilla-reference"},
+ {a:T+"159",b:T+"399",kind:"effect-nonstack",effect:"풍선의 점프 보조 중복 추천 제외 · 바닐라 참고",source:V+"Cloud_in_a_Balloon",scope:"vanilla-reference"},
+ {a:T+"159",b:T+"1250",kind:"effect-nonstack",effect:"풍선의 점프 보조 중복 추천 제외 · 바닐라 참고",source:V+"Blue_Horseshoe_Balloon",scope:"vanilla-reference"},
+ {a:T+"158",b:T+"1250",kind:"effect-nonstack",effect:"낙하 피해 면역 중복",source:V+"Blue_Horseshoe_Balloon",scope:"vanilla-reference"},
+ {a:T+"2423",b:T+"3990",kind:"effect-stacks",effect:"바닐라에서 점프 속도 및 안전 낙하 거리 중첩 가능 · 칼라미티 실측 미확인",source:V+"Amphibian_Boots",scope:"vanilla-reference"},
  {a:T+"1321",b:T+"4002",kind:"effect-stacks",effect:"바닐라 문서의 화살 피해 중첩 · 탄속·넉백·탄약 절약은 중첩되지 않음. 칼라미티 실측 전 같은 계열 보수 제외",source:V+"Magic_Quiver",scope:"vanilla-reference"},
  {a:C+"NuclearFuelRod",b:C+"JellyChargedBattery",kind:"effect-nonstack",effect:"방사능 오라가 배터리의 추가 구체 생성 효과를 대체함 · 다른 효과 전체가 중첩 불가하다는 뜻은 아님",source:W+"Nuclear_Fuel_Rod"},
  {a:C+"NuclearFuelRod",b:C+"StarTaintedGenerator",kind:"effect-nonstack",effect:"발전기 폭발이 핵연료봉 오라 효과를 대체함",source:W+"Star-Tainted_Generator"},
