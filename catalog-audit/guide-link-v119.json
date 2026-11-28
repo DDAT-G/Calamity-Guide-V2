@@ -1,0 +1,498 @@
+{
+  "version": 119,
+  "base": 118,
+  "sourceCommit": "bbc5101651fdf03ca5ed09ac3639b035600b0625",
+  "catalog": {
+    "items": 8126,
+    "npcs": 1058
+  },
+  "method": "Executed actual extracted matcher and coverage traversal on the V118 actual catalog name index, NPC parent/group dictionaries and active guide data. Loot inspected separately. No synthetic fixture.",
+  "before": {
+    "fields": 4835,
+    "reviewedOccurrences": 122,
+    "reviewedLinked": 78,
+    "unresolved": [
+      {
+        "label": "Black Recluse",
+        "occurrences": 1,
+        "linked": 0,
+        "examples": [
+          {
+            "loc": "beginner/3/1/3/text",
+            "value": "월 오브 플레시 드롭 Black Hawk Remote를 얻었다면 먼저 시험합니다. 없으면 거미 동굴의 Black Recluse에게서 송곳니를 모아 Spider Staff와 Spider armor를 제작하세요."
+          }
+        ]
+      },
+      {
+        "label": "레비아탄",
+        "occurrences": 7,
+        "linked": 3,
+        "examples": [
+          {
+            "loc": "beginner/3/17/title",
+            "value": "레비아탄과 아나히타 · 선택 성장"
+          },
+          {
+            "loc": "beginner/4/13/2/text",
+            "value": "레비아탄과 아나히타 이후 열리는 Depth Cells·Lumenyl도 아직 부족하다면 필요한 양을 함께 확보하세요. 깊은 구역의 적과 환경 피해에 무리하게 맞서지 않습니다."
+          },
+          {
+            "loc": "normal/3/3/0/text",
+            "value": "레비아탄과 아나히타로 심연 드롭 해금, 아스트럼 아우레우스 장비가 필요하면 공중 설계도 해독 후 Astral Chunk 제작."
+          },
+          {
+            "loc": "normal/3/3/0/extra",
+            "value": "심연 재료 해금이 목표라면 레비아탄과 아나히타, 아스트랄 무기나 보상이 목표라면 공중 설계도와 아우레우스를 진행합니다. 목표가 없다면 사원 열쇠로 골렘을 먼저 진행해도 됩니다."
+          }
+        ]
+      },
+      {
+        "label": "아나히타",
+        "occurrences": 6,
+        "linked": 2,
+        "examples": [
+          {
+            "loc": "beginner/3/17/title",
+            "value": "레비아탄과 아나히타 · 선택 성장"
+          },
+          {
+            "loc": "beginner/4/13/2/text",
+            "value": "레비아탄과 아나히타 이후 열리는 Depth Cells·Lumenyl도 아직 부족하다면 필요한 양을 함께 확보하세요. 깊은 구역의 적과 환경 피해에 무리하게 맞서지 않습니다."
+          },
+          {
+            "loc": "normal/3/3/0/text",
+            "value": "레비아탄과 아나히타로 심연 드롭 해금, 아스트럼 아우레우스 장비가 필요하면 공중 설계도 해독 후 Astral Chunk 제작."
+          },
+          {
+            "loc": "normal/3/3/0/extra",
+            "value": "심연 재료 해금이 목표라면 레비아탄과 아나히타, 아스트랄 무기나 보상이 목표라면 공중 설계도와 아우레우스를 진행합니다. 목표가 없다면 사원 열쇠로 골렘을 먼저 진행해도 됩니다."
+          }
+        ]
+      },
+      {
+        "label": "Ares",
+        "occurrences": 13,
+        "linked": 0,
+        "examples": [
+          {
+            "loc": "beginner/5/6/1/text",
+            "value": "Ares는 여러 무장을 사용하는 기체, Artemis와 Apollo는 함께 등장하는 쌍둥이 기체, Thanatos는 긴 지렁이형 기체입니다. 세 그룹을 모두 처치해야 전투가 끝납니다."
+          },
+          {
+            "loc": "beginner/5/6/1/cell/0/0/0",
+            "value": "Ares"
+          },
+          {
+            "loc": "beginner/5/7/0/label",
+            "value": "Ares"
+          },
+          {
+            "loc": "beginner/5/7/0/extra-title",
+            "value": "Ares · 실전 진행"
+          }
+        ]
+      },
+      {
+        "label": "Artemis",
+        "occurrences": 6,
+        "linked": 0,
+        "examples": [
+          {
+            "loc": "beginner/5/6/1/text",
+            "value": "Ares는 여러 무장을 사용하는 기체, Artemis와 Apollo는 함께 등장하는 쌍둥이 기체, Thanatos는 긴 지렁이형 기체입니다. 세 그룹을 모두 처치해야 전투가 끝납니다."
+          },
+          {
+            "loc": "beginner/5/6/1/cell/0/1/0",
+            "value": "Artemis / Apollo"
+          },
+          {
+            "loc": "beginner/5/7/1/label",
+            "value": "Artemis/Apollo"
+          },
+          {
+            "loc": "beginner/5/7/1/extra-title",
+            "value": "Artemis/Apollo · 실전 진행"
+          }
+        ]
+      },
+      {
+        "label": "Apollo",
+        "occurrences": 6,
+        "linked": 0,
+        "examples": [
+          {
+            "loc": "beginner/5/6/1/text",
+            "value": "Ares는 여러 무장을 사용하는 기체, Artemis와 Apollo는 함께 등장하는 쌍둥이 기체, Thanatos는 긴 지렁이형 기체입니다. 세 그룹을 모두 처치해야 전투가 끝납니다."
+          },
+          {
+            "loc": "beginner/5/6/1/cell/0/1/0",
+            "value": "Artemis / Apollo"
+          },
+          {
+            "loc": "beginner/5/7/1/label",
+            "value": "Artemis/Apollo"
+          },
+          {
+            "loc": "beginner/5/7/1/extra-title",
+            "value": "Artemis/Apollo · 실전 진행"
+          }
+        ]
+      },
+      {
+        "label": "Thanatos",
+        "occurrences": 10,
+        "linked": 0,
+        "examples": [
+          {
+            "loc": "beginner/5/6/1/text",
+            "value": "Ares는 여러 무장을 사용하는 기체, Artemis와 Apollo는 함께 등장하는 쌍둥이 기체, Thanatos는 긴 지렁이형 기체입니다. 세 그룹을 모두 처치해야 전투가 끝납니다."
+          },
+          {
+            "loc": "beginner/5/6/1/cell/0/2/0",
+            "value": "Thanatos"
+          },
+          {
+            "loc": "beginner/5/7/2/label",
+            "value": "Thanatos"
+          },
+          {
+            "loc": "beginner/5/7/2/extra-title",
+            "value": "Thanatos · 실전 진행"
+          }
+        ]
+      }
+    ],
+    "material": {
+      "rows": 59,
+      "exactLinked": 56,
+      "partialLinked": 2,
+      "unlinked": [
+        {
+          "loc": "beginner/1/7/0/cell/0/0",
+          "value": "모래 계열 블록"
+        }
+      ]
+    },
+    "npcCandidates": [
+      {
+        "label": "미믹",
+        "id": "Terraria/npcs/85",
+        "count": 3,
+        "examples": [
+          {
+            "loc": "beginner/3/1/0/extra",
+            "value": "보유한 월 오브 플레시 드롭부터 시험하세요. Chain Guillotines는 오염 미믹 보상이라 진홍 월드에서는 같은 경로를 가정하지 않습니다. 미믹과 싸울 때는 좁은 동굴보다 안전한 이동 공간에서 거리를 유지하세요."
+          },
+          {
+            "loc": "beginner/3/1/1/extra",
+            "value": "활·총마다 탄약 종류가 다릅니다. Stormbow는 신성 미믹 보상으로 위에서 화살이 떨어지는 방식이므로 천장이 없는 곳에서 시험합니다. 다트 무기는 해당 탄약도 함께 마련하고, 미믹 처치가 어렵다면 보유 무기로 진행하세요."
+          },
+          {
+            "loc": "beginner/3/1/1/extra",
+            "value": "활·총마다 탄약 종류가 다릅니다. Stormbow는 신성 미믹 보상으로 위에서 화살이 떨어지는 방식이므로 천장이 없는 곳에서 시험합니다. 다트 무기는 해당 탄약도 함께 마련하고, 미믹 처치가 어렵다면 보유 무기로 진행하세요."
+          }
+        ]
+      },
+      {
+        "label": "DoG",
+        "id": "Terraria/npcs/638",
+        "count": 2,
+        "examples": [
+          {
+            "loc": "normal/4/3/2/text",
+            "value": "God Slayer/Silva 세트와 DoG 드롭·제작 무기를 비교. 로그 Dimension-Tearing Disk 또는 Executioner's Blade. Asgardian Aegis·Nucleogenesis·Nanotech의 하위 장비 보관. Eclipse's Fall은 야론 이후."
+          },
+          {
+            "loc": "advanced/4/3/1/cell/0/4/3",
+            "value": "DoG 드롭 또는 Cosmilite Bar 제작; Eclipse's Fall은 야론 이후"
+          }
+        ]
+      },
+      {
+        "label": "유령",
+        "id": "Terraria/npcs/316",
+        "count": 1,
+        "examples": [
+          {
+            "loc": "normal/3/2/2/extra",
+            "value": "코어 수량을 먼저 계산하고 던전 유령을 사냥하세요. 2.2.2에서 여러 던전 적의 직접 드롭이 삭제됐습니다. Perennial은 Mangrove Chakram의 주괴 10개 기준 광석 40개이며 나머지 제작 재료는 별도입니다."
+          }
+        ]
+      },
+      {
+        "label": "울프럼 로버",
+        "id": "CalamityMod/WulfrumRover",
+        "count": 1,
+        "examples": [
+          {
+            "loc": "advanced/0/0/1/cell/1/2/2",
+            "value": "울프럼 로버 드롭 / 지하 황금 상자 등"
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "fields": 4835,
+    "reviewedOccurrences": 122,
+    "reviewedLinked": 122,
+    "unresolved": [],
+    "material": {
+      "rows": 59,
+      "exactLinked": 56,
+      "partialLinked": 2,
+      "unlinked": [
+        {
+          "loc": "beginner/1/7/0/cell/0/0",
+          "value": "모래 계열 블록"
+        }
+      ]
+    },
+    "npcCandidates": [
+      {
+        "label": "미믹",
+        "id": "Terraria/npcs/85",
+        "count": 3,
+        "examples": [
+          {
+            "loc": "beginner/3/1/0/extra",
+            "value": "보유한 월 오브 플레시 드롭부터 시험하세요. Chain Guillotines는 오염 미믹 보상이라 진홍 월드에서는 같은 경로를 가정하지 않습니다. 미믹과 싸울 때는 좁은 동굴보다 안전한 이동 공간에서 거리를 유지하세요."
+          },
+          {
+            "loc": "beginner/3/1/1/extra",
+            "value": "활·총마다 탄약 종류가 다릅니다. Stormbow는 신성 미믹 보상으로 위에서 화살이 떨어지는 방식이므로 천장이 없는 곳에서 시험합니다. 다트 무기는 해당 탄약도 함께 마련하고, 미믹 처치가 어렵다면 보유 무기로 진행하세요."
+          },
+          {
+            "loc": "beginner/3/1/1/extra",
+            "value": "활·총마다 탄약 종류가 다릅니다. Stormbow는 신성 미믹 보상으로 위에서 화살이 떨어지는 방식이므로 천장이 없는 곳에서 시험합니다. 다트 무기는 해당 탄약도 함께 마련하고, 미믹 처치가 어렵다면 보유 무기로 진행하세요."
+          }
+        ]
+      },
+      {
+        "label": "유령",
+        "id": "Terraria/npcs/316",
+        "count": 1,
+        "examples": [
+          {
+            "loc": "normal/3/2/2/extra",
+            "value": "코어 수량을 먼저 계산하고 던전 유령을 사냥하세요. 2.2.2에서 여러 던전 적의 직접 드롭이 삭제됐습니다. Perennial은 Mangrove Chakram의 주괴 10개 기준 광석 40개이며 나머지 제작 재료는 별도입니다."
+          }
+        ]
+      }
+    ]
+  },
+  "tests": [
+    {
+      "source": "Devil Fish",
+      "expected": [
+        "CalamityMod/DevilFish"
+      ],
+      "ids": [
+        "CalamityMod/DevilFish"
+      ],
+      "display": [
+        "악마 물고기"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Draconic Swarmer",
+      "expected": [
+        "CalamityMod/WildBumblebirb"
+      ],
+      "ids": [
+        "CalamityMod/WildBumblebirb"
+      ],
+      "display": [
+        "야생 범블버브"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Phantom Spirit",
+      "expected": [
+        "CalamityMod/PhantomSpirit",
+        "CalamityMod/PhantomSpiritS",
+        "CalamityMod/PhantomSpiritM",
+        "CalamityMod/PhantomSpiritL"
+      ],
+      "ids": [
+        "CalamityMod/PhantomSpirit",
+        "CalamityMod/PhantomSpiritS",
+        "CalamityMod/PhantomSpiritM",
+        "CalamityMod/PhantomSpiritL"
+      ],
+      "display": [
+        "환영의 정령"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Blight Slime",
+      "expected": [
+        "CalamityMod/EbonianBlightSlime",
+        "CalamityMod/CrimulanBlightSlime"
+      ],
+      "ids": [
+        "CalamityMod/EbonianBlightSlime",
+        "CalamityMod/CrimulanBlightSlime"
+      ],
+      "display": [
+        "오염된 역병 슬라임 / 진홍빛 역병 슬라임"
+      ],
+      "ok": true
+    },
+    {
+      "source": "DoG",
+      "expected": [
+        "CalamityMod/DevourerofGodsHead"
+      ],
+      "ids": [
+        "CalamityMod/DevourerofGodsHead"
+      ],
+      "display": [
+        "신들의 포식자"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Black Recluse",
+      "expected": [
+        "Terraria/npcs/163"
+      ],
+      "ids": [
+        "Terraria/npcs/163"
+      ],
+      "display": [
+        "블랙 레크루즈"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Ares",
+      "expected": [
+        "CalamityMod/AresBody"
+      ],
+      "ids": [
+        "CalamityMod/AresBody"
+      ],
+      "display": [
+        "XF-09 아레스"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Artemis",
+      "expected": [
+        "CalamityMod/Artemis"
+      ],
+      "ids": [
+        "CalamityMod/Artemis"
+      ],
+      "display": [
+        "XS-01 아르테미스"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Apollo",
+      "expected": [
+        "CalamityMod/Apollo"
+      ],
+      "ids": [
+        "CalamityMod/Apollo"
+      ],
+      "display": [
+        "XS-03 아폴로"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Thanatos",
+      "expected": [
+        "CalamityMod/ThanatosHead"
+      ],
+      "ids": [
+        "CalamityMod/ThanatosHead"
+      ],
+      "display": [
+        "XM-05 타나토스"
+      ],
+      "ok": true
+    },
+    {
+      "source": "레비아탄과 아나히타 · 선택 성장",
+      "expected": [
+        "CalamityMod/Leviathan",
+        "CalamityMod/Anahita"
+      ],
+      "ids": [
+        "CalamityMod/Leviathan",
+        "CalamityMod/Anahita"
+      ],
+      "display": [
+        "레비아탄",
+        "아나히타"
+      ],
+      "ok": true
+    },
+    {
+      "source": "울프럼 로버 드롭",
+      "expected": [
+        "CalamityMod/WulfrumRover"
+      ],
+      "ids": [
+        "CalamityMod/WulfrumRover"
+      ],
+      "display": [
+        "울프럼 로버"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Ashes of Calamity",
+      "expected": [
+        "CalamityMod/AshesofCalamity"
+      ],
+      "ids": [
+        "CalamityMod/AshesofCalamity"
+      ],
+      "display": [
+        "재앙의 잿가루"
+      ],
+      "ok": true
+    },
+    {
+      "source": "레비아탄과 아나히타 로어",
+      "expected": [
+        "CalamityMod/LoreLeviathanAnahita"
+      ],
+      "ids": [
+        "CalamityMod/LoreLeviathanAnahita"
+      ],
+      "display": [
+        "레비아탄과 아나히타"
+      ],
+      "ok": true
+    },
+    {
+      "source": "Ares' Exoskeleton",
+      "expected": [
+        "CalamityMod/AresExoskeleton"
+      ],
+      "ids": [
+        "CalamityMod/AresExoskeleton"
+      ],
+      "display": [
+        "아레스의 외골격"
+      ],
+      "ok": true
+    }
+  ],
+  "limitations": [
+    "Name/index matcher audit, not browser rendering or gameplay.",
+    "Candidate-based audit, not proof every mention/translation is correct.",
+    "Original catalog unchanged; generic mimic/ghost and grouped materials need context review.",
+    "WildBumblebirb has the registered feather drop; same-name DraconicSwarmer has no registered loot. DevilFish and Black Recluse representative IDs chosen from matching loot records."
+  ]
+}
