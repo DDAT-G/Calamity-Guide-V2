@@ -1,0 +1,25 @@
+{
+  "version": 122,
+  "base": 121,
+  "sourceCommit": "5de53565f5f4dcd7849e00dfdd15f6c9631520e8",
+  "method": "Read all 8 real item and 2 NPC loot shards; count actual condition occurrences and compare exact string keys. No synthetic data used for coverage.",
+  "stats": {
+    "items": 8126,
+    "npcs": 642,
+    "itemRows": 6442,
+    "npcRows": 3561,
+    "oldUnmappedItemOccurrences": 2526,
+    "oldUnmappedNpcOccurrences": 702,
+    "unresolvedItemOccurrences": 2142,
+    "unresolvedNpcOccurrences": 358,
+    "conditionTypes": 78,
+    "newTypes": 55,
+    "unmappedTypes": 0
+  },
+  "syntax": "passed",
+  "limitations": [
+    "Occurrences count raw condition appearances; item and NPC views overlap and are not additive.",
+    "Unresolved original predicates are marked, not guessed. Existing translations are not externally reverified.",
+    "Browser execution and game behavior not verified."
+  ]
+}
