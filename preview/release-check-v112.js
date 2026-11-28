@@ -1,0 +1,30 @@
+/* V111 release candidate: local read-only checks, no data upload. */
+(()=>{
+function collect(checks){
+ const result={status:'pass',checks:[]};
+ for(const [name,run] of checks){
+  try{const detail=run();const ok=detail?.ok===true;result.checks.push({name,ok,detail});if(!ok)result.status='review'}
+  catch(e){result.status='review';result.checks.push({name,ok:false,error:String(e?.message||e)})}
+ }
+ return result;
+}
+window.guideReleaseCollectV111=collect;
+window.guideReleaseAuditV111=()=>{
+ const ids=['view-home','view-catalog','view-guides','view-shelf','view-about','view-roadmap','view-search','walkDialogV64','results','detail','roadScrollV59','globalQueryV47'];
+ const result=collect([
+ ['catalog',()=>{const counts={items:Object.keys(D.items||{}).length,npcs:Object.keys(D.npcs||{}).length,recipes:Object.keys(D.recipes||{}).length};return {ok:D.version==='2.2.4'&&counts.items===8126&&counts.npcs===1058&&counts.recipes===4960,version:D.version,counts}}],
+ ['guide-integrity',()=>window.guideIntegrityV107()],
+ ['roadmap-alias-recipes',()=>window.guideCrossAuditV108()],
+ ['enemy-name-links',()=>{const text='골렘 이후 Devil Fish·Chaotic Puffer 드롭도 가능합니다.',expected=['Devil Fish','Chaotic Puffer'];const hits=window.guideMiniV64.auditNames(text,[]).filter(h=>expected.includes(h.text)||h.text==='Fish'||h.text==='Puffer');const ok=hits.length===2&&expected.every(n=>hits.some(h=>h.text===n&&h.entries.length===1&&h.entries[0].t==='npcs'));return {ok,hits}}],
+ ['required-ui',()=>{const missing=ids.filter(id=>!document.getElementById(id));return {ok:missing.length===0,missing}}]
+ ]);
+ return {release:'V112-RC2',...result,manualChecksRequired:true,notes:['등록 데이터와 구조 검사입니다. 실제 게임 플레이 검증은 별도입니다.','교차 검사 차이는 검토 대상으로 기록되며 자동으로 도감을 수정하지 않습니다.']};
+};
+const host=document.getElementById('view-about');if(!host)return;
+const panel=add(host,'details',undefined,'panel');panel.id='releaseCheckV111';add(panel,'summary','배포 후보 점검 · V112 RC2');
+add(panel,'p','현재 브라우저에 불러온 도감과 공략의 연결, 주요 제작법·명칭을 검사합니다. 결과는 이 브라우저에서만 생성되며 외부로 전송하지 않습니다.','muted');
+const controls=add(panel,'div');const run=add(controls,'button','점검 실행');run.type='button';const copy=add(controls,'button','결과 복사');copy.type='button';copy.disabled=true;
+const status=add(panel,'p','아직 점검하지 않았습니다.','muted');status.setAttribute('role','status');const output=add(panel,'textarea');output.readOnly=true;output.hidden=true;output.rows=10;output.setAttribute('aria-label','배포 후보 점검 결과');output.style.cssText='width:100%;max-width:100%;box-sizing:border-box;resize:vertical;font:12px monospace;margin-top:8px';
+run.onclick=()=>{try{const result=window.guideReleaseAuditV111();output.value=JSON.stringify(result,null,2);output.hidden=false;copy.disabled=false;status.textContent=result.status==='pass'?'자동 검사 통과 · 수동 기능 검증은 별도':'검토 필요 · 아래 결과를 확인하세요.'}catch(e){status.textContent='점검 실패: '+String(e?.message||e)}};
+copy.onclick=async()=>{try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(output.value);status.textContent='점검 결과를 복사했습니다.'}catch(e){output.focus();output.select();status.textContent='자동 복사가 불가능합니다. 선택된 내용을 Ctrl+C로 복사하세요.'}};
+})();

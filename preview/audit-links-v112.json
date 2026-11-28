@@ -1,0 +1,23 @@
+{
+  "version": 112,
+  "base": 111,
+  "issue": "Devil Fish suffix Fish wrongly linked as an item; normal enemy names not globally indexed",
+  "tests": [
+    "screenshot: full enemy names, exact NPC targets",
+    "slash separated table text",
+    "Korean suffix",
+    "standalone Fish remains item",
+    "missing enemy suppresses partial item link",
+    "ambiguous enemy suppresses partial item link",
+    "other named enemy resolves without local refs"
+  ],
+  "scope": "six curated enemy phrases; exact English NPC resolution; suppress partial matches if not uniquely resolved",
+  "limitations": [
+    "Actual 18MB catalog and live browser not available in connector; tests use synthetic NPC IDs and actual matcher code. Verify real catalog via release candidate check.",
+    "No indiscriminate global NPC indexing; unrelated links untouched."
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Devil_Fish",
+    "https://calamitymod.wiki.gg/wiki/Chaotic_Puffer"
+  ]
+}
