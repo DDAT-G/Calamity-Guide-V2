@@ -154,7 +154,7 @@ window.bossCombatDataV128={
  d.gearReview[T+"935"]={role:"기존 공통 공격 장신구 대안",reason:"상위 합성 재료이기도 함. 이미 직업 문장을 합성에 소비했다면 동일 아이템을 별도 슬롯에 동시에 보유한다고 가정하지 않음.",source:p[T+"935"].source};
  d.gearReview.SandSharkToothNecklace={role:"기존 공격 장신구 대안",reason:"사신의 이빨 목걸이의 하위 장비. 상위 목걸이와 동시에 장착하도록 권장하지 않음.",source:p.SandSharkToothNecklace.source};
  d.gearReview.ReaperToothNecklace={role:"추가 파밍 공격 장신구",reason:"문서 및 2.1.0·2.2.0 패치 기준 공격력 20% 증가, 방어 관통 30. 방어 관통이 보스의 피해 감소율을 제거한다는 뜻은 아님. 2.2.2부터 Depth Cells 20개로 변경. 심연 탐사 비용과 생존 슬롯을 비교.",source:"https://calamitymod.wiki.gg/wiki/RTN"};
- d.slotGuide={sources:["https://calamitymod.wiki.gg/wiki/Accessories","https://calamitymod.wiki.gg/wiki/Celestial_Onion"],note:"일반 캐릭터·월드 기준. 실제 해금된 슬롯 수를 직접 선택하세요. 클래식 5~6, 전문가 5~7, 마스터 6~7. Demon Heart 또는 Celestial Onion 사용 여부에 따라 달라집니다.",roles:["비행","대시","직업 공격","추가 공격 또는 생존","생존 보조","추가 역할","추가 역할"],offense:[T+"935",C+"SandSharkToothNecklace",C+"ReaperToothNecklace"]};
+ d.slotGuide={sources:["https://calamitymod.wiki.gg/wiki/Accessories","https://calamitymod.wiki.gg/wiki/Celestial_Onion","https://calamitymod.wiki.gg/wiki/2.1.0","https://terraria.wiki.gg/wiki/Demon_Heart"],note:"일반 캐릭터·단일 월드의 문 로드 이후 기준. 실제 사용한 악마의 심장과 천상의 양파에 맞춰 선택하세요. 클래식 5~6, 전문가 5~7, 마스터 6~7. 2.1.0부터 마스터에서 심장 미사용 시 양파가 심장 슬롯을 해금할 수 있습니다.",roles:["비행","대시","직업 공격","추가 공격 또는 생존","생존 보조","추가 역할","추가 역할"],offense:[T+"935",C+"SandSharkToothNecklace",C+"ReaperToothNecklace"]};
 })();
 
 // V128 class-specific accessory candidates, independently reviewed acquisition routes.

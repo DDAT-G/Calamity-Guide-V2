@@ -7,6 +7,7 @@ on:
       - 'preview/accessory-review-v133.js'
       - 'preview/accessory-knowledge-v133.js'
       - 'tools/check-accessory-preferences-v133.mjs'
+      - 'tools/check-accessory-slots-v133.mjs'
       - '.github/workflows/accessory-preferences-v133.yml'
 permissions:
   contents: read
@@ -19,4 +20,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tools/check-accessory-slots-v133.mjs
       - run: node tools/check-accessory-preferences-v133.mjs

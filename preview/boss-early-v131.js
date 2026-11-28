@@ -401,7 +401,21 @@ for(const [id,r] of Object.entries({...records,...hardRecords})){
  if(id===crab)r.allowed=[...new Set([...r.allowed,eye])];
  r.accessoryCandidates=Object.keys(accessoryMeta).filter(k=>{const q=proofs[k];return q&&q.prerequisites.every(b=>r.allowed.includes(b))&&(!q.any||q.any.some(b=>r.allowed.includes(b)))&&(q.minMechs==null||r.hardmode)&&!(r.hardmode===false&&k===T+"761")});
 }
-function accessoryBounds(boss,w){const r=records[boss]||hardRecords[boss];if(!r||!worlds.includes(w))return null;const base=w==="master"?6:5;return [base,base+(r.hardmode&&w!=="classic"?1:0)]}
+// Normal single-world first-clear progression; no extra-slot mods or secret seed overrides.
+function slotRules(w,stage,used={}){
+ if(!worlds.includes(w)||!["pre","hard","postMoon"].includes(stage))return null;
+ const base=w==="master"?6:5,heartAvailable=stage!=="pre"&&w!=="classic",onionAvailable=stage==="postMoon";
+ const heart=heartAvailable&&used.heart===true,onion=onionAvailable&&used.onion===true;
+ const count=base+(w==="classic"?Number(onion):w==="master"?Number(heart||onion):Number(heart)+Number(onion));
+ const max=base+(w==="classic"?Number(onionAvailable):w==="master"?Number(heartAvailable||onionAvailable):Number(heartAvailable)+Number(onionAvailable));
+ return {base,max,count,heartAvailable,onionAvailable,heart,onion};
+}
+function slotOptions(w,stage){
+ const rule=slotRules(w,stage);if(!rule)return [];
+ const variants=[{},...(rule.heartAvailable?[{heart:true}]:[]),...(rule.onionAvailable?[{onion:true}]:[]),...(rule.heartAvailable&&rule.onionAvailable&&w==="expert"?[{heart:true,onion:true}]:[])];
+ return variants.map(used=>{const x=slotRules(w,stage,used);const label=x.heart&&x.onion?"악마의 심장 + 천상의 양파 사용":x.heart?"악마의 심장 사용":x.onion?(w==="master"?"천상의 양파로 미해금 심장 슬롯 해금":"천상의 양파 사용"):"추가 슬롯 미해금";return {value:String(x.count)+(x.onion&&!x.heart&&w!=="classic"?"-onion":""),count:x.count,label,heart:x.heart,onion:x.onion};});
+}
+function accessoryBounds(boss,w){const r=records[boss]||hardRecords[boss];if(!r)return null;const x=slotRules(w,r.hardmode?"hard":"pre");return x?[x.base,x.max]:null}
 function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set(),eligible=null,pairPolicy=null,preferences=null){
  const r=records[boss]||hardRecords[boss],bounds=accessoryBounds(boss,w);
  if(!r||!bounds||!jobs.includes(job)||!["standard","farm","alternative"].includes(profile)||!Number.isInteger(n)||n<bounds[0]||n>bounds[1])return null;
@@ -456,5 +470,5 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  }
  return null;
 }
-window.bossEarlyV131={records,hardRecords,proofs,proof,jobs,worlds,mechs,accessoryMeta,accessoryBounds,accessoryPlan};
+window.bossEarlyV131={records,hardRecords,proofs,proof,jobs,worlds,mechs,accessoryMeta,accessoryBounds,accessoryPlan,slotRules,slotOptions};
 })();

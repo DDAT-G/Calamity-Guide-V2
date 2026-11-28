@@ -1,0 +1,27 @@
+{
+  "version": "V133-B6",
+  "checks": 178,
+  "errors": 0,
+  "stageWorldStateTests": 36,
+  "coveredBosses": 21,
+  "previousActualCatalog": {
+    "run": 46174094818,
+    "plans": 171540,
+    "empty": 0,
+    "changedStyle": 42885,
+    "changedEffort": 18891,
+    "errors": 0
+  },
+  "sources": [
+    "https://terraria.wiki.gg/wiki/Demon_Heart",
+    "https://calamitymod.wiki.gg/wiki/Celestial_Onion",
+    "https://calamitymod.wiki.gg/wiki/2.1.0",
+    "https://calamitymod.wiki.gg/wiki/Accessories"
+  ],
+  "limits": [
+    "Normal single-world progression only; no special seeds, additional mods, or cross-world carry-over.",
+    "Slot rules are documentation-based, not game-measured.",
+    "Current browser and actual catalog CI not yet run.",
+    "Post-Moon Lord UI currently covers DoG only; other later bosses not yet authored."
+  ]
+}
