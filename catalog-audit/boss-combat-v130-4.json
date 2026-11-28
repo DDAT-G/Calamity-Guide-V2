@@ -1,0 +1,52 @@
+{
+  "version": "V130-4",
+  "target": "CalamityMod/DevourerofGodsHead",
+  "catalogVersion": "2.2.4",
+  "baseline": "a26cdbf5fb57d702405e2cb95e2a553dfb60adef",
+  "previewCommit": "d239b7559e616176d7b49afa7e373be7a3200261",
+  "verification": {
+    "jsSyntax": [
+      "data",
+      "UI",
+      "loader"
+    ],
+    "isolatedDataExecution": "pass",
+    "unchangedGearFields": 13,
+    "profileReferenceChecks": 15,
+    "profileReferenceIssues": [],
+    "registeredAcquisitionProofs": 62,
+    "registeredWeapons": 16,
+    "phasePatternCounts": [
+      4,
+      1,
+      3
+    ],
+    "practicePhases": 3,
+    "diagnosisEntries": 5,
+    "classGuides": 5,
+    "uiHooks": "present",
+    "cache": "updated",
+    "browserWorkflow": "updated; run result not retrieved",
+    "realCatalogRegression": "not rerun in this turn",
+    "gameplay": "not tested"
+  },
+  "workflowExpected": {
+    "worldProfileChecks": 45,
+    "weaponChecks": 48,
+    "slotChecks": 105,
+    "viewports": [
+      1440,
+      390
+    ]
+  },
+  "limits": [
+    "Arena instructions are practice suggestions, not measured optimal dimensions or guaranteed clear.",
+    "Revengeance-specific AI remains unresolved.",
+    "V130-2 acquisition data unchanged, not independently revalidated here.",
+    "Do not treat updated workflow as a passing browser run."
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/The_Devourer_of_Gods",
+    "https://calamitymod.wiki.gg/wiki/Guide:The_Devourer_of_Gods_strategies"
+  ]
+}
