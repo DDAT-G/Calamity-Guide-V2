@@ -353,6 +353,30 @@ jobs:
                       page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
                       # All recorded signatures match; only individually proven acquisition paths may enter recommendations.
                   check('specialist recipe diagnostics and 105 combination safety checks',specialist_accessories)
+                  def weapon_and_pattern_review():
+                      result=page.evaluate("""() => {
+                        const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead';
+                        let n=0;const issues=[];
+                        for(const w of ['classic','expert','master'])for(const [job,count] of [['melee',2],['ranged',2],['magic',2],['summon',3],['rogue',2]]){
+                          const rows=api.weaponComparison(b,job,w);n+=rows.length;
+                          if(rows.length!==count||rows.some(x=>!x.damage||!x.source||!api.acquisitionProof(b,x.id,w)))issues.push({w,job});
+                        }
+                        return {n,issues};
+                      }""")
+                      assert result['n']==33 and not result['issues'],result
+                      for job in ['근접','원거리','마법','소환','로그']:
+                          page.get_by_role('group',name='직업',exact=True).get_by_role('button',name=job,exact=True).click()
+                          panel=page.locator('.bc-weapon-comparison')
+                          assert panel.count()==1
+                          panel.locator('summary').click()
+                          assert '실측 DPS' in panel.inner_text()
+                          assert panel.locator('button[data-mini-id]').count()>=2
+                      for phase,count in [('1페이즈',2),('전환 구간',1),('2페이즈',2)]:
+                          page.get_by_role('group',name='페이즈',exact=True).get_by_role('button',name=phase,exact=True).click()
+                          assert page.locator('.bc-pattern-review .bc-gear').count()==count
+                          assert '회피 제안' in page.locator('.bc-pattern-review').inner_text()
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='근접',exact=True).click()
+                  check('V130 weapon comparison and phase practice content',weapon_and_pattern_review)
                   def specialist_trace():
                       results=page.evaluate("""() => {
                         const api=window.bossCombatV128,audit=api.specialistAudit();
