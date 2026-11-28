@@ -162,8 +162,8 @@ jobs:
                       page.locator('#loadNotice').wait_for(state='detached',timeout=120000)
                       audit=page.evaluate('window.bossCombatV128.audit()')
                       assert audit['bosses']>=40 and not audit['missingItems'] and not audit['missingParts'],audit
-                      assert audit['acquisition']['checked']==12 and not audit['acquisition']['failures'],audit
-                      assert page.evaluate("window.bossCombatV128.acquisitionProof('CalamityMod/DevourerofGodsHead','CalamityMod/HolyCollider','expert')===null")
+                      assert audit['acquisition']['checked']==21 and not audit['acquisition']['failures'],audit
+                      assert page.evaluate("window.bossCombatV128.acquisitionProof('CalamityMod/DevourerofGodsHead','CalamityMod/VoidStriders','expert')===null")
                       nav('bosscombat')
                       assert page.locator('[data-combat-boss]').count()==audit['bosses']
                       page.get_by_role('searchbox',name='보스 전투 공략 검색').fill('신들의 포식자')
@@ -203,6 +203,27 @@ jobs:
                       assert page.get_by_text('소환 및 권장 진행',exact=True).count()==1
                       page.screenshot(path=f'qa-v128/combat-{width}.png')
                   check('document stats scope and phase selectors',combat_facts)
+                  def gear_scope():
+                      assert page.evaluate("""() => {
+                       const api=window.bossCombatV128,b='CalamityMod/DevourerofGodsHead',c='CalamityMod/';
+                       return api.acquisitionProof(b,c+'Affliction','classic')===null &&
+                        !!api.acquisitionProof(b,c+'Affliction','expert') &&
+                        !!api.acquisitionProof(b,c+'CalamarisLament','classic') &&
+                        !!api.acquisitionProof(b,c+'HolyCollider','master') &&
+                        api.acquisitionProof(b,c+'CosmiliteBar','expert')===null &&
+                        api.combatValues(b,b,'expert','death').every(x=>x===null);
+                      }""")
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='소환',exact=True).click()
+                      page.get_by_role('group',name='세팅 유형').get_by_role('button',name='고성능 파밍').click()
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/CalamarisLament"]').count()==1
+                      page.get_by_role('group',name='세팅 유형').get_by_role('button',name='대체 장비').click()
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/DazzlingStabberStaff"]').count()==1
+                      page.get_by_role('group',name='세팅 유형').get_by_role('button',name='표준 추천').click()
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='클래식').click()
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/Affliction"]').count()==0
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/Affliction"]').count()==1
+                  check('gear profiles and world restrictions',gear_scope)
                   def mini():
                       page.locator('.bc-gear button[data-mini-id]').first.click()
                       pop=page.locator('#miniCatalogV58')
