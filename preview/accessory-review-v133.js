@@ -3,6 +3,8 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ steampunker:{label:"스팀펑커 입주 및 제트팩 구매 가능",source:V+"Jetpack"},
+ balloonMaterials:{label:"풍선 묶음용 붉은 풍선 3개 및 점프 병 재료 확보 가능",source:W+"Vanilla_item_recipes"},
  martianMadness:{label:"화성의 광기 이벤트 이용 가능",source:V+"Martian_Madness"},
  bloodMoon:{label:"블러드 문 이벤트 이용 가능",source:V+"Blood_Moon"},
  frostMoon:{label:"서리 달 이벤트 진행 가능",source:V+"Frost_Moon"},
@@ -23,6 +25,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"748"]:["steampunker"],[T+"1164"]:["balloonMaterials"],
  [T+"1570"]:["eclipse"],[T+"2749"]:["martianMadness"],[C+"Lumenyl"]:["abyssHunt"],
  [C+"NightmareFuel"]:["pumpkinMoon"],[C+"EndothermicEnergy"]:["frostMoon"],[C+"DarksunFragment"]:["eclipse"],[C+"PlantyMush"]:["abyssHunt"],
  [T+"1845"]:["pumpkinMoon"],[T+"1167"]:["witchDoctor","jungleWitchDoctor"],[T+"369"]:["dryad"],
@@ -33,6 +36,12 @@ const localFlags={
 };
 const localEvil={[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [T+"1164"]:["세 가지 추가 점프",["extraJump"],V+"Bundle_of_Balloons"],
+ [T+"5331"]:["추가 점프 및 낙하 피해 면역",["extraJump","fallImmunity"],V+"Bundle_of_Horseshoe_Balloons"],
+ [C+"AngelTreads"]:["달리기 및 비행 보조",["speed","flight"],W+"Angel_Treads"],
+ [C+"MoonWalkers"]:["비행·달리기 통합, 날개 전환 지원",["flight","speed"],W+"Moon_Walkers"],
+ [C+"VoidStriders"]:["비행·달리기 통합, 날개 전환 지원",["flight","speed"],W+"Void_Striders"],
+ [C+"SeraphTracers"]:["비행·달리기 통합, 날개 전환 지원",["flight","speed"],W+"Seraph_Tracers"],
  [C+"RampartofDeities"]:["넉백 면역과 피격 후 생존 보조",["knockbackImmunity","defense"],W+"Rampart_of_Deities"],
  [C+"WingsofRebirth"]:["비행 및 이동 보조",["flight"],W+"Wings_of_Rebirth"],
  [C+"YharimsGift"]:["넉백 면역 및 공격 보조",["knockbackImmunity","damage"],W+"Yharim%27s_Gift"],
@@ -188,7 +197,7 @@ function create(D,legacy,index){
  }
  for(const [id,m] of Object.entries(legacy.accessoryMeta)){
   if(!index.nodes[id]?.isAccessory||!legacy.proofs[id])throw Error("Missing legacy accessory "+id);
-  const r=routes(id,new Set(),id===C+"RampartofDeities"),e=effects[id];
+  const r=routes(id,new Set(),[C+"RampartofDeities",C+"AngelTreads",C+"MoonWalkers",C+"VoidStriders",C+"SeraphTracers"].includes(id)),e=effects[id];
   records[id]={id,routeStatus:"catalog-and-legacy-route",routes:r,effectStatus:e?"qualitative-index-evidence":"legacy-summary-only",effect:e?{summary:e[0],tags:e[1],sources:[e[2],...(id.startsWith(T)?[sharedSource]:[])],values:null,versionExact:false}:null,
    // No automatic new candidate approval; numerical effects and compatibility still require review.
    recommendationStatus:"legacy-candidate",family:m.family};
@@ -218,8 +227,20 @@ function create(D,legacy,index){
  {a:T+"3224",b:C+"BloodyWormScarf",kind:"effect-stacks",effect:"피해 감소 효과 중첩 가능 · 칼라미티 피해 감소 계산 규칙 별도",source:W+"Bloody_Worm_Scarf"},
  {a:T+"159",b:T+"2423",kind:"effect-stacks",effect:"점프 보너스 중첩 (바닐라 문서 기준)",source:V+"Shiny_Red_Balloon",scope:"vanilla-reference"}
  ];
- const wings=[C+"SkylineWings",T+"761",T+"785",C+"HadalMantle",T+"2609",T+"4954",C+"ElysianWings",C+"TarragonWings"];
+ const wings=[C+"SkylineWings",T+"761",T+"785",C+"HadalMantle",T+"2609",T+"4954",C+"ElysianWings",C+"TarragonWings",C+"SilvaWings",C+"WingsofRebirth"];
  for(let i=0;i<wings.length;i++)for(let j=i+1;j<wings.length;j++)relationships.push({a:wings[i],b:wings[j],kind:"equip-conflict",effect:"날개 동시 장착 제한",source:W+"Wings"});
+ // Hybrid movement gear is recommended in its wing-enabled default form; do not treat the toggle as an unconditional equip ban.
+ const hybrids=[C+"MoonWalkers",C+"VoidStriders",C+"SeraphTracers"];
+ for(const a of hybrids)for(const b of Object.keys(legacy.accessoryMeta)){
+  if(b===a||hybrids.includes(b)&&a>b)continue;
+  const family=legacy.accessoryMeta[b].family;
+  if(["wings","boots","frogLeg","jump","balloon"].includes(family))relationships.push({a,b,kind:"family-conservative",effect:family==="wings"?"날개 활성 상태에서는 다른 날개와 병용 불가 · 날개 끄기 가능":"하위 이동 장신구와 효과 중복 검토 전 보수적으로 교체 추천",source:W+a.slice(C.length).replace(/([a-z])([A-Z])/g,"$1_$2")});
+ }
+ for(const a of [C+"AngelTreads",T+"1164",T+"5331"])for(const b of Object.keys(legacy.accessoryMeta)){
+  if(a===b||[C+"AngelTreads",T+"1164",T+"5331"].includes(b)&&a>b)continue;
+  const family=legacy.accessoryMeta[b].family;
+  if((a===C+"AngelTreads"&&["boots","frogLeg","jump","balloon"].includes(family))||(a!==C+"AngelTreads"&&["jump","balloon"].includes(family)))relationships.push({a,b,kind:"family-conservative",effect:"이동 하위 효과 중복 검토 전 보수적으로 교체 추천",source:W+"Movement_Accessories"});
+ }
  const heldEffects={
  [C+"RuinMedallion"]:["스텔스 일격에 필요한 스텔스 감소",["stealthCost"],W+"Ruin_Medallion"],
  [C+"BloodyWormScarf"]:["근접 공격 및 피해 감소 보조",["meleeDamage","damageReduction"],W+"Bloody_Worm_Scarf"],
@@ -237,7 +258,7 @@ function create(D,legacy,index){
  function pair(a,b){if(a===b)return {kind:"duplicate",effect:"동일 아이템 중복",source:null};return relationships.find(q=>q.a===a&&q.b===b||q.a===b&&q.b===a)||{kind:"unreviewed",effect:null,source:null};}
  function recommendationPair(a,b){
   const rel=pair(a,b),sameFamily=!!legacy.accessoryMeta[a]&&!!legacy.accessoryMeta[b]&&legacy.accessoryMeta[a].family===legacy.accessoryMeta[b].family;
-  if(['duplicate','equip-conflict','effect-nonstack'].includes(rel.kind))return {...rel,allowed:false}; // nonstack is recommendation exclusion, not equip ban
+  if(['duplicate','equip-conflict','effect-nonstack','family-conservative'].includes(rel.kind))return {...rel,allowed:false}; // nonstack is recommendation exclusion, not equip ban
   if(rel.kind==='effect-stacks'&&!rel.scope)return {...rel,allowed:true};
   if(sameFamily)return {kind:'family-conservative',allowed:false,effect:'같은 계열 · 실제 중첩 미확인으로 추천에서 제외',source:null};
   return {...rel,allowed:true}; // no known conflict, not verified compatibility

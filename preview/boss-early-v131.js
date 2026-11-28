@@ -990,6 +990,28 @@ recipe(C+"RampartofDeities",3186,[[T+"3997",1],[C+"DeificAmulet",1],[C+"AuricBar
 meta(C+"RampartofDeities","survival",all,"넉백 면역 및 피격 후 생존 보조 · 검증된 진홍지대 제작 경로","farm","shield");accessoryMeta[C+"RampartofDeities"].upgrade=true;accessoryMeta[C+"RampartofDeities"].upgradeRank=3;
 for(const id of [exo,scal])hardRecords[id].revision="V138-C";
 
+/* V138-D: movement accessory chain; default wing-enabled recommendations. */
+natural(T+"987",V+"Blizzard_in_a_Bottle","지하 설원 얼음 상자 또는 설원 낚시 크레이트 · 확률 획득");
+natural(T+"857",V+"Sandstorm_in_a_Bottle","피라미드 상자 또는 오아시스 낚시 크레이트 · 확률 획득");
+recipe(T+"1163",2846,[[T+"987",1],[T+"159",1]],"Terraria/TinkerersWorkbench",V+"Blizzard_in_a_Balloon","병 속의 눈보라 + 빛나는 붉은 풍선");
+recipe(T+"983",2847,[[T+"857",1],[T+"159",1]],"Terraria/TinkerersWorkbench",V+"Sandstorm_in_a_Balloon","병 속의 모래폭풍 + 빛나는 붉은 풍선");
+recipe(T+"1164",2856,[[T+"399",1],[T+"1163",1],[T+"983",1]],"Terraria/TinkerersWorkbench",V+"Bundle_of_Balloons","구름·눈보라·모래폭풍 풍선 각 1 · 붉은 풍선 총 3개 별도 확보");
+recipe(T+"5331",2857,[[T+"1164",1],[T+"158",1]],"Terraria/TinkerersWorkbench",V+"Bundle_of_Horseshoe_Balloons","풍선 묶음 + 행운의 말굽");
+natural(T+"748",V+"Jetpack","기계 보스 1종 처치 후 스팀펑커 입주 · 삭~차오르는 상현 전후 구매(40골드, 해당 달 위상 확인)");proofs[T+"748"].prerequisites=[wall];proofs[T+"748"].minMechs=1;
+recipe(C+"AngelTreads",3225,[[T+"2423",1],[T+"5331",1],[T+"748",1],[T+"547",1],[T+"548",1],[T+"549",1]],"Terraria/MythrilAnvil",W+"Angel_Treads","개구리 다리 + 말굽 풍선 묶음 + 제트팩 + 기계 보스 영혼 각 1",[wall,...mechs]);proofs[C+"AngelTreads"].requiresAny=[T+"525",T+"1220"];
+recipe(C+"MoonWalkers",3226,[[C+"AngelTreads",1],[T+"575",20],[T+"3467",10]],"Terraria/LunarCraftingStation",W+"Moon_Walkers","엔젤 트레드 + 비행의 영혼 20 + 루미나이트 주괴 10",[moon,cult]);proofs[C+"MoonWalkers"].requiresAny=[T+"3549"];
+recipe(C+"VoidStriders",3233,[[C+"MoonWalkers",1],[C+"ArmoredShell",3],[C+"TwistingNether",3],[C+"DarkPlasma",3]],"Terraria/LunarCraftingStation",W+"Void_Striders","문 워커 + 강화된 장갑·뒤틀린 황천·암흑 플라즈마 각 3",[moon,cult,weaver,signus,voidBoss]);proofs[C+"VoidStriders"].requiresAny=[T+"3549"];
+recipe(C+"SeraphTracers",3227,[[C+"VoidStriders",1],[C+"AuricBar",5],[C+"AscendantSpiritEssence",3]],cosmicStation,W+"Seraph_Tracers","보이드 스트라이더 + 오릭 주괴 5 + 고대 영혼 정수 3",[yharon]);proofs[C+"SeraphTracers"].requiresAny=[C+"CosmicAnvilItem"];
+for(const [id,role,family,rank,note] of [
+ [T+"1164","vertical","jump",2,"세 종류 추가 점프 · 붉은 풍선 3개 필요"],
+ [T+"5331","vertical","jump",3,"추가 점프와 낙하 피해 면역"],
+ [C+"AngelTreads","speed","boots",3,"달리기와 비행 보조 · 일반 날개와 병용 가능"],
+ [C+"MoonWalkers","flight","wings",4,"날개와 달리기 통합 · Shift+우클릭으로 날개 끄기 가능(추천은 날개 켠 상태)"],
+ [C+"VoidStriders","flight","wings",5,"날개와 달리기 통합 · Shift+우클릭으로 날개 끄기 가능(추천은 날개 켠 상태)"],
+ [C+"SeraphTracers","flight","wings",6,"날개와 달리기 통합 · Shift+우클릭으로 날개 끄기 가능(추천은 날개 켠 상태)"]
+]){meta(id,role,all,note,"farm",family);accessoryMeta[id].upgrade=true;accessoryMeta[id].upgradeRank=rank;if(role==="flight")accessoryMeta[id].secondaryRoles=["speed"];if(id===C+"AngelTreads")accessoryMeta[id].secondaryRoles=["vertical"];}
+for(const id of [exo,scal])hardRecords[id].revision="V138-D";
+
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],
