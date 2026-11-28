@@ -1,0 +1,42 @@
+{
+  "version": "V133-A",
+  "catalogVersion": "2.2.4",
+  "source": {
+    "path": "preview/catalog-data.json",
+    "gitBlob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+    "bytes": 18074128,
+    "sha256": "d38082def8844e0e8e8c3b3f1832ede6a9b7db55061f12d4ae9ff312eaf39f13",
+    "version": "2.2.4",
+    "tml": "tModLoader v2026.9.3.1"
+  },
+  "stats": {
+    "accessories": 675,
+    "nodes": 1288,
+    "accessoryRecipes": 345,
+    "recipes": 801,
+    "exactEdges": 1465,
+    "groupCandidateEdges": 260,
+    "legacyCandidates": 53,
+    "held": 622,
+    "issues": 0
+  },
+  "checks": {
+    "nodeAndRecipe": 2089,
+    "exactReverseEdges": 1465,
+    "closure": 1350,
+    "errors": 0
+  },
+  "cycles": {
+    "accessoriesWithExactCycle": 180,
+    "accessoriesWithGroupCandidateCycle": 181
+  },
+  "catalogIssues": [],
+  "errors": [],
+  "limits": [
+    "All catalog accessory IDs indexed, not all effects or acquisition rules reviewed.",
+    "Recipe groups preserved as candidate relationships; alternative recipes are not cumulative requirements.",
+    "Cycles retained, traversal bounded; no automatic availability inference.",
+    "Only existing 53 role/acquisition candidates carried over; not a best-in-slot assertion.",
+    "Browser not run."
+  ]
+}
