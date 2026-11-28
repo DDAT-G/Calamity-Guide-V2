@@ -282,9 +282,10 @@ function weaponComparison(boss,job,w){
   return [{id,source,damage:expected,mana:x.stats?.['마나']??null,mechanic,tactic,measure,proof:proof.note}];
  });
 }
+function gearRouteStatus(id){const review=window.accessoryReviewIndexV133,conditions=state.accessoryConditionsV133||{};return review?.evaluateGear(id,{boss:state.id,world:state.world,cleared:new Set(state.earlyCleared),flags:conditions.flags||{},evil:conditions.evil||"unknown"});}
 function card(p,title,ids,note){
  const box=add(p,'div',undefined,'bc-gear');add(box,'h3',title);let shown=0;
- for(const id of ids||[]){const shared=early?.records[state.id]||early?.hardRecords?.[state.id];const proof=shared?early.proof(D,state.id,id,state.world,new Set(),new Set(state.earlyCleared)):acquisitionProof(state.id,id,state.world);if(!proof)continue;item(box,id);shown++;const review=data[state.id]?.gearReview?.[id.startsWith(C)?id.slice(C.length):id]||data[state.id]?.extraAccessories?.find(x=>x.id===id)||data[state.id]?.specialistDrops?.find(x=>specialistId(x.en)===id);if(review){add(box,'strong',review.role,'bc-label');add(box,'p',review.reason,'bc-note');sourceLink(box,'전투 특성 근거',review.source)}add(box,'p','획득 경로 확인 · '+proof.note,'bc-note');sourceLink(box,'획득 근거 문서',proof.source)}
+ for(const id of ids||[]){const shared=early?.records[state.id]||early?.hardRecords?.[state.id];const proof=shared?early.proof(D,state.id,id,state.world,new Set(),new Set(state.earlyCleared)):acquisitionProof(state.id,id,state.world);if(!proof)continue;const status=shared?gearRouteStatus(id):null;if(status?.state==="blocked")continue;item(box,id);shown++;if(status?.state==="conditional")add(box,"p","조건부 획득 · "+status.unknown.map(window.accessoryReviewIndexV133.label).join(", "),"bc-note");else if(status?.state==="unreviewed")add(box,"p","추가 획득 조건 미검토","bc-note");const review=data[state.id]?.gearReview?.[id.startsWith(C)?id.slice(C.length):id]||data[state.id]?.extraAccessories?.find(x=>x.id===id)||data[state.id]?.specialistDrops?.find(x=>specialistId(x.en)===id);if(review){add(box,'strong',review.role,'bc-label');add(box,'p',review.reason,'bc-note');sourceLink(box,'전투 특성 근거',review.source)}add(box,'p','획득 경로 확인 · '+proof.note,'bc-note');sourceLink(box,'획득 근거 문서',proof.source)}
  if(note)add(box,'p',note,'bc-note');if(!shown)add(box,'p','검증 완료 전 표시하지 않음','bc-note');
 }
 function stat(p,label,val,desc,suffix=''){const s=add(p,'div',undefined,'bc-stat');add(s,'small',label);add(s,'strong',val==null?'—':Number(val).toLocaleString('ko-KR')+suffix);add(s,'small',desc,'muted')}
@@ -307,29 +308,34 @@ function renderEarly(p,r,e,pilot=false){
  add(stats,'p','월드·칼라미티 난이도 조합별 실제 능력치는 검증 전이며 아래 값은 게임 등록값입니다.','bc-note');
  const raw=add(stats,'div',undefined,'bc-stat-grid');for(const label of ['기본 체력','기본 공격력','기본 방어력'])stat(raw,label,r.x.stats?.[label], '도감 등록값 · 실전 최종 능력치 아님');
  }const gear=section(p,'직업별 추천 장비 세트');tabs(gear,'직업',jobs,state.job,v=>choose('job',v));tabs(gear,'세팅 유형',profiles,state.profile,v=>choose('profile',v));
- const selected=e.weapons[state.job][state.profile],cleared=new Set(state.earlyCleared),allowed=id=>!!early.proof(D,r.id,id,state.world,new Set(),cleared);
+ const selected=e.weapons[state.job][state.profile],cleared=new Set(state.earlyCleared),allowed=id=>!!early.proof(D,r.id,id,state.world,new Set(),cleared)&&gearRouteStatus(id)?.state!=="blocked";
+ const gg=add(gear,"div",undefined,"bc-gear-grid");const gearStatus=add(gear,"div",undefined,"bc-note");
+ function updateGear(){gg.replaceChildren();gearStatus.replaceChildren();
  const actual=[...new Set(selected.filter(allowed))],baseline=[...new Set(e.weapons[state.job].standard.filter(allowed))];
- const gg=add(gear,'div',undefined,'bc-gear-grid');add(gear,'p','획득 경로 확인 후보 · 실제 DPS 및 최적 조합 미검증. 광석 장비는 해당 광석과 필요한 채굴 도구·제작대를 먼저 확보하세요.','bc-note');
+ add(gearStatus,'p','획득 경로 확인 후보 · 실제 DPS 및 최적 조합 미검증. 광석 장비는 해당 광석과 필요한 채굴 도구·제작대를 먼저 확보하세요.','bc-note');
  const randomRoute=id=>['bossDrop','enemy','natural'].includes(early.proofs[id]?.kind);
  if(state.profile==='farm'){
   const extra=actual.filter(id=>!baseline.includes(id)||randomRoute(id));
   const common=baseline.filter(id=>!extra.includes(id));
   if(extra.length)card(gg,'추가 탐험·파밍 무기',extra,'추가 탐색·드롭 또는 별도 제작 후보입니다. 높은 DPS나 희귀도 순위를 확정한 것은 아닙니다.');
-  else add(gear,'p','현재 선행 처치 상태에서 별도 파밍 후보가 확인되지 않았습니다. 기준 무기를 확인하세요.','bc-note');
+  else add(gearStatus,'p','현재 선행 처치 상태에서 별도 파밍 후보가 확인되지 않았습니다. 기준 무기를 확인하세요.','bc-note');
   if(common.length)card(gg,'함께 고려할 기준 무기',common,'표준 추천에도 포함되는 후보 · 별도 파밍 등급 아님');
  }else if(state.profile==='alternative'){
   if(actual.length)card(gg,'기존 장비 대안',actual,'추가 파밍 부담을 줄이려는 후보입니다. 표준 추천과 일부 중복될 수 있습니다.');
-  else {add(gear,'p','현재 조건에서 별도 대체 무기가 확인되지 않았습니다.','bc-note');if(baseline.length)card(gg,'기준 무기 참고',baseline,'대체 장비로 검증한 목록은 아닙니다.');}
+  else {add(gearStatus,'p','현재 조건에서 별도 대체 무기가 확인되지 않았습니다.','bc-note');if(baseline.length)card(gg,'기준 무기 참고',baseline,'대체 장비로 검증한 목록은 아닙니다.');}
  }else{
   card(gg,'기준 무기 후보',actual,'첫 처치 전 획득 경로가 확인된 후보입니다. 보스 드롭이나 상자 발견은 확정 획득이 아닙니다.');
  }
- if(!actual.length&&!baseline.length)add(gear,'p','현재 조건에서 검증된 무기가 없습니다. 선행 처치 상태와 월드 난이도를 확인하세요.','bc-note');
- add(gear,'p','공식 직업별 추천은 비교 참고용이며 현재 목록은 2.2.4 도감에서 검증된 경로로 제한합니다.','bc-note');
- sourceLink(gear,e.hardmode?'공식 하드모드 직업별 세팅 참고':'공식 하드모드 이전 직업별 세팅 참고','https://calamitymod.wiki.gg/wiki/Guide:Class_setups/'+(e.hardmode?'Hardmode':'Pre-Hardmode'));
+ if(!actual.length&&!baseline.length)add(gearStatus,'p','현재 조건에서 검증된 무기가 없습니다. 선행 처치 상태와 월드 난이도를 확인하세요.','bc-note');
+ add(gearStatus,'p','공식 직업별 추천은 비교 참고용이며 현재 목록은 2.2.4 도감에서 검증된 경로로 제한합니다.','bc-note');
+ sourceLink(gearStatus,e.hardmode?'공식 하드모드 직업별 세팅 참고':'공식 하드모드 이전 직업별 세팅 참고','https://calamitymod.wiki.gg/wiki/Guide:Class_setups/'+(e.hardmode?'Hardmode':'Pre-Hardmode'));
  for(const armor of e.armor[state.job]){
   if(!armor.ids.every(allowed))continue;
   card(gg,armor.label,armor.ids,'세트 단위 선택 · 서로 다른 세트를 섞어 완성 세트로 간주하지 않음');
  }
+ card(gg,'버프 물약',e.buffs.filter(allowed));card(gg,'회복 물약',e.healing.filter(allowed));
+ }
+ updateGear();
  const acc=add(gear,'div',undefined,'bc-sub');add(acc,'h3','직업별 장신구 슬롯 추천');
  const knowledge=window.accessoryIndexV133;
  if(knowledge){
@@ -373,11 +379,11 @@ function renderEarly(p,r,e,pilot=false){
  if(review){
   const panel=add(acc,'details',undefined,'bc-sub');
   add(panel,'summary','내 월드의 추가 획득 조건');
-  add(panel,'p','미확인은 조건부 후보로 표시합니다. 미충족으로 선택한 조건이 필요한 경로는 추천에서 제외합니다.','bc-note');
+  add(panel,'p','무기·방어구·장신구에 공통 적용합니다. 미확인은 조건부 후보로 표시하며 미충족 조건이 필요한 경로는 제외합니다.','bc-note');
   const makeChoice=(label,values,current,change)=>{
    const wrap=add(panel,'label',label+' ');const control=add(wrap,'select');control.setAttribute('aria-label',label);
    for(const [v,l] of values){const option=add(control,'option',l);option.value=v;}control.value=current;
-   control.addEventListener('change',()=>{change(control.value);updateAccessories()});
+   control.addEventListener('change',()=>{change(control.value);if(pilot){renderDetail();return;}updateGear();updateAccessories()});
   };
   makeChoice('월드 악 지형',[['unknown','미확인'],['corruption','오염지대'],['crimson','진홍지대'],['both','양쪽 획득 경로 확보']],conditions.evil,v=>conditions.evil=v);
   for(const [k,f] of Object.entries(review.flags))makeChoice(f.label,[['unknown','미확인'],['yes','충족'],['no','미충족']],flags[k]===true?'yes':flags[k]===false?'no':'unknown',v=>{if(v==='unknown')delete flags[k];else flags[k]=v==='yes'});
@@ -419,7 +425,6 @@ function renderEarly(p,r,e,pilot=false){
  select.addEventListener('change',updateAccessories);updateAccessories();
  add(acc,'p','상자·희귀 드롭은 실제 보유 여부를 확인하세요. 확인된 동시 착용 제한과 효과 중첩 제한을 구분해 추천에 반영합니다. 같은 계열에서 중첩 근거가 없는 조합은 보수적으로 제외하며, 다른 계열도 실제 동시 착용을 전수 확인한 것은 아닙니다. 교체 후보는 기존 슬롯과 바꿔 사용합니다.','bc-note');
  sourceLink(acc,'장신구 슬롯 규칙','https://calamitymod.wiki.gg/wiki/Accessories');
- card(gg,'버프 물약',e.buffs.filter(allowed));card(gg,'회복 물약',e.healing.filter(allowed));
  add(gear,'h3','선택한 직업의 전투 운용');add(gear,'p',e.classTips[state.job]);
  if(pilot){add(gear,'p','V136-A · 공통 추천 엔진 적용. 기존 상세 전투 정보는 아래에서 확인할 수 있습니다.','bc-note');return gear;}
  const combat=section(p,'전투 패턴 및 회피');
@@ -443,7 +448,7 @@ card(gg,state.profile==='standard'?'기준 무기 후보':state.profile==='alter
 if(d?.weaponComparison?.[state.job]){
  const wc=add(g,'details',undefined,'bc-sub');wc.classList.add('bc-weapon-comparison');add(wc,'summary','직업별 무기 비교 · 전투 운용');
  add(wc,'p',d.weaponCompareScope,'bc-note');add(wc,'p',d.classCombat[state.job]);
- for(const row of weaponComparison(state.id,state.job,state.world).filter(x=>!integrated||early.proof(D,state.id,x.id,state.world,new Set(),new Set(state.earlyCleared)))){
+ for(const row of weaponComparison(state.id,state.job,state.world).filter(x=>!integrated||(early.proof(D,state.id,x.id,state.world,new Set(),new Set(state.earlyCleared))&&gearRouteStatus(x.id)?.state!=="blocked"))){
   const panel=add(wc,'div',undefined,'bc-sub bc-weapon-entry');item(panel,row.id);
   add(panel,'p','등록 공격력 '+row.damage+(row.mana==null?'':' · 등록 마나 '+row.mana),'bc-note');
   add(panel,'p','공격 방식: '+row.mechanic);add(panel,'p','운용 제안: '+row.tactic);add(panel,'p','비교 기준: '+row.measure,'bc-note');sourceLink(panel,'무기 문서',row.source);

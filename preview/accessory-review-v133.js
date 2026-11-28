@@ -161,12 +161,13 @@ function create(D,legacy,index){
  const arr=x=>Array.isArray(x)?x:[];
  const exact=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const uniq=x=>[...new Set(x)];
- function routes(id,seen=new Set()){
+ function routes(id,seen=new Set(),gear=false){
   const p=legacy.proofs[id];if(!p||seen.has(id))return [];
   const next=new Set(seen).add(id);
   const base={item:id,kind:p.kind,source:p.source,allBosses:arr(p.prerequisites),anyBosses:arr(p.any),minMechs:p.minMechs||0,worlds:p.worlds||legacy.worlds,
    flags:uniq([...(localFlags[id]||[]),...(arr(p.tiles).includes("Terraria/TinkerersWorkbench")?["goblinArmy","tinkerer","workshop"]:[])]),evil:localEvil[id]||null,lootConditions:p.exactConditions||null,materials:[],recipe:null,note:p.note};
-  const conversion=p.conversion?[{...base,kind:"conversion",source:p.conversion.source,allBosses:[],anyBosses:[],minMechs:0,flags:["goblinArmy","tinkerer","workshop","graveyard"],recipe:p.conversion.rid,materials:[{quantity:1,choices:[{id:p.conversion.material,routes:routes(p.conversion.material,next)}]}]}]:[];
+  const conversion=p.conversion?[{...base,kind:"conversion",source:p.conversion.source,allBosses:[],anyBosses:[],minMechs:0,flags:["goblinArmy","tinkerer","workshop","graveyard"],recipe:p.conversion.rid,materials:[{quantity:1,choices:[{id:p.conversion.material,routes:routes(p.conversion.material,next,gear)}]}]}]:[];
+  if(gear&&p.requiresAny?.length)base.materials.push({quantity:null,choices:p.requiresAny.map(k=>({id:k,routes:routes(k,next,gear)}))});
   if(p.kind!=="recipe")return [base,...conversion];
   return [p,...(p.alternate?[p.alternate]:[])].map(q=>{
    const recipe=D.recipes[q.rid];
@@ -174,9 +175,9 @@ function create(D,legacy,index){
    const materials=q.ingredients.map(([mat,quantity])=>{
     const choices=[mat];
     for(const [g,ids] of Object.entries(p.groupAlternatives||{}))if(D.groups[g]?.members.includes(mat))for(const alt of ids)if(D.groups[g].members.includes(alt))choices.push(alt);
-    return {quantity,choices:uniq(choices).map(k=>({id:k,routes:routes(k,next)}))};
+    return {quantity,choices:uniq(choices).map(k=>({id:k,routes:routes(k,next,gear)}))};
    });
-   return {...base,recipe:q.rid,materials};
+   return {...base,recipe:q.rid,materials:[...base.materials,...materials]};
   });
  }
  for(const [id,m] of Object.entries(legacy.accessoryMeta)){
@@ -238,8 +239,10 @@ function create(D,legacy,index){
  function details(id){return records[id]||held[id]||null;}
 
  // Conditions are three-state. A possible route with unknown requirements is conditional, never ready.
- function evaluate(id,ctx){
-  const rec=records[id];if(!rec)return {state:"unreviewed",missing:[],unknown:[]};
+ const gearRoutes=new Map();
+ function evaluateGear(id,ctx){if(!gearRoutes.has(id))gearRoutes.set(id,{routes:routes(id,new Set(),true)});return evaluate(id,ctx,gearRoutes.get(id));}
+ function evaluate(id,ctx,override=null){
+  const rec=override||records[id];if(!rec||!rec.routes.length)return {state:"unreviewed",missing:[],unknown:[]};
   if(!legacy.worlds.includes(ctx.world)||!ctx.boss||!legacy.proof(D,ctx.boss,id,ctx.world,new Set(),new Set(ctx.cleared||[])))return {state:"blocked",missing:["선행 보스·난이도·도감 경로"],unknown:[]};
   const bossRecord=legacy.records[ctx.boss]||legacy.hardRecords[ctx.boss],clearedSet=new Set(ctx.cleared||[]);
   const permitted=k=>k!==ctx.boss&&bossRecord.allowed.includes(k)&&!!D.npcs?.[k]&&(clearedSet.has(k)||(bossRecord.hardmode&&k==="Terraria/npcs/113")||(bossRecord.postMoon&&k==="Terraria/npcs/396"));
@@ -262,7 +265,7 @@ function create(D,legacy,index){
  }
  function label(k){return flagInfo[k]?.label||(k==="boss-route"?"선행 보스 조건":null)||(k==="evil:corruption"?"오염지대 획득 경로":k==="evil:crimson"?"진홍지대 획득 경로":k==="material-route"?"재료 세부 획득 경로":k);}
  function weaponFit(id,job,type="any"){if(type==="any")return true;if(job==="ranged"&&[T+"1321",T+"4002"].includes(id))return type==="arrow"||type==="stake";return true;}
- return {records,held,relationships,pair,recommendationPair,details,evaluate,label,weaponFit,flags:flagInfo};
+ return {records,held,relationships,pair,recommendationPair,details,evaluate,evaluateGear,label,weaponFit,flags:flagInfo};
 }
 root.accessoryReviewV133={create};
 })(typeof window==="undefined"?globalThis:window);
