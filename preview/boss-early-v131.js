@@ -1131,8 +1131,14 @@ recipe(C+"NightsRay",4557,[[T+"64",1],[T+"113",1],[T+"5147",1],[T+"3377",1],[C+"
 proofs[C+"NightsRay"].alternate={rid:4558,ingredients:[[T+"1256",1],[T+"113",1],[T+"5147",1],[T+"3377",1],[C+"PurifiedGel",10]]};
 // Only normal-seed acquisition is asserted here. Remix/Zenith must not silently reuse it.
 natural(T+"157",V+"Aqua_Scepter","일반 시드 · 스켈레트론 이후 던전 잠긴 황금 상자 또는 황금 자물쇠 상자 탐색");proofs[T+"157"].prerequisites=[skel];
-hardRecords[scal].revision="V139-G";hardRecords[exo].revision="V139-G";
-hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 메카 처치 이후 엑소블레이드·헤븐리 게일·코스믹 임매터리얼라이저·셀레스투스를 추가 파밍 후보로 표시합니다. 메이지는 일반 시드 전용 제작 경로와 얼음 횃불 경로 검증 전까지 보류합니다.";
+
+// V139-H: exact ice-torch chain from the live catalog, normal-seed mage candidate.
+natural(T+"664",V+"Ice_Block","설원 지하 얼음 블록 채굴");
+recipe(T+"8",0,[[T+"23",1],[T+"9",1]],null,V+"Torches","젤 1 + 나무 1 · 횃불 3개",[],3);proofs[T+"8"].groups=[19];
+recipe(T+"974",1,[[T+"8",3],[T+"664",1]],null,V+"Ice_Torch","횃불 3 + 얼음 블록 1 · 얼음 횃불 3개",[],3);
+hardRecords[scal].weapons.magic.farm.unshift(C+"VividClarity");
+hardRecords[scal].revision="V139-H";hardRecords[exo].revision="V139-H";
+hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 메카 처치 이후 직업별 엑소 제작 무기 5종을 추가 파밍 후보로 등록했습니다. 비비드 클래리티는 일반 시드 조건 확인이 필요하며 Remix·Zenith에서는 해당 경로를 추천하지 않습니다.";
 
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],

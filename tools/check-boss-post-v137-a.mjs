@@ -26,7 +26,7 @@ let forgeChecks=0;for(const world of L.worlds){const id=C+"SupremeCalamitas",rr=
 // V139-D: exact live recipe equality, quarantine and first-clear exclusion.
 let exoRecipeChecks=0;
 for(const k of ["Exoblade","HeavenlyGale","VividClarity","CosmicImmaterializer","Celestus","Terratomere","Lightspeed","Lucrecia","EntropicClaymore","FlarefrostBlade","PlanetaryAnnihilation","VernalBolter","TheBallista","Nucleosynthesis","Photosynthesis","PhantasmalFury","ShadowboltStaff","UltraLiquidator","InfernalRift","LegionofCelestia","PlantationStaff","ReboundingRainbow","SamsaraSlicer","IronFrancisca","LeadTomahawk"]){const id=C+k,p=L.proofs[id],r=D.recipes[p.rid];assert.ok(D.items[id].recipes.includes(p.rid),k);assert.deepEqual(JSON.parse(JSON.stringify(p.ingredients)),r.ingredients.map(i=>[i.id,i.stack]),k);assert.deepEqual(JSON.parse(JSON.stringify(p.tiles)),r.tiles,k);exoRecipeChecks+=3;}
-for(const [j,k] of [["melee","Exoblade"],["ranged","HeavenlyGale"],["magic","VividClarity"],["summon","CosmicImmaterializer"],["rogue","Celestus"]]){const id=C+k;for(const w of L.worlds){assert.ok(!L.proof(D,C+'AresBody',id,w),k+' first Exo');assert.ok(!L.proof(D,C+'SupremeCalamitas',id,w,new Set(),new Set(L.hardRecords[C+'SupremeCalamitas'].allowed.filter(x=>x!==C+'AresBody'))),k+' no Exo clear');exoRecipeChecks+=2;}for(const tier of ['standard','alternative','farm']){assert.equal(L.hardRecords[C+'SupremeCalamitas'].weapons[j][tier].includes(id),tier==='farm'&&['Exoblade','HeavenlyGale','Celestus','CosmicImmaterializer'].includes(k),k+' candidate status');exoRecipeChecks++;}}
+for(const [j,k] of [["melee","Exoblade"],["ranged","HeavenlyGale"],["magic","VividClarity"],["summon","CosmicImmaterializer"],["rogue","Celestus"]]){const id=C+k;for(const w of L.worlds){assert.ok(!L.proof(D,C+'AresBody',id,w),k+' first Exo');assert.ok(!L.proof(D,C+'SupremeCalamitas',id,w,new Set(),new Set(L.hardRecords[C+'SupremeCalamitas'].allowed.filter(x=>x!==C+'AresBody'))),k+' no Exo clear');exoRecipeChecks+=2;}for(const tier of ['standard','alternative','farm']){assert.equal(L.hardRecords[C+'SupremeCalamitas'].weapons[j][tier].includes(id),tier==='farm'&&['Exoblade','HeavenlyGale','Celestus','CosmicImmaterializer','VividClarity'].includes(k),k+' candidate status');exoRecipeChecks++;}}
 console.log(JSON.stringify({exoRecipeChecks,errors:0}));
 
 let deeperChecks=0;
@@ -38,7 +38,7 @@ console.log(JSON.stringify({deeperChecks,errors:0}));
 let activationChecks=0;
 for(const world of L.worlds){
  const boss=C+'SupremeCalamitas',rr=L.hardRecords[boss],flags=Object.fromEntries(Object.keys(R.flags).map(k=>[k,true]));
- for(const evil of ['corruption','crimson'])for(const [k,extra] of [['Exoblade','eclipse'],['HeavenlyGale','sandstorm'],['Celestus','pumpkinMoon'],['CosmicImmaterializer','abyssHunt']]){
+ for(const evil of ['corruption','crimson'])for(const [k,extra] of [['Exoblade','eclipse'],['HeavenlyGale','sandstorm'],['Celestus','pumpkinMoon'],['CosmicImmaterializer','abyssHunt'],['VividClarity','normalSeed']]){
   const id=C+k,ctx={boss,world,cleared:rr.allowed,evil,flags};assert.ok(L.proof(D,boss,id,world,new Set(),new Set(rr.allowed)),k);assert.equal(R.evaluateGear(id,ctx).state,'route-ready',k+' '+evil);assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,workshop:false}}).state,'blocked');assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,[extra]:false}}).state,'blocked');assert.equal(R.evaluateGear(id,{...ctx,cleared:rr.allowed.filter(x=>x!==C+'AresBody')}).state,'blocked');activationChecks+=5;
  }
 }
@@ -47,3 +47,13 @@ console.log(JSON.stringify({activationChecks,errors:0}));
 let mageRecipeChecks=0;
 for(const id of ['Terraria/items/3377','Terraria/items/5147',C+'NightsRay']){const p=L.proofs[id];for(const q of [p,...(p.alternate?[p.alternate]:[])]){const r=D.recipes[q.rid];assert.ok(D.items[id].recipes.includes(q.rid),id);assert.deepEqual(JSON.parse(JSON.stringify(q.ingredients)),r.ingredients.map(i=>[i.id,i.stack]),id);assert.deepEqual(JSON.parse(JSON.stringify(p.tiles)),r.tiles,id);assert.deepEqual(JSON.parse(JSON.stringify(p.conditions)),r.conditions,id);mageRecipeChecks+=4;}}
 console.log(JSON.stringify({mageRecipeChecks,errors:0}));
+
+let torchChecks=0;
+for(const [id,rid] of [['Terraria/items/8',0],['Terraria/items/974',1]]){
+ const p=L.proofs[id],r=D.recipes[rid];assert.equal(p.rid,rid);assert.ok(D.items[id].recipes.includes(rid));assert.equal(p.stack,r.stack);assert.deepEqual(JSON.parse(JSON.stringify(p.ingredients)),r.ingredients.map(i=>[i.id,i.stack]));assert.deepEqual(JSON.parse(JSON.stringify(p.groups||[])),r.groups);torchChecks+=5;
+}
+for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+ const boss=C+'SupremeCalamitas',rr=L.hardRecords[boss],id=C+'VividClarity',flags=Object.fromEntries(Object.keys(R.flags).map(k=>[k,true])),ctx={boss,world,cleared:rr.allowed,evil,flags};const unknown={...flags};delete unknown.normalSeed;
+ assert.equal(R.evaluateGear(id,{...ctx,flags:unknown}).state,'conditional');assert.ok(R.evaluateGear(id,{...ctx,flags:unknown}).unknown.includes('normalSeed'));assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,normalSeed:false}}).state,'blocked');torchChecks+=3;
+}
+console.log(JSON.stringify({torchChecks,errors:0}));
