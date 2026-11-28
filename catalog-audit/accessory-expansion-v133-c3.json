@@ -1,0 +1,44 @@
+{
+  "version": "V133-C3",
+  "candidates": 71,
+  "added": [
+    "Terraria/items/3016",
+    "Terraria/items/3992",
+    "Terraria/items/4002",
+    "CalamityMod/RaidersTalisman",
+    "CalamityMod/MirageMirror"
+  ],
+  "checks": 106,
+  "errors": 0,
+  "previousActualCI": {
+    "run": 46174924800,
+    "plans": 171540,
+    "expansionChecks": 3610,
+    "empty": 0,
+    "errors": 0
+  },
+  "recipes": [
+    2833,
+    2839,
+    2045,
+    3031,
+    3185,
+    3169,
+    3170
+  ],
+  "sources": [
+    "https://terraria.wiki.gg/wiki/Flesh_Knuckles",
+    "https://terraria.wiki.gg/wiki/Berserker%27s_Glove",
+    "https://calamitymod.wiki.gg/wiki/Vanilla_changes",
+    "https://terraria.wiki.gg/wiki/Magic_Quiver",
+    "https://calamitymod.wiki.gg/wiki/Raider%27s_Talisman",
+    "https://calamitymod.wiki.gg/wiki/Mirage_Mirror",
+    "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes"
+  ],
+  "limits": [
+    "Actual split records and recipe entries inspected; JS metadata checks only this pass, full CI pending.",
+    "Flesh Knuckles uses Crimson Mimic route only; alternative crafting route held.",
+    "Fungal Symbiote not added because current effect requires Mushy buff, not general melee.",
+    "Same-family recommendation exclusions remain conservative, not equip bans. No numerical DPS or game/browser testing."
+  ]
+}

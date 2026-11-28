@@ -394,7 +394,7 @@ function renderEarly(p,r,e){
  function showRouteStatus(parent,id){
   const q=routeStatus(id);if(!q)return;
   add(parent,'p',q.state==='route-ready'?'등록된 획득 조건 충족 · 실제 보유 여부 별도':q.state==='conditional'?'조건부 획득 · '+q.unknown.map(review.label).join(', '):'조건 미충족 · '+q.missing.map(review.label).join(', '),'bc-note');
-  if(id==='Terraria/items/1321'&&state.job==='ranged'&&(!conditions.rangedWeapon||conditions.rangedWeapon==='any'))add(parent,'p','화살·말뚝 사용 무기에서만 비교할 후보','bc-note');
+  if(['Terraria/items/1321','Terraria/items/4002'].includes(id)&&state.job==='ranged'&&(!conditions.rangedWeapon||conditions.rangedWeapon==='any'))add(parent,'p','화살·말뚝 사용 무기에서만 비교할 후보','bc-note');
   const effect=review.records[id]?.effect;if(effect){add(parent,'p','효과 근거(정성 확인): '+effect.summary,'bc-note');for(const u of effect.sources)sourceLink(parent,'효과 참고',u);}
  }
  const bounds=early.accessoryBounds(r.id,state.world);

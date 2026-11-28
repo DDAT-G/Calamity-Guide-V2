@@ -18,8 +18,13 @@ const localFlags={
  [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
-const localEvil={[T+"111"]:"corruption"};
+const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [T+"3016"]:["방어력·최대 체력 보조 및 적 어그로 증가",["defense","maxLife","aggro"],V+"Flesh_Knuckles"],
+ [T+"3992"]:["근접·채찍 공격 속도 및 방어 보조 · 적 어그로 증가",["meleeSpeed","whipSpeed","defense","aggro"],V+"Berserker%27s_Glove"],
+ [T+"4002"]:["화살집 효과 및 칼라미티의 화살 헬파이어 부여",["arrowDamage","arrowVelocity","ammoSave","hellfire"],W+"Vanilla_changes"],
+ [C+"RaidersTalisman"]:["스텔스 일격 후 일반 로그 공격 치명타 보조",["rogueCrit","stealthStrike"],W+"Raider%27s_Talisman"],
+ [C+"MirageMirror"]:["스텔스 재생 보조",["stealthRegen"],W+"Mirage_Mirror"],
  [C+"LuxorsGift"]:["무기 공격 종류에 따라 추가 투사체 발생 · 발동 제한 존재",["extraProjectile"],W+"Luxor%27s_Gift"],
  [C+"RottenDogtooth"]:["스텔스 일격 피해 증가 및 방어 약화 디버프 부여",["stealthDamage","stealthDebuff"],W+"Rotten_Dogtooth"],
  [C+"TheFirstShadowflame"]:["미니언 타격에 그림자불꽃 디버프 부여",["minionDebuff"],W+"The_First_Shadowflame"],
@@ -124,6 +129,7 @@ function create(D,legacy,index){
 
  // These are pair-specific statements, not blanket exclusions for all upgrades.
  const relationships=[
+ {a:T+"1321",b:T+"4002",kind:"effect-stacks",effect:"바닐라 문서의 화살 피해 중첩 · 탄속·넉백·탄약 절약은 중첩되지 않음. 칼라미티 실측 전 같은 계열 보수 제외",source:V+"Magic_Quiver",scope:"vanilla-reference"},
  {a:C+"NuclearFuelRod",b:C+"JellyChargedBattery",kind:"effect-nonstack",effect:"방사능 오라가 배터리의 추가 구체 생성 효과를 대체함 · 다른 효과 전체가 중첩 불가하다는 뜻은 아님",source:W+"Nuclear_Fuel_Rod"},
  {a:C+"NuclearFuelRod",b:C+"StarTaintedGenerator",kind:"effect-nonstack",effect:"발전기 폭발이 핵연료봉 오라 효과를 대체함",source:W+"Star-Tainted_Generator"},
  {a:T+"1595",b:T+"2221",kind:"effect-nonstack",effect:"피격 시 마나 회복 효과 중첩 제한(바닐라 참고 · 칼라미티 실측 전 보수적 제외)",source:V+"Celestial_Cuffs",scope:"vanilla-reference"},
@@ -184,8 +190,8 @@ function create(D,legacy,index){
   }
   return choose(rec.routes.map(one));
  }
- function label(k){return flagInfo[k]?.label||(k==="boss-route"?"선행 보스 조건":null)||(k==="evil:corruption"?"오염지대 그림자 구체 획득 경로":k==="material-route"?"재료 세부 획득 경로":k);}
- function weaponFit(id,job,type="any"){if(type==="any")return true;if(job==="ranged"&&id===T+"1321")return type==="arrow"||type==="stake";return true;}
+ function label(k){return flagInfo[k]?.label||(k==="boss-route"?"선행 보스 조건":null)||(k==="evil:corruption"?"오염지대 획득 경로":k==="evil:crimson"?"진홍지대 획득 경로":k==="material-route"?"재료 세부 획득 경로":k);}
+ function weaponFit(id,job,type="any"){if(type==="any")return true;if(job==="ranged"&&[T+"1321",T+"4002"].includes(id))return type==="arrow"||type==="stake";return true;}
  return {records,held,relationships,pair,recommendationPair,details,evaluate,label,weaponFit,flags:flagInfo};
 }
 root.accessoryReviewV133={create};

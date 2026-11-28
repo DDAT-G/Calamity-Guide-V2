@@ -417,6 +417,29 @@ drop(C+"NuclearFuelRod",C+"CragmawMire",W+"Nuclear_Fuel_Rod","바다의 무법�
 proofs[C+"NuclearFuelRod"].minMechs=1;
 meta(C+"NuclearFuelRod","summon",["summon"],"미니언 슬롯과 추가 방사능 공격 보조 · 배터리 계열과 비교","farm","battery");
 
+/* V133-C3: vanilla upgrades and rogue recipe chains, actual 2.2.4 catalog. */
+drop(T+"3016",N+"474",V+"Flesh_Knuckles","하드모드 진홍지대 미믹 드롭 · 이번에는 제작 대체 경로 제외",false,[wall]);
+meta(T+"3016","survival",all,"방어력·최대 체력 보조 및 적 어그로 증가 · 멀티플레이에서 특히 주의","farm","glove");
+recipe(T+"3992",2833,[[T+"897",1],[T+"3016",1]],TW,V+"Berserker%27s_Glove",goblin+" · 파워 글러브 + 살점 너클 · 하드모드 진홍지대 미믹 필요",[wall]);
+meta(T+"3992","offense",["melee","summon"],"근접·채찍 공격 속도 및 방어 보조 · 적 어그로 증가 · 일반 원거리/마법 공격 속도 장비가 아님","farm","glove");
+accessoryMeta[T+"3992"].upgrade=true;accessoryMeta[T+"3992"].upgradeRank=4;
+recipe(T+"4002",2839,[[T+"1321",1],[T+"1322",1]],TW,V+"Molten_Quiver",goblin+" · 마법의 화살집 + 마그마 스톤 · 하드모드",[wall]);
+meta(T+"4002","offense",["ranged"],"화살집 효과와 칼라미티의 화살 헬파이어 부여 · 총기용 아님 · 기존 화살집과 비교","farm","quiver");
+accessoryMeta[T+"4002"].upgrade=true;accessoryMeta[T+"4002"].upgradeRank=1;
+drop(T+"68",N+"6",V+"Rotten_Chunk","오염지대 영혼을 먹는 자 드롭");
+drop(T+"1330",N+"173",V+"Vertebra","진홍지대 크리메라 드롭");
+recipe(T+"259",2045,[[T+"68",2]],"Terraria/WorkBenches",W+"Vanilla_item_recipes","썩은 덩어리 2 또는 척추뼈 2 · 작업대");
+proofs[T+"259"].alternate={rid:3031,ingredients:[[T+"1330",2]]};
+recipe(C+"RaidersTalisman",3185,[[T+"259",5],[T+"5070",5],[T+"173",20]],A,W+"Raider%27s_Talisman","가죽 5 + 플링스 털 5 + 흑요석 20 · 철/납 모루");
+meta(C+"RaidersTalisman","offense",["rogue"],"스텔스 일격 후 일반 로그 공격의 치명타 보조 · 혼합 공격 운용 후보","farm","raider");
+natural(T+"50",V+"Magic_Mirror","지하 황금 상자 탐색 · 이번 검토는 제작 경로 제외");
+natural(T+"3199",V+"Ice_Mirror","설원 지하 얼음 상자 탐색");
+drop(T+"236",N+"2",V+"Black_Lens","밤의 악마의 눈 희귀 드롭");
+drop(T+"154",N+"31",V+"Bone","스켈레트론 이후 던전 성난 스켈레톤 드롭",true,[skel]);
+recipe(C+"MirageMirror",3169,[[T+"50",1],[T+"236",1],[T+"154",50]],TW,W+"Mirage_Mirror",goblin+" · 마법 거울 또는 얼음 거울 + 검정 렌즈 1 + 뼈다귀 50 · 스켈레트론 이후",[skel]);
+proofs[C+"MirageMirror"].alternate={rid:3170,ingredients:[[T+"3199",1],[T+"236",1],[T+"154",50]]};
+meta(C+"MirageMirror","offense",["rogue"],"스텔스 재생 보조 · 로그 방어구 등 스텔스 사용 조건이 필요","farm","mirror");
+
 const accessoryFocus={
  [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],
  [eow]:["vertical","speed","offense","survival"],[brain]:["dash","vertical","offense","survival","speed"],[hive]:["speed","vertical","offense","survival"],[perf]:["vertical","survival","speed","offense"],
