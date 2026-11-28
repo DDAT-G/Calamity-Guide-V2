@@ -288,7 +288,7 @@ if(d?.weaponComparison?.[state.job]){
  const wc=add(g,'details',undefined,'bc-sub');wc.classList.add('bc-weapon-comparison');add(wc,'summary','직업별 무기 비교 · 전투 운용');
  add(wc,'p',d.weaponCompareScope,'bc-note');add(wc,'p',d.classCombat[state.job]);
  for(const row of weaponComparison(state.id,state.job,state.world)){
-  const panel=add(wc,'div',undefined,'bc-gear');item(panel,row.id);
+  const panel=add(wc,'div',undefined,'bc-sub bc-weapon-entry');item(panel,row.id);
   add(panel,'p','등록 공격력 '+row.damage+(row.mana==null?'':' · 등록 마나 '+row.mana),'bc-note');
   add(panel,'p','공격 방식: '+row.mechanic);add(panel,'p','운용 제안: '+row.tactic);add(panel,'p','비교 기준: '+row.measure,'bc-note');sourceLink(panel,'무기 문서',row.source);
  }
