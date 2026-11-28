@@ -1,0 +1,59 @@
+{
+  "version": "V130-3",
+  "target": "CalamityMod/DevourerofGodsHead",
+  "catalogVersion": "2.2.4",
+  "dataCommit": "f76033a1aacfa8e7bb45f18e5b8445e8cd97aae7",
+  "cacheCommit": "d7e11b270dbd33d0b12cd7f6b239a20b1c6ad6f3",
+  "sources": [
+    {
+      "url": "https://calamitymod.wiki.gg/wiki/The_Devourer_of_Gods",
+      "scope": "common patterns and Death changes"
+    },
+    {
+      "url": "https://calamitymod.wiki.gg/wiki/2.1.0",
+      "scope": "65% transition, 25% final behavior, Death repetitions"
+    },
+    {
+      "url": "https://calamitymod.wiki.gg/wiki/Death_Mode/Boss_AI_Changes",
+      "scope": "Death-specific changes"
+    },
+    {
+      "url": "https://calamitymod.wiki.gg/wiki/Revengeance_Mode/Boss_AI_Changes",
+      "scope": "DoG entry TBA"
+    }
+  ],
+  "verification": {
+    "sourceAccess": "indexed excerpts; direct wiki fetch returned 403",
+    "jsSyntax": "pass",
+    "isolatedDataExecution": "pass",
+    "phaseIds": [
+      "first",
+      "transition",
+      "final"
+    ],
+    "patternCounts": {
+      "first": 4,
+      "transition": 1,
+      "final": 3
+    },
+    "difficultyKeys": [
+      "normal",
+      "revengeance",
+      "death"
+    ],
+    "assertions": {
+      "transition65": true,
+      "deathFiveLunges": true,
+      "revengeanceUnresolved": true
+    },
+    "browser": "not run",
+    "gameplay": "not run",
+    "catalogRegression": "not run"
+  },
+  "limits": [
+    "No claim of complete 2.2.4 AI-code verification.",
+    "Revengeance-specific changes unknown; no extrapolation from old strategy guide.",
+    "Expert first-phase 10% claim inconsistent with 65% transition; omitted.",
+    "Gear data unchanged; V130-2 tests not rerun."
+  ]
+}
