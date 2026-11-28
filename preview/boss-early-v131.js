@@ -368,6 +368,28 @@ accessoryMeta[T+"4001"].upgradeRank=4;
 accessoryMeta[T+"397"].upgradeRank=2;
 accessoryMeta[T+"897"].upgradeRank=3;
 
+
+/* V133-B3: four reviewed crafting routes; reversible evil accessory conversion is cycle-safe. */
+natural(T+"2121",V+"Frog","정글 일반 개구리를 잠자리채로 포획 · 상인에게 잠자리채 구매");
+recipe(T+"2423",3099,[[T+"2121",6]],A,W+"Vanilla_item_recipes","개구리 6 · 철/납 모루 · 낚시로도 획득 가능(이번 판정은 제작 경로)",[]);
+meta(T+"2423","vertical",all,"점프와 상승 기동성 보조","standard","frogLeg");
+natural(T+"521",V+"Soul_of_Night","하드모드 지하 악 지형에서 일반 적 사냥 · 밤의 영혼 드롭",[wall]);proofs[T+"521"].prerequisites=[wall];
+natural(C+"InfernalSuevite",W+"Infernal_Suevite","기계 보스 1종 이후 미스릴/오리칼쿰 곡괭이로 브림스톤 바위 지대 채굴");proofs[C+"InfernalSuevite"].prerequisites=[wall];proofs[C+"InfernalSuevite"].minMechs=1;
+recipe(C+"UnholyCore",3543,[[C+"InfernalSuevite",3],[T+"174",2]],"Terraria/Hellforge",W+"Unholy_Core","인퍼널 수에바이트 3 + 헬스톤 2 · 지옥 용광로",[wall]);proofs[C+"UnholyCore"].minMechs=1;
+drop(C+"EssenceofHavoc",N+"156",W+"Essence_of_Havoc","하드모드 붉은 악마 드롭",false,[wall]);proofs[C+"EssenceofHavoc"].minMechs=1;
+recipe(C+"RuinMedallion",3189,[[C+"CoinofDeceit",1],[C+"UnholyCore",4],[C+"EssenceofHavoc",2]],"Terraria/MythrilAnvil",W+"Ruin_Medallion","속임수 동전 + 부정한 코어 4 + 대혼란의 정수 2 · 기계 보스 1종 이후 하드모드 모루",[wall]);proofs[C+"RuinMedallion"].minMechs=1;
+meta(C+"RuinMedallion","offense",["rogue"],"스텔스 일격 운용 · 속임수 동전과 비교","farm","coin");
+for(const [id,rid,mat,vanilla,slug,role,classes,reason,family] of [
+ ["BloodyWormScarf",3134,"BloodyWormTooth","3224","Bloody_Worm_Scarf","survival",all,"피해 감소 및 근접 공격 보조","bloodyScarf"],
+ ["AmalgamatedBrain",3120,"RottenBrain","3223","Amalgamated_Brain","survival",all,"피격 대응 생존 후보","amalgamatedBrain"]
+]){
+ recipe(C+id,rid,[[C+mat,1],[T+vanilla,1],[T+"521",3]],A,W+slug,"전문가 이상 악 지형 보스 장신구 2종 + 밤의 영혼 3 · 철/납 모루 · 반대 지형 재료는 묘지 변환 가능",[wall]);
+ proofs[C+id].worlds=["expert","master"];meta(C+id,role,classes,reason,"farm",family);
+}
+for(const [id,rid,mat] of [[T+"3224",3051,T+"3223"],[T+"3223",3050,T+"3224"],[C+"BloodyWormTooth",3135,C+"RottenBrain"],[C+"RottenBrain",3188,C+"BloodyWormTooth"]]){
+ proofs[id].conversion={rid,material:mat,station:"Terraria/TinkerersWorkbench",conditions:["In a Graveyard biome"],source:W+"Vanilla_item_recipes"};
+}
+
 const accessoryFocus={
  [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],
  [eow]:["vertical","speed","offense","survival"],[brain]:["dash","vertical","offense","survival","speed"],[hive]:["speed","vertical","offense","survival"],[perf]:["vertical","survival","speed","offense"],
@@ -398,6 +420,12 @@ function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set(),eligible=null){
  return {slots:Array.from({length:n},(_,i)=>selected[i]||null),alternatives:pool.filter(id=>!selected.includes(id)),focus};
 }
 function proof(D,boss,id,w,seen=new Set(),cleared=null){
+ const direct=directProof(D,boss,id,w,seen,cleared);if(direct)return direct;
+ const p=proofs[id],c=p?.conversion,rec=records[boss]||hardRecords[boss];if(!c||!rec||D.version!==rec.version||!worlds.includes(w)||seen.has(id)||p.worlds&&!p.worlds.includes(w))return null;
+ const r=D.recipes?.[c.rid];if(!D.items[id]?.recipes?.includes(c.rid)||!r||r.stack!==1||JSON.stringify(r.ingredients)!==JSON.stringify([{id:c.material,stack:1}])||JSON.stringify(r.tiles)!==JSON.stringify([c.station])||JSON.stringify(r.conditions)!==JSON.stringify(c.conditions)||r.groups?.length||!D.stationsV41?.tiles?.[c.station])return null;
+ return proof(D,boss,c.material,w,new Set(seen).add(id),cleared)?{...p,kind:'conversion',source:c.source,note:'묘지의 땜장이 작업대에서 반대 악 지형 장신구 변환'}:null;
+}
+function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  const rec=records[boss]||hardRecords[boss],p=proofs[id],x=D?.items?.[id];if(!rec||D.version!==rec.version||!worlds.includes(w)||!p||!x||seen.has(id)||p.worlds&&!p.worlds.includes(w))return null;const permitted=k=>k!==boss&&rec.allowed.includes(k)&&!!D.npcs?.[k]&&(!cleared||cleared.has(k)||(rec.hardmode&&k===wall));if(p.minMechs!=null&&(!rec.hardmode||mechs.filter(permitted).length<p.minMechs))return null;if(p.prerequisites.some(k=>!permitted(k))||p.any&&!p.any.some(permitted))return null;
  const next=new Set(seen).add(id),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),loot=(item,source,kind,cond)=>item?.loot?.some(l=>l.kind===kind&&l.source===source&&l.rate>0&&cond(l.conditions||[]));
  const mode=c=>c.length===1&&(w==="classic"?c[0].endsWith("+NotExpert"):c[0]==="This is an Expert Mode drop rate");
