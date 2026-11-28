@@ -325,6 +325,49 @@ for(const [id,boss,bag,slug,role,reason] of [[C+"FrostFlare",cryo,C+"CryogenBag"
 for(const [id,role,reason,family] of [[T+"54","speed","수평 달리기","boots"],[T+"53","vertical","이단 점프","jump"],[C+"WulfrumAcrobaticsPack","vertical","갈고리 이동 보조","grapple"],[T+"49","survival","체력 재생 보조","regen"],[T+"216","survival","초기 방어력 보조","shackle"],[T+"3212","offense","방어 관통 · 낮은 피해의 다단 공격에서 비교","necklace"],[T+"3097","dash","전문가 이상 대시","dash"],[T+"3224","survival","전문가 이상 피해 감소 보조","evilDefense"],[T+"3223","survival","전문가 이상 회피 보조","evilDefense"],[C+"RottenBrain","survival","전문가 이상 생존 후보","evilDefense"],[C+"BloodyWormTooth","offense","근접 전용 공격 보조","wormTooth"],[T+"785","flight","하드모드 모루 제작 비행 장비","wings"]]){
  meta(id,role,id===C+"BloodyWormTooth"?["melee"]:all,reason,id===T+"216"?"alternative":"standard",family);
 }
+/* V132-C2: verified vanilla accessory upgrade branches, normal world route. */
+const TW="Terraria/TinkerersWorkbench";
+const goblin="고블린 부대를 물리친 뒤 지하 고블린 땜장이 구출 · 땜장이의 작업대 구매";
+natural(T+"128",V+"Rocket_Boots",goblin+" 후 로켓 부츠 구매");
+natural(T+"212",V+"Anklet_of_the_Wind","지하 정글 아이비 상자 탐색");
+natural(T+"950",V+"Ice_Skates","설원 지하 얼음 상자 탐색");
+natural(T+"110",V+"Lesser_Mana_Potion","상인 입주 후 소형 마나 포션 구매");
+natural(T+"2219",V+"Celestial_Magnet","하늘섬 상자 또는 하늘 크레이트 낚시 · 작은 월드는 낚시 경로 이용");
+recipe(T+"189",184,[[T+"110",2],[T+"183",1]],B,V+"Mana_Potion","소형 마나 포션 2 + 발광 버섯 1 · 설치한 병");
+recipe(T+"193",2872,[[T+"173",20]],F,V+"Obsidian_Skull","흑요석 20 · 용광로");
+proofs[T+"158"].note="하늘섬 하늘 상자 탐색 · 상자 생성은 확정 아님";
+for(const [id,rid,ingredients,slug,note,role,classes,reason,family,gates] of [
+ ["405",2865,[["54",1],["128",1]],"Spectre_Boots","헤르메스 부츠 + 로켓 부츠","speed",all,"달리기와 짧은 비행을 하나의 슬롯에 확보","boots",[]],
+ ["898",2869,[["405",1],["212",1],["285",1]],"Lightning_Boots","유령의 부츠 + 바람의 발찌 + 애글릿","speed",all,"빠른 수평 이동 및 방향 전환용 부츠 상위 조합","boots",[]],
+ ["1862",2870,[["898",1],["950",1]],"Frostspark_Boots","전광석화 부츠 + 아이스 스케이트","speed",all,"설원 이동을 겸하는 부츠 상위 조합 · 전광석화 부츠보다 일반 전투 이득은 제한적","boots",[]],
+ ["555",2886,[["223",1],["189",1]],"Mana_Flower","자연의 선물 + 마나 포션","mana",["magic"],"자동 마나 포션 사용 및 마나 소모 감소 · 마나 병약 효과 주의","manaFlower",[]],
+ ["4000",2824,[["555",1],["2219",1]],"Magnet_Flower","마나 꽃 + 천상의 자석","mana",["magic"],"자동 마나 포션과 마나 별 수집 범위 확대","manaFlower",[]],
+ ["397",2842,[["156",1],["193",1]],"Obsidian_Shield","코발트 방패 + 흑요석 두개골","survival",all,"넉백 면역 및 뜨거운 블록 접촉 보호 · 용암 면역 아님","shield",[skel]],
+ ["897",2889,[["536",1],["211",1]],"Power_Glove","거인의 장갑 + 야수의 발톱","offense",["melee","summon"],"근접 공격 및 채찍의 속도 운용 후보","glove",[wall]],
+ ["4001",2825,[["555",1],["532",1]],"Mana_Cloak","마나 꽃 + 별의 망토","mana",["magic"],"자동 마나 포션 사용과 별의 망토 효과 · 마나 꽃 계열 중 하나 선택","manaFlower",[wall]]
+]){
+ recipe(T+id,rid,ingredients.map(([k,n])=>[T+k,n]),TW,V+slug,goblin+" · "+note,gates);
+ meta(T+id,role,classes,reason,"farm",family);
+ accessoryMeta[T+id].upgrade=true;
+}
+for(const [id,slug] of [["536","Titan_Glove"],["532","Star_Cloak"]]){
+ hardDrop(id,"85",slug,"하드모드 일반 미믹 드롭 · 일반 시드 기준");
+ proofs[T+id].exactConditions=["Terraria.GameContent.ItemDropRules.Conditions+NotRemixSeed"];
+}
+recipe(T+"5107",2273,[[T+"57",12],[T+"180",5]],A,V+"Magiluminescence","데모나이트 주괴 12 + 토파즈 5 · 철/납 모루 · 진홍지대는 크림테인 주괴 대체");
+proofs[T+"5107"].alternate={rid:2286,ingredients:[[T+"1257",12],[T+"180",5]]};
+meta(T+"5107","speed",all,"이동 가속과 방향 전환 보조 · 달리기 부츠와 역할이 다름","farm","acceleration");
+accessoryMeta[T+"223"].family="manaFlower";
+accessoryMeta[T+"285"].family="boots";
+accessoryMeta[T+"898"].upgradeRank=3;
+accessoryMeta[T+"1862"].upgradeRank=2;
+accessoryMeta[T+"405"].upgradeRank=1;
+accessoryMeta[T+"555"].upgradeRank=2;
+accessoryMeta[T+"4000"].upgradeRank=3;
+accessoryMeta[T+"4001"].upgradeRank=4;
+accessoryMeta[T+"397"].upgradeRank=2;
+accessoryMeta[T+"897"].upgradeRank=3;
+
 const accessoryFocus={
  [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],
  [eow]:["vertical","speed","offense","survival"],[brain]:["dash","vertical","offense","survival","speed"],[hive]:["speed","vertical","offense","survival"],[perf]:["vertical","survival","speed","offense"],
@@ -342,7 +385,7 @@ function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set()){
  if(!r||!bounds||!jobs.includes(job)||!["standard","farm","alternative"].includes(profile)||!Number.isInteger(n)||n<bounds[0]||n>bounds[1])return null;
  const focus=accessoryFocus[boss]||["speed","vertical","survival","offense"];
  const pool=r.accessoryCandidates.filter(id=>accessoryMeta[id].jobs.includes(job)&&D.items[id]?.categories?.includes("accessory")&&proof(D,boss,id,w,new Set(),cleared));
- const weight=id=>{const m=accessoryMeta[id];let s=m.jobs.length===1?35:m.jobs.length<5?18:0;s+=Math.max(0,18-focus.indexOf(m.role)*3);if(!focus.includes(m.role))s-=12;if(m.tier===profile)s+=profile==="alternative"?32:18;if(profile==="alternative"&&m.tier==="farm")s-=16;if(id===T+"761"&&r.hardmode)s+=10;if(id===C+"JellyChargedBattery")s+=25;return s};
+ const weight=id=>{const m=accessoryMeta[id];let s=m.jobs.length===1?35:m.jobs.length<5?18:0;s+=Math.max(0,18-focus.indexOf(m.role)*3);if(!focus.includes(m.role))s-=12;if(m.tier===profile)s+=profile==="alternative"?32:18;if(profile==="alternative"&&m.tier==="farm")s-=16;if(id===T+"761"&&r.hardmode)s+=10;if(id===C+"JellyChargedBattery")s+=25;if(m.upgrade){const early=[king,desert,eye,crab].includes(boss);s+=(m.upgradeRank||1)*(profile==="alternative"?0:5);if(early&&profile!=="farm")s-=25;else if(profile==="standard"&&!early)s+=12;}return s};
  pool.sort((a,b)=>weight(b)-weight(a)||a.localeCompare(b));
  const selected=[],used=new Set();
  const pick=test=>{const id=pool.find(k=>!selected.includes(k)&&!used.has(accessoryMeta[k].family)&&test(accessoryMeta[k],k));if(id){selected.push(id);used.add(accessoryMeta[id].family)}};
