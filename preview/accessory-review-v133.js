@@ -30,6 +30,8 @@ const localFlags={
 };
 const localEvil={[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [C+"WingsofRebirth"]:["비행 및 이동 보조",["flight"],W+"Wings_of_Rebirth"],
+ [C+"YharimsGift"]:["넉백 면역 및 공격 보조",["knockbackImmunity","damage"],W+"Yharim%27s_Gift"],
  [C+"NebulousCore"]:["치명 피해 시 부활 · 공격 피해 보조",["revive","damage"],W+"Nebulous_Core"],
  [C+"SilvaWings"]:["비행 및 이동 보조",["flight"],W+"Wings"],
  [C+"DarkSunRing"]:["넉백 면역 및 방어 보조",["knockbackImmunity","defense"],W+"Dark_Sun_Ring"],

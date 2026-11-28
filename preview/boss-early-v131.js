@@ -923,7 +923,30 @@ for(const [j,k] of Object.entries({melee:"MawOfInfinity",ranged:"ThreadOfEradica
 for(const [j,k] of Object.entries({melee:"GodSlayerHeadMelee",ranged:"GodSlayerHeadRanged",rogue:"GodSlayerHeadRogue",magic:"SilvaHeadMagic",summon:"SilvaHeadSummon"})){const god=k.startsWith("God");yRecord.armor[j].unshift({label:god?"신살자 세트 · 포식자 이후":"실바 세트 · 포식자 이후",ids:[C+k,C+(god?"GodSlayerChestplate":"SilvaArmor"),C+(god?"GodSlayerLeggings":"SilvaLeggings")]});}
 hardRecords[yharon]=yRecord;
 
+/* V138-A: two final encounters; verified Yharon drops and existing pre-Yharon alternatives. */
+const exo=C+"AresBody",scal=C+"SupremeCalamitas";
+labels[exo]="엑소 메카";labels[scal]="최고위 마녀, 칼라미타스";
+const yDrops={melee:[["TheBurningSky","The_Burning_Sky"],["DragonRage","Dragon_Rage"]],ranged:[["ChickenCannon","Chicken_Cannon"],["DragonsBreath","Dragon%27s_Breath"]],magic:[["PhoenixFlameBarrage","Phoenix_Flame_Barrage"]],summon:[["YharonsKindleStaff","Yharon%27s_Kindle_Staff"]],rogue:[["TheFinalDawn","The_Final_Dawn"],["Wrathwing","Wrathwing"]]};
+for(const pairs of Object.values(yDrops))for(const [k,slug] of pairs)bossdrop(C+k,yharon,C+"YharonBag",W+slug,"야론 처치 보상 · 개별 무기 드롭 확정 아님");
+bossdrop(C+"YharimsCrystal",yharon,C+"YharonBag",W+"Yharim%27s_Crystal","야론의 별도 희귀 마법 무기 드롭 · 반복 파밍 후보");
+meta(C+"WingsofRebirth","flight",all,"높은 비행 시간과 가속 · 다른 날개와 교체","standard","wings");
+meta(C+"YharimsGift","survival",all,"넉백 면역 및 공격·생존 보조 · 전문가 이상","standard","yharimsGift");
+accessoryMeta[C+"YharimsGift"].secondaryRoles=["offense"];
+function finalRecord(id,other,details){
+ const r=JSON.parse(JSON.stringify(yRecord));
+ Object.assign(r,{revision:"V138-A",allowed:[...new Set([...yRecord.allowed,yharon,other])].filter(k=>k!==id),gateLabels:labels,...details});
+ for(const [j,pairs] of Object.entries(yDrops)){
+  r.weapons[j].standard.unshift(C+pairs[0][0]);
+  r.weapons[j].farm.unshift(...pairs.map(([k])=>C+k));
+ }
+ r.weapons.magic.farm.unshift(C+"YharimsCrystal");
+ hardRecords[id]=r;
+}
+finalRecord(exo,scal,{source:W+"Exo_Mechs",spawn:"해독 컴퓨터와 오릭 양자 냉각 셀까지 설치한 코드브레이커로 드레이돈에게 연락합니다. 야론 처치 이후 권장.",route:"야론 이후 최종 보스. 칼라미타스와 공략 순서는 선택 가능. 상대 최종 보스 보상 및 오릭 제작 장비는 별도 경로 검증 전 추천하지 않습니다.",pattern:["선택한 기체에 따라 전투가 시작됩니다. 여러 기체가 등장할 때 각각의 공격을 함께 살피세요.","아레스의 무장별 공격과 아르테미스·아폴로의 이동 경로를 확인하세요.","타나토스의 몸체를 무조건 따라가지 말고 공격 가능 상태와 회피 공간을 확인하세요."],arena:"넓은 수평·수직 이동 공간을 확보하고 비행 및 방향 전환을 연습하세요.",revenge:"여러 기체의 공격이 겹치는 상황을 우선 대비하세요.",death:"회피 경로를 미리 확보하고 공격에 오래 고정되지 않도록 합니다.",classTips:{melee:"기체별 사거리와 관통 공격의 효용을 비교하세요.",ranged:"빠른 표적에 대한 명중과 탄약 소모를 비교하세요.",magic:"이동 중 명중률과 마나 유지력을 비교하세요.",summon:"추적형 소환수와 회피 위주 운용을 비교하세요.",rogue:"스텔스 일격과 연속 공격을 기체별로 비교하세요."}});
+finalRecord(scal,exo,{source:W+"Supreme_Calamitas",spawn:"저주받은 제단에서 칼라미타스의 재 또는 의식용 항아리로 소환합니다.",route:"야론 이후 최종 보스. 엑소 메카 선행 처치는 필수 아님. 상대 최종 보스 보상 및 오릭 제작 장비는 별도 경로 검증 전 추천하지 않습니다.",pattern:["제한된 전투 공간에서 탄막 사이의 안전한 이동 경로를 확보하세요.","소환되는 적과 브림스톤 심장 등 전투 단계별 목표를 확인하세요.","탄막 집중 구간에는 공격보다 회피와 위치 조정을 우선하세요."],arena:"제단을 중심으로 생성되는 전투 공간을 고려해 장애물을 정리하고 회피 공간을 확보하세요.",revenge:"탄막이 겹치는 구간에서 작은 이동과 방향 전환을 연습하세요.",death:"공격 기회와 회피 구간을 분리하고 무리한 접근을 피하세요.",classTips:{melee:"제한된 공간에서 안전하게 명중할 수 있는 무기를 비교하세요.",ranged:"이동 중 명중과 탄약 공급을 확인하세요.",magic:"탄막 회피 중 마나와 공격 유지력을 비교하세요.",summon:"소환수의 표적 선택을 확인하며 회피를 우선하세요.",rogue:"안전한 공격 기회에 스텔스 일격을 비교하세요."}});
+
 const accessoryFocus={
+ [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],
  [dog]:["flight","dash","speed","survival","offense"],
  [oldDuke]:["flight","dash","speed","survival","offense"],
