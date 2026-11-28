@@ -1117,8 +1117,22 @@ recipe(C+"ValkyrieRay",4595,[[T+"1225",12],[C+"AerialiteBar",6],[T+"178",1],[T+"
 recipe(T+"3787",2470,[[T+"113",1],[T+"528",2],[T+"520",16]],"Terraria/MythrilAnvil",V+"Sky_Fracture","매직 미사일 + 빛의 조각 2 + 빛의 영혼 16",[wall,skel]);proofs[T+"3787"].requiresAny=[T+"525",T+"1220"];
 // Vivid Clarity remains quarantined until seed-dependent Night's Ray and Aqua Scepter routes are modeled.
 for(const [j,k] of [["melee","Exoblade"],["ranged","HeavenlyGale"],["rogue","Celestus"]])hardRecords[scal].weapons[j].farm.unshift(C+k);
-hardRecords[scal].revision="V139-F";hardRecords[exo].revision="V139-F";
-hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 메카 처치 이후 엑소블레이드·헤븐리 게일·셀레스투스를 추가 파밍 후보로 표시합니다. 서머너·메이지 제작 무기는 나머지 획득 경로 검증 전까지 보류합니다.";
+
+// V139-G: summoner candidate passed all difficulties; seed-dependent magic stays quarantined.
+hardRecords[scal].weapons.summon.farm.unshift(C+"CosmicImmaterializer");
+natural(T+"64",V+"Vilethorn","오염지대 그림자 구체 파괴 또는 오염 낚시 크레이트");
+natural(T+"1256",V+"Crimson_Rod","진홍지대 진홍 심장 파괴 또는 진홍 낚시 크레이트");
+natural(T+"3069",V+"Wand_of_Sparking","지표·지하 상자 탐색 또는 해당 달 위상의 해골 상인 구매");
+natural(T+"3380",V+"Sturdy_Fossil","지하 사막 사막 화석을 추출기에 투입해 단단한 화석 획득");
+natural(T+"999",V+"Amber","사막 화석·실트·슬러시 추출기 사용 등 호박 보석 획득");
+recipe(T+"3377",2333,[[T+"3380",15],[T+"999",8]],A,V+"Amber_Staff","단단한 화석 15 + 호박 8 · 이 도감 버전 제작식");
+recipe(T+"5147",1595,[[T+"3069",1],[T+"974",99]],null,V+"Wand_of_Frosting","스파킹 완드 + 얼음 횃불 99");
+recipe(C+"NightsRay",4557,[[T+"64",1],[T+"113",1],[T+"5147",1],[T+"3377",1],[C+"PurifiedGel",10]],"Terraria/DemonAltar",W+"Night%27s_Ray","일반 시드 전용 · 악 지형 마법 무기 + 매직 미사일 + 서리 완드 + 호박 지팡이 + 정화된 젤 10",[slime,skel],1,["Not in a Remix world"]);
+proofs[C+"NightsRay"].alternate={rid:4558,ingredients:[[T+"1256",1],[T+"113",1],[T+"5147",1],[T+"3377",1],[C+"PurifiedGel",10]]};
+// Only normal-seed acquisition is asserted here. Remix/Zenith must not silently reuse it.
+natural(T+"157",V+"Aqua_Scepter","일반 시드 · 스켈레트론 이후 던전 잠긴 황금 상자 또는 황금 자물쇠 상자 탐색");proofs[T+"157"].prerequisites=[skel];
+hardRecords[scal].revision="V139-G";hardRecords[exo].revision="V139-G";
+hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 메카 처치 이후 엑소블레이드·헤븐리 게일·코스믹 임매터리얼라이저·셀레스투스를 추가 파밍 후보로 표시합니다. 메이지는 일반 시드 전용 제작 경로와 얼음 횃불 경로 검증 전까지 보류합니다.";
 
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],

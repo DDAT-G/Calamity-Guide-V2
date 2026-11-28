@@ -3,6 +3,7 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ normalSeed:{label:"일반 시드 사용 (Remix·Zenith 제외)",source:V+"Remix"},
  sandstorm:{label:"하드모드 사막 모래폭풍 사냥 가능",source:V+"Sandstorm"},
  lavaBootMaterials:{label:"용암 부적·물 위를 걷는 부츠 등 탐색·낚시 재료 확보 가능",source:V+"Guide:Crafting_Terraspark_Boots"},
  steampunker:{label:"스팀펑커 입주 및 제트팩 구매 가능",source:V+"Jetpack"},
@@ -27,6 +28,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [C+"NightsRay"]:["normalSeed"],[T+"157"]:["normalSeed"],
  [T+"3783"]:["sandstorm"],[T+"1344"]:["steampunker"],[C+"CalamarisLament"]:["abyssHunt"],
  [T+"863"]:["lavaBootMaterials"],[T+"906"]:["lavaBootMaterials"],
  [T+"398"]:["goblinArmy","tinkerer","workshop"],
@@ -39,7 +41,7 @@ const localFlags={
  [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
-const localEvil={[T+"619"]:"corruption",[T+"911"]:"crimson",[T+"46"]:"corruption",[T+"795"]:"crimson",[T+"44"]:"corruption",[T+"796"]:"crimson",[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
+const localEvil={[T+"64"]:"corruption",[T+"1256"]:"crimson",[T+"619"]:"corruption",[T+"911"]:"crimson",[T+"46"]:"corruption",[T+"795"]:"crimson",[T+"44"]:"corruption",[T+"796"]:"crimson",[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
  [T+"5000"]:["수평 이동 및 액체 이동 보조",["speed"],V+"Terraspark_Boots"],
  [C+"HarpyRing"]:["비행 시간 및 기동성 보조",["flight"],W+"Harpy_Ring"],
