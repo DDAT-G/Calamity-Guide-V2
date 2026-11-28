@@ -3,6 +3,7 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ martianMadness:{label:"화성의 광기 이벤트 이용 가능",source:V+"Martian_Madness"},
  bloodMoon:{label:"블러드 문 이벤트 이용 가능",source:V+"Blood_Moon"},
  frostMoon:{label:"서리 달 이벤트 진행 가능",source:V+"Frost_Moon"},
  pumpkinMoon:{label:"호박 달 이벤트 진행 가능",source:V+"Pumpkin_Moon"},
@@ -22,6 +23,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"1570"]:["eclipse"],[T+"2749"]:["martianMadness"],[C+"Lumenyl"]:["abyssHunt"],
  [C+"NightmareFuel"]:["pumpkinMoon"],[C+"EndothermicEnergy"]:["frostMoon"],[C+"DarksunFragment"]:["eclipse"],[C+"PlantyMush"]:["abyssHunt"],
  [T+"1845"]:["pumpkinMoon"],[T+"1167"]:["witchDoctor","jungleWitchDoctor"],[T+"369"]:["dryad"],
  [C+"GrandScale"]:["greatSandShark"],[C+"DepthCells"]:["abyssHunt"],[C+"ReaperTooth"]:["abyssHunt"],[T+"1520"]:["eclipse"],[C+"SolarVeil"]:["eclipse"],
@@ -29,8 +31,9 @@ const localFlags={
  [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
-const localEvil={[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
+const localEvil={[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [C+"RampartofDeities"]:["넉백 면역과 피격 후 생존 보조",["knockbackImmunity","defense"],W+"Rampart_of_Deities"],
  [C+"WingsofRebirth"]:["비행 및 이동 보조",["flight"],W+"Wings_of_Rebirth"],
  [C+"YharimsGift"]:["넉백 면역 및 공격 보조",["knockbackImmunity","damage"],W+"Yharim%27s_Gift"],
  [C+"NebulousCore"]:["치명 피해 시 부활 · 공격 피해 보조",["revive","damage"],W+"Nebulous_Core"],
@@ -185,7 +188,7 @@ function create(D,legacy,index){
  }
  for(const [id,m] of Object.entries(legacy.accessoryMeta)){
   if(!index.nodes[id]?.isAccessory||!legacy.proofs[id])throw Error("Missing legacy accessory "+id);
-  const r=routes(id),e=effects[id];
+  const r=routes(id,new Set(),id===C+"RampartofDeities"),e=effects[id];
   records[id]={id,routeStatus:"catalog-and-legacy-route",routes:r,effectStatus:e?"qualitative-index-evidence":"legacy-summary-only",effect:e?{summary:e[0],tags:e[1],sources:[e[2],...(id.startsWith(T)?[sharedSource]:[])],values:null,versionExact:false}:null,
    // No automatic new candidate approval; numerical effects and compatibility still require review.
    recommendationStatus:"legacy-candidate",family:m.family};

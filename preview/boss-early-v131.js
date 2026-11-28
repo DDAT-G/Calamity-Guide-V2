@@ -962,6 +962,34 @@ auricArmor("AuricTeslaBodyArmor",3270,[[C+"GodSlayerChestplate",1],...chestTail]
 auricArmor("AuricTeslaCuisses",3272,[[C+"GodSlayerLeggings",1],...legTail],"신살자 또는 실바 하의 + 선혈불·타라곤 하의 + 비행 양탄자 + 오릭 주괴 15",{rid:3273,ingredients:[[C+"SilvaLeggings",1],...legTail]});
 for(const id of [exo,scal]){const r=hardRecords[id];r.revision="V138-B";r.route=r.route.replace("상대 최종 보스 보상 및 오릭 제작 장비는 별도 경로 검증 전 추천하지 않습니다.","야론 이후 오릭 테슬라 세트 추가. 상대 최종 보스 보상은 별도 검증 전 추천하지 않습니다.");for(const [j,suffix] of auricHeads)r.armor[j].unshift({label:"오릭 테슬라 세트 · 야론 이후 · 오릭 주괴 총 45",ids:[C+"AuricTeslaHead"+suffix,C+"AuricTeslaBodyArmor",C+"AuricTeslaCuisses"]});}
 
+/* V138-C: verified Auric weapons, one or more for each class, and Rampart of Deities. */
+drop(T+"1570",N+"477",V+"Broken_Hero_Sword","일식 모스론 사냥 · 기계 보스 3종 및 플랜테라 이후",true,[wall,plantera]);proofs[T+"1570"].modeAndCondition="Terraria.GameContent.ItemDropRules.Conditions+DownedAllMechBosses";proofs[T+"1570"].minMechs=3;
+bossdrop(C+"BlossomFlux",plantera,T+"3328",W+"Blossom_Flux","플랜테라 희귀 드롭 · 확정 획득 아님");
+drop(T+"1445",N+"285",V+"Inferno_Fork","플랜테라 이후 던전 디아볼리스트 드롭",true,[plantera]);
+recipe(C+"VenusianTrident",4597,[[T+"1445",1],[C+"RuinousSoul",2],[C+"TwistingNether",1]],"Terraria/MythrilAnvil",W+"Venusian_Trident","지옥불 포크 + 파멸의 영혼 2 + 뒤틀린 황천 1",[plantera,polter,signus]);
+drop(T+"2749",N+"395",V+"Xeno_Staff","골렘 이후 화성의 광기 이벤트의 화성인 우주선 드롭",false,[golem]);
+drop(C+"Lumenyl",C+"LuminousCorvina",W+"Lumenyl","아나히타·레비아탄 이후 심연 빛나는 코르비나 드롭",false,[lev]);proofs[C+"Lumenyl"].exactConditions=["Drops: After defeating the Leviathan and Anahita"];
+recipe(C+"ProfanedPartisan",4880,[[C+"SpearofPaleolith",1],[C+"UnholyEssence",25]],"Terraria/MythrilAnvil",W+"Profaned_Partisan","구석기 창 + 불경한 정수 25",[moon]);
+recipe(C+"Vega",4910,[[C+"ProfanedPartisan",1],[C+"Lumenyl",8],[C+"RuinousSoul",4],[C+"ExodiumCluster",20]],"Terraria/MythrilAnvil",W+"Vega","불경한 파르티잔 + 루메닐 8 + 파멸의 영혼 4 + 엑소디움 20",[lev,polter]);
+const auricWeapons=[
+ ["melee","Ataraxia",4611,[[T+"1570",1],[C+"AuricBar",5],[C+"CosmiliteBar",8],[C+"AscendantSpiritEssence",2]],"Ataraxia","부러진 영웅의 검 + 오릭 주괴 5 + 코스밀라이트 8 + 고대 영혼 정수 2"],
+ ["melee","TheOracle",4702,[[C+"BurningRevelation",1],[C+"TheObliterator",1],[C+"AuricBar",5]],"The_Oracle","불타는 계시 + 포식자 드롭 The Obliterator + 오릭 주괴 5"],
+ ["ranged","Drataliornus",4749,[[C+"BlossomFlux",1],[C+"AuricBar",5],[C+"YharonSoulFragment",4],[C+"EffulgentFeather",12]],"Drataliornus","플랜테라 드롭 Blossom Flux + 오릭 주괴 5 + 야론 영혼 조각 4 + 깃털 12"],
+ ["magic","HeliumFlash",4542,[[C+"VenusianTrident",1],[C+"ForbiddenSun",1],[C+"AuricBar",5],[T+"3458",10],[T+"3457",5]],"Helium_Flash","금성 삼지창 + 금지된 태양 + 오릭 주괴 5 + 태양 파편 10 + 성운 파편 5"],
+ ["summon","MidnightSunBeacon",4939,[[T+"2749",1],[C+"AuricBar",5],[C+"DarksunFragment",15]],"Midnight_Sun_Beacon","제노 지팡이 + 오릭 주괴 5 + 암흑태양 파편 15"],
+ ["rogue","EclipsesFall",4844,[[C+"Vega",1],[C+"AuricBar",5],[C+"DarksunFragment",15]],"Eclipse%27s_Fall","베가 + 오릭 주괴 5 + 암흑태양 파편 15"]
+];
+for(const [j,k,rid,ingredients,slug,note] of auricWeapons){recipe(C+k,rid,ingredients,cosmicStation,W+slug,note,[yharon]);proofs[C+k].requiresAny=[C+"CosmicAnvilItem"];for(const id of [exo,scal])hardRecords[id].weapons[j].farm.unshift(C+k);}
+drop(T+"938",N+"290",V+"Paladin%27s_Shield","플랜테라 이후 던전 팔라딘 드롭",true,[plantera]);
+drop(T+"1253",N+"154",V+"Frozen_Turtle_Shell","하드모드 지하 설원 얼음 거북이 드롭",false,[wall]);
+natural(T+"1290",V+"Panic_Necklace","진홍지대 심장 또는 진홍지대 낚시 상자 탐색 · 이 경로는 진홍지대 필요");
+recipe(T+"3997",2830,[[T+"938",1],[T+"1253",1]],"Terraria/TinkerersWorkbench",V+"Frozen_Shield","팔라딘의 방패 + 얼어붙은 거북이 등껍질",[plantera]);
+recipe(T+"1578",2903,[[T+"1132",1],[T+"1290",1]],"Terraria/TinkerersWorkbench",V+"Sweetheart_Necklace","허니콤 + 공황 목걸이",[bee]);
+recipe(C+"DeificAmulet",3145,[[T+"862",1],[T+"1578",1],[C+"AstralBar",10]],"Terraria/TinkerersWorkbench",W+"Deific_Amulet","별의 장막 + 스위트하트 목걸이 + 아스트랄 주괴 10 · 진홍지대 경로",[deus]);
+recipe(C+"RampartofDeities",3186,[[T+"3997",1],[C+"DeificAmulet",1],[C+"AuricBar",5],[C+"AscendantSpiritEssence",4]],cosmicStation,W+"Rampart_of_Deities","얼어붙은 방패 + 신성한 아뮬렛 + 오릭 주괴 5 + 고대 영혼 정수 4",[yharon]);proofs[C+"RampartofDeities"].requiresAny=[C+"CosmicAnvilItem"];
+meta(C+"RampartofDeities","survival",all,"넉백 면역 및 피격 후 생존 보조 · 검증된 진홍지대 제작 경로","farm","shield");accessoryMeta[C+"RampartofDeities"].upgrade=true;accessoryMeta[C+"RampartofDeities"].upgradeRank=3;
+for(const id of [exo,scal])hardRecords[id].revision="V138-C";
+
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],
