@@ -1,0 +1,63 @@
+{
+  "version": 127,
+  "validatedSourceCommit": "fb93209851bc6acf29e34d0e961d545de126e2f9",
+  "workflowCommit": "6e2a221cbd87eeac81ffeedcf5418e5cfbed8f18",
+  "workflowRun": "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46161787083",
+  "screenshotsArtifact": "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46161787083/artifacts/15270490862",
+  "browser": "Chromium / Playwright 1.51.0",
+  "environments": [
+    "local preview",
+    "GitHub Pages preview"
+  ],
+  "viewport": [
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "results": {
+    "browserChecks": {
+      "passed": 26,
+      "failed": 0
+    },
+    "additionalUI": {
+      "passed": 20,
+      "failed": 0
+    },
+    "embeddedAudit": {
+      "passed": 34,
+      "failed": 0,
+      "includedInBrowserChecks": true
+    },
+    "observedConsoleAndTestedResourceErrors": 0
+  },
+  "catalog": {
+    "items": 8126,
+    "npcs": 1058,
+    "recipes": 4960
+  },
+  "visualReview": {
+    "reviewed": [
+      "home",
+      "guide",
+      "advanced-reader",
+      "mini",
+      "catalog"
+    ],
+    "environments": [
+      "GitHub Pages PC",
+      "GitHub Pages mobile"
+    ],
+    "finding": "No critical visible layout break in the sampled screenshots; internal item ID in catalog search input remains a usability improvement."
+  },
+  "limitations": [
+    "Not a visual review of every page or every mini-catalog entry.",
+    "Only Chromium and two viewport sizes were tested.",
+    "Actual gameplay, full factual correctness, all external resources and image rights are not independently verified.",
+    "V127 changes version labels and audit records only. The original root page remains unchanged. Post-deployment V127 label check is separate."
+  ]
+}
