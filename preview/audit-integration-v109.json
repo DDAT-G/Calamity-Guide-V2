@@ -1,0 +1,29 @@
+{
+  "version": 109,
+  "base": 108,
+  "tests": [
+    "home to guide history",
+    "guide to item and return snapshot",
+    "NPC child recorded",
+    "back restores item and origin",
+    "forward restores NPC child",
+    "legacy child selected normalized without losing identity",
+    "IME intermediate query not committed",
+    "IME completed query saved",
+    "rapid duplicate back ignored",
+    "back unlocks after popstate",
+    "roadmap origin preserved",
+    "reset clears roadmap origin"
+  ],
+  "changes": [
+    "normalize restored NPC root before retaining exact child",
+    "ignore incomplete IME input during history capture",
+    "flush state and block duplicate back requests until popstate",
+    "validate popstate before changing position"
+  ],
+  "limitations": [
+    "Actual history script exercised with mocked DOM, history and timer objects; no full browser or actual 18MB catalog loaded.",
+    "No full UI visual or gameplay tests. V108 cross-audit still pending real catalog execution.",
+    "Preview only; no new boss combat tab."
+  ]
+}
