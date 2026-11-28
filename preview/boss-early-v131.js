@@ -1029,6 +1029,18 @@ bossdrop(C+"AshesofAnnihilation",scal,C+"CalamitasCoffer",W+"Ashes_of_Annihilati
 for(const id of [exo,scal])hardRecords[id].route=hardRecords[id].route.replace("상대 최종 보스 보상은 별도 검증 전 추천하지 않습니다.","상대 최종 보스 처치 상태를 선택하면 해당 보상 무기가 추가됩니다. 엑소 메카 무기는 마지막 처치 기체별 조건을 확인하세요.");
 
 
+/* V139-B: exact forge and Miracle Matter dependency chain. */
+natural(T+"398",V+"Tinkerer%27s_Workshop","고블린 부대 격퇴 후 땜장이 구출·작업대 구매");
+drop(C+"EssenceofEleum",N+"154",W+"Essence_of_Eleum","하드모드 지하 설원 얼음 거북이 드롭",false,[wall]);
+drop(T+"1508",N+"288",V+"Ectoplasm","플랜테라 이후 던전 스피릿 드롭",false,[plantera]);
+recipe(C+"CoreofCalamity",3534,[[C+"EssenceofSunlight",1],[C+"EssenceofHavoc",1],[C+"EssenceofEleum",1],[C+"AshesofCalamity",1],[T+"1508",1]],"Terraria/MythrilAnvil",W+"Core_of_Calamity","햇빛·대혼란·엘레움 정수 + 칼라미타스의 재 + 엑토플라즘 각 1",[clone,plantera]);
+proofs[C+"CoreofCalamity"].requiresAny=[T+"525",T+"1220"];
+const forgeTile="CalamityMod/CalamityMod/DraedonsForge";
+recipe(C+"DraedonsForge",3653,[[C+"CosmicAnvilItem",1],[T+"524",1],[T+"398",1],[T+"3549",1],[C+"AuricBar",15],[C+"ExoPrism",12],[C+"AscendantSpiritEssence",15]],null,W+"Draedon%27s_Forge","전우주의 모루·하드모드 용광로·땜장이 작업대·고대의 머니퓰레이터 각 1 + 오릭 주괴 15 + 엑소 프리즘 12 + 고대 영혼 정수 15 · 손으로 제작",[exo]);proofs[C+"DraedonsForge"].groups=[58];proofs[C+"DraedonsForge"].groupAlternatives={58:[T+"1221"]};
+recipe(C+"MiracleMatter",3537,[[C+"AuricBar",5],[C+"ExoPrism",5],[C+"LifeAlloy",1],[C+"AscendantSpiritEssence",1],[T+"3458",3],[T+"3456",3],[T+"3457",3],[T+"3459",3],[C+"MeldBlob",3],[C+"CoreofCalamity",1]],forgeTile,W+"Miracle_Matter","오릭 주괴 5 + 엑소 프리즘 5 + 생명 합금·고대 영혼 정수 각 1 + 천체 파편 4종 및 멜드 덩어리 각 3 + 칼라미타스 코어 1",[exo]);proofs[C+"MiracleMatter"].requiresAny=[C+"DraedonsForge"];
+hardRecords[scal].revision="V139-B";hardRecords[exo].revision="V139-B";
+hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 제작 무기는 개별 재료 확인 전 보류합니다.";
+
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],

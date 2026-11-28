@@ -62,3 +62,17 @@ jobs:
       - run: node tools/check-boss-post-v137-a.mjs
       - run: node --check preview/boss-combat-v128.js
       - run: node tools/check-accessory-preferences-v133.mjs
+
+  live-recipe-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Print actual live movement recipes
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const D=JSON.parse(fs.readFileSync('preview/catalog-data.json','utf8'));
+          const ids=['AngelTreads','MoonWalkers','VoidStriders','SeraphTracers'].map(k=>'CalamityMod/'+k);
+          for(const id of ids)console.log(JSON.stringify({id,item:D.items[id]?.en,recipes:D.items[id]?.recipes?.map(rid=>({rid,recipe:D.recipes[rid]}))}));
+          NODE
