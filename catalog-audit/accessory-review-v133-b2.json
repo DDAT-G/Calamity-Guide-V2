@@ -1,0 +1,35 @@
+{
+  "version": "V133-B2",
+  "catalogVersion": "2.2.4",
+  "existingEffects": 53,
+  "previousEffects": 19,
+  "heldEffectRecords": 5,
+  "relationships": {
+    "effectNonstack": 3,
+    "effectStacks": 1,
+    "vanillaReferenceStack": 1,
+    "equipConflict": 3
+  },
+  "checks": {
+    "effectCoverage": 58,
+    "routeRegression": 12720,
+    "pairSymmetry": 3364,
+    "errors": 0
+  },
+  "codeCommit": "2ee90f1c4acd47008c35fd375b0ca2d272156daf",
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Jelly-Charged_Battery",
+    "https://calamitymod.wiki.gg/wiki/Voltaic_Jelly",
+    "https://calamitymod.wiki.gg/wiki/Bloody_Worm_Scarf",
+    "https://calamitymod.wiki.gg/wiki/Wings",
+    "https://calamitymod.wiki.gg/wiki/Combat_Accessories",
+    "https://calamitymod.wiki.gg/wiki/Dodge",
+    "https://terraria.wiki.gg/wiki/Shiny_Red_Balloon"
+  ],
+  "limits": [
+    "Qualitative wiki search-index evidence; not verified numerical 2.2.4 effects.",
+    "Pair symmetry is code regression, not in-game validation.",
+    "Five held items still lack reviewed acquisition routes; 53 recommendation candidates unchanged.",
+    "Existing conservative family-based selection policy unchanged; browser not run."
+  ]
+}
