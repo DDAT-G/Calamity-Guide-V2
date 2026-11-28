@@ -62,3 +62,38 @@ window.bossCombatDataV128={
  };
  d.weakness="몸통은 기본 문서 기준 피해 감소율 92.5%이며 머리와 꼬리를 우선 조준하는 것이 유리합니다. 면역 및 무기별 별도 피해 보정은 검증 중입니다.";
 })();
+
+// V128 gear review: verified acquisition paths are independent of unmeasured combat rankings.
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"],p=d.acquisition.proofs,C="CalamityMod/";
+ const prov=C+"Providence",polt=C+"Polterghast";
+ const make=(npc,bag,source,note)=>({kind:"drop",prerequisites:[npc],npc,bag,source,note,review:"acquisition-only"});
+ for(const [id,url] of [["HolyCollider","Holy_Collider"],["TelluricGlare","Telluric_Glare"],["DazzlingStabberStaff","Dazzling_Stabber_Staff"],["MoltenAmputator","Molten_Amputator"]])p[id]=make(prov,C+"ProvidenceBag","https://calamitymod.wiki.gg/wiki/Providence","프로비던스 보상 · 클래식 직접 드롭 / 전문가 이상 보물 가방 · 이미 보유하면 추가 파밍 없이 사용 가능");
+ p.FatesReveal=make(polt,C+"PolterghastBag","https://calamitymod.wiki.gg/wiki/Fate%27s_Reveal","폴터가스트 보상 · 개별 무기 확정 드롭 아님");
+ for(const [id,url] of [["ElysianWings","Elysian_Wings"],["ElysianAegis","Elysian_Aegis"]])p[id]={kind:"direct",prerequisites:[prov],npc:prov,source:"https://calamitymod.wiki.gg/wiki/"+url,note:"프로비던스 처치 보상 · 도감에서 조건 없는 직접 드롭 확인",review:"acquisition-only"};
+ p.Affliction={kind:"expertBag",prerequisites:[polt],npc:polt,bag:C+"PolterghastBag",source:"https://calamitymod.wiki.gg/wiki/Affliction",note:"전문가 이상 월드에서 폴터가스트 보물 가방 · 클래식 현재 월드 내 획득 불가",review:"acquisition-only"};
+ p.CalamarisLament={kind:"gatedEnemy",prerequisites:[polt],npc:C+"ColossalSquid",condition:"Drops: After defeating the Polterghast",source:"https://calamitymod.wiki.gg/wiki/Calamari%27s_Lament",note:"폴터가스트 처치 이후 심연 대왕 오징어 드롭 · 등록값과 문서 모두 약 33.33% · 심연 원정 필요",review:"acquisition-only"};
+ d.buildProfiles={
+  melee:{standard:["BansheeHook"],alternative:["HolyCollider"],farm:[]},
+  ranged:{standard:["DaemonsFlame"],alternative:["TelluricGlare"],farm:[]},
+  magic:{standard:["GhastlyVisage","FatesReveal"],alternative:[],farm:[]},
+  summon:{standard:["EtherealSubjugator"],alternative:["DazzlingStabberStaff"],farm:["CalamarisLament"]},
+  rogue:{standard:["GhoulishGouger"],alternative:["MoltenAmputator"],farm:[]}
+ };
+ d.gearReview={
+  BansheeHook:{role:"근접 창 · 관통 공격 후보",reason:"2.2.0 패치에서 창 자체가 관통 저항 예외로 명시됨. 접근 시 머리 충돌 위험과 실제 명중률을 비교해야 함.",source:"https://calamitymod.wiki.gg/wiki/2.2.0"},
+  DaemonsFlame:{role:"원거리 활",reason:"여러 화살과 폭발하는 화염을 발사. 이동 중 조준과 탄약을 고려하며, 몸통 관통만으로 성능을 판단하지 않음.",source:"https://calamitymod.wiki.gg/wiki/Daemon%27s_Flame"},
+  GhastlyVisage:{role:"유도 마법",reason:"유도 에너지로 이동 중 조준 부담을 줄일 가능성이 있음. 등록 마나 비용 36으로 마나 관리와 머리·꼬리 명중 여부를 비교.",source:"https://calamitymod.wiki.gg/wiki/Ghastly_Visage"},
+  FatesReveal:{role:"마법 화염",reason:"플레이어를 따라오는 화염을 생성. 실제 전투에서 원하는 부위에 명중하는지 확인 필요.",source:"https://calamitymod.wiki.gg/wiki/Fate%27s_Reveal"},
+  EtherealSubjugator:{role:"소환 무기",reason:"미니언을 소환해 회피 중 공격을 유지할 수 있는 후보. 보스 부위별 실측 피해는 미검증.",source:"https://calamitymod.wiki.gg/wiki/Ethereal_Subjugator"},
+  GhoulishGouger:{role:"로그 무기",reason:"2.2.0 공격력·발사 동작 변경 이력 확인. 스텔스 일격과 연속 투척의 실제 전투 효율 비교 필요.",source:"https://calamitymod.wiki.gg/wiki/History:Ghoulish_Gouger"},
+  HolyCollider:{role:"기존 근접 대안",reason:"충전 공격과 잔류 화염을 활용하는 근거리 무기. 기존 보유 시 비교하며 접근 위험 때문에 상위 성능으로 단정하지 않음.",source:"https://calamitymod.wiki.gg/wiki/Holy_Collider"},
+  CalamarisLament:{role:"추가 심연 파밍 소환 후보",reason:"폴터가스트 이후 선택 파밍. 기본 소환 무기보다 강하다고 확정하지 않으며 실측 비교 후 고성능 등급 결정.",source:"https://calamitymod.wiki.gg/wiki/Calamari%27s_Lament"},
+  ElysianAegis:{role:"대시·넉백 방지",reason:"방어력 5와 대시 기능 제공. 대시 무적을 믿고 보스 머리를 향해 돌진하지 않도록 주의.",source:"https://calamitymod.wiki.gg/wiki/Elysian_Aegis"},
+  ElysianWings:{role:"비행 이동",reason:"날개 슬롯용 이동 장비. 다른 날개와 중복 착용을 추천하지 않음.",source:"https://calamitymod.wiki.gg/wiki/Elysian_Wings"},
+  Affliction:{role:"전문가 이상 생존·공격 보조",reason:"전문가 이상 보상이며 현재 월드 자체 획득 기준으로 클래식에서 숨김.",source:"https://calamitymod.wiki.gg/wiki/Affliction"}
+ };
+ d.movement=["ElysianWings","ElysianAegis"];
+ d.readiness="프로비던스·폴터가스트 처치 이후, 신들의 포식자 첫 처치 전 기준 · 획득 경로 확인 / 최적 성능은 검증 중";
+ d.dropRateReview="폴터가스트/프로비던스 선택 무기 확률: 공식 위키 25%·33.33%, 도감 추출값 약 26.91%·34.17%로 불일치. 확정 확률 표기 보류.";
+})();
