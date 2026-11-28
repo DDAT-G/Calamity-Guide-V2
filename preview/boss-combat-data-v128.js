@@ -203,7 +203,7 @@ window.bossCombatDataV128={
  d.specialistReview={
  summon:[
  {en:"Statis' Curse",source:"https://calamitymod.wiki.gg/wiki/Statis%27_Curse",summary:"문서 기준 미니언 슬롯 +3, 소환 피해 +12%. 하위 장비와 슬롯 증가 효과가 중첩되지 않습니다.",recipes:[
- ["Statis' Curse","AncientManipulator",1,[["Statis' Blessing",1],["The First Shadowflame",1],["Stardust Fragment",6]]],
+ ["Statis' Curse","LunarCraftingStation",1,[["Statis' Blessing",1],["The First Shadowflame",1],["Stardust Fragment",6]]],
  ["Statis' Blessing","MythrilAnvil",1,[["Papyrus Scarab",1],["Pygmy Necklace",1],["Summoner Emblem",1],["Holy Water",30],["Essence of Sunlight",5]]]
  ],pending:"파피루스 스카라베 합성, 주술사 판매 조건, 성수 및 햇빛의 정수, 천체 기둥 보상과 제작대 확인이 남아 있습니다."},
  {en:"Star-Tainted Generator",source:"https://calamitymod.wiki.gg/wiki/Star-Tainted_Generator",summary:"문서 기준 미니언 슬롯 +2, 소환 피해 +7%, 추가 폭발. 하위 장비와 슬롯 증가 효과가 중첩되지 않으며 폭발 효과도 일부 하위 효과를 대체합니다.",recipes:[
@@ -218,7 +218,7 @@ window.bossCombatDataV128={
  ["Raider's Talisman","Anvils",1,[["Leather",5],["Flinx Fur",5],["Obsidian",20]]]
  ],pending:"가죽 제작 분기, 로트독, 일식 몬스터와 칼라미타스 클론 이후 태양 베일 드롭 조건을 확인해야 합니다."},
  {en:"Dark Matter Sheath",source:"https://calamitymod.wiki.gg/wiki/Dark_Matter_Sheath",summary:"스텔스 일격 요구량·소모량을 최대 스텔스의 절반으로 줄이는 문서 효과. 공격하지 않고 이동할 때의 충전을 보조합니다. 지속 투척의 최적 장비로 단정하지 않습니다.",recipes:[
- ["Dark Matter Sheath","AncientManipulator",1,[["Silencing Sheath",1],["Ruin Medallion",1],["Meld Blob",14]]],
+ ["Dark Matter Sheath","LunarCraftingStation",1,[["Silencing Sheath",1],["Ruin Medallion",1],["Meld Blob",14]]],
  ["Ruin Medallion","MythrilAnvil",1,[["Coin of Deceit",1],["Unholy Core",4],["Essence of Havoc",2]]]
  ],pending:"Silencing Sheath의 악성 지형 재료 그룹, 하위 메달 제작, 천체 이벤트 재료 및 제작대 확인이 남아 있습니다."}
  ]};
@@ -254,7 +254,7 @@ window.bossCombatDataV128={
  ranged:[{en:"Recon Scope",source:"https://calamitymod.wiki.gg/wiki/2.2.0",summary:"원거리 장신구 후보. 2.2.0에서 제작 재료가 Sniper Scope에서 Rifle Scope로 변경되었습니다. 총기와 활의 운용 차이를 고려합니다.",recipes:[
  ["Recon Scope","TinkerersWorkbench",1,[["Rifle Scope",1],["Putrid Scent",1]]]
  ],pending:"플랜테라 이후 던전의 조준경 드롭, 악성 지형 미믹 및 대체 제작 경로 확인 필요."}],
- magic:[{en:"Sigil of Calamitas",source:"https://calamitymod.wiki.gg/wiki/Sigil_of_Calamitas",summary:"천상의 문장 상위 마법 장신구 후보. 현재 아이템 문서에는 Scoria Bar 8개로 표시되지만 제작 트리에는 5개가 남아 있어 등록 데이터와 대조합니다.",recipes:[
+ magic:[{en:"Sigil of Calamitas",source:"https://calamitymod.wiki.gg/wiki/Sigil_of_Calamitas",summary:"천상의 문장 상위 마법 장신구 후보. 2.2.4 도감 제작식 3193과 현재 아이템 문서에서 스코리아 주괴 8개 확인. 이전 제작 트리의 5개 표기는 사용하지 않습니다.",recipes:[
  ["Sigil of Calamitas","MythrilAnvil",1,[["Celestial Emblem",1],["Scoria Bar",8],["Ashes of Calamity",15]]],
  ["Scoria Bar","AdamantiteForge",1,[["Scoria Ore",4]]]
  ],pending:"제작식 버전 차이 해결, 칼라미타스 클론 드롭, 심연 채굴 경로 확인 필요."}]
@@ -273,4 +273,15 @@ window.bossCombatDataV128={
  "Solar Veil":{source:"https://calamitymod.wiki.gg/wiki/Events",text:"칼라미타스 클론 이후 일식의 특정 적 드롭."},
  "Meld Blob":{source:"https://calamitymod.wiki.gg/wiki/Crafting_materials",text:"광신도 이후 천체 기둥 적 드롭."}
  };
+})();
+
+/* V129-5: live split catalog verified, one explicit pre-target rogue recipe route. */
+(()=>{
+ const d=window.bossCombatDataV128["CalamityMod/DevourerofGodsHead"],C="CalamityMod/",N="Terraria/npcs/";
+ const prereq=[N+"113",N+"134",N+"125",N+"127",N+"262",C+"CalamitasClone"];
+ d.acquisition.prerequisiteBosses.push(...prereq.filter(x=>!d.acquisition.prerequisiteBosses.includes(x)));
+ d.acquisition.proofs.VampiricTalisman={kind:"vampiricChain",prerequisites:prereq,source:"https://calamitymod.wiki.gg/wiki/Vampiric_Talisman",note:"습격자의 부적(가죽 5·플링스 털 5·흑요석 20), 부패한 개의 이빨, 태양 베일 10, 부러진 박쥐 날개 1 · 하드모드 모루. 가죽은 설원 Rimehound, 털은 지하 설원 Snow Flinx, 흑요석은 물·용암 접촉 후 채굴. 칼라미타스 클론 이후 일식의 뱀파이어를 사냥하여 베일 및 날개 확보.",review:"acquisition-only",sources:["https://calamitymod.wiki.gg/wiki/Rimehound","https://terraria.wiki.gg/wiki/Flinx_Fur","https://terraria.wiki.gg/wiki/Obsidian","https://calamitymod.wiki.gg/wiki/Events","https://terraria.wiki.gg/wiki/Broken_Bat_Wing"]};
+ d.gearReview.VampiricTalisman={role:"로그 치명타·스텔스 혼합 운용",reason:"스텔스 일격과 일반 투척을 섞는 후보. 실제 보스전 회복량 및 최적 성능은 미확정.",source:d.acquisition.proofs.VampiricTalisman.source};
+ d.classUpgrades.rogue.push(C+"VampiricTalisman");
+ d.specialistReview.rogue.find(x=>x.en==="Vampiric Talisman").pending="분할 도감 및 문서에서 제작·드롭 경로 확인. 자연 채굴·일식 조건은 문서 근거이며 실제 게임 플레이 검증은 별도.";
 })();
