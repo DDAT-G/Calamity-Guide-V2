@@ -583,17 +583,18 @@ jobs:
                           const ids=new Set([...Object.values(r.weapons).flatMap(x=>Object.values(x).flat()),...Object.values(r.armor).flatMap(x=>x.flatMap(s=>s.ids)),...r.accessories,...r.buffs,...r.healing]);
                           for(const id of ids){
                             checks++;if(!a.proof(D,boss,id,w))failures.push({boss,w,id});
-                            const min=a.proofs[id]?.minMechs;if(min==null)continue;
-                            for(let mask=0;mask<8;mask++){
-                              const cleared=new Set(a.mechs.filter((m,i)=>mask&(1<<i)));
-                              const expected=a.mechs.filter(m=>m!==boss&&cleared.has(m)).length>=min;
+                            const p=a.proofs[id],optional=['CalamityMod/Cryogen','CalamityMod/AquaticScourgeHead','CalamityMod/BrimstoneElemental'];
+                            if(p.minMechs==null&&!p.prerequisites.some(k=>optional.includes(k)))continue;
+                            for(let mask=0;mask<64;mask++){
+                              const cleared=new Set([...a.mechs,...optional].filter((m,i)=>mask&(1<<i)));
+                              const expected=a.mechs.filter(m=>m!==boss&&cleared.has(m)).length>=(p.minMechs??0)&&p.prerequisites.filter(k=>optional.includes(k)).every(k=>k!==boss&&cleared.has(k));
                               gates++;if(Boolean(a.proof(D,boss,id,w,new Set(),cleared))!==expected)failures.push({boss,w,id,mask});
                             }
                           }
                         }
                         return {checks,gates,failures};
                       }""")
-                      assert result['checks']==1482 and result['gates']==9240 and not result['failures'],result
+                      assert result['checks']==1977 and result['gates']==97152 and not result['failures'],result
                       for boss in ['Terraria/npcs/657','CalamityMod/Cryogen','Terraria/npcs/125','Terraria/npcs/134','Terraria/npcs/127','CalamityMod/AquaticScourgeHead','CalamityMod/BrimstoneElemental']:
                           assert page.evaluate('(id)=>window.bossCombatV128.open(id,false)',boss),boss
                           assert page.get_by_text('광석 해금 규칙',exact=True).count()==1
@@ -612,11 +613,19 @@ jobs:
                       prime.check()
                       assert adamantite.count()==1
                       assert page.get_by_role('checkbox',name='쌍둥이 선행 처치 완료').count()==0
+                      cryo=page.get_by_role('checkbox',name='크라이오젠 선행 처치 완료')
+                      daedalus=page.locator('.bc-gear button[data-mini-id="CalamityMod/DaedalusBreastplate"]')
+                      cryo.uncheck()
+                      assert daedalus.count()==0
+                      cryo.check()
+                      assert daedalus.count()==1
                       prime.uncheck()
+                      assert daedalus.count()==0
+                      cryo.uncheck()
                       destroyer.uncheck()
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
                       page.screenshot(path=f'qa-v128/hardmode-{width}.png',full_page=True)
-                  check('V132-A early Hardmode seven bosses and mechanical ore gates',hardmode_batch)
+                  check('V132-B early Hardmode seven bosses, optional boss and ore gates',hardmode_batch)
                   check('console errors',lambda: (_ for _ in ()).throw(AssertionError(errors)) if errors else None)
                   page.close()
               browser.close()
