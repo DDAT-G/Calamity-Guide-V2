@@ -1,0 +1,26 @@
+{
+  "version": "V130-2",
+  "sourceCommit": "b9aaac140a51f5073d3ab87e237bca04da7a16e4",
+  "catalog": {
+    "path": "preview/catalog-data.json",
+    "gitBlob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+    "bytes": 18074128,
+    "sha256": "d38082def8844e0e8e8c3b3f1832ede6a9b7db55061f12d4ae9ff312eaf39f13",
+    "version": "2.2.4",
+    "tml": "tModLoader v2026.9.3.1"
+  },
+  "weaponCandidates": 16,
+  "weaponChecks": 48,
+  "profileChecks": 45,
+  "slotChecks": 105,
+  "full": 105,
+  "proofCount": 62,
+  "proofFailures": [],
+  "failures": [],
+  "limits": [
+    "Real split catalog and JS logic, no browser/game test.",
+    "Natural event, fishing, NPC sale and enemy spawning gates are documented, not game simulated.",
+    "Complete slot lists are not proof of actual equip compatibility or optimum DPS.",
+    "Difficulty-specific precise AI still unresolved; historical information identified as such."
+  ]
+}
