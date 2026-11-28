@@ -74,15 +74,96 @@ register(N+"50","vanilla:King_Slime","슬라임 왕관으로 소환하거나 슬
 register(desert,"Desert_Scourge","사막에서 사막의 메달리온 사용.","첫 처치 전 · 사막의 무법자 보상 및 이후 빅타이드 방어구 제외",["지형을 통과하여 접근하므로 머리의 이동 방향을 먼저 확인.","땅속에서 튀어나오는 돌진과 모래탄을 함께 경계. 몸통 명중이 쉬워도 실제 관통 성능은 무기별 확인."],"사막에서 좌우 이동 및 상하 회피 공간을 확보. 사막 밖으로 벗어나는 경로는 권장하지 않음.","문서 기준 돌진 정점 모래탄 수가 전문가 18개에서 리벤전스 21개로 증가.","문서 기준 돌진 정점 모래탄 24개. 예고된 공격 경로를 확인.");
 register(N+"4","vanilla:Eye_of_Cthulhu","밤에 수상해 보이는 눈을 사용.","사막의 무법자 선행 처치 권장 경로 · 미처치자는 기본 후보만 사용",["1페이즈의 소환된 적과 접근을 구분해 대응.","2페이즈의 연속 돌진에 대비해 이동 공간을 남기고 한 번 회피했다고 정지하지 마세요."],"밤에 수평 플랫폼에서 방향 전환 공간을 확보. 이동 장신구를 먼저 확보.","리벤전스에서 연쇄 돌진이 추가된다는 변경표를 참고. 세부 발동 체력은 미확정.","데스 변경표에서 수평 돌진 준비 거리 감소가 기록됨. 돌진 준비를 보고 일찍 회피.",true);
 register(C+"Crabulon","Crabulon","발아한 진균 갑각류를 발광 버섯 지대에서 사용.","사막의 무법자 선행 처치 권장 · 크래뷸론 자신의 보상 제외",["점프 및 버섯 투사체의 이동 경로를 살피세요.","착지 지점과 날아오는 투사체를 동시에 확인하고 빈 공간으로 이동하세요."],"발광 버섯 지대 내부에서 좌우 이동·상하 회피 공간 확보. 천장이 낮으면 넓혀 주세요.","리벤전스 전용 세부 조건은 별도 검증 전입니다.","공식 데스 변경표에 체력 66% 미만의 3회 발구르기·수평 버섯탄 및 마지막 낙하 투사체가 기록됨. 2.2.2 점프 변경과 구분하세요.",true);
-function proof(D,boss,id,w,seen=new Set()){
- const rec=records[boss],p=proofs[id],x=D?.items?.[id];if(!rec||D.version!==rec.version||!worlds.includes(w)||!p||!x||seen.has(id)||p.prerequisites.some(k=>k===boss||!rec.allowed.includes(k)||!D.npcs?.[k]))return null;
+/* V131-B: mutually independent progression gates, including either-evil unlocks. */
+const king=N+"50",eye=N+"4",crab=C+"Crabulon",eow=N+"13",brain=N+"266",hive=C+"HiveMind",perf=C+"PerforatorHive",bee=N+"222",deer=N+"668",skel=N+"35",slime=C+"SlimeGodCore",wall=N+"113";
+const evil=[hive,perf],vanillaEvil=[eow,brain];
+const labels={[king]:"킹 슬라임",[desert]:"사막의 무법자",[eye]:"크툴루의 눈",[crab]:"크래뷸론",[eow]:"세상을 먹는 자",[brain]:"크툴루의 뇌",[hive]:"하이브 마인드",[perf]:"퍼포레이터",[bee]:"여왕벌",[deer]:"디어클롭스",[skel]:"스켈레트론",[slime]:"슬라임 갓"};
+const expertBag=(id,boss,bag,source,note)=>{bossdrop(id,boss,bag,source,note);proofs[id].worlds=["expert","master"];};
+expertBag(T+"3097",eye,T+"3319",W+"Shield_of_Cthulhu","크툴루의 눈 전문가 이상 보물 가방 · 대시 선택지");
+expertBag(T+"3224",eow,T+"3320",W+"Worm_Scarf","세상을 먹는 자 전문가 이상 보물 가방");
+expertBag(T+"3223",brain,T+"3321",W+"Brain_of_Confusion","크툴루의 뇌 전문가 이상 보물 가방");
+expertBag(C+"RottenBrain",hive,C+"HiveMindBag",W+"Rotten_Brain","하이브 마인드 전문가 이상 보물 가방");
+expertBag(C+"BloodyWormTooth",perf,C+"PerforatorBag",W+"Bloody_Worm_Tooth","퍼포레이터 전문가 이상 보물 가방");
+expertBag(C+"ManaPolarizer",slime,C+"SlimeGodBag",W+"Mana_Polarizer","슬라임 갓 전문가 이상 보물 가방 · 마법 후보");
+const packs=[
+ [crab,C+"CrabulonBag",{melee:["MycelialClaws"],ranged:["Fungicide"],magic:["HyphaeRod"],summon:["PuffShroom"],rogue:["InfestedClawmerang","Mycoroot"]}],
+ [hive,C+"HiveMindBag",{melee:["PerfectDark"],ranged:["Shadethrower"],magic:["ShaderainStaff"],summon:["DankStaff"],rogue:["RotBall"]}],
+ [perf,C+"PerforatorBag",{melee:["Aorta","VeinBurster"],ranged:["Eviscerator"],magic:["BloodBath"],summon:["FleshOfInfidelity"],rogue:["ToothBall"]}],
+ [slime,C+"SlimeGodBag",{melee:[],ranged:["OverloadedBlaster"],magic:["AbyssalTome","EldritchTome"],summon:["BlightedSlimeStaff"],rogue:[]}]
+];
+for(const [boss,bag,pack] of packs)for(const id of Object.values(pack).flat()){const slug=id.replace(/([a-z])([A-Z])/g,"$1_$2").replace("Flesh_Of_Infidelity","Flesh_of_Infidelity");bossdrop(C+id,boss,bag,W+slug,labels[boss]+" 선행 처치 · 클래식 직접 / 전문가 이상 보물 가방 · 개별 보상 확정 아님");}
+for(const [boss,bag,id,slug] of [[bee,"3322","1121","Bee_Gun"],[bee,"3322","1123","Bee_Keeper"],[bee,"3322","2888","The_Bee%27s_Knees"],[bee,"3322","1130","Beenade"],[deer,"5111","5117","Pew-matic_Horn"],[deer,"5111","5118","Weather_Pain"],[deer,"5111","5119","Houndius_Shootius"],[skel,"3323","1313","Book_of_Skulls"]])bossdrop(T+id,boss,T+bag,V+slug,labels[boss]+" 선행 처치 · 개별 드롭은 확정 아님");
+natural(T+"56",V+"Demonite_Ore","오염지대 계열 광석 · 금/백금 곡괭이 이상으로 채굴");natural(T+"880",V+"Crimtane_Ore","진홍지대 계열 광석 · 금/백금 곡괭이 이상으로 채굴");
+recipe(T+"57",2262,[[T+"56",3]],F,V+"Demonite_Bar","데모나이트 광석 3 · 용광로");recipe(T+"1257",2274,[[T+"880",3]],F,V+"Crimtane_Bar","크림테인 광석 3 · 용광로");
+proofs[T+"86"]={kind:"segment",npc:eow,source:V+"Shadow_Scale",note:"세상을 먹는 자 부위 드롭 · 월드별 조건을 별도로 대조 · 이 공략은 안전하게 선행 처치 후 사용",prerequisites:[eow]};
+proofs[T+"1329"]={kind:"segment",npc:N+"267",source:V+"Tissue_Sample",note:"크리퍼 드롭 · 이 공략은 크툴루의 뇌 선행 처치 후 사용",prerequisites:[brain]};
+for(const [boss,bar,material,rows,slug] of [[eow,"57","86",[["102",2267,15,10],["101",2268,25,20],["100",2269,20,15],["103",2270,12,6]],"Shadow_armor"],[brain,"1257","1329",[["792",2279,15,10],["793",2280,25,20],["794",2281,20,15],["798",2282,12,6]],"Crimson_armor"]])for(const [id,rid,n,m] of rows)recipe(T+id,rid,[[T+bar,n],[T+material,m]],A,V+(id==="103"?"Nightmare_Pickaxe":id==="798"?"Deathbringer_Pickaxe":slug),labels[boss]+" 선행 처치 · 해당 광석 주괴 및 보스 재료",[boss]);
+for(const [id,rid,bar,n,boss,slug] of [["44",2264,"57",8,eow,"Demon_Bow"],["46",2266,"57",10,eow,"Light%27s_Bane"],["795",2278,"1257",10,brain,"Blood_Butcherer"],["796",2276,"1257",8,brain,"Tendon_Bow"]])recipe(T+id,rid,[[T+bar,n]],A,V+slug,"해당 세계 악 지형 보스 처치 이후 주괴로 제작하는 보수적 추천 경로",[boss]);
+natural(C+"AerialiteOre",W+"Aerialite_Ore","하이브 마인드 또는 퍼포레이터 처치 후 하늘섬에서 채굴");proofs[C+"AerialiteOre"].any=evil;
+recipe(C+"AerialiteBar",3528,[[C+"AerialiteOre",3]],F,W+"Aerialite_Bar","에어리얼라이트 광석 3 · 용광로");proofs[C+"AerialiteBar"].any=evil;
+drop(T+"320",N+"48",V+"Feather","하늘 하피 사냥");
+for(const [id,rid,n,m] of [["AerospecBreastplate",3258,20,2],["AerospecLeggings",3261,15,2],["AerospecHeadMelee",3255,10,1],["AerospecHeadRanged",3257,10,1],["AerospecHeadMagic",3256,10,1],["AerospecHeadSummon",3259,10,1],["AerospecHeadRogue",3260,10,1]]){recipe(C+id,rid,[[C+"AerialiteBar",n],[T+"320",m]],A,W+"Aerospec_armor","에어리얼라이트 주괴 "+n+" + 깃털 "+m+" · 둘 중 한 악 지형 칼라미티 보스 처치 이후");proofs[C+id].any=evil;}
+for(const [id,rid,n,slug] of [["GoldplumeSpear",4651,10,"Goldplume_Spear"],["WindBlade",4713,10,"Wind_Blade"],["SkyfringePickaxe",4470,15,"Skyfringe_Pickaxe"]]){recipe(C+id,rid,[[C+"AerialiteBar",n]],A,W+slug,"에어리얼라이트 주괴 "+n+" · 둘 중 한 악 지형 칼라미티 보스 처치 이후");proofs[C+id].any=evil;}
+natural(T+"173",V+"Obsidian","물과 용암 접촉 지점에서 흑요석 채굴");
+natural(T+"174",V+"Hellstone","지옥의 헬스톤 채굴 · 악 지형 곡괭이 또는 스카이프린지 곡괭이 필요");proofs[T+"174"].requiresAny=[T+"103",T+"798",C+"SkyfringePickaxe"];
+recipe(T+"175",2354,[[T+"174",3],[T+"173",1]],"Terraria/Hellforge",V+"Hellstone_Bar","헬스톤 3 + 흑요석 1 · 지옥에서 확보한 지옥 용광로");
+for(const [id,rid,n,slug] of [["121",2357,20,"Volcano"],["120",2356,15,"Molten_Fury"],["2365",2361,17,"Imp_Staff"],["231",2362,10,"Molten_armor"],["232",2363,20,"Molten_armor"],["233",2364,15,"Molten_armor"]])recipe(T+id,rid,[[T+"175",n]],A,V+slug,"헬스톤 주괴 "+n+" · 채굴 가능 곡괭이 및 지옥 용광로 필요");
+drop(T+"272",N+"62",V+"Demon_Scythe","지옥 악마 드롭 · 도감 등록 5% · 선택 파밍");
+for(const [id,slug] of [["165","Water_Bolt"],["164","Handgun"],["155","Muramasa"],["3019","Hellwing_Bow"],["112","Flower_of_Fire"]]){natural(T+id,V+slug,id==="165"?"스켈레트론 이후 던전 책장 탐색":id==="164"||id==="155"?"스켈레트론 이후 던전 잠긴 황금 상자 탐색":"스켈레트론 이후 던전에서 그림자 열쇠 확보, 지옥 그림자 상자 탐색");proofs[T+id].prerequisites=[skel];}
+recipe(T+"219",2360,[[T+"164",1],[T+"175",10]],A,V+"Phoenix_Blaster","권총 + 헬스톤 주괴 10 · 스켈레트론 이후",[skel]);
+bossdrop(T+"998",king,T+"3318",V+"Solidifier","킹 슬라임 선행 처치로 고형화기 확보");
+bossdrop(C+"PurifiedGel",slime,C+"SlimeGodBag",W+"Purified_Gel","슬라임 갓 선행 처치 보상");
+drop(C+"BlightedGel",C+"EbonianBlightSlime",W+"Blighted_Gel","오염 또는 진홍 역병 슬라임 사냥");proofs[C+"BlightedGel"].npcAlternatives=[C+"CrimulanBlightSlime"];
+for(const [id,rid,n,slug] of [["StatigelArmor",3360,12,"Statigel_armor"],["StatigelGreaves",3361,10,"Statigel_armor"],["StatigelHeadMelee",3355,8,"Statigel_armor"],["StatigelHeadRanged",3356,8,"Statigel_armor"],["StatigelHeadMagic",3357,8,"Statigel_armor"],["StatigelHeadSummon",3358,8,"Statigel_armor"],["StatigelHeadRogue",3359,8,"Statigel_armor"],["GelDart",4855,14,"Gel_Dart"],["GeliticBlade",4650,14,"Gelitic_Blade"],["Goobow",4758,14,"Goobow"],["SlimePuppetStaff",4948,14,"Slime_Puppet_Staff"],["GunkShot",4759,14,"Gunk_Shot"]]){recipe(C+id,rid,[[C+"PurifiedGel",n],[C+"BlightedGel",n]],"Terraria/Solidifier",W+slug,"정화된 젤·역병 젤 각 "+n+" · 킹 슬라임 고형화기 및 슬라임 갓 처치 필요",[king,slime]);proofs[C+id].requiresAny=[T+"998"];}
+const common=[king,desert,eye,crab],mid=[...common,eow,brain,hive,perf],late=[...mid,bee,deer,skel],modesUnknown="난이도별 전용 행동과 정확한 체력·시간 조건은 별도 검증 전입니다. 기본 행동을 동일한 횟수로 가정하지 마세요.";
+const mk=(id,slug,spawn,allowed,pattern,arena)=>{
+ register(id,slug,spawn,"권장 진행 기준 · 실제 처치한 선행 보스를 선택하세요. 반대 세계 악 지형은 별도 준비가 필요합니다.",pattern,arena,modesUnknown,modesUnknown,true);
+ const r=records[id];r.revision="V131-B";r.allowed=allowed.filter(k=>k!==id);r.gateLabels=labels;r.accessories=[...r.accessories,...[T+"3097",T+"3224",T+"3223",C+"RottenBrain",C+"BloodyWormTooth"].filter(k=>proofs[k].prerequisites.every(b=>r.allowed.includes(b)))];
+ if(id===wall)r.classAccessories={magic:[C+"ManaPolarizer"]};
+ const add=(job,profile,ids)=>r.weapons[job][profile]=[...new Set([...ids,...r.weapons[job][profile]])];
+ const group=(job,ids)=>{add(job,"standard",ids);add(job,"farm",ids)};
+ for(const job of jobs){
+   if(r.allowed.includes(desert))group(job,seaWeapons[job]);
+   for(const [b,bag,p] of packs)if(r.allowed.includes(b))group(job,p[job].map(id=>C+id));
+   for(const [b,set] of [[eow,[T+"102",T+"101",T+"100"]],[brain,[T+"792",T+"793",T+"794"]]])if(r.allowed.includes(b)&&job!=="summon"&&job!=="rogue")r.armor[job].unshift({label:labels[b]+" 이후 방어구",ids:set});
+   if(evil.some(b=>r.allowed.includes(b))){const head=job[0].toUpperCase()+job.slice(1);r.armor[job].unshift({label:"에어로스펙 직업별 세트 · 두 악 지형 칼라미티 보스 중 하나",ids:[C+"AerospecHead"+head,C+"AerospecBreastplate",C+"AerospecLeggings"]});}
+ }
+ if(r.allowed.includes(eow)){group("melee",[T+"46"]);group("ranged",[T+"44"]);}
+ if(r.allowed.includes(brain)){group("melee",[T+"795"]);group("ranged",[T+"796"]);}
+ if(evil.some(b=>r.allowed.includes(b)))group("melee",[C+"GoldplumeSpear",C+"WindBlade"]);
+ if([...evil,...vanillaEvil].some(b=>r.allowed.includes(b))){group("melee",[T+"121"]);group("ranged",[T+"120"]);group("summon",[T+"2365"]);r.armor.melee.unshift({label:"용암 방어구 · 헬스톤 채굴 이후",ids:[T+"231",T+"232",T+"233"]});}
+ if([skel,slime,wall].includes(id))add("magic","farm",[T+"272"]);
+ if(r.allowed.includes(bee)){group("melee",[T+"1123"]);group("ranged",[T+"2888"]);group("magic",[T+"1121"]);}
+ if(r.allowed.includes(deer)){group("ranged",[T+"5117"]);group("magic",[T+"5118"]);group("summon",[T+"5119"]);}
+ if(r.allowed.includes(skel)){group("melee",[T+"155"]);group("ranged",[T+"219",T+"3019"]);group("magic",[T+"165",T+"1313",T+"112"]);}
+ if(r.allowed.includes(slime)){
+   for(const job of jobs){const head=job[0].toUpperCase()+job.slice(1);r.armor[job].unshift({label:"스타티젤 직업별 세트 · 슬라임 갓 및 킹 슬라임 이후",ids:[C+"StatigelHead"+head,C+"StatigelArmor",C+"StatigelGreaves"]});}
+   group("melee",[C+"GeliticBlade"]);group("ranged",[C+"Goobow",C+"GunkShot"]);group("summon",[C+"SlimePuppetStaff"]);group("rogue",[C+"GelDart"]);
+ }
+ r.classTips={...r.classTips,melee:"근접: "+(id===wall?"입과 눈을 노리며 전진 경로를 유지.":"접촉보다 사거리와 실제 명중을 우선.")+" 검·요요·창의 안전한 사거리를 비교하세요.",ranged:"원거리: 활과 총기의 탄약을 준비하고 이동 중 조준. "+(id===eow||id===perf?"몸통 관통과 실제 부위 명중을 비교하세요.":"회피를 우선하세요."),magic:"마법: 마나와 공격 지속 시간을 관리. "+(id===wall?"배고픈 자를 처리하면서 눈과 입에 공격을 집중.":"안전한 위치에서 주문을 사용."),summon:"소환: 전투 전 미니언을 소환하고 공격 대상 추적을 확인. 같은 슬롯 수에서 후보를 비교.",rogue:"로그: 스텔스 일격과 연속 투척을 비교하고 회피 중 스텔스 충전 시간을 확보."};
+};
+mk(eow,"vanilla:Eater_of_Worlds","오염지대에서 그림자 구체 3개 파괴 또는 벌레 먹이 사용.",common,["여러 부위를 가진 지렁이형 보스입니다. 몸통이 끊기면 개체가 분리될 수 있습니다.","머리와 분리된 개체의 접근을 살피며 관통 무기의 실제 명중을 비교하세요."],"오염지대 안에서 넓은 이동 공간과 위아래 회피 공간 확보.");
+mk(brain,"vanilla:Brain_of_Cthulhu","진홍지대에서 진홍색 심장 3개 파괴 또는 피투성이 등뼈 사용.",common,["처음에는 크리퍼를 처치하고 이후 뇌의 이동과 순간이동을 경계합니다.","분신과 실제 공격 경로를 확인하고 근접 충돌을 피하세요."],"진홍지대 안에서 지형을 정리하고 좌우·상하 이동 공간 확보.");
+mk(hive,"The_Hive_Mind","오염지대의 하이브 종양을 처치하여 첫 소환. 처치 후 테라토마로 재도전 가능.",[...common,eow],["첫 페이즈의 이동·소환체를 경계하고 소환된 적을 정리하세요.","이후 순간이동과 투사체의 경로를 확인하며 공격과 회피를 분리하세요."],"오염지대에서 지형과 시야를 정리하고 재등장 방향에 대비.");
+mk(perf,"The_Perforators","진홍지대의 퍼포레이터 낭종을 처치하여 첫 소환. 처치 후 피투성이 벌레 먹이로 재도전 가능.",[...common,brain],["하이브와 소환되는 지렁이의 접근을 동시에 확인하세요.","하이브는 위쪽을 유지하는 경향이 있어 투사체 무기와 안전한 거리 유지가 중요합니다."],"진홍지대에서 위아래 이동 공간 확보. 지형을 통과하는 지렁이를 경계.");
+mk(bee,"vanilla:Queen_Bee","지하 정글 벌집의 유충을 파괴하거나 정글에서 여왕벌 소환 아이템을 사용.",mid,["수평 돌진, 벌 소환, 독침 공격을 구분하여 대응하세요.","벌이 쌓이면 이동 공간이 좁아질 수 있으므로 안전할 때 정리하세요."],"지하 정글에 넓은 전투 공간 확보. 지표로 유도하는 방식은 권장하지 않음.");
+mk(deer,"vanilla:Deerclops","설원에서 디어 씽 사용 또는 자연 소환 조건 충족.",mid,["얼음 가시와 그림자 손 공격 경로를 확인하세요.","멀리 떨어질 때의 공격 가능 여부를 확인하고, 무리한 접근보다 회피를 우선하세요."],"설원에 장애물을 정리한 평지 확보. 고정된 높이의 발판만 믿지 않음.");
+mk(skel,"vanilla:Skeletron","밤에 던전 입구 노인과 대화하여 저주를 해제.",[...mid,bee,deer],["양손과 머리의 움직임을 구분하고 손 공격 경로를 피하세요.","회전하는 머리와 난이도별 투사체를 경계. 밤이 끝나기 전 처치를 목표로 합니다."],"던전 입구 주변에 왕복 가능한 플랫폼 확보.");
+mk(slime,"The_Slime_God","과부하된 슬러지 사용. 장소·시간 제한 없음.",late,["여러 슬라임 개체와 코어의 공격 경로를 함께 확인합니다.","점프와 투사체가 겹치는 지점에서 벗어나고 이동을 멈추지 마세요."],"긴 수평 이동 공간과 위아래 회피 공간을 확보.");
+mk(wall,"vanilla:Wall_of_Flesh","가이드가 살아 있을 때 지옥 용암에 가이드 부두 인형을 떨어뜨리는 경로.",[...late,slime],["눈과 입을 주요 공격 대상으로 삼고 배고픈 자를 경계하세요.","보스 접근 속도에 맞춰 진행 방향으로 이동하고 레이저를 피합니다."],"지옥에 긴 연속 통로를 준비하고 장애물·용암으로 이동이 끊기지 않게 정리.");
+/* Extend independent gate choices to the earlier two records without changing their candidates. */
+for(const r of Object.values(records))r.gateLabels=labels;
+function proof(D,boss,id,w,seen=new Set(),cleared=null){
+ const rec=records[boss],p=proofs[id],x=D?.items?.[id];if(!rec||D.version!==rec.version||!worlds.includes(w)||!p||!x||seen.has(id)||p.worlds&&!p.worlds.includes(w))return null;const permitted=k=>k!==boss&&rec.allowed.includes(k)&&!!D.npcs?.[k]&&(!cleared||cleared.has(k));if(p.prerequisites.some(k=>!permitted(k))||p.any&&!p.any.some(permitted))return null;
  const next=new Set(seen).add(id),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),loot=(item,source,kind,cond)=>item?.loot?.some(l=>l.kind===kind&&l.source===source&&l.rate>0&&cond(l.conditions||[]));
  const mode=c=>c.length===1&&(w==="classic"?c[0].endsWith("+NotExpert"):c[0]==="This is an Expert Mode drop rate");
+ if(p.requiresAny&&!p.requiresAny.some(k=>proof(D,boss,k,w,next,cleared)))return null;
  if(p.kind==="natural")return p; // World-generation/collection path reviewed from documents, not simulated.
- if(p.kind==="enemy")return p.npc!==boss&&D.npcs?.[p.npc]&&loot(x,p.npc,"npc",p.mode?mode:c=>!c.length)?p:null;
+ if(p.kind==="enemy")return [p.npc,...(p.npcAlternatives||[])].some(n=>n!==boss&&D.npcs?.[n]&&loot(x,n,"npc",p.mode?mode:c=>!c.length))?p:null;
+ if(p.kind==="segment")return D.npcs?.[p.npc]&&loot(x,p.npc,"npc",c=>w==="master"?eq(c,["This is a Master Mode drop rate"]):c.length===2&&c.some(t=>t.endsWith("+NotMasterMode"))&&c.some(t=>w==="classic"?t.endsWith("+NotExpert"):t==="This is an Expert Mode drop rate"))?p:null;
  if(p.kind==="bossDrop")return w==="classic"?loot(x,p.npc,"npc",mode)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;
  if(p.kind==="recipe"){
-  const check=q=>{const r=D.recipes?.[q.rid];return x.recipes?.includes(q.rid)&&r&&r.stack===p.stack&&eq(r.ingredients.map(i=>[i.id,i.stack]),q.ingredients)&&eq(r.tiles,p.tiles)&&eq(r.conditions||[],p.conditions)&&eq(r.groups||[],p.groups||[])&&(p.groups||[]).every(g=>D.groups?.[g]?.members?.some(k=>q.ingredients.some(([id])=>id===k)))&&p.tiles.every(t=>D.stationsV41?.tiles?.[t])&&q.ingredients.every(([k,n])=>n>0&&(proof(D,boss,k,w,next)||Object.entries(p.groupAlternatives||{}).some(([g,ids])=>D.groups?.[g]?.members?.includes(k)&&ids.some(id=>D.groups[g].members.includes(id)&&proof(D,boss,id,w,next)))))};
+  const check=q=>{const r=D.recipes?.[q.rid];return x.recipes?.includes(q.rid)&&r&&r.stack===p.stack&&eq(r.ingredients.map(i=>[i.id,i.stack]),q.ingredients)&&eq(r.tiles,p.tiles)&&eq(r.conditions||[],p.conditions)&&eq(r.groups||[],p.groups||[])&&(p.groups||[]).every(g=>D.groups?.[g]?.members?.some(k=>q.ingredients.some(([id])=>id===k)))&&p.tiles.every(t=>D.stationsV41?.tiles?.[t])&&q.ingredients.every(([k,n])=>n>0&&(proof(D,boss,k,w,next,cleared)||Object.entries(p.groupAlternatives||{}).some(([g,ids])=>D.groups?.[g]?.members?.includes(k)&&ids.some(id=>D.groups[g].members.includes(id)&&proof(D,boss,id,w,next,cleared)))))};
   return check(p)||(p.alternate&&check(p.alternate))?p:null;
  }
  return null;
