@@ -31,6 +31,7 @@ on:
       - 'tools/check-boss-conditions-v140.mjs'
       - 'tools/check-boss-browser-v140.mjs'
       - 'tools/check-weapon-inventory-v141.mjs'
+      - 'tools/check-wiki-stage-v141.mjs'
       - 'preview/boss-combat-v128.js'
       - '.github/workflows/accessory-preferences-v133.yml'
 permissions:
@@ -150,4 +151,19 @@ jobs:
         if: always()
         with:
           name: weapon-inventory-v141
+          path: audit-v141/
+
+  wiki-stage-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/check-wiki-stage-v141.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wiki-stage-review-v141
           path: audit-v141/

@@ -1167,6 +1167,14 @@ for(const q of weaponReviewV141)for(const target of q.targets){
  r.weaponReview={...(r.weaponReview||{}),[q.id]:{role:q.role,reason:q.reason+" 실측 DPS 순위는 미확정.",source:q.source}};
  r.revision="V141-B";
 }
+// V141-C: restore source-supported candidates whose routes already passed the full inventory audit.
+for(const q of [
+ {id:C+"BlossomFlux",job:"ranged",targets:[lev,aureus,golem],role:"플랜테라 희귀 드롭 활",reason:"추가 파밍으로 얻는 활 후보입니다. 기존 활과 탄약 사용 및 실제 명중률을 비교하세요.",source:W+"Blossom_Flux"},
+ {id:C+"DormantBrimseeker",job:"summon",targets:[clone,plantera],role:"브림스톤 엘리멘탈 선택 보상",reason:"미니언 슬롯을 모두 사용한 상태에서 소환하면 오라를 생성하여 브림시커의 공격을 보조합니다. 오라 유지와 실제 명중을 고려하세요.",source:W+"Dormant_Brimseeker"}
+])for(const target of q.targets){
+ const r=hardRecords[target],p=r.weapons[q.job];p.farm=[q.id,...p.farm.filter(k=>k!==q.id)];
+ r.weaponReview={...(r.weaponReview||{}),[q.id]:{role:q.role,reason:q.reason+" 실제 DPS 순위는 미측정.",source:q.source}};r.revision="V141-C";
+}
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],

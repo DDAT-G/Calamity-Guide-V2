@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+// Independently sourced watchlist: guide 2.1.2 is NOT a 2.2.4 availability proof.
+const D=JSON.parse(fs.readFileSync('preview/catalog-data.json','utf8')),s={window:{},console};vm.createContext(s);
+for(const f of ['boss-early-v131.js','accessory-knowledge-v133.js','accessory-review-v133.js'])vm.runInContext(fs.readFileSync('preview/'+f,'utf8'),s,{filename:f});
+const L=s.window.bossEarlyV131,R=s.window.accessoryReviewV133.create(D,L,s.window.accessoryKnowledgeV133.build(D,L)),C='CalamityMod/',N='Terraria/npcs/';
+const flags=Object.fromEntries(Object.keys(R.flags).map(k=>[k,true]));
+const source='https://calamitymod.wiki.gg/wiki/Guide:Class_setups/Hardmode/data';
+// Selected independently sourced entries, not the whole wiki table. Exact English matching; ambiguous names stay unresolved.
+const batches=[
+ {stage:'pre-golem',bosses:[C+'Anahita',C+'AstrumAureus',N+'245'],jobs:{melee:['Ark of the Ancients','Blighted Cleaver','Botanic Piercer','Hellkite','Vampire Knives'],ranged:['Bladedge Railbow','Blossom Flux'],magic:["Undine's Retribution",'Wasp Gun'],summon:['Desert Tiger Staff','Plantation Staff','Sand Sharknado Staff','Viral Sprout','Dreadmine Staff','Hive Pod','Staff of the Frost Hydra','Borealis Bomber','Morning Star'],rogue:['Defective Sphere']}},
+ {stage:'pre-plantera',bosses:[C+'CalamitasClone',N+'262'],jobs:{summon:['Deepsea Staff','Daedalus Golem Staff','Dormant Brimseeker','Igneous Exaltation','Orthocera Shell','Cool Whip','Firecracker']}},
+ {stage:'post-golem',bosses:[N+'636',N+'370',C+'PlaguebringerGoliath'],jobs:{summon:['Raven Staff','Resurrection Butterfly','Sand Sharknado Staff','Wither Blossoms Staff','Xeno Staff','Dreadmine Staff','Hive Pod'],magic:['Alula Australis','Bat Scepter','Charged Blaster Cannon','Rainbow Gun','Razorpine','Wingman']}}
+];
+const index=new Map();for(const [id,x] of Object.entries(D.items)){const k=(x.en||'').toLowerCase();if(k)(index.get(k)||index.set(k,[]).get(k)).push(id);}
+const result=[],summary={entries:0,matched:0,unresolved:0,noProof:0,needsStageReview:0,listedAll:0},seen=new Set();
+function diagnostic(id,depth=2){if(depth<0||seen.has(id))return;seen.add(id);const x=D.items[id];if(!x)return;const recipes=(x.recipes||[]).map(rid=>({rid,recipe:D.recipes[rid]}));console.log(JSON.stringify({routeDetail:{id,en:x.en,ko:x.ko,registered:!!L.proofs[id],recipes,loot:(x.loot||[]).slice(0,12)}}));if(depth)for(const {recipe} of recipes)for(const i of recipe?.ingredients||[])if(!L.proofs[i.id])diagnostic(i.id,depth-1);}
+for(const b of batches)for(const [job,names] of Object.entries(b.jobs))for(const en of names){
+ summary.entries++;const matches=index.get(en.toLowerCase())||[];
+ if(matches.length!==1){summary.unresolved++;result.push({stage:b.stage,job,en,matches,status:'unresolved'});continue;}
+ summary.matched++;const id=matches[0],x=D.items[id],proof=!!L.proofs[id];if(!proof)summary.noProof++;
+ const contexts=b.bosses.map(boss=>{const r=L.hardRecords[boss];if(!r)return {boss,status:'missing-boss-record'};
+  const listed=Object.values(r.weapons[job]).some(a=>a.includes(id)),cleared=r.allowed;
+  const available=proof&&L.worlds.some(world=>['corruption','crimson'].some(evil=>L.proof(D,boss,id,world,new Set(),new Set(cleared))&&['route-ready','conditional'].includes(R.evaluateGear(id,{boss,world,evil,cleared,flags}).state)));
+  return {boss,listed,available,status:!proof?'unreviewed-route':!available?'route-not-established':listed?'listed':'reachable-unlisted'};
+ });
+ if(contexts.every(c=>c.listed))summary.listedAll++;else summary.needsStageReview++;
+ result.push({stage:b.stage,job,en,id,ko:x.ko,proof,contexts});
+ if(!proof||contexts.some(c=>!c.available))diagnostic(id);
+}
+for(const row of result)console.log(JSON.stringify({wikiStage:row}));
+fs.mkdirSync('audit-v141',{recursive:true});fs.writeFileSync('audit-v141/wiki-stage-review.json',JSON.stringify({source,sourceVersion:'2.1.2',catalogVersion:D.version,summary,entries:result},null,2));
+let checks=0;for(const [id,job,targets,gate] of [[C+'BlossomFlux','ranged',[C+'Anahita',C+'AstrumAureus',N+'245'],N+'262'],[C+'DormantBrimseeker','summon',[C+'CalamitasClone',N+'262'],C+'BrimstoneElemental']])for(const boss of targets)for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+ const r=L.hardRecords[boss],ctx={boss,world,evil,cleared:r.allowed,flags};
+ assert.ok(r.weapons[job].farm.includes(id),id);assert.equal(R.evaluateGear(id,ctx).state,'route-ready',boss+' '+id);assert.equal(R.evaluateGear(id,{...ctx,cleared:r.allowed.filter(k=>k!==gate)}).state,'blocked');checks+=3;
+}
+console.log(JSON.stringify({summary,checks,errors:0,scope:'selected source-derived watchlist; missing or blocked does not imply bad weapon'}));
