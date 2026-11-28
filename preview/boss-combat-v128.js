@@ -48,7 +48,11 @@ function extraChoices(boss,w,job,profile){
 }
 // V129-3: exact English display-name matching avoids assuming renamed internal IDs.
 const specialistNorm=s=>String(s||'').normalize('NFKC').replace(/[’‘]/g,"'").trim().toLowerCase();
-function specialistIds(table,en){return Object.entries(D[table]||{}).filter(([id,x])=>specialistNorm(x.en)===specialistNorm(en)).map(([id])=>id)}
+const specialistIndex=new Map();
+function specialistIds(table,en){
+ if(!specialistIndex.has(table)){const index=new Map();for(const [id,x] of Object.entries(D[table]||{})){const k=specialistNorm(x.en);if(!k)continue;if(!index.has(k))index.set(k,[]);index.get(k).push(id)}specialistIndex.set(table,index)}
+ return specialistIndex.get(table).get(specialistNorm(en))||[];
+}
 function specialistId(en){const ids=specialistIds('items',en);return ids.length===1?ids[0]:null}
 function specialistDropProof(boss,id,w){
  const d=data[boss],a=d?.acquisition,x=D.items[id];
@@ -75,6 +79,15 @@ function specialistConflict(boss,left,right){
  // First entry is the upgraded item, not a declaration of conflicts among all lower items.
  return (data[boss]?.specialistGroups||[]).some(g=>{const [head,...lower]=g.map(specialistNorm);return a===head&&lower.includes(b)||b===head&&lower.includes(a)});
 }
+// Read-only dependency audit: expand alternatives without treating any unverified leaf as available.
+function specialistTrace(id,depth=0,path=[],budget={left:120}){
+ if(!id||!D.items[id])return {id,reason:'missing-item'};
+ if(path.includes(id))return {id,reason:'cycle'};
+ if(depth>=5||budget.left--<=0)return {id,reason:'trace-limit'};
+ const x=D.items[id],recipes=(x.recipes||[]).map(key=>({key,r:D.recipes[key]})).filter(v=>v.r);
+ const note=data[C+'DevourerofGodsHead']?.specialistLeafNotes?.[x.en]||null;
+ return {id,en:x.en,note,loot:x.loot||[],recipes:recipes.slice(0,4).map(({key,r})=>({key,amount:r.stack,tiles:r.tiles,conditions:r.conditions,groups:r.groups,ingredients:(r.ingredients||[]).map(i=>({stack:i.stack,node:specialistTrace(i.id,depth+1,[...path,id],budget)}))})),omitted:Math.max(0,recipes.length-4),verified:false};
+}
 function specialistRecipeAudit(boss){
  const d=data[boss],rows=[];
  for(const [job,list] of Object.entries(d?.specialistReview||{}))for(const c of list){
@@ -86,7 +99,7 @@ function specialistRecipeAudit(boss){
    return {en,id,station,matched,actual:actual.map(({key,r})=>({key,amount:r.stack,ingredients:r.ingredients.map(i=>({id:i.id,en:D.items[i.id]?.en,stack:i.stack})),tiles:r.tiles,conditions:r.conditions,groups:r.groups}))};
   });
   const recipeNames=new Set(c.recipes.map(r=>r[0]));
-  const leaves=[...new Set(c.recipes.flatMap(r=>r[3].map(x=>x[0])))].filter(n=>!recipeNames.has(n)).map(en=>{const id=specialistId(en),x=D.items[id];return {en,id,recipes:x?.recipes||[],loot:x?.loot||[]}});
+  const leaves=[...new Set(c.recipes.flatMap(r=>r[3].map(x=>x[0])))].filter(n=>!recipeNames.has(n)).map(en=>{const id=specialistId(en),x=D.items[id];return {en,id,recipes:x?.recipes||[],loot:x?.loot||[],note:d.specialistLeafNotes?.[en]||null}});
   rows.push({job,en:c.en,id:specialistId(c.en),recipes,leaves,ready:false,pending:c.pending});
  }
  return {rows,blocked:(d?.specialistBlocked||[]).map(c=>({...c,id:specialistId(c.en)})),drops:(d?.specialistDrops||[]).map(c=>({...c,id:specialistId(c.en),matched:world.map(([w])=>w).filter(w=>{const id=specialistId(c.en);return id&&specialistDropProof(boss,id,w)})}))};
@@ -215,7 +228,7 @@ if(d?.specialistReview?.[state.job]){
  for(const c of d.specialistReview[state.job]){
   const row=a.rows.find(x=>x.en===c.en),box=add(sp,'div',undefined,'bc-note');const id=row?.id;add(box,'strong',id?name(D.items[id]):c.en);add(box,'p',c.summary);
   add(box,'p','문서 제작식과 도감 일치 '+row.recipes.filter(r=>r.matched).length+'/'+row.recipes.length+' · 전체 획득 경로 미확정 · '+c.pending);
-  sourceLink(box,'검토 문서',c.source);
+  for(const leaf of row.leaves.filter(x=>x.note)){const p=add(box,'p',(leaf.id?name(D.items[leaf.id]):leaf.en)+' — '+leaf.note.text,'bc-note');sourceLink(p,'재료 획득 문서',leaf.note.source)}sourceLink(box,'검토 문서',c.source);
  }
  for(const c of d.specialistBlocked.filter(x=>x.job===state.job)){const id=specialistId(c.en);add(sp,'p',(id?name(D.items[id]):c.en)+' — 첫 처치 전 추천 제외. '+c.reason,'bc-note');sourceLink(sp,'획득 시점 근거',c.source)}
 }
@@ -236,6 +249,6 @@ for(const r of records.values()){const acts=r.card.querySelector('.road-actions-
 function addGuideLinks(host,refs){if(!host)return;const ids=[...new Set((refs||[]).filter(x=>x[0]==='npcs').map(x=>resolve(x[1])).filter(Boolean))];if(!ids.length)return;const bar=add(host,'div',undefined,'bc-linkbar');for(const id of ids)btn(bar,records.get(id).label+' · 전투 공략 →',()=>open(id))}
 function snapshot(){return JSON.parse(JSON.stringify(state))}
 function restore(raw){const a=defaults();if(raw&&records.has(raw.id)){a.id=raw.id;a.world=world.some(x=>x[0]===raw.world)?raw.world:a.world;a.difficulty=diff.some(x=>x[0]===raw.difficulty)&&validDiff(a.world,raw.difficulty)?raw.difficulty:'normal';a.job=jobs.some(x=>x[0]===raw.job)?raw.job:a.job;a.phase=typeof raw.phase==='string'?raw.phase:a.phase;a.profile=profiles.some(x=>x[0]===raw.profile)?raw.profile:a.profile;a.part=typeof raw.part==='string'?raw.part:null;a.compare=raw.compare===true;for(const [w] of world){const b=slotBounds(w),n=raw.slotCounts?.[w];if(Number.isInteger(n)&&n>=b[0]&&n<=b[1])a.slotCounts[w]=n;}a.catalogReturn=raw.catalogReturn===true;a.origin=raw.origin&&['guides','roadmap','catalog'].includes(raw.origin.view)?raw.origin:null}state=a}
-window.bossCombatV128={has:id=>!!resolve(id),open,openCatalog,addGuideLinks,snapshot,restore,count:()=>records.size,acquisitionProof,slotPlan,specialistConflict:(boss,a,b)=>specialistConflict(boss,a,b),specialistAudit:()=>specialistRecipeAudit(C+'DevourerofGodsHead'),extraAccessoryAudit:()=>{const boss=C+'DevourerofGodsHead';return (data[boss]?.extraAccessories||[]).map(c=>({id:c.id,hold:!!c.hold,expected:c.worlds,matched:world.map(([w])=>w).filter(w=>!!extraAccessoryProof(boss,c.id,w))}))},combatValues:(id,part,w,diff)=>combatValues(data[id],part,w,diff),audit:()=>{const pilot=data[C+'DevourerofGodsHead'],ids=[...Object.values(pilot.classes).flatMap(j=>[...j.weapons,j.helmet,...j.accessories]),...pilot.movement,...pilot.expertAccessories,'BloodflareBodyArmor','BloodflareCuisses'];return {bosses:records.size,missingItems:[...new Set(ids)].filter(id=>!D.items[C+id]),missingParts:pilot.parts.filter(x=>!D.npcs[C+x[1]]),acquisition:{checked:Object.keys(pilot.acquisition.proofs).length,failures:Object.keys(pilot.acquisition.proofs).flatMap(id=>world.filter(([w])=>Boolean(acquisitionProof(C+'DevourerofGodsHead',id.includes('/')?id:C+id,w))!==(pilot.acquisition.proofs[id].worlds?pilot.acquisition.proofs[id].worlds.includes(w):(id!=='Affliction'||w!=='classic'))).map(([w])=>({id,w}))) }}}};
+window.bossCombatV128={has:id=>!!resolve(id),open,openCatalog,addGuideLinks,snapshot,restore,count:()=>records.size,acquisitionProof,slotPlan,specialistConflict:(boss,a,b)=>specialistConflict(boss,a,b),specialistAudit:()=>specialistRecipeAudit(C+'DevourerofGodsHead'),specialistTrace:en=>specialistTrace(specialistId(en)),extraAccessoryAudit:()=>{const boss=C+'DevourerofGodsHead';return (data[boss]?.extraAccessories||[]).map(c=>({id:c.id,hold:!!c.hold,expected:c.worlds,matched:world.map(([w])=>w).filter(w=>!!extraAccessoryProof(boss,c.id,w))}))},combatValues:(id,part,w,diff)=>combatValues(data[id],part,w,diff),audit:()=>{const pilot=data[C+'DevourerofGodsHead'],ids=[...Object.values(pilot.classes).flatMap(j=>[...j.weapons,j.helmet,...j.accessories]),...pilot.movement,...pilot.expertAccessories,'BloodflareBodyArmor','BloodflareCuisses'];return {bosses:records.size,missingItems:[...new Set(ids)].filter(id=>!D.items[C+id]),missingParts:pilot.parts.filter(x=>!D.npcs[C+x[1]]),acquisition:{checked:Object.keys(pilot.acquisition.proofs).length,failures:Object.keys(pilot.acquisition.proofs).flatMap(id=>world.filter(([w])=>Boolean(acquisitionProof(C+'DevourerofGodsHead',id.includes('/')?id:C+id,w))!==(pilot.acquisition.proofs[id].worlds?pilot.acquisition.proofs[id].worlds.includes(w):(id!=='Affliction'||w!=='classic'))).map(([w])=>({id,w}))) }}}};
 renderList();
 })();
