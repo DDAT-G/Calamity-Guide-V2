@@ -1,0 +1,29 @@
+{
+  "version": "V136-A",
+  "catalog": "2.2.4",
+  "previousCI": {
+    "run": 46180768160,
+    "full": "in_progress when checked"
+  },
+  "previousDeployment": {
+    "run": 46180767644,
+    "result": "success"
+  },
+  "added": [
+    "DevourerofGodsHead",
+    "SpectralVeil"
+  ],
+  "accessoryCandidates": 98,
+  "metadataChecks": 15,
+  "verified": "existing pilot combat preserved by retaining detailed rendering; shared records and UI parsed; split catalog Cosmic Worm recipes 4420,4421 and Spectral Veil drop inspected",
+  "pending": [
+    "actual catalog CI",
+    "browser regression (legacy pilot UI expectations need updating)",
+    "specialist accessory migration and comparison quality",
+    "game testing"
+  ],
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Cosmic_Worm",
+    "https://calamitymod.wiki.gg/wiki/Spectral_Veil"
+  ]
+}

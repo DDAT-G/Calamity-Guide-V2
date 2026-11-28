@@ -820,7 +820,24 @@ for(const [j,key] of Object.entries({melee:"BloodflareHeadMelee",ranged:"Bloodfl
 for(const [j,keys] of Object.entries({melee:["TerrorBlade","BansheeHook"],ranged:["DaemonsFlame"],magic:["FatesReveal","GhastlyVisage"],summon:["EtherealSubjugator","CalamarisLament"],rogue:["GhoulishGouger","Valediction","DeepSeaDumbbell"]}))oldRecord.weapons[j].farm.unshift(...keys.map(k=>C+k));
 hardRecords[oldDuke]=oldRecord;
 
+
+/* V136-A: Devourer of Gods common progression record; detailed combat stays in pilot. */
+const dog=C+"DevourerofGodsHead";labels[dog]="신들의 포식자";
+bossdrop(C+"SpectralVeil",signus,C+"SignusBag",W+"Spectral_Veil","시그너스 보물 가방 · 전문가 이상");proofs[C+"SpectralVeil"].worlds=["expert","master"];
+meta(C+"SpectralVeil","survival",["rogue"],"스텔스를 소모해 순간이동 및 일시 무적 · 로그 전용","standard","spectralVeil");accessoryMeta[C+"SpectralVeil"].secondaryRoles=["speed"];
+recipe(C+"CosmicWorm",4420,[[C+"ArmoredShell",1],[C+"TwistingNether",1],[C+"DarkPlasma",1]],"Terraria/MythrilAnvil",W+"Cosmic_Worm","강화된 장갑·뒤틀린 황천·암흑 플라즈마 각 1 · 하드모드 모루. 다른 제작식도 있음",[moon]);
+proofs[C+"CosmicWorm"].alternate={rid:4421,ingredients:[[T+"3467",40],[T+"3458",10],[T+"3456",10],[T+"3457",10],[T+"3459",10],[C+"MeldBlob",10],[C+"Necroplasm",40]]};
+const dogRecord=JSON.parse(JSON.stringify(oldRecord));
+Object.assign(dogRecord,{revision:"V136-A",source:W+"The_Devourer_of_Gods",allowed:[...new Set([...oldRecord.allowed,oldDuke])],gateLabels:labels,
+ spawn:"전우주적 벌레 사용 · 시간 및 장소 제한 없음.",
+ route:"권장: 표식 보스 3종·폴터가스트 이후. 전우주적 벌레는 표식 보스 재료 제작식 외 문 로드 이후 재료를 사용하는 대체 제작식도 있습니다. 늙은 공작은 선택 선행.",
+ classTips:{melee:"몸통 접촉 위험을 고려하고 밴시의 갈고리·공포의 검과 머리/꼬리 타격 무기를 비교하세요.",ranged:"긴 몸체의 실제 명중률과 탄약을 고려해 악마의 불길·패혈성 꼬챙이 등을 비교하세요.",magic:"운명의 계시와 무시무시한 낯짝의 명중 방식 및 마나 소비를 비교하세요.",summon:"천상의 지배자·식용 오징어의 한탄과 선행 늙은 공작 보상을 비교하세요.",rogue:"병적인 협작꾼·고별사 등을 비교하고 스텔스 충전 중 돌진을 피하세요."}});
+for(const [j,keys] of Object.entries({melee:["BansheeHook","TerrorBlade"],ranged:["DaemonsFlame"],magic:["GhastlyVisage","FatesReveal"],summon:["EtherealSubjugator"],rogue:["GhoulishGouger"]}))dogRecord.weapons[j].standard.unshift(...keys.map(k=>C+k));
+for(const [j,keys] of Object.entries({melee:["InsidiousImpaler"],ranged:["SepticSkewer"],magic:["VitriolicViper"],summon:["MutatedTruffle"],rogue:["TheOldReaper"]}))dogRecord.weapons[j].farm.unshift(...keys.map(k=>C+k));
+hardRecords[dog]=dogRecord;
+
 const accessoryFocus={
+ [dog]:["flight","dash","speed","survival","offense"],
  [oldDuke]:["flight","dash","speed","survival","offense"],
  [polter]:["flight","dash","speed","survival","offense"],
  [weaver]:["flight","speed","dash","offense","survival"],[voidBoss]:["flight","dash","survival","speed","offense"],[signus]:["flight","speed","dash","survival","offense"],
