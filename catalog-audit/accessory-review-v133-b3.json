@@ -1,0 +1,48 @@
+{
+  "version": "V133-B3",
+  "catalogVersion": "2.2.4",
+  "accessories": 675,
+  "candidates": 57,
+  "newCandidates": [
+    "Terraria/items/2423",
+    "CalamityMod/RuinMedallion",
+    "CalamityMod/BloodyWormScarf",
+    "CalamityMod/AmalgamatedBrain"
+  ],
+  "held": [
+    "CalamityMod/StarTaintedGenerator"
+  ],
+  "checks": {
+    "newRouteAndConversion": 2754,
+    "weaponFitAndPlan": 4077,
+    "errors": 0,
+    "plansWithEmptySlots": 0
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Vanilla_item_recipes",
+    "https://calamitymod.wiki.gg/wiki/Infernal_Suevite",
+    "https://calamitymod.wiki.gg/wiki/Ores",
+    "https://calamitymod.wiki.gg/wiki/Essence_of_Havoc",
+    "https://calamitymod.wiki.gg/wiki/Ruin_Medallion",
+    "https://calamitymod.wiki.gg/wiki/Bloody_Worm_Scarf",
+    "https://calamitymod.wiki.gg/wiki/Amalgamated_Brain",
+    "https://calamitymod.wiki.gg/wiki/Star-Tainted_Generator",
+    "https://calamitymod.wiki.gg/wiki/Starbuster_Core",
+    "https://calamitymod.wiki.gg/wiki/Crafting_materials",
+    "https://terraria.wiki.gg/wiki/Magic_Quiver",
+    "https://terraria.wiki.gg/wiki/Frog"
+  ],
+  "limits": [
+    "Browser and in-game verification not performed.",
+    "Only four additions, Star-Tainted Generator still held.",
+    "Conversion requires actual source material and relevant event/station/biome; no inventory quantity tracking.",
+    "Existing family-based policy still conservative; weapon subtype filtering currently only Magic Quiver.",
+    "No exact 2.2.4 numeric effects verification; early hardmode progression rework enabled."
+  ],
+  "commits": [
+    "063b8d519cd379a73845394f9fcb197689aa5bfa",
+    "e9148691c0878e6f8e7b5c5a7fd136617b955f1c",
+    "97f9a1f9413229cf44c514c9b15d7a394986b5ed",
+    "415a02b22ba62390a41017177f4372000a4434c8"
+  ]
+}
