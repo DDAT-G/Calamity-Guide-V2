@@ -26,7 +26,7 @@ search.oninput=stageSelect.onchange=renderList;
 function section(p,title){const s=add(p,'section',undefined,'bc-section');add(s,'h2',title);return s}
 function choose(key,value){state[key]=value;if(key==='world'&&!validDiff(value,state.difficulty))state.difficulty='normal';renderDetail()}
 function parts(r,d){if(d?.parts)return d.parts.map(([l,id])=>[C+id,l]).filter(([id])=>D.npcs[id]);const grouped=(npcGroups[npcRoot(r.id)]||[]).map(p=>[p.id,p.label||name(D.npcs[p.id])]).filter(([id])=>D.npcs[id]);return grouped.length?grouped:[[r.id,'대표 개체']]}
-function item(p,id){if(!D.items[id])return;const b=btn(p,undefined,()=>{},'link');sprite(b,D.items[id],'mini');add(b,'span',name(D.items[id]));b.onclick=null;window.guideMiniV64.bind(b,'items',id)}
+function item(p,id){if(!D.items[id])return;const b=btn(p,undefined,()=>{},'link');b.dataset.gearItem=id;sprite(b,D.items[id],'mini');add(b,'span',name(D.items[id]));b.onclick=null;window.guideMiniV64.bind(b,'items',id)}
 // Additional candidates are optional pre-target encounters; fail closed on unknown conditions.
 function extraAccessoryProof(boss,id,w){
  const d=data[boss],a=d?.acquisition,c=d?.extraAccessories?.find(x=>x.id===id),item=D.items[id];
@@ -295,12 +295,42 @@ function renderEarly(p,r,e,pilot=false){
  const info=section(p,'소환 및 권장 진행');
  if(!pilot)add(info,'p',e.spawn);add(info,'p',e.route,'bc-note');sourceLink(info,'보스 문서',e.source);if(pilot){item(info,C+'CosmicWorm');add(info,'p',early.proof(D,r.id,C+'CosmicWorm',state.world,new Set(),new Set(state.earlyCleared))?'선택한 선행 조건에서 소환 아이템 제작 경로 확인':'현재 선택한 선행 조건에서 확인된 제작 경로 없음','bc-note');}
  if(e.allowed.length){
-  const gates=add(info,'div',undefined,'bc-sub');add(gates,'h3','실제 선행 보스 처치 상태');
-  add(gates,'p','처치한 보스만 선택하세요. 오염지대와 진홍지대의 보스는 각각 독립적으로 선택하며, 반대 지형까지 진행하지 않았다면 선택하지 않습니다.','bc-note');
-  const selected=new Set(state.earlyCleared);
-  for(const id of e.allowed.filter(id=>(!e.hardmode||id!=='Terraria/npcs/113')&&(!e.postMoon||id!=='Terraria/npcs/396'))){const row=add(gates,'div');const label=add(row,'label',undefined,'bc-note');const toggle=add(label,'input');toggle.type='checkbox';toggle.checked=selected.has(id);const name=e.gateLabels?.[id]||id;toggle.setAttribute('aria-label',name+' 선행 처치 완료');add(label,'span',' '+name+' 선행 처치 완료');toggle.onchange=()=>{const next=new Set(state.earlyCleared);if(toggle.checked)next.add(id);else next.delete(id);choose('earlyCleared',[...next])};}
-  if(e.allowed.includes('CalamityMod/HiveMind')&&e.allowed.includes('CalamityMod/PerforatorHive'))add(gates,'p','에어리얼라이트는 하이브 마인드 또는 퍼포레이터 중 하나를 처치하면 해금됩니다.','bc-note');
-  add(gates,'p','선택하지 않은 보스 보상과 그 보상이 필요한 제작 장비는 숨깁니다. 실제 보유 여부는 별도입니다.','bc-note');
+  const gates=add(info,'div',undefined,'bc-sub bc-gates');add(gates,'h3','실제 선행 보스 처치 상태');
+  add(gates,'p','보스 카드를 눌러 처치 여부를 변경하세요. 여러 보스를 잡았다면 구간별 선택을 이용하세요.','bc-note');
+  const selected=new Set(state.earlyCleared),visible=[...new Set(e.allowed)].filter(id=>id!==r.id&&(!e.hardmode||id!=='Terraria/npcs/113')&&(!e.postMoon||id!=='Terraria/npcs/396'));
+  const evilGroups=[{key:'corruption',label:'오염지대 보스',ids:['Terraria/npcs/13',C+'HiveMind']},{key:'crimson',label:'진홍지대 보스',ids:['Terraria/npcs/266',C+'PerforatorHive']}];
+  const branchIds=new Set(evilGroups.flatMap(g=>g.ids)),common=visible.filter(id=>!branchIds.has(id));
+  const order=new Map([...records.keys()].map((id,i)=>[id,i]));
+  const sortIds=ids=>ids.slice().sort((a,b)=>(order.get(a)??Infinity)-(order.get(b)??Infinity)||visible.indexOf(a)-visible.indexOf(b));
+  const setSelection=(ids,value,focusKey)=>{const next=new Set(state.earlyCleared);for(const id of ids)if(value)next.add(id);else next.delete(id);choose('earlyCleared',[...next]);const control=[...detailHost.querySelectorAll('[data-gate-key]')].find(el=>el.dataset.gateKey===focusKey);control?.focus({preventScroll:true});};
+  const summary=add(gates,'div',undefined,'bc-gate-summary');
+  const n=visible.filter(id=>selected.has(id)).length;
+  const counter=add(summary,'strong','처치 완료 '+n+' / '+visible.length+'종');counter.setAttribute('role','status');
+  const bar=add(summary,'div',undefined,'bc-gate-actions');
+  function action(parent,text,ids,value,key){const b=btn(parent,text,()=>setSelection(ids,value,key),'bc-gate-action');b.dataset.gateKey=key;b.disabled=!ids.some(id=>selected.has(id)!==value);return b;}
+  action(bar,'공통 보스 전체 선택',common,true,'all-common');
+  action(bar,'표시된 보스 전체 해제',visible,false,'clear-visible');
+  const progress=add(gates,'progress',undefined,'bc-gate-progress');progress.max=Math.max(1,visible.length);progress.value=n;progress.setAttribute('aria-label','선행 보스 선택 진행률');
+  add(gates,'p','일괄 선택은 실제로 처치한 경우에만 사용하세요. 공통 보스 전체 선택은 오염지대·진홍지대 보스를 제외합니다.','bc-note');
+  function group(key,label,ids){
+   if(!ids.length)return;
+   const box=add(gates,'div',undefined,'bc-gate-group');box.dataset.gateGroup=key;
+   const head=add(box,'div',undefined,'bc-gate-group-head');add(head,'strong',label+' · '+ids.filter(id=>selected.has(id)).length+'/'+ids.length);
+   const controls=add(head,'div',undefined,'bc-gate-actions');action(controls,'구간 선택',ids,true,key+'-select');action(controls,'해제',ids,false,key+'-clear');
+   const grid=add(box,'div',undefined,'bc-gate-grid');
+   for(const id of sortIds(ids)){
+    const active=selected.has(id),label=e.gateLabels?.[id]||records.get(id)?.label||name(D.npcs[id]);
+    const b=btn(grid,undefined,()=>setSelection([id],!active,id),'bc-gate-card');b.dataset.gateKey=id;b.dataset.gateBoss=id;b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',label+' 선행 처치 완료');
+    sprite(b,D.npcs[id],'mini');const copy=add(b,'span',undefined,'bc-gate-copy');add(copy,'strong',label);add(copy,'small',active?'처치 완료':'미선택');add(b,'span',active?'✓':'○','bc-gate-mark').setAttribute('aria-hidden','true');
+   }
+  }
+  for(let i=0;i<stages.length;i++){
+   group('stage-'+i,stages[i],common.filter(id=>records.get(id)?.stage===i));
+   if(i===0)for(const g of evilGroups)group(g.key,g.label,visible.filter(id=>g.ids.includes(id)));
+  }
+  group('other','기타 선행 보스',common.filter(id=>!Number.isInteger(records.get(id)?.stage)||records.get(id).stage<0||records.get(id).stage>=stages.length));
+  if(e.allowed.includes(C+'HiveMind')&&e.allowed.includes(C+'PerforatorHive'))add(gates,'p','에어리얼라이트는 하이브 마인드 또는 퍼포레이터 중 하나를 처치하면 해금됩니다.','bc-note');
+  add(gates,'p','선택하지 않은 보스의 보상과 해당 제작 장비는 숨깁니다. 실제 보유 여부는 별도입니다.','bc-note');
  }
  if(e.hardmode){const n=early.mechs.filter(id=>id!==r.id&&state.earlyCleared.includes(id)).length;add(info,'p','월 오브 플레시 처치는 기본 전제입니다. 현재 선택한 기계 보스: '+n+'종 · 동일 보스 반복 처치 및 현재 도전 보스는 제외. 진행 개편 비활성화 월드는 이 추천 기준을 적용하지 않습니다.','bc-note');sourceLink(info,'광석 해금 규칙','https://calamitymod.wiki.gg/wiki/Configuration_options');}
  if(!pilot){const stats=section(p,'난이도 및 능력치');
@@ -309,7 +339,7 @@ function renderEarly(p,r,e,pilot=false){
  const raw=add(stats,'div',undefined,'bc-stat-grid');for(const label of ['기본 체력','기본 공격력','기본 방어력'])stat(raw,label,r.x.stats?.[label], '도감 등록값 · 실전 최종 능력치 아님');
  }const gear=section(p,'직업별 추천 장비 세트');tabs(gear,'직업',jobs,state.job,v=>choose('job',v));tabs(gear,'세팅 유형',profiles,state.profile,v=>choose('profile',v));
  const selected=e.weapons[state.job][state.profile],cleared=new Set(state.earlyCleared),allowed=id=>!!early.proof(D,r.id,id,state.world,new Set(),cleared)&&gearRouteStatus(id)?.state!=="blocked";
- const gg=add(gear,"div",undefined,"bc-gear-grid");const gearStatus=add(gear,"div",undefined,"bc-note");
+ const gg=add(gear,"div",undefined,"bc-gear-grid");gg.dataset.gearRecommendations='true';const gearStatus=add(gear,"div",undefined,"bc-note");
  function updateGear(){gg.replaceChildren();gearStatus.replaceChildren();
  const actual=[...new Set(selected.filter(allowed))],baseline=[...new Set(e.weapons[state.job].standard.filter(allowed))];
  const selectedCount=new Set(selected).size,conditionalCount=actual.filter(id=>gearRouteStatus(id)?.state==="conditional").length;

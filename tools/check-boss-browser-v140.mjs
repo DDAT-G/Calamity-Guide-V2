@@ -10,14 +10,14 @@ try{
  await page.evaluate(({boss,exo})=>{const api=window.bossCombatV128,L=window.bossEarlyV131;const flags=Object.fromEntries(Object.keys(window.accessoryReviewIndexV133.flags).map(k=>[k,true]));api.restore({...api.snapshot(),id:boss,world:'expert',job:'magic',profile:'farm',earlyCleared:L.hardRecords[boss].allowed,accessoryConditionsV133:{flags,evil:'corruption',style:'balanced',effort:'normal'}});api.open(boss,false);},{boss,exo});
  const panel=page.getByText('내 월드의 추가 획득 조건',{exact:true});
  await panel.waitFor({state:'visible'});
- const gear=page.locator('#view-bosscombat .bc-gear-grid');
- assert.ok(await gear.count());
+ const gear=page.locator('[data-gear-recommendations]');
+ assert.equal(await gear.count(),1);
+ const mage=gear.locator('[data-gear-item="CalamityMod/VividClarity"]');assert.equal(await mage.count(),1);
  const condition=page.getByRole('combobox',{name:'일반 시드 사용 (Remix·Zenith 제외)',exact:true});
  await panel.click();await condition.selectOption('no');
  const after=await page.evaluate(()=>window.bossCombatV128.snapshot());
  assert.equal(after.accessoryConditionsV133.flags.normalSeed,false);
- const visibleText=await gear.innerText();
- assert.ok(!visibleText.includes('일반 시드 · 스켈레트론 이후 던전 잠긴 황금 상자'));
+ assert.equal(await mage.count(),0);
  // Navigate via actual sidebar and reopen: selected progression and profile must survive.
  await page.locator('[data-view="bosscombat"]').click();
  const list=await page.evaluate(()=>window.bossCombatV128.snapshot());
@@ -27,6 +27,23 @@ try{
  assert.ok(restored.earlyCleared.includes(exo));assert.equal(restored.accessoryConditionsV133.flags.normalSeed,false);
  await page.evaluate(boss=>window.bossCombatV128.open(boss,false),boss);
  assert.equal(await page.evaluate(()=>window.bossCombatV128.snapshot().profile),'farm');
+ // Gate cards: bulk actions do not select the other evil or the current boss.
+ const gate=page.locator('[data-gate-boss]'),gateCount=await gate.count();assert.ok(gateCount>0);
+ assert.equal(await page.locator('[data-gate-boss="'+boss+'"]').count(),0);
+ await page.locator('[data-gate-key="clear-visible"]').click();
+ assert.equal(await page.locator('[data-gate-boss][aria-pressed="true"]').count(),0);
+ await page.locator('[data-gate-key="all-common"]').click();
+ assert.ok(await page.locator('[data-gate-boss][aria-pressed="true"]').count()>0);
+ assert.equal(await page.locator('[data-gate-group="corruption"] [data-gate-boss][aria-pressed="true"]').count(),0);
+ assert.equal(await page.locator('[data-gate-group="crimson"] [data-gate-boss][aria-pressed="true"]').count(),0);
+ await page.locator('[data-gate-key="corruption-select"]').click();
+ assert.ok(await page.locator('[data-gate-group="corruption"] [data-gate-boss][aria-pressed="true"]').count()>0);
+ assert.equal(await page.locator('[data-gate-group="crimson"] [data-gate-boss][aria-pressed="true"]').count(),0);
+ const card=page.locator('[data-gate-boss="'+exo+'"]');assert.equal(await card.getAttribute('aria-pressed'),'true');await card.click();assert.equal(await card.getAttribute('aria-pressed'),'false');
+ assert.equal(await page.evaluate(exo=>window.bossCombatV128.snapshot().earlyCleared.includes(exo),exo),false);
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await card.isVisible());
+ assert.equal(await page.locator('.bc-gates').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true);
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, condition control, sidebar round trip, list snapshot restore',errors}));
 }finally{await browser.close();}
