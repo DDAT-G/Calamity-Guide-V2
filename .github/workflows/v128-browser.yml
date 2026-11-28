@@ -455,6 +455,33 @@ jobs:
                       after=page.evaluate('window.guideReaderV91.capture().point')
                       assert all(before[k]==after[k] for k in ['mode','ch','idx','page']),(before,after)
                   check('guide reader link and precise return',guides)
+                  def early_boss_batch():
+                      result=page.evaluate('window.bossCombatV128.earlyAudit()')
+                      assert result['checks']==540 and not result['failures'],result
+                      bosses=['Terraria/npcs/50','CalamityMod/DesertScourgeHead','Terraria/npcs/4','CalamityMod/Crabulon']
+                      for boss in bosses:
+                          assert page.evaluate('(id)=>window.bossCombatV128.open(id,false)',boss)
+                          page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가').click()
+                          for job in ['근접','원거리','마법','소환','로그']:
+                              page.get_by_role('group',name='직업',exact=True).get_by_role('button',name=job,exact=True).click()
+                              for profile in ['표준 추천','고성능 파밍','대체 장비']:
+                                  page.get_by_role('group',name='세팅 유형').get_by_role('button',name=profile).click()
+                                  assert page.locator('.bc-gear button[data-mini-id]').count()>0
+                                  assert page.locator('.bc-gear button[data-mini-id="CalamityMod/VictideBreastplate"]').count()==0
+                          if boss in bosses[2:]:
+                              toggle=page.get_by_role('checkbox',name='사막의 무법자 선행 처치 완료')
+                              toggle.check()
+                              assert page.locator('.bc-gear button[data-mini-id="CalamityMod/VictideBreastplate"]').count()==1
+                              page.get_by_role('group',name='세팅 유형').get_by_role('button',name='고성능 파밍').click()
+                              assert page.locator('.bc-gear button[data-mini-id="CalamityMod/ScourgeoftheDesert"]').count()==1
+                              toggle.uncheck()
+                              assert page.locator('.bc-gear button[data-mini-id="CalamityMod/VictideBreastplate"]').count()==0
+                              assert page.locator('.bc-gear button[data-mini-id="CalamityMod/ScourgeoftheDesert"]').count()==0
+                          else:
+                              assert page.get_by_role('checkbox',name='사막의 무법자 선행 처치 완료').count()==0
+                          assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                      page.screenshot(path=f'qa-v128/early-boss-{width}.png',full_page=True)
+                  check('V131-A four early bosses, class profile UI and progression gate',early_boss_batch)
                   check('console errors',lambda: (_ for _ in ()).throw(AssertionError(errors)) if errors else None)
                   page.close()
               browser.close()
