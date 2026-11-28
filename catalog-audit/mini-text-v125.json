@@ -1,0 +1,39 @@
+{
+  "version": 125,
+  "sourceCommit": "01d584860eb13fbc419fb82642e190b55cf3428a",
+  "method": "Executed actual V124 and V125 mini summary and localization helpers over all 13 editorial shards and actual three name indexes. Verified plain guide terminology separately; final Chaos State duplicate wording refinement tested on explicit strings.",
+  "before": {
+    "records": 9184,
+    "fields": 9565,
+    "latin": 88,
+    "missing": 0,
+    "creditOnly": 23,
+    "grammar": 19
+  },
+  "after": {
+    "records": 9184,
+    "fields": 9565,
+    "latin": 63,
+    "missing": 0,
+    "creditOnly": 0,
+    "grammar": 0
+  },
+  "tests": [
+    "Full summaries nonempty",
+    "Credit-only summary removed",
+    "Known grammar patterns removed",
+    "Music box summary",
+    "Vanity clothing summary",
+    "Placeable item summary",
+    "SHPC retained",
+    "Get fixed boi retained",
+    "Plain guide terms and duplicate 상태 fixed",
+    "JS syntax"
+  ],
+  "limitations": [
+    "Latin count includes legitimate acronyms, names and seed codes, not translation error count.",
+    "No arbitrary translation of names with no Korean catalog name.",
+    "Full guide matcher structure and original data unchanged; browser DOM test pending.",
+    "Full catalog and game behavior not independently verified; the V125 helper audit is not semantic verification of every sentence."
+  ]
+}
