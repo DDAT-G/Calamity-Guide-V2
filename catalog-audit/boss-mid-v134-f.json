@@ -1,0 +1,24 @@
+{
+  "version": "V134-F",
+  "newBoss": "Terraria/npcs/396",
+  "accessoryCandidates": 90,
+  "previousCI": {
+    "run": 46177710547,
+    "conclusion": "success"
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Moon_Lord",
+    "https://calamitymod.wiki.gg/wiki/Astrum_Deus",
+    "https://calamitymod.wiki.gg/wiki/Astral_Ore",
+    "https://calamitymod.wiki.gg/wiki/Astral_armor",
+    "https://calamitymod.wiki.gg/wiki/Starblight_Soot",
+    "https://calamitymod.wiki.gg/wiki/Hide_of_Astrum_Deus",
+    "https://calamitymod.wiki.gg/wiki/Guide:Class_setups/Hardmode"
+  ],
+  "deferred": [
+    "alternate Astral Ore gathering path",
+    "post-Moon Lord UI and slots",
+    "real game and browser tests"
+  ],
+  "status": "actual-catalog CI pending"
+}

@@ -17,6 +17,7 @@ on:
       - 'tools/check-boss-mid-v134-c.mjs'
       - 'tools/check-boss-mid-v134-d.mjs'
       - 'tools/check-boss-mid-v134-e.mjs'
+      - 'tools/check-boss-mid-v134-f.mjs'
       - '.github/workflows/accessory-preferences-v133.yml'
 permissions:
   contents: read
@@ -39,4 +40,5 @@ jobs:
       - run: node tools/check-boss-mid-v134-c.mjs
       - run: node tools/check-boss-mid-v134-d.mjs
       - run: node tools/check-boss-mid-v134-e.mjs
+      - run: node tools/check-boss-mid-v134-f.mjs
       - run: node tools/check-accessory-preferences-v133.mjs

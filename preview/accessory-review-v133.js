@@ -20,6 +20,7 @@ const localFlags={
 };
 const localEvil={[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [C+"HideofAstrumDeus"]:["트루 밀리 타격 시 별 공격 · 피격 시 폭발 및 트루 밀리 강화",["trueMelee","extraProjectile"],W+"Hide_of_Astrum_Deus"],
  [T+"2609"]:["비행 이동 및 느린 낙하",["flight"],W+"Wings"],
  [C+"BloodPact"]:["최대 체력 및 회복 물약 회복량 증가 · 출혈 계열 면역",["maxLife","healing"],W+"Blood_Pact"],
  [C+"FleshTotem"]:["마나 저장 및 피격 시 유도 투사체 방출",["mana","extraProjectile"],W+"Flesh_Totem"],

@@ -635,7 +635,36 @@ for(const [id,slug,spawn,pattern,arena,tips] of [
  hardRecords[id]=r;
 }
 
+/* V134-F: Moon Lord first clear, Astrum Deus gear and crafting station gates. */
+const moon=N+"396";
+Object.assign(labels,{[moon]:"문 로드"});
+drop(C+"StarblightSoot",C+"AstralSlime",W+"Starblight_Soot","하드모드 아스트랄 감염지 아스트랄 슬라임 등 처치",true,[wall]);
+natural(C+"AstralOre",W+"Astral_Ore","아스트럼 데우스 처치 후 아스트랄 감염지 광석 채굴 · 곡괭이 위력 210% 이상 필요 · 골렘 이후 픽소 경로 기준");
+proofs[C+"AstralOre"].prerequisites=[wall,deus,golem];
+recipe(C+"AstralBar",3532,[[C+"AstralOre",2],[C+"StarblightSoot",3]],"Terraria/LunarCraftingStation",W+"Astral_Bar","아스트랄 광석 2 + 별빛 그을음 3 · 고대의 머니퓰레이터",[deus,cult]);proofs[C+"AstralBar"].requiresAny=[T+"3549"];
+for(const [key,rid,n,slug] of [["AstralHelm",3262,12,"Astral_armor"],["AstralBreastplate",3263,24,"Astral_armor"],["AstralLeggings",3264,18,"Astral_armor"],["AstralPike",4610,12,"Astral_Pike"],["AstralBlaster",4728,12,"Astral_Blaster"],["AstralStaff",4519,12,"Astral_Staff"]]){
+ recipe(C+key,rid,[[C+"AstralBar",n]],"Terraria/LunarCraftingStation",W+slug,"아스트랄 주괴 "+n+" · 고대의 머니퓰레이터",[deus,cult]);proofs[C+key].requiresAny=[T+"3549"];
+}
+for(const [key,slug] of [["TheMicrowave","The_Microwave"],["StarSputter","Star_Sputter"],["StarShower","Star_Shower"],["StarspawnHelixStaff","Starspawn_Helix_Staff"],["RegulusRiot","Regulus_Riot"]]){
+ bossdrop(C+key,deus,C+"AstrumDeusBag",W+slug,"아스트럼 데우스 전투 완전 종료 후 선행 처치 보상 · 개별 획득 확정 아님");proofs[C+key].deusFinalDrop=true;
+}
+expertBag(C+"HideofAstrumDeus",deus,C+"AstrumDeusBag",W+"Hide_of_Astrum_Deus","아스트럼 데우스 전투 완전 종료 후 전문가 이상 보물 가방");
+proofs[C+"HideofAstrumDeus"].deusFinalDrop=true;
+meta(C+"HideofAstrumDeus","offense",["melee"],"트루 밀리 타격 시 별 공격 · 피격 시 폭발과 트루 밀리 강화 · 일반 투사체 근접 세팅과 구분","farm","astralHide");
+const moonRecord=JSON.parse(JSON.stringify(hardRecords[deus]));
+Object.assign(moonRecord,{revision:"V134-F",source:W+"Moon_Lord",allowed:[...new Set([...hardRecords[deus].allowed,deus])],gateLabels:labels,
+spawn:"천체 이벤트의 네 기둥을 모두 파괴하면 문 로드 등장. 첫 처치 이후에는 천상의 인장으로 반복 소환 가능. 아스트럼 데우스는 권장 선행이지 필수 소환 조건 아님.",
+route:"권장: 광신도 이후 천체 이벤트 및 아스트럼 데우스 장비 비교. 광신도·각 기둥·데우스의 선행 처치 여부를 개별 선택. 문 로드 처치 후 보상과 천상의 양파 슬롯은 첫 처치 추천에서 제외.",
+pattern:["손과 이마의 눈이 열린 구간을 공격하고 이마의 환영 광선을 예고하는 동작에 대비해 수직 회피 경로를 확보하세요. 리벤전스 이상에서는 광선 회전이 빨라지므로 벽 뒤 정지만으로 회피하지 마세요.","세 눈을 처치한 뒤 노출된 핵을 공격. 분리된 진정한 크툴루의 눈의 탄막과 본체 공격을 동시에 관찰하고 순환 이동을 유지하세요."],
+arena:"넓은 지표 왕복 및 상하 이동 공간을 구성하고 충분한 비행 회복 지점 확보. 환영 광선 회피를 위해 수직 이동과 방향 전환 여유를 두세요.",
+classTips:{melee:"태양의 분출·여명과 아스트랄 파이크 등 사거리 후보를 비교. 트루 밀리 장신구는 실제 접촉형 무기와 사용할 때만 우선 고려.",ranged:"손과 이마의 눈이 열릴 때 집중 공격. 소용돌이 무기·별의 소리의 탄약과 실제 명중률 비교.",magic:"성운 무기와 아스트랄 지팡이·별의 폭포의 유도 및 공격 지속률 비교. 마나가 부족할 때는 회피 우선.",summon:"소성단 소환체와 별의 탄생 나선 지팡이의 추적 및 핵 타격 유지율 비교. 채찍 사용 중 광선 경로 주의.",rogue:"사자자리 폭동과 선행 로그 무기를 비교하고 스텔스 충전을 위해 위험한 위치에 정지하지 않기."}});
+for(const [job,keys] of Object.entries({melee:["TheMicrowave"],ranged:["StarSputter"],magic:["StarShower"],summon:["StarspawnHelixStaff"],rogue:["RegulusRiot"]}))moonRecord.weapons[job].farm.unshift(...keys.map(k=>C+k));
+for(const [job,key] of [["melee","AstralPike"],["ranged","AstralBlaster"],["magic","AstralStaff"]])for(const tier of ["standard","farm"])moonRecord.weapons[job][tier].unshift(C+key);
+for(const job of jobs)moonRecord.armor[job].unshift({label:"아스트랄 공용 방어구 · 데우스·광신도 이후",ids:[C+"AstralHelm",C+"AstralBreastplate",C+"AstralLeggings"]});
+hardRecords[moon]=moonRecord;
+
 const accessoryFocus={
+ [moon]:["flight","speed","dash","survival","offense"],
  [rav]:["flight","speed","survival","dash","offense"],[cult]:["flight","speed","dash","offense","survival"],[deus]:["flight","speed","dash","offense","survival"],
  [empress]:["flight","speed","dash","survival","offense"],[fishron]:["dash","flight","speed","survival","offense"],
  [golem]:["survival","dash","offense","speed","flight"],[pbg]:["flight","speed","dash","survival","offense"],
@@ -715,6 +744,7 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  if(p.kind==="segment")return D.npcs?.[p.npc]&&loot(x,p.npc,"npc",c=>w==="master"?eq(c,["This is a Master Mode drop rate"]):c.length===2&&c.some(t=>t.endsWith("+NotMasterMode"))&&c.some(t=>w==="classic"?t.endsWith("+NotExpert"):t==="This is an Expert Mode drop rate"))?p:null;
  if(p.kind==="bossDrop"){
  if(p.pairedEncounter){const both=[C+"Anahita",C+"Leviathan"];const dual=(c,expert)=>c.length===2&&c.includes("CalamityMod.DropHelper+LambdaDropRuleCondition")&&(expert?c.includes("This is an Expert Mode drop rate"):c.some(k=>k.endsWith("+NotExpert")));return w==="classic"?both.every(n=>loot(x,n,"npc",c=>dual(c,false)))?p:null:loot(x,p.bag,"item",c=>!c.length)&&both.every(n=>loot(D.items[p.bag],n,"npc",c=>dual(c,true)))?p:null;}
+ if(p.deusFinalDrop){const final=(c,expert)=>c.length===2&&c.includes('CalamityMod.DropHelper+LambdaDropRuleCondition')&&(expert?c.includes('This is an Expert Mode drop rate'):c.some(k=>k.endsWith('+NotExpert')));return w==='classic'?loot(x,p.npc,'npc',c=>final(c,false))?p:null:loot(x,p.bag,'item',c=>!c.length)&&loot(D.items[p.bag],p.npc,'npc',c=>final(c,true))?p:null;}
  if(p.normalSeedFishron){const normal=c=>c.length===2&&c.some(k=>k.endsWith('+NotRemixSeed'))&&c.some(k=>k.endsWith('+NotExpert'));return w==='classic'?loot(x,p.npc,'npc',normal)?p:null:loot(x,p.bag,'item',c=>!c.length)&&loot(D.items[p.bag],p.npc,'npc',mode)?p:null;}
  if(p.twinSoul){const twinLoot=c=>c.length===2&&c.some(k=>k.endsWith("+MissingTwin"))&&c.some(k=>k.endsWith("+NotExpert"));return w==="classic"?loot(x,p.npc,"npc",twinLoot)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",c=>mode(c)||c.length===2&&c.some(k=>k.endsWith("+MissingTwin"))&&c.includes("This is an Expert Mode drop rate"))?p:null;}
  return w==="classic"?loot(x,p.npc,"npc",mode)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;
