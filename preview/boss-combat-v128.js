@@ -145,6 +145,52 @@ function acquisitionProof(boss,id,w){
     exact(C+'UelibloomBar',3542,1,[[C+'UelibloomOre',4]],['Terraria/AdamantiteForge'])&&
     dropPath(D.items[T+'490'],N+'113',T+'3324')&&loot(D.items[C+'UelibloomOre'],C+'BloomSlime','npc',c=>c.length===0)&&
     D.stationsV41?.tiles?.['Terraria/AdamantiteForge']?p:null;
+ if(p.kind==='specialistRoute'){
+   const station=k=>!!D.stationsV41?.tiles?.['Terraria/'+k];
+   const R=(item,rid,ingredients,tile,amount=1,conditions=[])=>exact(item,rid,amount,ingredients,tile?['Terraria/'+tile]:[],conditions);
+   const direct=(id,npc)=>loot(D.items[id],npc,'npc',c=>c.length===0);
+   const modeLoot=(id,npc)=>loot(D.items[id],npc,'npc',w==='classic'?notExpert:expert);
+   const container=(id,bag)=>loot(D.items[id],bag,'item',c=>c.length===0);
+   const mech=[N+'113',N+'134',N+'125',N+'127'],golem=[...mech,N+'262',N+'245'],lunar=[...golem,N+'439',N+'35'];
+   const scoria=()=>req(golem)&&R(C+'ScoriaBar',3539,[[C+'ScoriaOre',4]],'AdamantiteForge')&&D.items[C+'ScoriaOre']&&dropPath(D.items[T+'1294'],N+'245',T+'3329')&&station('AdamantiteForge');
+   const manipulator=()=>req(lunar)&&direct(T+'3549',N+'439')&&station('LunarCraftingStation');
+   if(id===T+'1343')return scoria()&&avengerPath()&&R(id,2891,[[T+'1322',1],[T+'936',1],[C+'ScoriaBar',8]],'TinkerersWorkbench')&&
+     R(T+'936',2890,[[T+'897',1],[T+'935',1]],'TinkerersWorkbench')&&R(T+'897',2889,[[T+'536',1],[T+'211',1]],'TinkerersWorkbench')&&
+     direct(T+'1322',N+'60')&&loot(D.items[T+'536'],N+'85','npc',c=>same(c,['Terraria.GameContent.ItemDropRules.Conditions+NotRemixSeed']))&&container(T+'211',T+'3987')&&station('TinkerersWorkbench')?p:null;
+   if(id===T+'4005')return req([...mech,N+'262'])&&R(id,3110,[[T+'1300',1],[T+'3015',1]],'TinkerersWorkbench')&&modeLoot(T+'1300',N+'291')&&direct(T+'3015',N+'473')&&direct(T+'3016',N+'474')&&R(T+'3015',3060,[[T+'3016',1]],'TinkerersWorkbench',1,['In a Graveyard biome'])&&station('TinkerersWorkbench')?p:null;
+   if(id===C+'SigilofCalamitas')return scoria()&&req([C+'CalamitasClone'])&&acquisitionProof(boss,T+'2220',w)&&
+     R(id,3193,[[T+'2220',1],[C+'ScoriaBar',8],[C+'AshesofCalamity',15]],'MythrilAnvil')&&dropPath(D.items[C+'AshesofCalamity'],C+'CalamitasClone',C+'CalamitasCloneBag')&&station('MythrilAnvil')?p:null;
+   if(id===C+'StatisCurse')return manipulator()&&req([N+'222'])&&R(id,3201,[[C+'StatisBlessing',1],[C+'TheFirstShadowflame',1],[T+'3459',6]],'LunarCraftingStation')&&
+     R(C+'StatisBlessing',3200,[[T+'1864',1],[T+'1158',1],[T+'2998',1],[T+'422',30],[C+'EssenceofSunlight',5]],'MythrilAnvil')&&
+     R(T+'1864',2892,[[T+'1845',1],[T+'1167',1]],'TinkerersWorkbench')&&acquisitionProof(boss,T+'1845',w)&&acquisitionProof(boss,T+'2998',w)&&
+     D.npcs[N+'228']&&D.items[T+'1167']&&D.items[T+'1158']&&D.items[T+'369']&&D.npcs[N+'20']&&
+     R(T+'422',176,[[T+'126',10],[T+'501',2],[T+'369',1]],null,10)&&R(T+'126',174,[[T+'31',1]],null,1,['Near water'])&&R(T+'31',173,[[T+'170',1]],'Furnaces',2)&&D.items[T+'169']&&
+     direct(T+'501',N+'75')&&modeLoot(C+'EssenceofSunlight',N+'87')&&modeLoot(C+'TheFirstShadowflame',N+'471')&&modeLoot(T+'3459',N+'493')&&station('MythrilAnvil')&&station('TinkerersWorkbench')&&station('Furnaces')?p:null;
+   if(id===C+'StarTaintedGenerator')return scoria()&&req([C+'Cryogen',C+'DesertScourgeHead',C+'SlimeGodCore',C+'AquaticScourgeHead',C+'AstrumAureus'])&&
+     R(id,3199,[[C+'JellyChargedBattery',1],[C+'NuclearFuelRod',1],[C+'StarbusterCore',1],[C+'LifeAlloy',3]],'MythrilAnvil')&&
+     R(C+'JellyChargedBattery',3166,[[C+'WulfrumBattery',1],[C+'VoltaicJelly',1],[C+'PurifiedGel',10],[C+'StormlionMandible',2]],'Anvils')&&
+     direct(C+'WulfrumBattery',C+'WulfrumRover')&&loot(D.items[C+'VoltaicJelly'],C+'GhostBell','npc',c=>same(c,['Drops: After defeating the Desert Scourge']))&&dropPath(D.items[C+'PurifiedGel'],C+'SlimeGodCore',C+'SlimeGodBag')&&direct(C+'StormlionMandible',C+'Stormlion')&&direct(C+'NuclearFuelRod',C+'CragmawMire')&&
+     loot(D.items[C+'StarbusterCore'],C+'StellarCulex','npc',c=>same(c,['CalamityMod.DropHelper+LambdaDropRuleCondition']))&&
+     R(C+'LifeAlloy',3536,[[C+'CryonicBar',1],[C+'PerennialBar',1],[C+'ScoriaBar',1]],'MythrilAnvil')&&R(C+'CryonicBar',3535,[[C+'CryonicOre',4]],'AdamantiteForge')&&R(C+'PerennialBar',3538,[[C+'PerennialOre',4]],'AdamantiteForge')&&direct(C+'CryonicOre',C+'CryoSlime')&&direct(C+'PerennialOre',C+'PerennialSlime')&&station('Anvils')&&station('MythrilAnvil')?p:null;
+   if(id===C+'DarkMatterSheath'){
+    const grouped=(item,key,ingredients,tile,groups)=>{
+     const r=D.recipes[key];
+     return D.items[item]?.recipes?.includes(key)&&r&&r.stack===1&&same(r.ingredients.map(i=>[i.id,i.stack]),ingredients)&&same(r.tiles,['Terraria/'+tile])&&same(r.groups,groups)&&!(r.conditions||[]).length&&ingredients.every(([i,n])=>D.items[i]&&n>0)&&station(tile);
+    };
+    const group=(k,members)=>same(D.groups?.[k]?.members,members);
+    const evilMaterial=(item,npc)=>loot(D.items[item],npc,'npc',c=>w==='master'?same(c,['This is a Master Mode drop rate']):c.length===2&&c.some(x=>x.endsWith('+NotMasterMode'))&&c.some(x=>w==='classic'?x.endsWith('+NotExpert'):x==='This is an Expert Mode drop rate'));
+    // Both native evil branches have independently documented early-boss material paths.
+    const corruption=dropPath(D.items[T+'57'],C+'HiveMind',C+'HiveMindBag')&&evilMaterial(T+'86',N+'13');
+    const crimson=dropPath(D.items[T+'1257'],C+'PerforatorHive',C+'PerforatorBag')&&evilMaterial(T+'1329',N+'267');
+    return manipulator()&&req([C+'BrimstoneElemental'])&&R(id,3141,[[C+'SilencingSheath',1],[C+'RuinMedallion',1],[C+'MeldBlob',14]],'LunarCraftingStation')&&
+      grouped(C+'SilencingSheath',3194,[[T+'57',8],[T+'225',10],[T+'86',3]],'TinkerersWorkbench',[31,38])&&grouped(C+'CoinofDeceit',3138,[[T+'20',12],[T+'57',8]],'Anvils',[25,31])&&
+      group(25,[T+'20',T+'703'])&&group(31,[T+'57',T+'1257'])&&group(38,[T+'86',T+'1329'])&&corruption&&crimson&&D.npcs[N+'266']&&
+      R(T+'225',1946,[[T+'150',7]],'Loom')&&D.items[T+'150']&&container(T+'20',T+'3979')&&container(T+'703',T+'3979')&&
+      R(C+'RuinMedallion',3189,[[C+'CoinofDeceit',1],[C+'UnholyCore',4],[C+'EssenceofHavoc',2]],'MythrilAnvil')&&
+      R(C+'UnholyCore',3543,[[C+'InfernalSuevite',3],[T+'174',2]],'Hellforge')&&direct(C+'InfernalSuevite',C+'InfernalCongealment')&&direct(C+'EssenceofHavoc',C+'InfernalCongealment')&&D.items[T+'174']&&modeLoot(C+'MeldBlob',N+'402')&&station('Loom')&&station('Hellforge')&&station('MythrilAnvil')?p:null;
+   }
+   return null;
+ }
  if(p.kind==='vampiricChain')return req([N+'113',N+'134',N+'125',N+'127',N+'262',C+'CalamitasClone'])&&
     exact(id,3217,1,[[C+'RaidersTalisman',1],[C+'RottenDogtooth',1],[C+'SolarVeil',10],[T+'1520',1]],['Terraria/MythrilAnvil'])&&
     exact(C+'RaidersTalisman',3185,1,[[T+'259',5],[T+'5070',5],[T+'173',20]],['Terraria/Anvils'])&&
@@ -192,8 +238,9 @@ function slotPlan(boss,w,job,profile,n){
  const verified=id=>id&&!!acquisitionProof(boss,id,w);
  const fallback=d.classFallbacks?.[job]?.find(verified);
  const upgraded=(d.classUpgrades?.[job]||[]).filter(verified);
- const primary=profile==='alternative'?fallback:job==='rogue'?(upgraded.find(id=>id===C+'VampiricTalisman')||fallback):upgraded[0]||fallback;
- const secondary=upgraded.find(id=>id!==primary);
+ const preferred={melee:'Terraria/items/1343',ranged:'Terraria/items/4005',magic:C+'SigilofCalamitas',summon:C+'StatisCurse',rogue:C+'DarkMatterSheath'};
+ const primary=profile==='alternative'?fallback:profile==='farm'&&upgraded.includes(preferred[job])?preferred[job]:job==='rogue'?(upgraded.find(id=>id===C+'VampiricTalisman')||fallback):upgraded[0]||fallback;
+ const secondary=upgraded.find(id=>id!==primary&&!specialistConflict(boss,id,primary));
  const off=profile==='farm'?C+'ReaperToothNecklace':profile==='alternative'?C+'SandSharkToothNecklace':null;
  const entries=[C+'ElysianWings',C+'ElysianAegis',primary,off||secondary,w==='classic'?null:C+'Affliction',off?secondary:null,null];
  if(profile==='alternative'&&job==='melee')entries[5]=null;
