@@ -1,0 +1,30 @@
+{
+  "version": 114,
+  "base": 113,
+  "scope": "Korean-first guide display names from existing catalog",
+  "tests": [
+    "exact registered display names",
+    "preserve target IDs",
+    "English fallback unchanged",
+    "already Korean names unchanged",
+    "armor group localized",
+    "ambiguous labels list without selecting one",
+    "NPC full name localized",
+    "standalone Fish correct item",
+    "nonentity English unchanged",
+    "particle consonant and rieul",
+    "no particle substring change"
+  ],
+  "changes": [
+    "matched English labels use same name() as mini catalog",
+    "source text and anchor keys unchanged; original English tooltip",
+    "localize group labels without arbitrary choice",
+    "adjust simple Korean particles",
+    "localize selected headings, table cells and accessibility labels"
+  ],
+  "limitations": [
+    "Actual full catalog and browser unavailable; fixture Korean labels are synthetic.",
+    "Items without Korean registered names retain existing display name; unmatched text is not guessed.",
+    "Display only, no raw guide or catalog changes."
+  ]
+}
