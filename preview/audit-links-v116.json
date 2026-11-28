@@ -1,0 +1,67 @@
+{
+  "version": 116,
+  "base": 115,
+  "scope": "all active guide modes, source field traversal, contextual material cell matching, catalog-backed Harpy/Ectoplasm aliases and browser candidate report",
+  "sourceCounts": {
+    "fields": 4835,
+    "ectoplasm": 8,
+    "harpy": 3,
+    "materialRows": 59
+  },
+  "tests": [
+    {
+      "source": "심령체",
+      "context": "material",
+      "ok": true
+    },
+    {
+      "source": "심령체를 얻습니다.",
+      "ok": true
+    },
+    {
+      "source": "하피 등 하늘 관련 적 사냥.",
+      "ok": true
+    },
+    {
+      "source": "Harpy",
+      "ok": true
+    },
+    {
+      "source": "하피의 날개",
+      "ok": true
+    },
+    {
+      "source": "Fish",
+      "ok": true
+    },
+    {
+      "source": "Devil Fish",
+      "ok": true
+    },
+    {
+      "source": "나침반",
+      "context": "material",
+      "ok": true
+    }
+  ],
+  "negative": [
+    {
+      "source": "코어를 기준으로 비교",
+      "ok": true
+    },
+    {
+      "source": "나무 밑동",
+      "ok": true
+    },
+    {
+      "source": "나침반을 기준으로 이동",
+      "ok": true
+    }
+  ],
+  "syntax": "all changed JS files parse",
+  "limitations": [
+    "Full 18 MB registered catalog returned empty from connector and direct network DNS unavailable; fixtures are synthetic, IDs for new rules resolve by actual registered English names at runtime.",
+    "Full catalog audit and actual rendered browser UI not executed here. Browser release diagnostic exposes both regression tests and full candidate coverage.",
+    "No blanket automatic NPC linking; unresolved/ambiguous candidates need manual context review."
+  ]
+}
