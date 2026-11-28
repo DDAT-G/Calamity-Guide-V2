@@ -407,6 +407,16 @@ recipe(T+"4007",2837,[[T+"3212",1],[T+"1132",1]],TW,V+"Stinger_Necklace",goblin+
 meta(T+"4007","offense",all,"방어 관통 및 피격 시 벌·꿀 버프 · 하위 장신구와 중복 추천 보류","farm","necklace");
 accessoryMeta[T+"4007"].upgrade=true;
 
+/* V133-C2: mod-specific accessories, reviewed spawn and event gates. */
+accNatural(C+"LuxorsGift",W+"Luxor%27s_Gift","지하 사막 사당의 사암 상자 탐색 · 판매 경로 제외","offense",all,"사용 무기 종류에 따른 추가 투사체 공격 · 모든 무기에 발동하는 것은 아님","farm","luxor");
+drop(C+"RottenDogtooth",C+"Rotdog",W+"Rotten_Dogtooth","크툴루의 눈 처치 이후 밤 지표의 부패한 개 드롭",false,[eye]);
+meta(C+"RottenDogtooth","offense",["rogue"],"스텔스 일격 피해 및 방어 약화 디버프 보조 · 일반 연사만 사용하면 이득 제한","farm","dogtooth");
+drop(C+"TheFirstShadowflame",N+"471",W+"The_First_Shadowflame","하드모드 고블린 부대 이벤트의 고블린 워록 드롭",true,[wall]);
+meta(C+"TheFirstShadowflame","summon",["summon"],"미니언 공격에 그림자불꽃 디버프 부여 · 면역 대상은 효과 제한","farm","shadowflame");
+drop(C+"NuclearFuelRod",C+"CragmawMire",W+"Nuclear_Fuel_Rod","바다의 무법자 처치 이후 황산비 2단계 바위구멍 수렁 처치 · 본 가이드의 보수적 기계 보스 1종 이후 경로",false,[wall,aquatic]);
+proofs[C+"NuclearFuelRod"].minMechs=1;
+meta(C+"NuclearFuelRod","summon",["summon"],"미니언 슬롯과 추가 방사능 공격 보조 · 배터리 계열과 비교","farm","battery");
+
 const accessoryFocus={
  [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],
  [eow]:["vertical","speed","offense","survival"],[brain]:["dash","vertical","offense","survival","speed"],[hive]:["speed","vertical","offense","survival"],[perf]:["vertical","survival","speed","offense"],

@@ -9,6 +9,7 @@ on:
       - 'tools/check-accessory-preferences-v133.mjs'
       - 'tools/check-accessory-slots-v133.mjs'
       - 'tools/check-accessory-expansion-v133.mjs'
+      - 'tools/check-accessory-expansion-v133-c2.mjs'
       - '.github/workflows/accessory-preferences-v133.yml'
 permissions:
   contents: read
@@ -23,4 +24,5 @@ jobs:
           node-version: '22'
       - run: node tools/check-accessory-slots-v133.mjs
       - run: node tools/check-accessory-expansion-v133.mjs
+      - run: node tools/check-accessory-expansion-v133-c2.mjs
       - run: node tools/check-accessory-preferences-v133.mjs

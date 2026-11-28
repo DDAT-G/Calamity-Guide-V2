@@ -1,0 +1,33 @@
+{
+  "version": "V133-C2",
+  "candidates": 66,
+  "added": [
+    "CalamityMod/LuxorsGift",
+    "CalamityMod/RottenDogtooth",
+    "CalamityMod/TheFirstShadowflame",
+    "CalamityMod/NuclearFuelRod"
+  ],
+  "checks": 87,
+  "errors": 0,
+  "previousActualCI": {
+    "run": 46174655506,
+    "plans": 171540,
+    "expansionChecks": 16213,
+    "empty": 0,
+    "errors": 0
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Luxor%27s_Gift",
+    "https://calamitymod.wiki.gg/wiki/Rotdog",
+    "https://calamitymod.wiki.gg/wiki/Rotten_Dogtooth",
+    "https://calamitymod.wiki.gg/wiki/The_First_Shadowflame",
+    "https://calamitymod.wiki.gg/wiki/Nuclear_Fuel_Rod",
+    "https://calamitymod.wiki.gg/wiki/Acid_Rain"
+  ],
+  "limits": [
+    "Actual split item and NPC records inspected; metadata checks executed; full current catalog CI pending.",
+    "Luxor shrine path is documented, not world generation simulation.",
+    "Nuclear Fuel Rod uses conservative one-mech gate matching existing guide route, not absolute earliest acquisition.",
+    "No exact effect/DPS measurement or browser testing."
+  ]
+}

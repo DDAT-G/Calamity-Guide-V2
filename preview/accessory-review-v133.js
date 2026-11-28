@@ -9,13 +9,21 @@ const flagInfo={
  merchant:{label:"상인 입주",source:V+"Merchant"},
  witchDoctor:{label:"주술사 입주",source:V+"Witch_Doctor"},
  night:{label:"밤에 구매",source:V+"Pygmy_Necklace"},
+ hardGoblinArmy:{label:"하드모드 고블린 부대 이벤트 이용 가능",source:V+"Goblin_Army"},
+ acidRainTier2:{label:"황산비 2단계 전투 가능",source:W+"Acid_Rain"},
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [C+"TheFirstShadowflame"]:["hardGoblinArmy"],
+ [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
 const localEvil={[T+"111"]:"corruption"};
 const effects={
+ [C+"LuxorsGift"]:["무기 공격 종류에 따라 추가 투사체 발생 · 발동 제한 존재",["extraProjectile"],W+"Luxor%27s_Gift"],
+ [C+"RottenDogtooth"]:["스텔스 일격 피해 증가 및 방어 약화 디버프 부여",["stealthDamage","stealthDebuff"],W+"Rotten_Dogtooth"],
+ [C+"TheFirstShadowflame"]:["미니언 타격에 그림자불꽃 디버프 부여",["minionDebuff"],W+"The_First_Shadowflame"],
+ [C+"NuclearFuelRod"]:["미니언 슬롯 증가 및 추가 방사능 공격",["minionCapacity","minionExtraHit"],W+"Nuclear_Fuel_Rod"],
  [T+"982"]:["최대 마나와 마나 재생 보조",["maxMana","manaRegen"],V+"Mana_Regeneration_Band"],
  [T+"1595"]:["최대 마나 증가 및 피격 시 마나 회복",["maxMana","manaOnHit"],V+"Magic_Cuffs"],
  [T+"2221"]:["피격 시 마나 회복과 마나 별 수집 범위 확대",["manaOnHit","manaPickup"],V+"Celestial_Cuffs"],
@@ -116,6 +124,8 @@ function create(D,legacy,index){
 
  // These are pair-specific statements, not blanket exclusions for all upgrades.
  const relationships=[
+ {a:C+"NuclearFuelRod",b:C+"JellyChargedBattery",kind:"effect-nonstack",effect:"방사능 오라가 배터리의 추가 구체 생성 효과를 대체함 · 다른 효과 전체가 중첩 불가하다는 뜻은 아님",source:W+"Nuclear_Fuel_Rod"},
+ {a:C+"NuclearFuelRod",b:C+"StarTaintedGenerator",kind:"effect-nonstack",effect:"발전기 폭발이 핵연료봉 오라 효과를 대체함",source:W+"Star-Tainted_Generator"},
  {a:T+"1595",b:T+"2221",kind:"effect-nonstack",effect:"피격 시 마나 회복 효과 중첩 제한(바닐라 참고 · 칼라미티 실측 전 보수적 제외)",source:V+"Celestial_Cuffs",scope:"vanilla-reference"},
  {a:T+"1132",b:T+"4007",kind:"effect-nonstack",effect:"벌 소환 및 꿀 버프 중첩 제한(바닐라 참고 · 칼라미티 실측 전 보수적 제외)",source:V+"Stinger_Necklace",scope:"vanilla-reference"},
  {a:T+"3212",b:T+"4007",kind:"effect-stacks",effect:"방어 관통 중첩 가능(바닐라 참고 · 칼라미티 확인 전 같은 계열 제외 유지)",source:V+"Stinger_Necklace",scope:"vanilla-reference"},
