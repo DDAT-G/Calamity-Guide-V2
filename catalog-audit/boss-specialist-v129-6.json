@@ -1,0 +1,84 @@
+{
+  "source": {
+    "path": "preview/catalog-data.json",
+    "gitBlob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+    "bytes": 18074128,
+    "sha256": "d38082def8844e0e8e8c3b3f1832ede6a9b7db55061f12d4ae9ff312eaf39f13",
+    "version": "2.2.4",
+    "tml": "tModLoader v2026.9.3.1"
+  },
+  "counts": {
+    "items": 8126,
+    "npcs": 1058,
+    "recipes": 4960
+  },
+  "sourceCommit": "253bae8dc52560b07a4b5c710f9168aa76f059f3",
+  "proofs": 55,
+  "failures": [],
+  "checked": 105,
+  "slotFailures": [],
+  "slotFillDistribution": {
+    "4/5": 15,
+    "4/6": 6,
+    "5/6": 9,
+    "5/5": 15,
+    "6/6": 30,
+    "7/7": 30
+  },
+  "recipes": [
+    {
+      "en": "Statis' Curse",
+      "id": "CalamityMod/StatisCurse",
+      "ready": true,
+      "matched": 2,
+      "total": 2
+    },
+    {
+      "en": "Star-Tainted Generator",
+      "id": "CalamityMod/StarTaintedGenerator",
+      "ready": true,
+      "matched": 3,
+      "total": 3
+    },
+    {
+      "en": "Vampiric Talisman",
+      "id": "CalamityMod/VampiricTalisman",
+      "ready": true,
+      "matched": 2,
+      "total": 2
+    },
+    {
+      "en": "Dark Matter Sheath",
+      "id": "CalamityMod/DarkMatterSheath",
+      "ready": true,
+      "matched": 2,
+      "total": 2
+    },
+    {
+      "en": "Fire Gauntlet",
+      "id": "Terraria/items/1343",
+      "ready": true,
+      "matched": 2,
+      "total": 2
+    },
+    {
+      "en": "Recon Scope",
+      "id": "Terraria/items/4005",
+      "ready": true,
+      "matched": 1,
+      "total": 1
+    },
+    {
+      "en": "Sigil of Calamitas",
+      "id": "CalamityMod/SigilofCalamitas",
+      "ready": true,
+      "matched": 2,
+      "total": 2
+    }
+  ],
+  "limits": [
+    "Real split catalog and exact functions from committed source; not browser or game execution.",
+    "Natural mining, NPC sales, event availability and opaque lambda meanings use named documentation, not exported runtime flags.",
+    "Recommendation candidates only; no DPS or simultaneous equip proof."
+  ]
+}
