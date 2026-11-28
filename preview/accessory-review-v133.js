@@ -230,13 +230,13 @@ function create(D,legacy,index){
  const wings=[C+"SkylineWings",T+"761",T+"785",C+"HadalMantle",T+"2609",T+"4954",C+"ElysianWings",C+"TarragonWings",C+"SilvaWings",C+"WingsofRebirth"];
  for(let i=0;i<wings.length;i++)for(let j=i+1;j<wings.length;j++)relationships.push({a:wings[i],b:wings[j],kind:"equip-conflict",effect:"날개 동시 장착 제한",source:W+"Wings"});
  // Hybrid movement gear is recommended in its wing-enabled default form; do not treat the toggle as an unconditional equip ban.
- const hybrids=[C+"MoonWalkers",C+"VoidStriders",C+"SeraphTracers"];
+ const hybrids=[C+"MoonWalkers",C+"VoidStriders",C+"SeraphTracers"].filter(k=>legacy.accessoryMeta[k]);
  for(const a of hybrids)for(const b of Object.keys(legacy.accessoryMeta)){
   if(b===a||hybrids.includes(b)&&a>b)continue;
   const family=legacy.accessoryMeta[b].family;
   if(["wings","boots","frogLeg","jump","balloon"].includes(family))relationships.push({a,b,kind:"family-conservative",effect:family==="wings"?"날개 활성 상태에서는 다른 날개와 병용 불가 · 날개 끄기 가능":"하위 이동 장신구와 효과 중복 검토 전 보수적으로 교체 추천",source:W+a.slice(C.length).replace(/([a-z])([A-Z])/g,"$1_$2")});
  }
- for(const a of [C+"AngelTreads",T+"1164",T+"5331"])for(const b of Object.keys(legacy.accessoryMeta)){
+ for(const a of [C+"AngelTreads",T+"1164",T+"5331"].filter(k=>legacy.accessoryMeta[k]))for(const b of Object.keys(legacy.accessoryMeta)){
   if(a===b||[C+"AngelTreads",T+"1164",T+"5331"].includes(b)&&a>b)continue;
   const family=legacy.accessoryMeta[b].family;
   if((a===C+"AngelTreads"&&["boots","frogLeg","jump","balloon"].includes(family))||(a!==C+"AngelTreads"&&["jump","balloon"].includes(family)))relationships.push({a,b,kind:"family-conservative",effect:"이동 하위 효과 중복 검토 전 보수적으로 교체 추천",source:W+"Movement_Accessories"});

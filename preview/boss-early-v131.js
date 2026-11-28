@@ -1010,7 +1010,24 @@ for(const [id,role,family,rank,note] of [
  [C+"VoidStriders","flight","wings",5,"날개와 달리기 통합 · Shift+우클릭으로 날개 끄기 가능(추천은 날개 켠 상태)"],
  [C+"SeraphTracers","flight","wings",6,"날개와 달리기 통합 · Shift+우클릭으로 날개 끄기 가능(추천은 날개 켠 상태)"]
 ]){meta(id,role,all,note,"farm",family);accessoryMeta[id].upgrade=true;accessoryMeta[id].upgradeRank=rank;if(role==="flight")accessoryMeta[id].secondaryRoles=["speed"];if(id===C+"AngelTreads")accessoryMeta[id].secondaryRoles=["vertical"];}
-for(const id of [exo,scal])hardRecords[id].revision="V138-D";
+// V139-A: quarantine movement upgrades whose recipe differs from the live catalog.
+for(const k of ["AngelTreads","MoonWalkers","VoidStriders","SeraphTracers"])delete accessoryMeta[C+k];
+for(const id of [exo,scal])hardRecords[id].revision="V139-A";
+const exoDrops=[
+ ["melee","SpineOfThanatos","Spine_of_Thanatos","타나토스"],
+ ["ranged","TheJailor","The_Jailor","아레스"],
+ ["ranged","SurgeDriver","Surge_Driver","아르테미스·아폴로"],
+ ["summon","AresExoskeleton","Ares%27_Exoskeleton","아레스"],
+ ["summon","AtlasMunitionsBeacon","Atlas_Munitions_Beacon","타나토스"],
+ ["rogue","RefractionRotor","Refraction_Rotor","타나토스"]
+];
+for(const [j,k,slug,last] of exoDrops){bossdrop(C+k,exo,C+"DraedonBag",W+slug,"엑소 메카 전체 클리어 보상 · "+last+" 마지막 처치 경로 · 이전 클리어 이력에 따라 보상 가능");proofs[C+k].exoEncounter="weapon";hardRecords[scal].weapons[j].farm.unshift(C+k);}
+bossdrop(C+"ExoPrism",exo,C+"DraedonBag",W+"Exo_Prism","엑소 메카 전체 클리어 보상 · 마지막 기체와 무관");proofs[C+"ExoPrism"].exoEncounter="material";
+const scalDrops=[["melee","Violence"],["ranged","Condemnation"],["magic","Heresy"],["magic","Vehemence"],["summon","Perdition"],["summon","Vigilance"],["rogue","Sacrifice"]];
+for(const [j,k] of scalDrops){bossdrop(C+k,scal,C+"CalamitasCoffer",W+k,"슈프림 칼라미타스 선행 처치 보상 · 개별 무기 획득 확정 아님");hardRecords[exo].weapons[j].farm.unshift(C+k);}
+bossdrop(C+"AshesofAnnihilation",scal,C+"CalamitasCoffer",W+"Ashes_of_Annihilation","슈프림 칼라미타스 전체 클리어 보상");
+for(const id of [exo,scal])hardRecords[id].route=hardRecords[id].route.replace("상대 최종 보스 보상은 별도 검증 전 추천하지 않습니다.","상대 최종 보스 처치 상태를 선택하면 해당 보상 무기가 추가됩니다. 엑소 메카 무기는 마지막 처치 기체별 조건을 확인하세요.");
+
 
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
@@ -1100,6 +1117,7 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  if(p.kind==="enemy")return [p.npc,...(p.npcAlternatives||[])].some(n=>n!==boss&&D.npcs?.[n]&&loot(x,n,"npc",p.modeAndCondition?c=>c.length===2&&c.includes(p.modeAndCondition)&&c.some(k=>w==='classic'?k.endsWith('+NotExpert'):k==='This is an Expert Mode drop rate'):p.exactConditions?c=>eq(c,p.exactConditions):p.mode?mode:c=>!c.length))?p:null;
  if(p.kind==="segment")return D.npcs?.[p.npc]&&loot(x,p.npc,"npc",c=>w==="master"?eq(c,["This is a Master Mode drop rate"]):c.length===2&&c.some(t=>t.endsWith("+NotMasterMode"))&&c.some(t=>w==="classic"?t.endsWith("+NotExpert"):t==="This is an Expert Mode drop rate"))?p:null;
  if(p.kind==="bossDrop"){
+ if(p.exoEncounter){const mechIds=[C+"Apollo",C+"AresBody",C+"ThanatosHead"],lambda="CalamityMod.DropHelper+LambdaDropRuleCondition",weapon=p.exoEncounter==="weapon";const classic=c=>c.length===(weapon?3:2)&&c.filter(t=>t===lambda).length===(weapon?2:1)&&c.some(t=>t.endsWith("+NotExpert"));return w==="classic"?mechIds.every(n=>D.npcs?.[n]&&loot(x,n,"npc",classic))?p:null:loot(x,p.bag,"item",c=>weapon?eq(c,[lambda]):!c.length)&&mechIds.every(n=>D.npcs?.[n]&&loot(D.items[p.bag],n,"npc",mode))?p:null;}
  if(p.postProvidenceRavager)return w==="classic"?loot(x,p.npc,"npc",c=>c.length===2&&c.some(t=>t.endsWith("+NotExpert"))&&c.includes("Drops: After defeating Providence"))?p:null:loot(x,p.bag,"item",c=>eq(c,["CalamityMod.DropHelper+LambdaDropRuleCondition"]))&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;
  if(p.pairedEncounter){const both=[C+"Anahita",C+"Leviathan"];const dual=(c,expert)=>c.length===2&&c.includes("CalamityMod.DropHelper+LambdaDropRuleCondition")&&(expert?c.includes("This is an Expert Mode drop rate"):c.some(k=>k.endsWith("+NotExpert")));return w==="classic"?both.every(n=>loot(x,n,"npc",c=>dual(c,false)))?p:null:loot(x,p.bag,"item",c=>!c.length)&&both.every(n=>loot(D.items[p.bag],n,"npc",c=>dual(c,true)))?p:null;}
  if(p.deusFinalDrop){const final=(c,expert)=>c.length===2&&c.includes('CalamityMod.DropHelper+LambdaDropRuleCondition')&&(expert?c.includes('This is an Expert Mode drop rate'):c.some(k=>k.endsWith('+NotExpert')));return w==='classic'?loot(x,p.npc,'npc',c=>final(c,false))?p:null:loot(x,p.bag,'item',c=>!c.length)&&loot(D.items[p.bag],p.npc,'npc',c=>final(c,true))?p:null;}
