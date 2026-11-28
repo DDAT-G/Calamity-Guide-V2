@@ -371,10 +371,19 @@ function renderEarly(p,r,e){
   makeChoice('월드 악 지형',[['unknown','미확인'],['corruption','오염지대'],['crimson','진홍지대'],['both','양쪽 획득 경로 확보']],conditions.evil,v=>conditions.evil=v);
   for(const [k,f] of Object.entries(review.flags))makeChoice(f.label,[['unknown','미확인'],['yes','충족'],['no','미충족']],flags[k]===true?'yes':flags[k]===false?'no':'unknown',v=>{if(v==='unknown')delete flags[k];else flags[k]=v==='yes'});
  }
+ if(review&&state.job==='ranged'){
+  const label=add(acc,'label','주력 원거리 무기 유형 ');
+  const weapon=add(label,'select');weapon.setAttribute('aria-label','주력 원거리 무기 유형');
+  for(const [v,l] of [['any','미정·혼합 사용'],['arrow','활·화살 사용'],['stake','말뚝 사용'],['bullet','총기·총알 사용'],['other','기타 원거리 무기']]){const o=add(weapon,'option',l);o.value=v;}
+  weapon.value=conditions.rangedWeapon||'any';
+  weapon.addEventListener('change',()=>{conditions.rangedWeapon=weapon.value;updateAccessories()});
+  add(acc,'p','화살집은 화살·말뚝 사용 무기에 맞는 후보입니다. 총기 등 다른 탄종을 선택하면 제외됩니다. 미정·혼합은 후보로만 표시합니다.','bc-note');
+ }
  const routeStatus=id=>review?.evaluate(id,{boss:r.id,world:state.world,cleared,flags,evil:conditions.evil});
  function showRouteStatus(parent,id){
   const q=routeStatus(id);if(!q)return;
   add(parent,'p',q.state==='route-ready'?'등록된 획득 조건 충족 · 실제 보유 여부 별도':q.state==='conditional'?'조건부 획득 · '+q.unknown.map(review.label).join(', '):'조건 미충족 · '+q.missing.map(review.label).join(', '),'bc-note');
+  if(id==='Terraria/items/1321'&&state.job==='ranged'&&(!conditions.rangedWeapon||conditions.rangedWeapon==='any'))add(parent,'p','화살·말뚝 사용 무기에서만 비교할 후보','bc-note');
   const effect=review.records[id]?.effect;if(effect){add(parent,'p','효과 근거(정성 확인): '+effect.summary,'bc-note');for(const u of effect.sources)sourceLink(parent,'효과 참고',u);}
  }
  const bounds=early.accessoryBounds(r.id,state.world);
@@ -388,7 +397,7 @@ function renderEarly(p,r,e){
  const alternatives=add(acc,'div',undefined,'bc-gear-grid');
  function updateAccessories(){
   cells.replaceChildren();alternatives.replaceChildren();const n=Number(select.value);(state.earlyAccessorySlots??={})[key]=n;
-  const plan=early.accessoryPlan(D,r.id,state.world,state.job,state.profile,n,cleared,id=>routeStatus(id)?.state!=='blocked');if(!plan){status.textContent='검증된 슬롯 계획이 없습니다.';return}
+  const plan=early.accessoryPlan(D,r.id,state.world,state.job,state.profile,n,cleared,id=>routeStatus(id)?.state!=='blocked'&&(!review||review.weaponFit(id,state.job,state.job==='ranged'?(conditions.rangedWeapon||'any'):'any')));if(!plan){status.textContent='검증된 슬롯 계획이 없습니다.';return}
   status.textContent='추천 후보 '+plan.slots.filter(Boolean).length+'/'+n+'개 · 조건부 '+plan.slots.filter(id=>id&&routeStatus(id)?.state==='conditional').length+'개 · 보스 우선 역할: '+plan.focus.map(k=>roles[k]).join(' → ');
   plan.slots.forEach((id,i)=>{const box=add(cells,'div',undefined,'bc-slot');add(box,'h3',(i+1)+'번 슬롯 · '+(id?roles[early.accessoryMeta[id].role]:'미확정'));if(!id){add(box,'p','검증된 후보 부족 · 보유 장비로 보완','bc-note');return}const m=early.accessoryMeta[id],q=early.proof(D,r.id,id,state.world,new Set(),cleared);item(box,id);add(box,'p',m.reason,'bc-note');add(box,'p',q.note,'bc-note');sourceLink(box,'획득 근거',q.source);showRouteStatus(box,id);});
   const alt=add(alternatives,'div',undefined,'bc-slot');add(alt,'h3','교체 후보 · 동시에 전부 착용하지 않음');
