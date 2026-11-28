@@ -529,6 +529,26 @@ jobs:
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
                       page.screenshot(path=f'qa-v128/prehardmode-{width}.png',full_page=True)
                   check('V131-B pre-hardmode independent and alternative progression gates',prehardmode_branch_batch)
+                  def prehardmode_profile_presentation():
+                      assert page.evaluate("()=>window.bossCombatV128.open('Terraria/npcs/50',false)")
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='로그',exact=True).click()
+                      page.get_by_role('group',name='세팅 유형').get_by_role('button',name='고성능 파밍').click()
+                      assert page.get_by_text('현재 선행 처치 상태에서 별도 파밍 후보가 확인되지 않았습니다.',exact=False).count()==1
+                      assert page.get_by_text('추가 탐험·파밍 무기',exact=True).count()==0
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/WulfrumKnife"]').count()==1
+                      assert page.evaluate("()=>window.bossCombatV128.open('Terraria/npcs/4',false)")
+                      gate=page.get_by_role('checkbox',name='사막의 무법자 선행 처치 완료')
+                      gate.uncheck()
+                      weapon=page.locator('.bc-gear button[data-mini-id="CalamityMod/ScourgeoftheDesert"]')
+                      assert weapon.count()==0
+                      gate.check()
+                      assert page.get_by_text('추가 탐험·파밍 무기',exact=True).count()==1
+                      assert weapon.count()==1
+                      assert page.locator('.bc-gear button[data-mini-id="CalamityMod/WulfrumKnife"]').count()==1
+                      gate.uncheck()
+                      assert weapon.count()==0
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                  check('V131-C truthful farming fallback and no duplicate weapon cards',prehardmode_profile_presentation)
                   check('console errors',lambda: (_ for _ in ()).throw(AssertionError(errors)) if errors else None)
                   page.close()
               browser.close()
