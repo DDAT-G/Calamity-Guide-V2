@@ -1,0 +1,38 @@
+{
+  "version": 110,
+  "base": 109,
+  "tests": [
+    "legacy records deduplicated, invalid IDs removed, child preserved",
+    "stale tab uses latest stored favorites before mutation",
+    "storage event updates other tab",
+    "recent records preserved across tabs",
+    "blocked storage keeps session changes",
+    "failed write not replaced by stale storage on focus",
+    "successful subsequent write recovers storage",
+    "500 favorite cap",
+    "30 recent cap",
+    "malformed external storage does not wipe session",
+    "storage clear syncs empty list",
+    "direct reader restores page and scroll",
+    "advanced source jump retains origin",
+    "invalid page rejected",
+    "mismatched chapter rejected",
+    "invalid origin mode rejected"
+  ],
+  "changes": [
+    "sync library across tabs and refresh before mutations",
+    "retain local session changes after blocked writes",
+    "deduplicate and validate restored reader expansion keys",
+    "update stale introduction copy"
+  ],
+  "limitations": [
+    "Storage and reader decoder tested using actual source functions with mocked localStorage/DOM and minimal data. Cross-tab sync is best effort, not transactional; simultaneous writes may race and a later recovery write can overwrite another tab.",
+    "Full live browser, responsive layout, 18MB catalog and gameplay not tested. V108 full catalog audit pending.",
+    "Existing storage keys and serialized record format preserved. Preview only. No new boss combat tab."
+  ],
+  "remaining": [
+    "Run guideIntegrityV107() and guideCrossAuditV108() against loaded catalog",
+    "Manual desktop/mobile guide → mini catalog → full catalog → return, search and favorites",
+    "Resolve actual failures, if any, before stable baseline"
+  ]
+}
