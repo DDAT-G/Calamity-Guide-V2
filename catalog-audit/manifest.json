@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "source": {
+    "path": "preview/catalog-data.json",
+    "gitBlob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+    "bytes": 18074128,
+    "sha256": "d38082def8844e0e8e8c3b3f1832ede6a9b7db55061f12d4ae9ff312eaf39f13",
+    "version": "2.2.4",
+    "tml": "tModLoader v2026.9.3.1"
+  },
+  "maxPartBytes": 650000,
+  "sections": {
+    "version": {
+      "kind": "value",
+      "value": "2.2.4"
+    },
+    "tml": {
+      "kind": "value",
+      "value": "tModLoader v2026.9.3.1"
+    },
+    "items": {
+      "kind": "object",
+      "count": 8126,
+      "parts": [
+        {
+          "path": "items/part-001.json",
+          "bytes": 649577,
+          "count": 1122
+        },
+        {
+          "path": "items/part-002.json",
+          "bytes": 649706,
+          "count": 1147
+        },
+        {
+          "path": "items/part-003.json",
+          "bytes": 649931,
+          "count": 964
+        },
+        {
+          "path": "items/part-004.json",
+          "bytes": 649599,
+          "count": 1139
+        },
+        {
+          "path": "items/part-005.json",
+          "bytes": 644147,
+          "count": 1233
+        },
+        {
+          "path": "items/part-006.json",
+          "bytes": 649980,
+          "count": 1267
+        },
+        {
+          "path": "items/part-007.json",
+          "bytes": 649751,
+          "count": 991
+        },
+        {
+          "path": "items/part-008.json",
+          "bytes": 176735,
+          "count": 263
+        }
+      ]
+    },
+    "npcs": {
+      "kind": "object",
+      "count": 1058,
+      "parts": [
+        {
+          "path": "npcs/part-001.json",
+          "bytes": 430745,
+          "count": 1058
+        }
+      ]
+    },
+    "recipes": {
+      "kind": "object",
+      "count": 4960,
+      "parts": [
+        {
+          "path": "recipes/part-001.json",
+          "bytes": 649848,
+          "count": 3926
+        },
+        {
+          "path": "recipes/part-002.json",
+          "bytes": 210368,
+          "count": 1034
+        }
+      ]
+    },
+    "groups": {
+      "kind": "object",
+      "count": 60,
+      "parts": [
+        {
+          "path": "groups/part-001.json",
+          "bytes": 9751,
+          "count": 60
+        }
+      ]
+    },
+    "npcLoot": {
+      "kind": "object",
+      "count": 642,
+      "parts": [
+        {
+          "path": "npcLoot/part-001.json",
+          "bytes": 649162,
+          "count": 552
+        },
+        {
+          "path": "npcLoot/part-002.json",
+          "bytes": 74864,
+          "count": 90
+        }
+      ]
+    },
+    "npcGroups": {
+      "kind": "object",
+      "count": 42,
+      "parts": [
+        {
+          "path": "npcGroups/part-001.json",
+          "bytes": 8580,
+          "count": 42
+        }
+      ]
+    },
+    "npcGroupOf": {
+      "kind": "object",
+      "count": 145,
+      "parts": [
+        {
+          "path": "npcGroupOf/part-001.json",
+          "bytes": 7336,
+          "count": 145
+        }
+      ]
+    },
+    "npcCategories": {
+      "kind": "object",
+      "count": 955,
+      "parts": [
+        {
+          "path": "npcCategories/part-001.json",
+          "bytes": 28332,
+          "count": 955
+        }
+      ]
+    },
+    "bossChildren": {
+      "kind": "object",
+      "count": 31,
+      "parts": [
+        {
+          "path": "bossChildren/part-001.json",
+          "bytes": 10865,
+          "count": 31
+        }
+      ]
+    },
+    "bossParent": {
+      "kind": "object",
+      "count": 67,
+      "parts": [
+        {
+          "path": "bossParent/part-001.json",
+          "bytes": 3407,
+          "count": 67
+        }
+      ]
+    },
+    "bossRelated": {
+      "kind": "object",
+      "count": 5,
+      "parts": [
+        {
+          "path": "bossRelated/part-001.json",
+          "bytes": 687,
+          "count": 5
+        }
+      ]
+    },
+    "editorial": {
+      "kind": "object",
+      "count": 9184,
+      "parts": [
+        {
+          "path": "editorial/part-001.json",
+          "bytes": 649113,
+          "count": 629
+        },
+        {
+          "path": "editorial/part-002.json",
+          "bytes": 649659,
+          "count": 512
+        },
+        {
+          "path": "editorial/part-003.json",
+          "bytes": 649744,
+          "count": 498
+        },
+        {
+          "path": "editorial/part-004.json",
+          "bytes": 648590,
+          "count": 541
+        },
+        {
+          "path": "editorial/part-005.json",
+          "bytes": 649040,
+          "count": 520
+        },
+        {
+          "path": "editorial/part-006.json",
+          "bytes": 649582,
+          "count": 837
+        },
+        {
+          "path": "editorial/part-007.json",
+          "bytes": 649988,
+          "count": 934
+        },
+        {
+          "path": "editorial/part-008.json",
+          "bytes": 649806,
+          "count": 1028
+        },
+        {
+          "path": "editorial/part-009.json",
+          "bytes": 649998,
+          "count": 1023
+        },
+        {
+          "path": "editorial/part-010.json",
+          "bytes": 649542,
+          "count": 1045
+        },
+        {
+          "path": "editorial/part-011.json",
+          "bytes": 649037,
+          "count": 757
+        },
+        {
+          "path": "editorial/part-012.json",
+          "bytes": 649650,
+          "count": 490
+        },
+        {
+          "path": "editorial/part-013.json",
+          "bytes": 511055,
+          "count": 370
+        }
+      ]
+    },
+    "guideDescriptions": {
+      "kind": "object",
+      "count": 4355,
+      "parts": [
+        {
+          "path": "guideDescriptions/part-001.json",
+          "bytes": 649681,
+          "count": 1018
+        },
+        {
+          "path": "guideDescriptions/part-002.json",
+          "bytes": 649895,
+          "count": 1115
+        },
+        {
+          "path": "guideDescriptions/part-003.json",
+          "bytes": 489328,
+          "count": 2222
+        }
+      ]
+    },
+    "recipeAuditV38": {
+      "kind": "object",
+      "count": 640,
+      "parts": [
+        {
+          "path": "recipeAuditV38/part-001.json",
+          "bytes": 93576,
+          "count": 640
+        }
+      ]
+    },
+    "decraftAuditV39": {
+      "kind": "object",
+      "count": 3,
+      "parts": [
+        {
+          "path": "decraftAuditV39/part-001.json",
+          "bytes": 209635,
+          "count": 3
+        }
+      ]
+    },
+    "containerLootV40": {
+      "kind": "object",
+      "count": 96,
+      "parts": [
+        {
+          "path": "containerLootV40/part-001.json",
+          "bytes": 615251,
+          "count": 96
+        }
+      ]
+    },
+    "stationsV41": {
+      "kind": "object",
+      "count": 2,
+      "parts": [
+        {
+          "path": "stationsV41/part-001.json",
+          "bytes": 251691,
+          "count": 2
+        }
+      ]
+    }
+  },
+  "nameIndex": {
+    "items": {
+      "kind": "object",
+      "count": 8126,
+      "parts": [
+        {
+          "path": "items/part-001.json",
+          "bytes": 649933,
+          "count": 4669
+        },
+        {
+          "path": "items/part-002.json",
+          "bytes": 451164,
+          "count": 3457
+        }
+      ]
+    },
+    "npcs": {
+      "kind": "object",
+      "count": 1058,
+      "parts": [
+        {
+          "path": "npcs/part-001.json",
+          "bytes": 113759,
+          "count": 1058
+        }
+      ]
+    }
+  },
+  "validation": {
+    "method": "parse original JSON, partition by top-level section and ID, rebuild and compare canonical JSON",
+    "semanticRoundTrip": true,
+    "originalByteSerializationPreserved": false
+  }
+}
