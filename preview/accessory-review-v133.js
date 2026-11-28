@@ -3,6 +3,7 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ frostMoon:{label:"서리 달 이벤트 진행 가능",source:V+"Frost_Moon"},
  pumpkinMoon:{label:"호박 달 이벤트 진행 가능",source:V+"Pumpkin_Moon"},
  jungleWitchDoctor:{label:"정글에서 주술사에게 구매 가능",source:V+"Hercules_Beetle"},
  dryad:{label:"드라이어드 입주",source:V+"Dryad"},
@@ -20,6 +21,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [C+"NightmareFuel"]:["pumpkinMoon"],[C+"EndothermicEnergy"]:["frostMoon"],[C+"DarksunFragment"]:["eclipse"],[C+"PlantyMush"]:["abyssHunt"],
  [T+"1845"]:["pumpkinMoon"],[T+"1167"]:["witchDoctor","jungleWitchDoctor"],[T+"369"]:["dryad"],
  [C+"GrandScale"]:["greatSandShark"],[C+"DepthCells"]:["abyssHunt"],[C+"ReaperTooth"]:["abyssHunt"],[T+"1520"]:["eclipse"],[C+"SolarVeil"]:["eclipse"],
  [C+"TheFirstShadowflame"]:["hardGoblinArmy"],
@@ -28,6 +30,9 @@ const localFlags={
 };
 const localEvil={[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+ [C+"NebulousCore"]:["치명 피해 시 부활 · 공격 피해 보조",["revive","damage"],W+"Nebulous_Core"],
+ [C+"SilvaWings"]:["비행 및 이동 보조",["flight"],W+"Wings"],
+ [C+"DarkSunRing"]:["넉백 면역 및 방어 보조",["knockbackImmunity","defense"],W+"Dark_Sun_Ring"],
  [T+"1845"]:["미니언 슬롯 및 소환 피해 보조",["minionCapacity","summonDamage"],V+"Necromantic_Scroll"],
  [T+"1167"]:["소환 피해 및 넉백 보조",["summonDamage","summonKnockback"],V+"Hercules_Beetle"],
  [T+"1864"]:["미니언 슬롯 및 소환 피해·넉백 보조",["minionCapacity","summonDamage"],V+"Papyrus_Scarab"],

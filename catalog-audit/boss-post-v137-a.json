@@ -1,0 +1,20 @@
+{
+  "version": "V137-A",
+  "items": 8126,
+  "checks": 154,
+  "accessories": 121,
+  "records": 42,
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Yharon",
+    "https://calamitymod.wiki.gg/wiki/Mod_progression",
+    "https://calamitymod.wiki.gg/wiki/Silva_armor",
+    "https://calamitymod.wiki.gg/wiki/Exodium_Cluster",
+    "https://calamitymod.wiki.gg/wiki/Planty_Mush"
+  ],
+  "pending": [
+    "event-aware armor UI; current gear proof tracks boss and recipes but event availability not yet integrated for non-accessory cards",
+    "full CI",
+    "browser/game testing",
+    "remaining cosmic crafting weapons and accessories"
+  ]
+}

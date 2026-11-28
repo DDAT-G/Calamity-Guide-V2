@@ -895,7 +895,36 @@ for(const [id,role,js,note,family,rank] of [
 ]){meta(id,role,js,note,"farm",family);accessoryMeta[id].upgrade=rank>1;accessoryMeta[id].upgradeRank=rank;}
 dogRecord.revision="V136-C";
 
+
+/* V137-A: Yharon first-clear gear; Cosmic Anvil dependency. */
+const yharon=C+"Yharon",cosmicStation="CalamityMod/CalamityMod/CosmicAnvil";labels[yharon]="환생한 드래곤, 야론";
+for(const [k,slug] of [["CosmiliteBar","Cosmilite_Bar"],["MawOfInfinity","Maw_of_Infinity"],["ThreadOfEradication","Thread_of_Eradication"],["HyperdeathRiftScepter","Hyperdeath_Rift_Scepter"],["VoidEaterMarionette","Void_Eater_Marionette"],["DimensionTearingDisk","Dimension-Tearing_Disk"],["TheObliterator","The_Obliterator"],["CosmicDischarge","Cosmic_Discharge"]])bossdrop(C+k,dog,C+"DevourerofGodsBag",W+slug,"신들의 포식자 선행 처치 보상 · 개별 무기 드롭 확정 아님");
+bossdrop(C+"NebulousCore",dog,C+"DevourerofGodsBag",W+"Nebulous_Core","신들의 포식자 보물 가방 · 전문가 이상");proofs[C+"NebulousCore"].worlds=["expert","master"];
+meta(C+"NebulousCore","survival",all,"치명적인 피해에서 부활 및 공격 보조 · 재사용 대기시간 존재","standard","revive");accessoryMeta[C+"NebulousCore"].secondaryRoles=["offense"];
+for(const [k,n,slug,note] of [["NightmareFuel",325,"Nightmare_Fuel","호박 달 탄식하는 나무"],["EndothermicEnergy",345,"Endothermic_Energy","서리 달 얼음 여왕"],["DarksunFragment",158,"Darksun_Fragment","일식 흡혈귀"]]){drop(C+k,N+n,W+slug,"신들의 포식자 이후 "+note+" 파밍",false,[dog]);proofs[C+k].exactConditions=["Drops: After defeating the Devourer of Gods"];}
+recipe(C+"AscendantSpiritEssence",3531,[[C+"Necroplasm",2],[C+"NightmareFuel",5],[C+"EndothermicEnergy",5],[C+"DarksunFragment",2]],"Terraria/MythrilAnvil",W+"Ascendant_Spirit_Essence","네크로플라즘 2 + 악몽 연료 5 + 흡열 에너지 5 + 암흑태양 파편 2",[dog]);
+recipe(T+"525",2414,[[T+"382",10]],"Terraria/Anvils",V+"Mythril_Anvil","미스릴 주괴 10 · 하드모드 모루 경로",[wall]);
+recipe(T+"1220",2428,[[T+"1191",10]],"Terraria/Anvils",V+"Mythril_Anvil","오리칼쿰 주괴 10 · 하드모드 모루 경로",[wall]);
+natural(C+"ExodiumCluster",W+"Exodium_Cluster","문 로드 이후 우주 소행성 채굴 · 루나 계열 곡괭이 확보");proofs[C+"ExodiumCluster"].prerequisites=[moon];proofs[C+"ExodiumCluster"].requiresAny=[T+"3549"];
+natural(C+"PlantyMush",W+"Planty_Mush","심연 2층 채굴 · 생존 장비 확보");
+recipe(C+"CosmicAnvilItem",3652,[[T+"525",1],[C+"CosmiliteBar",10],[T+"3467",10],[C+"ExodiumCluster",20]],"Terraria/LunarCraftingStation",W+"Cosmic_Anvil","하드모드 모루 + 코스밀라이트 주괴 10 + 루미나이트 주괴 10 + 엑소디움 20 · 고대의 머니퓰레이터",[dog,cult]);proofs[C+"CosmicAnvilItem"].groups=[57];proofs[C+"CosmicAnvilItem"].groupAlternatives={57:[T+"1220"]};
+for(const [k,r,b,e] of [["GodSlayerHeadMelee",3310,10,2],["GodSlayerHeadRanged",3311,10,2],["GodSlayerHeadRogue",3312,10,2],["GodSlayerChestplate",3313,20,4],["GodSlayerLeggings",3314,15,3]]){recipe(C+k,r,[[C+"CosmiliteBar",b],[C+"AscendantSpiritEssence",e]],cosmicStation,W+"God_Slayer_armor","코스밀라이트 "+b+" + 고대 영혼의 정수 "+e+" · 전우주의 모루",[dog]);proofs[C+k].requiresAny=[C+"CosmicAnvilItem"];}
+for(const [k,r,m,f,e] of [["SilvaHeadMagic",3348,30,8,2],["SilvaHeadSummon",3349,30,8,2],["SilvaArmor",3350,90,12,4],["SilvaLeggings",3351,60,10,3]]){recipe(C+k,r,[[C+"PlantyMush",m],[C+"EffulgentFeather",f],[C+"AscendantSpiritEssence",e]],cosmicStation,W+"Silva_armor","심연 식물 "+m+" + 빛나는 깃털 "+f+" + 고대 영혼의 정수 "+e+" · 전우주의 모루",[dog,folly]);proofs[C+k].requiresAny=[C+"CosmicAnvilItem"];}
+recipe(C+"SilvaWings",3228,[[T+"575",20],[C+"PlantyMush",45],[C+"EffulgentFeather",10],[C+"AscendantSpiritEssence",3]],cosmicStation,W+"Silva_Wings","비행의 영혼 20 + 심연 식물 45 + 깃털 10 + 고대 영혼의 정수 3",[dog,folly]);proofs[C+"SilvaWings"].requiresAny=[C+"CosmicAnvilItem"];
+meta(C+"SilvaWings","flight",all,"비행 및 이동 보조 · 실바 방어구와 비교","farm","wings");
+recipe(C+"DarkSunRing",3142,[[C+"UelibloomBar",10],[C+"DarksunFragment",20]],cosmicStation,W+"Dark_Sun_Ring","율리블룸 주괴 10 + 암흑태양 파편 20 · 일식 파밍",[dog,prov]);proofs[C+"DarkSunRing"].requiresAny=[C+"CosmicAnvilItem"];
+meta(C+"DarkSunRing","survival",all,"넉백 면역 및 방어 보조","farm","darkSunRing");
+recipe(C+"YharonEgg",4439,[[C+"LifeAlloy",10],[C+"EffulgentFeather",15]],"Terraria/MythrilAnvil",W+"Blessed_Phoenix_Egg","생명 합금 10 + 빛나는 깃털 15 · 드래곤폴리 이후 경로",[folly]);
+bossdrop(C+"YharonSoulFragment",yharon,C+"YharonBag",W+"Yharon_Soul_Fragment","야론 선행 처치 보상");
+bossdrop(C+"WingsofRebirth",yharon,C+"YharonBag",W+"Wings_of_Rebirth","야론 선행 처치 보상");
+bossdrop(C+"YharimsGift",yharon,C+"YharonBag",W+"Yharim%27s_Gift","야론 보물 가방 · 전문가 이상");proofs[C+"YharimsGift"].worlds=["expert","master"];
+const yRecord=JSON.parse(JSON.stringify(dogRecord));Object.assign(yRecord,{revision:"V137-A",source:W+"Yharon",allowed:[...new Set([...dogRecord.allowed,dog])],gateLabels:labels,spawn:"정글에서 축복받은 불사조의 알 사용 · 생명 합금 10 + 드래곤폴리 깃털 15.",route:"신들의 포식자 이후 권장. 드래곤폴리 이후 조기 도전 가능. 전우주의 모루와 신살자·실바 세트는 포식자 이후에만 추천.",pattern:["돌진과 불꽃 투사체의 이동 방향을 확인하고 다음 돌진 경로를 피하세요.","화염 회오리의 위치와 이동 가능한 공간을 확인하고 아레나 경계의 불꽃에 접근하지 않습니다.","체력 55%에서 두 번째 페이즈로 전환. 가속과 순간이동에 대비해 방향 전환 여유를 확보하세요."],arena:"정글에서 소환하고 양쪽 경계 화염을 고려한 넓은 상하 회피 공간을 확보하세요. 경계 밖으로 벗어나지 않도록 합니다.",revenge:"돌진 속도 및 패턴 변화에 대응해 공격보다 회피를 우선합니다.",death:"연속 돌진의 전조와 순간이동을 확인하고 공격 시간을 짧게 분리하세요.",classTips:{melee:"무한의 아가리 등 원거리 투사체를 활용하고 접촉을 피하세요.",ranged:"말살의 타래의 명중과 탄약 관리, 이동 중 공격을 비교하세요.",magic:"초사멸 균열 홀의 명중 및 마나 사용량을 비교하세요.",summon:"공허 포식자의 마리오네트 등 추적 소환수로 회피 중심 운영을 비교하세요.",rogue:"차원 절단 원반을 활용하며 스텔스 충전과 회피를 병행하세요."}});
+for(const [j,k] of Object.entries({melee:"MawOfInfinity",ranged:"ThreadOfEradication",magic:"HyperdeathRiftScepter",summon:"VoidEaterMarionette",rogue:"DimensionTearingDisk"}))for(const tier of ["standard","farm"])yRecord.weapons[j][tier].unshift(C+k);
+for(const [j,k] of Object.entries({melee:"GodSlayerHeadMelee",ranged:"GodSlayerHeadRanged",rogue:"GodSlayerHeadRogue",magic:"SilvaHeadMagic",summon:"SilvaHeadSummon"})){const god=k.startsWith("God");yRecord.armor[j].unshift({label:god?"신살자 세트 · 포식자 이후":"실바 세트 · 포식자 이후",ids:[C+k,C+(god?"GodSlayerChestplate":"SilvaArmor"),C+(god?"GodSlayerLeggings":"SilvaLeggings")]});}
+hardRecords[yharon]=yRecord;
+
 const accessoryFocus={
+ [yharon]:["flight","speed","dash","survival","offense"],
  [dog]:["flight","dash","speed","survival","offense"],
  [oldDuke]:["flight","dash","speed","survival","offense"],
  [polter]:["flight","dash","speed","survival","offense"],
