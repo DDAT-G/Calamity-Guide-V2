@@ -151,6 +151,26 @@ mk(deer,"vanilla:Deerclops","설원에서 디어 씽 사용 또는 자연 소환
 mk(skel,"vanilla:Skeletron","밤에 던전 입구 노인과 대화하여 저주를 해제.",[...mid,bee,deer],["양손과 머리의 움직임을 구분하고 손 공격 경로를 피하세요.","회전하는 머리와 난이도별 투사체를 경계. 밤이 끝나기 전 처치를 목표로 합니다."],"던전 입구 주변에 왕복 가능한 플랫폼 확보.");
 mk(slime,"The_Slime_God","과부하된 슬러지 사용. 장소·시간 제한 없음.",late,["여러 슬라임 개체와 코어의 공격 경로를 함께 확인합니다.","점프와 투사체가 겹치는 지점에서 벗어나고 이동을 멈추지 마세요."],"긴 수평 이동 공간과 위아래 회피 공간을 확보.");
 mk(wall,"vanilla:Wall_of_Flesh","가이드가 살아 있을 때 지옥 용암에 가이드 부두 인형을 떨어뜨리는 경로.",[...late,slime],["눈과 입을 주요 공격 대상으로 삼고 배고픈 자를 경계하세요.","보스 접근 속도에 맞춰 진행 방향으로 이동하고 레이저를 피합니다."],"지옥에 긴 연속 통로를 준비하고 장애물·용암으로 이동이 끊기지 않게 정리.");
+/* V131-C2: optional post-Skeletron Abyss chest route; never infer from an ungated crate. */
+const abyssFarm=[
+ ["melee","BallOFugu","Ball_O%27_Fugu"],
+ ["ranged","Archerfish","Archerfish"],
+ ["magic","BlackAnurian","Black_Anurian"],
+ ["summon","HerringStaff","Herring_Staff"],
+ ["rogue","Lionfish","Lionfish"]
+];
+for(const [job,key,slug] of abyssFarm){
+ const id=C+key;
+ natural(id,W+slug,"스켈레트론 선행 처치 후 심연 2층 고대 보물 상자 탐색 · 개별 무기 확정 획득 아님 · 상자 경로만 검토, 크레이트 경로는 미확정");
+ proofs[id].prerequisites=[skel];
+ proofs[id].sourceGate=W+"Ancient_Treasure_Chest";
+ for(const boss of [slime,wall]){
+  const r=records[boss];
+  if(!r.allowed.includes(skel)||boss===skel)throw Error("Abyss progression mismatch");
+  r.weapons[job].farm=[id,...r.weapons[job].farm.filter(k=>k!==id)];
+  r.revision="V131-C2";
+ }
+}
 /* Extend independent gate choices to the earlier two records without changing their candidates. */
 for(const r of Object.values(records))r.gateLabels=labels;
 function proof(D,boss,id,w,seen=new Set(),cleared=null){
