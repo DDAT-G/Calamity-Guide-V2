@@ -46,5 +46,22 @@
     "browser and in-game test",
     "remaining specialist accessories including Statis Curse and Dark Matter Sheath",
     "precise effect values and DPS"
-  ]
+  ],
+  "hotfix": {
+    "version": "V136-B1",
+    "failedRun": 46181613802,
+    "reason": "Erroneous eclipse flag on pre-hardmode Rotten Dogtooth; not a test expectation issue.",
+    "source": "https://calamitymod.wiki.gg/wiki/Rotdog",
+    "verification": {
+      "splitCatalogItems": 8126,
+      "existingC2": 7390,
+      "newB": 100,
+      "assertionsIncludingSetup": 7494,
+      "method": "Executed existing two regression test bodies against reassembled actual split item, NPC, recipe, group and station data with fixed JS; additional targeted regression registered for CI."
+    },
+    "remaining": [
+      "full GitHub Actions regression and Pages status",
+      "browser and game validation"
+    ]
+  }
 }

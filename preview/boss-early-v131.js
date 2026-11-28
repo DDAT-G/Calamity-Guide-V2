@@ -861,7 +861,7 @@ drop(T+"1520",N+"158",V+"Broken_Bat_Wing","하드모드 일식 흡혈귀 드롭"
 drop(C+"SolarVeil",N+"158",W+"Solar_Veil","칼라미타스 클론 이후 일식 흡혈귀 드롭",false,[clone]);proofs[C+"SolarVeil"].exactConditions=["Drops: After defeating Calamitas Clone"];
 recipe(C+"VampiricTalisman",3217,[[C+"RaidersTalisman",1],[C+"RottenDogtooth",1],[C+"SolarVeil",10],[T+"1520",1]],"Terraria/MythrilAnvil",W+"Vampiric_Talisman","도굴꾼의 탈리스만 + 부패한 송곳니 + 태양의 장막 10 + 부러진 박쥐 날개 · 일식 및 클론 이후",[clone,plantera]);
 meta(C+"VampiricTalisman","offense",["rogue"],"로그 치명타 생명력 흡수 및 스텔스 일격 이후 치명타 보조","farm","vampiric");accessoryMeta[C+"VampiricTalisman"].secondaryRoles=["survival"];
-dogRecord.revision="V136-B";
+dogRecord.revision="V136-B1";
 
 const accessoryFocus={
  [dog]:["flight","dash","speed","survival","offense"],

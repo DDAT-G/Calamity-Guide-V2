@@ -17,7 +17,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
- [C+"GrandScale"]:["greatSandShark"],[C+"DepthCells"]:["abyssHunt"],[C+"ReaperTooth"]:["abyssHunt"],[T+"1520"]:["eclipse"],[C+"SolarVeil"]:["eclipse"],[C+"RottenDogtooth"]:["eclipse"],
+ [C+"GrandScale"]:["greatSandShark"],[C+"DepthCells"]:["abyssHunt"],[C+"ReaperTooth"]:["abyssHunt"],[T+"1520"]:["eclipse"],[C+"SolarVeil"]:["eclipse"],
  [C+"TheFirstShadowflame"]:["hardGoblinArmy"],
  [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]

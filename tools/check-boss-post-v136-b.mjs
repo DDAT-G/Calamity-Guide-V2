@@ -8,4 +8,11 @@ for(const world of L.worlds){const has=(id,cleared)=>!!L.proof(D,boss,id,world,n
  for(const [id,flag] of [[C+'SandSharkToothNecklace','greatSandShark'],[C+'ReaperToothNecklace','abyssHunt'],[C+'VampiricTalisman','eclipse'],[C+'StarTaintedGenerator','acidRainTier2']]){const q=R.evaluate(id,{boss,world,cleared:new Set(r.allowed),flags:{[flag]:false},evil:'both'});assert.equal(q.state,'blocked',id+' '+flag);checks++;}
 }
 for(const [a,b] of [[C+'ReaperToothNecklace',C+'SandSharkToothNecklace'],[C+'StarTaintedGenerator',C+'NuclearFuelRod'],[C+'StarTaintedGenerator',C+'StarbusterCore'],[C+'StarTaintedGenerator',C+'JellyChargedBattery']]){assert.equal(R.recommendationPair(a,b).allowed,false);checks++;}
+// Rotten Dogtooth is a surface-night pre-hardmode drop, not a Solar Eclipse reward.
+for(const world of L.worlds){
+ const earlyBoss=C+'Crabulon',ctx={boss:earlyBoss,world,cleared:[N+'4'],flags:{eclipse:false},evil:'unknown'};
+ assert.equal(R.evaluate(C+'RottenDogtooth',ctx).state,'route-ready','Rotdog must not require eclipse');checks++;
+ const late={boss,world,cleared:r.allowed,flags:{eclipse:false},evil:'both'};
+ assert.equal(R.evaluate(C+'VampiricTalisman',late).state,'blocked','Bat Wing and Solar Veil still require eclipse');checks++;
+}
 console.log(JSON.stringify({items:ids.length,checks,errors:0}));
