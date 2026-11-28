@@ -626,6 +626,41 @@ jobs:
                       assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
                       page.screenshot(path=f'qa-v128/hardmode-{width}.png',full_page=True)
                   check('V132-B early Hardmode seven bosses, optional boss and ore gates',hardmode_batch)
+                  def accessory_plan_batch():
+                      result=page.evaluate("""() => {
+                        const a=window.bossEarlyV131;let refs=0,plans=0,failures=[];
+                        for(const [boss,r] of Object.entries({...a.records,...a.hardRecords}))for(const w of a.worlds){
+                          for(const id of r.accessoryCandidates){
+                            refs++;const expected=!a.proofs[id].worlds||a.proofs[id].worlds.includes(w);
+                            if(Boolean(a.proof(D,boss,id,w)&&D.items[id]?.categories?.includes('accessory'))!==expected)failures.push({boss,w,id});
+                          }
+                          for(const job of a.jobs)for(const profile of ['standard','farm','alternative'])for(const cleared of [new Set(),new Set(r.allowed)]){
+                            const [lo,hi]=a.accessoryBounds(boss,w);
+                            for(let n=lo;n<=hi;n++){
+                              plans++;const p=a.accessoryPlan(D,boss,w,job,profile,n,cleared),ids=p?.slots.filter(Boolean)||[];
+                              if(!p||p.slots.length!==n||new Set(ids).size!==ids.length||new Set(ids.map(id=>a.accessoryMeta[id].family)).size!==ids.length||ids.some(id=>!a.proof(D,boss,id,w,new Set(),cleared)||!a.accessoryMeta[id].jobs.includes(job)))failures.push({boss,w,job,profile,n});
+                            }
+                          }
+                        }
+                        return {refs,plans,failures};
+                      }""")
+                      assert result['refs']==1872 and result['plans']==2220 and not result['failures'],result
+                      assert page.evaluate("()=>window.bossCombatV128.open('Terraria/npcs/134',false)")
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='전문가',exact=True).click()
+                      page.get_by_role('group',name='세팅 유형').get_by_role('button',name='표준 추천').click()
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='마법',exact=True).click()
+                      slots=page.get_by_role('combobox',name='현재 사용 가능한 장신구 슬롯 수')
+                      slots.select_option('6')
+                      assert page.get_by_text('획득 조건 확인 6/6개',exact=False).count()==1
+                      assert page.locator('.bc-slot button[data-mini-id="Terraria/items/489"]').count()>0
+                      page.get_by_role('group',name='직업',exact=True).get_by_role('button',name='로그',exact=True).click()
+                      assert page.locator('.bc-slot button[data-mini-id="CalamityMod/RogueEmblem"]').count()>0
+                      assert page.locator('.bc-slot button[data-mini-id="Terraria/items/489"]').count()==0
+                      page.get_by_role('group',name='월드 난이도').get_by_role('button',name='클래식',exact=True).click()
+                      assert slots.locator('option').count()==1
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                      page.screenshot(path=f'qa-v128/accessory-{width}.png',full_page=True)
+                  check('V132-C all 20 bosses accessory proof and slot plans',accessory_plan_batch)
                   check('console errors',lambda: (_ for _ in ()).throw(AssertionError(errors)) if errors else None)
                   page.close()
               browser.close()
