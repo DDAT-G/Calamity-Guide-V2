@@ -1197,6 +1197,36 @@ for(const q of reviewedV141D)for(const target of q.targets){
  if(q.tier==="standard")p.farm=[q.id,...p.farm.filter(k=>k!==q.id)];
  r.weaponReview={...(r.weaponReview||{}),[q.id]:{role:q.role,reason:q.reason+" 실측 DPS 순위는 미확정.",source:q.source}};r.revision="V141-D";
 }
+// V141-E: independent monster/event routes, plus proven material chains.
+for(const [id,npc,slug,note] of [["1802","327","Raven_Staff","호박 달 펌킹"],["1801","327","Bat_Scepter","호박 달 펌킹"],["1930","344","Razorpine","서리 달 에버스크림"]]){
+ drop(T+id,N+npc,V+slug,"플랜테라 이후 "+note+" 드롭 · 웨이브별 확률",false,[plantera]);proofs[T+id].exactConditions=["Drop rate varies by Wave"];
+}
+drop(T+"2882",N+"381",V+"Charged_Blaster_Cannon","골렘 이후 화성의 광기 일반 적 희귀 드롭",false,[golem]);proofs[T+"2882"].npcAlternatives=[N+"382",N+"383"];
+drop(C+"OrthoceraShell",C+"Orthocera",W+"Orthocera_Shell","수중의 무법자 이후 2단계 산성비 오르토세라스 드롭",false,[wall,aquatic]);
+recipe(C+"DaedalusGolemStaff",4923,[[C+"CryonicBar",12]],"Terraria/MythrilAnvil",W+"Daedalus_Golem_Staff","크라이오닉 주괴 12 · 크라이오젠 및 기계 보스 2종 이후",[wall,cryo]);proofs[C+"DaedalusGolemStaff"].minMechs=2;proofs[C+"DaedalusGolemStaff"].requiresAny=[T+"525",T+"1220"];
+recipe(C+"IgneousExaltation",4936,[[C+"UnholyCore",8],[C+"EssenceofHavoc",8]],"Terraria/MythrilAnvil",W+"Igneous_Exaltation","부정한 코어 8 + 대혼란의 정수 8 · 기계 보스 1종 이후",[wall]);proofs[C+"IgneousExaltation"].minMechs=1;proofs[C+"IgneousExaltation"].requiresAny=[T+"525",T+"1220"];
+// Voidstone drop alternative: only the documented unconditional Bloatfish route is registered.
+// These weapons require the pair encounter for Depth Cells; never recommend for its own first clear.
+drop(C+"Voidstone",C+"Bloatfish",W+"Voidstone","심연 최하층 개복어치 드롭 · 심연 생존 준비 필요",false,[wall]);
+for(const [key,rid,slug] of [["DreadmineStaff",4925,"Dreadmine_Staff"],["UndinesRetribution",4593,"Undine%27s_Retribution"]]){
+ recipe(C+key,rid,[[C+"Voidstone",30],[C+"DepthCells",30]],"Terraria/MythrilAnvil",W+slug,"공허석 30 + 심해 세포 30 · 레비아탄과 아나히타 이후 심연 탐험",[wall,lev]);proofs[C+key].requiresAny=[T+"525",T+"1220"];
+}
+const reviewedV141E=[
+ [T+"1802","summon",[lev,aureus,golem,pbg,empress,fishron],"farm","호박 달 소환 무기","펌킹 드롭 미니언. 이벤트 웨이브를 진행해야 하며 소환체의 명중을 비교하세요.",V+"Raven_Staff"],
+ [T+"1801","magic",[lev,aureus,golem,pbg,empress,fishron],"farm","호박 달 마법 무기","펌킹 드롭. 유도 박쥐를 발사하는 후보로 이동 중 공격을 비교하세요.",V+"Bat_Scepter"],
+ [T+"1930","magic",[lev,aureus,golem,pbg,empress,fishron],"farm","서리 달 마법 무기","에버스크림 드롭. 투사체 명중률 및 마나 소모를 고려하세요.",V+"Razorpine"],
+ [T+"2882","magic",[pbg,empress,fishron],"farm","화성의 광기 일반 적 희귀 드롭","충전형 마법 무기입니다. 충전 시간과 보스 이동을 비교하세요.",V+"Charged_Blaster_Cannon"],
+ [C+"OrthoceraShell","summon",[clone,plantera],"farm","산성비 2단계 센트리","미니언과 별도의 센트리 슬롯을 사용합니다. 오르토세라스 사냥 및 배치 위치를 고려하세요.",W+"Orthocera_Shell"],
+ [C+"DaedalusGolemStaff","summon",[clone,plantera],"standard","크라이오닉 주괴 제작 소환 무기","크라이오젠 보상 경로 및 광석 채굴 후 확보할 수 있는 후보입니다.",W+"Daedalus_Golem_Staff"],
+ [C+"IgneousExaltation","summon",[clone,plantera],"standard","부정한 코어 제작 소환 무기","여러 부위를 가진 적 등 반복 명중 상황에서 비교할 후보입니다.",W+"Igneous_Exaltation"],
+ [C+"DreadmineStaff","summon",[aureus,golem,pbg,empress,fishron],"farm","레비아탄 이후 심연 제작","심연 재료를 모아 제작하는 소환 무기입니다. 기존 미니언 및 배치형 무기와 비교하세요.",W+"Dreadmine_Staff"],
+ [C+"UndinesRetribution","magic",[aureus,golem,pbg,empress,fishron],"farm","레비아탄 이후 심연 제작","심연 재료를 모아 제작하는 마법 무기입니다. 실제 명중 및 마나 효율을 비교하세요.",W+"Undine%27s_Retribution"]
+];
+for(const [id,job,targets,tier,role,reason,source] of reviewedV141E)for(const target of targets){
+ const r=hardRecords[target],p=r.weapons[job];p[tier]=[id,...p[tier].filter(k=>k!==id)];
+ if(tier==="standard")p.farm=[id,...p.farm.filter(k=>k!==id)];
+ r.weaponReview={...(r.weaponReview||{}),[id]:{role,reason:reason+" 실측 DPS 순위는 미확정.",source}};r.revision="V141-E";
+}
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],

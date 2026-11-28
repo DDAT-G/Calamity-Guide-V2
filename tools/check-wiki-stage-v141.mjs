@@ -55,3 +55,24 @@ for(const [id,job,tier,targets,gate,flag] of additions)for(const boss of targets
  if(flag){assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,[flag]:false}}).state,'blocked');newChecks++;}
 }
 console.log(JSON.stringify({newChecks,errors:0}));
+
+const post=[C+'PlaguebringerGoliath',N+'636',N+'370'],mid=[C+'CalamitasClone',N+'262'],afterPlantera=[C+'Anahita',C+'AstrumAureus',N+'245',...post],afterLeviathan=afterPlantera.filter(b=>b!==C+'Anahita');
+const eBatch=[
+ ['Terraria/items/1802','summon','farm',afterPlantera,N+'262','pumpkinMoon'],
+ ['Terraria/items/1801','magic','farm',afterPlantera,N+'262','pumpkinMoon'],
+ ['Terraria/items/1930','magic','farm',afterPlantera,N+'262','frostMoon'],
+ ['Terraria/items/2882','magic','farm',post,N+'245','martianMadness'],
+ [C+'OrthoceraShell','summon','farm',mid,C+'AquaticScourgeHead','acidRainTier2'],
+ [C+'DaedalusGolemStaff','summon','standard',mid,C+'Cryogen',null],
+ [C+'IgneousExaltation','summon','standard',mid,null,null],
+ [C+'DreadmineStaff','summon','farm',afterLeviathan,C+'Anahita','abyssHunt'],
+ [C+'UndinesRetribution','magic','farm',afterLeviathan,C+'Anahita','abyssHunt']
+];
+let eChecks=0;for(const [id,job,tier,targets,gate,flag] of eBatch)for(const boss of targets)for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+ const r=L.hardRecords[boss],ctx={boss,world,evil,cleared:r.allowed,flags};
+ assert.ok(r.weapons[job][tier].includes(id));assert.equal(R.evaluateGear(id,ctx).state,'route-ready',boss+' '+id+' '+world+' '+evil);eChecks+=2;
+ if(gate){assert.equal(R.evaluateGear(id,{...ctx,cleared:r.allowed.filter(k=>k!==gate)}).state,'blocked',id+' missing '+gate);eChecks++;}
+ if(flag){assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,[flag]:false}}).state,'blocked',id+' flag '+flag);assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,[flag]:undefined}}).state,'conditional',id+' unknown '+flag);eChecks+=2;}
+}
+for(const id of [C+'DreadmineStaff',C+'UndinesRetribution'])assert.ok(!L.proof(D,C+'Anahita',id,'expert'));
+console.log(JSON.stringify({eChecks,errors:0}));

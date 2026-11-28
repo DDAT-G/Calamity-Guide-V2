@@ -167,3 +167,15 @@ jobs:
         with:
           name: wiki-stage-review-v141
           path: audit-v141/
+
+  all-equipment-loot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/check-all-equipment-loot-v141.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: all-equipment-loot-v141
+          path: audit-v141/

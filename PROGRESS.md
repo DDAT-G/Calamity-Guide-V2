@@ -248,3 +248,6 @@
 
 ## V141-D 신규 획득 근거 5종 및 기존 근거 1종 추천 반영
 - V141-C Pages, 브라우저, 독립 Wiki 후보 검사 성공(39항목 일치, 32 경로 미등록, 33 구간 재검토, 6 모두 등록; 90회 회귀 통과). 실제 도감 진단 및 개별 위키 대조: Bladedge Railbow 4732, Viral Sprout 4958(다년생 주괴 10, 플랜테라/기계 3종/모루), Morning Star(플랜테라 이후 던전 무장 스켈레톤 난이도별 드롭), Defective Sphere(플랜테라 이후 일식 치명적인 구체), Borealis Bomber(아우레우스 보상) 경로 추가. 기존 Xeno Staff 경로 추천 복구. 6종 19 보스-무기 조합 추가, 일식/화성 이벤트 필터, 선행 처치 제외 검사. 다른 미등록 경로는 원본 대조 후 진행. 신규 검증 및 배포 미확인, 실측 성능 미검증. 정식 전환 보류.
+
+## V141-E 이벤트·몬스터·심연 무기 경로 및 전체 장비 드롭 인벤토리
+- V141-D Pages/Chromium/신규 378회 검사 성공. Wiki 39항목 중 미등록 경로 27, 모두 등록 11. 실제 도감과 개별 Wiki 대조 후 Raven Staff, Bat Scepter, Razorpine(웨이브별 드롭), Charged Blaster Cannon(일반 화성 적), Orthocera Shell(산성비 2단계), Daedalus Golem Staff, Igneous Exaltation, Dreadmine Staff, Undine's Retribution 9종 후보 추가 및 Voidstone 개복어치 드롭 포함 신규 경로 10종. 레비아탄 본인에게 심해 세포 제작 무기 금지, 심연·이벤트 미충족 필터. 신규 실제 도감 회귀 검사 추가. 사용자 요청에 따라 전체 도감 무기/방어구/장신구의 원본 드롭 출처 역색인 및 미검토 목록 별도 CI artifact 구축(출처 이름만으로 해금 시점 추론 금지, 상자/상점 등 외부 경로는 후속). Sand Sharknado Staff는 하위 재료 확인 전 보류. 신규 검사 및 배포 미확인, 실게임 성능 미검증.

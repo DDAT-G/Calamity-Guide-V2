@@ -28,6 +28,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"1802"]:["pumpkinMoon"],[T+"1801"]:["pumpkinMoon"],[T+"1930"]:["frostMoon"],[T+"2882"]:["martianMadness"],[C+"OrthoceraShell"]:["acidRainTier2"],[C+"Voidstone"]:["abyssHunt"],
  [C+"NightsRay"]:["normalSeed"],[T+"157"]:["normalSeed"],
  [T+"3783"]:["sandstorm"],[T+"1344"]:["steampunker"],[C+"CalamarisLament"]:["abyssHunt"],
  [T+"863"]:["lavaBootMaterials"],[T+"906"]:["lavaBootMaterials"],
