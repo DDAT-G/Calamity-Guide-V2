@@ -100,7 +100,7 @@ function specialistRecipeAudit(boss){
   });
   const recipeNames=new Set(c.recipes.map(r=>r[0]));
   const leaves=[...new Set(c.recipes.flatMap(r=>r[3].map(x=>x[0])))].filter(n=>!recipeNames.has(n)).map(en=>{const id=specialistId(en),x=D.items[id];return {en,id,recipes:x?.recipes||[],loot:x?.loot||[],note:d.specialistLeafNotes?.[en]||null}});
-  rows.push({job,en:c.en,id:specialistId(c.en),recipes,leaves,ready:false,pending:c.pending});
+  rows.push({job,en:c.en,id:specialistId(c.en),recipes,leaves,ready:!!specialistId(c.en)&&world.every(([w])=>!!acquisitionProof(boss,specialistId(c.en),w)),pending:c.pending});
  }
  return {rows,blocked:(d?.specialistBlocked||[]).map(c=>({...c,id:specialistId(c.en)})),drops:(d?.specialistDrops||[]).map(c=>({...c,id:specialistId(c.en),matched:world.map(([w])=>w).filter(w=>{const id=specialistId(c.en);return id&&specialistDropProof(boss,id,w)})}))};
 }
@@ -145,6 +145,12 @@ function acquisitionProof(boss,id,w){
     exact(C+'UelibloomBar',3542,1,[[C+'UelibloomOre',4]],['Terraria/AdamantiteForge'])&&
     dropPath(D.items[T+'490'],N+'113',T+'3324')&&loot(D.items[C+'UelibloomOre'],C+'BloomSlime','npc',c=>c.length===0)&&
     D.stationsV41?.tiles?.['Terraria/AdamantiteForge']?p:null;
+ if(p.kind==='vampiricChain')return req([N+'113',N+'134',N+'125',N+'127',N+'262',C+'CalamitasClone'])&&
+    exact(id,3217,1,[[C+'RaidersTalisman',1],[C+'RottenDogtooth',1],[C+'SolarVeil',10],[T+'1520',1]],['Terraria/MythrilAnvil'])&&
+    exact(C+'RaidersTalisman',3185,1,[[T+'259',5],[T+'5070',5],[T+'173',20]],['Terraria/Anvils'])&&
+    loot(D.items[C+'RottenDogtooth'],C+'Rotdog','npc',c=>c.length===0)&&loot(D.items[T+'259'],C+'Rimehound','npc',c=>c.length===0)&&
+    loot(D.items[T+'5070'],N+'185','npc',w==='classic'?notExpert:expert)&&loot(D.items[C+'SolarVeil'],N+'158','npc',c=>same(c,['Drops: After defeating Calamitas Clone']))&&
+    loot(D.items[T+'1520'],N+'158','npc',c=>c.length===0)&&D.items[T+'173']&&D.stationsV41?.tiles?.['Terraria/MythrilAnvil']&&D.stationsV41?.tiles?.['Terraria/Anvils']?p:null;
  if(p.kind==='quiver')return req([N+'113'])&&loot(x,N+'110','npc',c=>c.length===0)?p:null;
  if(p.kind==='celestialChain')return req([N+'113',N+'134',N+'125',N+'127'])&&avengerPath()&&
     exact(id,2896,1,[[T+'2219',1],[T+'935',1]],[workbench])&&loot(D.items[T+'2219'],T+'3206','item',c=>c.length===0)?p:null;
@@ -186,8 +192,8 @@ function slotPlan(boss,w,job,profile,n){
  const verified=id=>id&&!!acquisitionProof(boss,id,w);
  const fallback=d.classFallbacks?.[job]?.find(verified);
  const upgraded=(d.classUpgrades?.[job]||[]).filter(verified);
- const primary=profile==='alternative'||job==='rogue'?fallback:upgraded[0]||fallback;
- const secondary=job==='rogue'?upgraded[0]:upgraded.find(id=>id!==primary);
+ const primary=profile==='alternative'?fallback:job==='rogue'?(upgraded.find(id=>id===C+'VampiricTalisman')||fallback):upgraded[0]||fallback;
+ const secondary=upgraded.find(id=>id!==primary);
  const off=profile==='farm'?C+'ReaperToothNecklace':profile==='alternative'?C+'SandSharkToothNecklace':null;
  const entries=[C+'ElysianWings',C+'ElysianAegis',primary,off||secondary,w==='classic'?null:C+'Affliction',off?secondary:null,null];
  if(profile==='alternative'&&job==='melee')entries[5]=null;
@@ -227,7 +233,7 @@ if(d?.specialistReview?.[state.job]){
  const a=specialistRecipeAudit(state.id);
  for(const c of d.specialistReview[state.job]){
   const row=a.rows.find(x=>x.en===c.en),box=add(sp,'div',undefined,'bc-note');const id=row?.id;add(box,'strong',id?name(D.items[id]):c.en);add(box,'p',c.summary);
-  add(box,'p','문서 제작식과 도감 일치 '+row.recipes.filter(r=>r.matched).length+'/'+row.recipes.length+' · 전체 획득 경로 미확정 · '+c.pending);
+  add(box,'p','문서 제작식과 도감 일치 '+row.recipes.filter(r=>r.matched).length+'/'+row.recipes.length+(row.ready?' · 획득 경로 확인 · ':' · 전체 획득 경로 미확정 · ')+c.pending);
   for(const leaf of row.leaves.filter(x=>x.note)){const p=add(box,'p',(leaf.id?name(D.items[leaf.id]):leaf.en)+' — '+leaf.note.text,'bc-note');sourceLink(p,'재료 획득 문서',leaf.note.source)}sourceLink(box,'검토 문서',c.source);
  }
  for(const c of d.specialistBlocked.filter(x=>x.job===state.job)){const id=specialistId(c.en);add(sp,'p',(id?name(D.items[id]):c.en)+' — 첫 처치 전 추천 제외. '+c.reason,'bc-note');sourceLink(sp,'획득 시점 근거',c.source)}
