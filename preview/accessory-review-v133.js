@@ -1,4 +1,4 @@
-/* V133-B1: structured conditions for existing accessory routes; qualitative effect evidence separated. */
+/* V133-B2: structured conditions for existing accessory routes; qualitative effect evidence separated. */
 (function(root){
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
@@ -28,12 +28,48 @@ const effects={
  [T+"5107"]:["이동 속도와 가속·감속 보조",["moveSpeed","acceleration"],V+"Magiluminescence"],
  [T+"211"]:["근접 공격 속도 보조",["meleeSpeed"],V+"Feral_Claws"],
  [T+"897"]:["근접 공격 속도 보조",["meleeSpeed"],V+"Power_Glove"],
- [C+"ScionsCurio"]:["원거리 공격의 방사능 디버프 운용 보조",["irradiatedRanged"],W+"Scions_Curio"],
+ [C+"ScionsCurio"]:["적 처치 또는 피격 시 방사능 폭발 발생 · 원거리 공격과 궁합",["irradiatedBlast"],W+"Scions_Curio"],
  [C+"SpiritGlyph"]:["영혼 효과를 통한 소환 공격 보조",["summonSpirit"],W+"Spirit_Glyph"],
  [C+"JellyChargedBattery"]:["미니언 공격으로 추가 에너지 구체 발생",["minionExtraHit"],W+"Jelly-Charged_Battery"],
- [C+"FrostFlare"]:["체력이 절반을 초과할 때 공격력 보조",["conditionalDamage"],W+"Frost_Flare"],
- [C+"CorrosiveSpine"]:["황산 중독 완화와 이동 보조",["sulphurProtection","moveSpeed"],W+"Corrosive_Spine"],
- [C+"RoseStone"]:["별도 공격 소환체 제공",["defensiveMinion"],W+"Rose_Stone"]
+ [C+"FrostFlare"]:["체력이 낮을 때 방어력 증가 및 공격에 동상 효과",["lowHealthDefense","frostbite"],W+"Combat_Accessories"],
+ [C+"CorrosiveSpine"]:["황산 바다 독성 게이지 축적 완화 및 이동·디버프 보조",["sulphurMeter","moveSpeed","debuffDamage"],W+"2.1.0"],
+ [C+"RoseStone"]:["별도 공격 소환체 제공",["defensiveMinion"],W+"Rose_Stone"],
+
+ [T+"111"]:["최대 마나 증가",["maxMana"],V+"Band_of_Starpower"],
+ [T+"285"]:["이동 속도 증가",["moveSpeed"],V+"Aglet"],
+ [T+"159"]:["점프 높이 보조",["jumpHeight"],V+"Shiny_Red_Balloon"],
+ [T+"1158"]:["추가 미니언 슬롯 제공",["minionCapacity"],V+"Pygmy_Necklace"],
+ [T+"156"]:["넉백 방지",["knockbackImmunity"],V+"Cobalt_Shield"],
+ [C+"CoinofDeceit"]:["로그 치명타율 증가 및 스텔스 일격에 필요한 스텔스 감소",["rogueCrit","stealthCost"],W+"Coin_of_Deceit"],
+ [C+"WulfrumBattery"]:["소환 공격력 증가 및 소환체 조명",["summonDamage","minionLight"],W+"Combat_Accessories"],
+ [C+"ScuttlersJewel"]:["스텔스 일격 투사체의 명중 또는 소멸 시 보석 가시 발생",["stealthExtraHit"],W+"Scuttler%27s_Jewel"],
+ [T+"1322"]:["근접 공격으로 지옥불 디버프 부여",["meleeDebuff"],V+"Magma_Stone"],
+ [C+"FungalClump"]:["적에게 달라붙는 소환체가 공격하고 회복 구체 생성",["healingMinion"],W+"Fungal_Clump"],
+ [C+"VoltaicJelly"]:["미니언 슬롯 증가 및 미니언 타격에 정전기 방전 효과",["minionCapacity","minionDebuff"],W+"Combat_Accessories"],
+ [C+"SkylineWings"]:["하드모드 이전 비행 장비",["wingFlight"],W+"Skyline_Wings"],
+ [C+"ShieldoftheOcean"]:["방어력 증가 및 액체에 잠겼을 때 추가 방어 보조",["defense","submergedDefense"],W+"Shields"],
+ [C+"FilthyGlove"]:["스텔스 일격의 방어 관통 및 피해 증가",["stealthArmorPen","stealthDamage"],W+"Filthy_Glove"],
+ [C+"BloodstainedGlove"]:["스텔스 일격의 방어 관통 및 회복 효과",["stealthArmorPen","stealthHealing"],W+"Bloodstained_Glove"],
+ [C+"ManaPolarizer"]:["최대 마나 증가 (다른 효과 및 수치 검토 중)",["maxMana"],W+"Restorative_Accessories"],
+ [T+"490"]:["근접 공격력 증가",["meleeDamage"],V+"Emblem"],
+ [T+"491"]:["원거리 공격력 증가",["rangedDamage"],V+"Emblem"],
+ [T+"489"]:["마법 공격력 증가",["magicDamage"],V+"Emblem"],
+ [T+"2998"]:["소환 공격력 증가",["summonDamage"],V+"Emblem"],
+ [C+"RogueEmblem"]:["로그 공격력 증가",["rogueDamage"],W+"Rogue_Emblem"],
+ [T+"761"]:["비행 및 낙하 제어",["wingFlight"],W+"Wings"],
+ [T+"1321"]:["화살 계열 무기 성능 보조 · 총기에는 적용되지 않음",["arrowWeapon"],V+"Magic_Quiver"],
+ [C+"WulfrumAcrobaticsPack"]:["울프럼 새총형 갈고리 제공",["slingshotHook"],W+"Wulfrum_Acrobatics_Pack"],
+ [T+"49"]:["체력 재생 보조",["lifeRegen"],V+"Band_of_Regeneration"],
+ [T+"216"]:["방어력 증가",["defense"],V+"Shackle"],
+ [T+"3212"]:["방어 관통 증가",["armorPen"],V+"Shark_Tooth_Necklace"],
+ [T+"3097"]:["대시 이동 제공",["dash"],W+"Dash"],
+ [T+"3224"]:["피해 감소 효과",["damageReduction"],V+"Worm_Scarf"],
+ [T+"3223"]:["재사용 대기시간이 있는 회피 효과",["cooldownDodge"],W+"Dodge"],
+ [C+"RottenBrain"]:["피격 시 공격하는 크리퍼 생성",["onHitRetaliation"],W+"Rotten_Brain"],
+ [C+"BloodyWormTooth"]:["근접 공격력 증가",["meleeDamage"],W+"Bloody_Worm_Tooth"],
+ [T+"785"]:["비행 및 낙하 제어",["wingFlight"],W+"Wings"],
+ [T+"397"]:["넉백과 뜨거운 블록 접촉 피해 방지",["knockbackImmunity","burningImmunity"],V+"Obsidian_Shield"]
+
 };
 const sharedSource=W+"Vanilla_changes";
 function create(D,legacy,index){
@@ -66,6 +102,33 @@ function create(D,legacy,index){
    // No automatic new candidate approval; numerical effects and compatibility still require review.
    recommendationStatus:"legacy-candidate",family:m.family};
  }
+
+ // These are pair-specific statements, not blanket exclusions for all upgrades.
+ const relationships=[
+ {a:C+"VoltaicJelly",b:C+"JellyChargedBattery",kind:"effect-nonstack",effect:"소환 관련 효과 중첩 제한",source:W+"Jelly-Charged_Battery"},
+ {a:C+"VoltaicJelly",b:C+"StarTaintedGenerator",kind:"effect-nonstack",effect:"소환 관련 효과 중첩 제한",source:W+"Voltaic_Jelly"},
+ {a:C+"JellyChargedBattery",b:C+"StarTaintedGenerator",kind:"effect-nonstack",effect:"소환 관련 효과 중첩 제한",source:W+"Jelly-Charged_Battery"},
+ {a:T+"3224",b:C+"BloodyWormScarf",kind:"effect-stacks",effect:"피해 감소 효과 중첩 가능 · 칼라미티 피해 감소 계산 규칙 별도",source:W+"Bloody_Worm_Scarf"},
+ {a:T+"159",b:T+"2423",kind:"effect-stacks",effect:"점프 보너스 중첩 (바닐라 문서 기준)",source:V+"Shiny_Red_Balloon",scope:"vanilla-reference"}
+ ];
+ const wings=[C+"SkylineWings",T+"761",T+"785"];
+ for(let i=0;i<wings.length;i++)for(let j=i+1;j<wings.length;j++)relationships.push({a:wings[i],b:wings[j],kind:"equip-conflict",effect:"날개 동시 장착 제한",source:W+"Wings"});
+ const heldEffects={
+ [C+"RuinMedallion"]:["스텔스 일격에 필요한 스텔스 감소",["stealthCost"],W+"Ruin_Medallion"],
+ [C+"BloodyWormScarf"]:["근접 공격 및 피해 감소 보조",["meleeDamage","damageReduction"],W+"Bloody_Worm_Scarf"],
+ [C+"AmalgamatedBrain"]:["피격 시 주변 혼란 및 공격 크리퍼 생성",["onHitRetaliation","confusion"],W+"Amalgamated_Brain"],
+ [C+"StarTaintedGenerator"]:["소환 공격에 추가 폭발 효과",["minionExtraHit"],W+"Star-Tainted_Generator"],
+ [T+"2423"]:["점프 성능 보조",["jumpHeight"],V+"Shiny_Red_Balloon"]
+ };
+ const held=Object.create(null);
+ for(const [id,e] of Object.entries(heldEffects)){
+  if(!index.nodes[id]?.isAccessory)throw Error("Held effect ID not in catalog: "+id);
+  held[id]={id,effect:{summary:e[0],tags:e[1],sources:[e[2]],values:null,versionExact:false},recommendationStatus:"hold",routeStatus:"unreviewed"};
+ }
+ for(const q of relationships)if(q.a===q.b||!index.nodes[q.a]?.isAccessory||!index.nodes[q.b]?.isAccessory)throw Error("Relationship endpoint not in catalog");
+ function pair(a,b){if(a===b)return {kind:"duplicate",effect:"동일 아이템 중복",source:null};return relationships.find(q=>q.a===a&&q.b===b||q.a===b&&q.b===a)||{kind:"unreviewed",effect:null,source:null};}
+ function details(id){return records[id]||held[id]||null;}
+
  // Conditions are three-state. A possible route with unknown requirements is conditional, never ready.
  function evaluate(id,ctx){
   const rec=records[id];if(!rec)return {state:"unreviewed",missing:[],unknown:[]};
@@ -87,7 +150,7 @@ function create(D,legacy,index){
   return choose(rec.routes.map(one));
  }
  function label(k){return flagInfo[k]?.label||(k==="evil:corruption"?"오염지대 그림자 구체 획득 경로":k==="material-route"?"재료 세부 획득 경로":k);}
- return {records,evaluate,label,flags:flagInfo};
+ return {records,held,relationships,pair,details,evaluate,label,flags:flagInfo};
 }
 root.accessoryReviewV133={create};
 })(typeof window==="undefined"?globalThis:window);
