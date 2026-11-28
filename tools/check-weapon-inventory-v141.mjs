@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+// Independent universe: the actual catalog, not the recommendation lists.
+// Unknown class / acquisition is explicitly queued, never treated as impossible.
+const D=JSON.parse(fs.readFileSync('preview/catalog-data.json','utf8')),s={window:{},console};vm.createContext(s);
+for(const f of ['boss-early-v131.js','accessory-knowledge-v133.js','accessory-review-v133.js'])vm.runInContext(fs.readFileSync('preview/'+f,'utf8'),s,{filename:f});
+const L=s.window.bossEarlyV131,R=s.window.accessoryReviewV133.create(D,L,s.window.accessoryKnowledgeV133.build(D,L));
+const C='CalamityMod/',T='Terraria/items/',bosses={...L.records,...L.hardRecords},flags=Object.fromEntries(Object.keys(R.flags).map(k=>[k,true]));
+const categories={},byClass={},statsKeys={},itemKeys={},items=[],listed=new Map();
+for(const [boss,r] of Object.entries(bosses))for(const job of L.jobs)for(const id of new Set(Object.values(r.weapons[job]).flat())){if(!listed.has(id))listed.set(id,new Map());const map=listed.get(id);if(!map.has(boss))map.set(boss,new Set());map.get(boss).add(job);}
+for(const [id,x] of Object.entries(D.items)){
+ for(const k of x.categories||[])categories[k]=(categories[k]||0)+1;
+ if(!(x.categories||[]).includes('weapon')&&!listed.has(id))continue;
+ const map=listed.get(id),knownJobs=[...new Set([...(map?.values()||[])].flatMap(z=>[...z]))];
+ const acquisition=L.proofs[id]?'registered':'unreviewed';
+ for(const k of Object.keys(x))itemKeys[k]=(itemKeys[k]||0)+1;
+ for(const k of Object.keys(x.stats||{}))statsKeys[k]=(statsKeys[k]||0)+1;
+ const row={id,en:x.en,ko:x.ko,categories:x.categories,stats:x.stats,knownJobs,acquisition,listedBosses:map?.size||0,recipes:x.recipes||[],lootSources:(x.loot||[]).map(l=>({source:l.source,kind:l.kind,conditions:l.conditions}))};
+ items.push(row);
+ const group=knownJobs.length?knownJobs.join('+'):'class-unreviewed';byClass[group]=(byClass[group]||0)+1;
+}
+assert.ok(items.some(x=>x.id===C+'PlantationStaff'));
+const totals={catalogWeapons:items.length,listedAnywhere:0,neverListed:0,registeredRoute:0,unreviewedRoute:0,reachableOmissions:0,omittedUnique:0};
+const omitted=new Set();
+for(const row of items){
+ totals[row.listedBosses?'listedAnywhere':'neverListed']++;
+ totals[row.acquisition==='registered'?'registeredRoute':'unreviewedRoute']++;
+ if(row.acquisition==='unreviewed')continue;
+ for(const [boss,r] of Object.entries(bosses)){
+  if(listed.get(row.id)?.has(boss))continue;
+  const cleared=new Set(r.allowed);
+  const possible=L.worlds.some(world=>['corruption','crimson'].some(evil=>L.proof(D,boss,row.id,world,new Set(),cleared)&&['route-ready','conditional'].includes(R.evaluateGear(row.id,{boss,world,evil,cleared,flags}).state)));
+  if(possible){totals.reachableOmissions++;omitted.add(row.id);console.log(JSON.stringify({reviewOmission:{boss,id:row.id,knownJobs:row.knownJobs,reason:'reachable but not listed; assess relevance, not automatic recommendation'}}));}
+ }
+}
+totals.omittedUnique=omitted.size;
+const inventory=items.map(row=>({...row,reviewState:row.acquisition==='unreviewed'?'acquisition-review-needed':row.listedBosses?'recommendation-review-needed':'unlisted-review-needed'}));
+fs.mkdirSync('audit-v141',{recursive:true});fs.writeFileSync('audit-v141/weapon-inventory.json',JSON.stringify({version:D.version,totals,categories,byClass,items:inventory},null,2));
+console.log(JSON.stringify({summary:totals,categories,byClass,itemKeys,statsKeys,samples:items.filter(x=>[C+'PlantationStaff',T+'1157',C+'EyeOfNight'].includes(x.id))}));
+for(const boss of [C+'Anahita',C+'AstrumAureus','Terraria/npcs/245'])for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+ const r=bosses[boss],id=C+'PlantationStaff',ctx={boss,world,evil,cleared:r.allowed,flags};
+ assert.ok(r.weapons.summon.standard.includes(id));assert.ok(r.weapons.summon.farm.includes(id));assert.equal(R.evaluateGear(id,ctx).state,'route-ready');
+ assert.equal(R.evaluateGear(id,{...ctx,cleared:r.allowed.filter(k=>k!=='Terraria/npcs/262')}).state,'blocked');
+}
+assert.ok(!bosses['Terraria/npcs/262'].weapons.summon.standard.includes(C+'PlantationStaff'));

@@ -285,7 +285,7 @@ function weaponComparison(boss,job,w){
 function gearRouteStatus(id){const review=window.accessoryReviewIndexV133,conditions=state.accessoryConditionsV133||{};return review?.evaluateGear(id,{boss:state.id,world:state.world,cleared:new Set(state.earlyCleared),flags:conditions.flags||{},evil:conditions.evil||"unknown"});}
 function card(p,title,ids,note){
  const box=add(p,'div',undefined,'bc-gear');add(box,'h3',title);let shown=0;
- for(const id of ids||[]){const shared=early?.records[state.id]||early?.hardRecords?.[state.id];const proof=shared?early.proof(D,state.id,id,state.world,new Set(),new Set(state.earlyCleared)):acquisitionProof(state.id,id,state.world);if(!proof)continue;const status=shared?gearRouteStatus(id):null;if(status?.state==="blocked")continue;item(box,id);shown++;if(status?.state==="conditional")add(box,"p","조건부 획득 · "+status.unknown.map(window.accessoryReviewIndexV133.label).join(", "),"bc-note");else if(status?.state==="unreviewed")add(box,"p","추가 획득 조건 미검토","bc-note");const review=data[state.id]?.gearReview?.[id.startsWith(C)?id.slice(C.length):id]||data[state.id]?.extraAccessories?.find(x=>x.id===id)||data[state.id]?.specialistDrops?.find(x=>specialistId(x.en)===id);if(review){add(box,'strong',review.role,'bc-label');add(box,'p',review.reason,'bc-note');sourceLink(box,'전투 특성 근거',review.source)}add(box,'p','획득 경로 확인 · '+proof.note,'bc-note');sourceLink(box,'획득 근거 문서',proof.source)}
+ for(const id of ids||[]){const shared=early?.records[state.id]||early?.hardRecords?.[state.id];const proof=shared?early.proof(D,state.id,id,state.world,new Set(),new Set(state.earlyCleared)):acquisitionProof(state.id,id,state.world);if(!proof)continue;const status=shared?gearRouteStatus(id):null;if(status?.state==="blocked")continue;item(box,id);shown++;if(status?.state==="conditional")add(box,"p","조건부 획득 · "+status.unknown.map(window.accessoryReviewIndexV133.label).join(", "),"bc-note");else if(status?.state==="unreviewed")add(box,"p","추가 획득 조건 미검토","bc-note");const review=shared?.weaponReview?.[id]||data[state.id]?.gearReview?.[id.startsWith(C)?id.slice(C.length):id]||data[state.id]?.extraAccessories?.find(x=>x.id===id)||data[state.id]?.specialistDrops?.find(x=>specialistId(x.en)===id);if(review){add(box,'strong',review.role,'bc-label');add(box,'p',review.reason,'bc-note');sourceLink(box,'전투 특성 근거',review.source)}add(box,'p','획득 경로 확인 · '+proof.note,'bc-note');sourceLink(box,'획득 근거 문서',proof.source)}
  if(note)add(box,'p',note,'bc-note');if(!shown)add(box,'p','검증 완료 전 표시하지 않음','bc-note');
 }
 function stat(p,label,val,desc,suffix=''){const s=add(p,'div',undefined,'bc-stat');add(s,'small',label);add(s,'strong',val==null?'—':Number(val).toLocaleString('ko-KR')+suffix);add(s,'small',desc,'muted')}
@@ -361,7 +361,7 @@ function renderEarly(p,r,e,pilot=false){
   card(gg,'기준 무기 후보',actual,'첫 처치 전 획득 경로가 확인된 후보입니다. 보스 드롭이나 상자 발견은 확정 획득이 아닙니다.');
  }
  if(!actual.length&&!baseline.length)add(gearStatus,'p','현재 조건에서 검증된 무기가 없습니다. 선행 처치 상태와 월드 난이도를 확인하세요.','bc-note');
- add(gearStatus,'p','공식 직업별 추천은 비교 참고용이며 현재 목록은 2.2.4 도감에서 검증된 경로로 제한합니다.','bc-note');
+ add(gearStatus,'p','현재 목록은 2.2.4 도감에서 획득 경로가 검증된 일부 후보입니다. 전체 무기 누락 및 실전 적합성 재검토 진행 중이며 최적 세팅을 보장하지 않습니다.','bc-note');
  sourceLink(gearStatus,e.hardmode?'공식 하드모드 직업별 세팅 참고':'공식 하드모드 이전 직업별 세팅 참고','https://calamitymod.wiki.gg/wiki/Guide:Class_setups/'+(e.hardmode?'Hardmode':'Pre-Hardmode'));
  let armorShown=0;
  for(const armor of e.armor[state.job]){

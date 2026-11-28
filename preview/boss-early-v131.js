@@ -1140,6 +1140,15 @@ hardRecords[scal].weapons.magic.farm.unshift(C+"VividClarity");
 hardRecords[scal].revision="V139-H";hardRecords[exo].revision="V139-H";
 hardRecords[scal].route+=" 엑소 메카 처치 이후 드레이돈의 대장간과 기적 물질 제작 가능 경로를 등록했습니다. 엑소 메카 처치 이후 직업별 엑소 제작 무기 5종을 추가 파밍 후보로 등록했습니다. 비비드 클래리티는 일반 시드 조건 확인이 필요하며 Remix·Zenith에서는 해당 경로를 추천하지 않습니다.";
 
+// V141-A: add the omitted, wiki-reviewed pre-Golem summon candidate.
+// Do not propagate it to earlier or much later bosses merely because it can be crafted.
+for(const target of [lev,aureus,golem]){
+ const r=hardRecords[target],id=C+"PlantationStaff";
+ r.weapons.summon.standard=[id,...r.weapons.summon.standard.filter(k=>k!==id)];
+ r.weapons.summon.farm=[id,...r.weapons.summon.farm.filter(k=>k!==id)];
+ r.revision="V141-A";
+ r.weaponReview={...(r.weaponReview||{}),[id]:{role:"플랜테라 이후 제작 소환 무기 · 슬롯 3칸",reason:"소환체 한 마리만 유지 가능. 여러 공격 방식으로 지상·다수 적에 유용하지만 빠른 공중 표적 추적에는 불리할 수 있어 다른 소환체와 비교하세요. 실제 DPS 순위는 미측정.",source:W+"Plantation_Staff"}};
+}
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],
