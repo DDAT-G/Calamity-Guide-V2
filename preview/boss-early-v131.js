@@ -271,13 +271,96 @@ for(const [id,r] of Object.entries(hardRecords)){
  r.healing.unshift(T+"499");
  r.classTips=Object.fromEntries(jobs.map((job,i)=>[job,hardTips[id][i]+" "+classTips[job]]));
 }
+/* V132-C accessory candidate catalog; role-based loadouts are not measured best-in-slot. */
+const accessoryMeta={};
+const meta=(id,role,jobs0,reason,tier="standard",family=null)=>accessoryMeta[id]={role,jobs:jobs0,reason,tier,family:family||id};
+const all=jobs;
+const accNatural=(id,source,note,role,jobs0,reason,tier,family,gates=[])=>{natural(id,source,note);proofs[id].prerequisites=gates;meta(id,role,jobs0,reason,tier,family)};
+accNatural(T+"211",V+"Feral_Claws","지하 정글 아이비 상자 탐색 · 상자 획득 경로만 사용","offense",["melee","summon"],"근접 공격 속도 또는 채찍 운용 보조","farm","glove");
+accNatural(T+"223",V+"Nature%27s_Gift","지하 정글에서 자연의 선물 채집","mana",["magic"],"마나 소모를 줄여 주문 지속력 보조","standard");
+accNatural(T+"111",V+"Band_of_Starpower","오염지대 그림자 구체에서 획득 · 첫 두 구체만 파괴해 보스 소환을 피할 수 있음","mana",["magic"],"최대 마나 증가 후보","farm");
+accNatural(C+"ScionsCurio",W+"Scions_Curio","황산 바다 하부 녹슨 상자 탐색 · 크레이트 경로 사용하지 않음","offense",["ranged"],"원거리 공격과 방사능 디버프 운용 보조 · 해당 디버프 사용 시 비교","farm");
+accNatural(T+"285",V+"Aglet","지표 상자 탐색","speed",all,"기존 장비로 달리기 및 이동 보조","alternative","minorSpeed");
+accNatural(T+"159",V+"Shiny_Red_Balloon","하늘섬 상자 탐색","vertical",all,"점프 높이를 보완하는 비행 전 대안","farm","balloon");
+accNatural(T+"158",V+"Lucky_Horseshoe","지하 황금 상자 탐색","survival",all,"낙하 피해 방지 · 직접 피해 감소 장비 아님","alternative");
+accNatural(T+"1158",V+"Pygmy_Necklace","여왕벌 처치 후 주술사 입주 · 밤에 구매","summon",["summon"],"미니언 슬롯 추가","standard","pygmy",[bee]);
+accNatural(T+"156",V+"Cobalt_Shield","스켈레트론 처치 후 던전 잠긴 황금 상자 탐색","survival",all,"넉백 면역 · 접촉 후 연속 피격 방지 보조","standard","shield",[skel]);
+natural(T+"182",V+"Diamond","지하 다이아몬드 채집 · 보스 처치 불필요");
+recipe(C+"SpiritGlyph",3197,[[T+"182",5],[T+"173",15]],A,W+"Spirit_Glyph","다이아몬드 5 + 흑요석 15 · 철/납 모루");
+meta(C+"SpiritGlyph","summon",["summon"],"소환 공격으로 얻는 영혼 효과를 활용","standard","glyph");
+recipe(C+"CoinofDeceit",3138,[[T+"20",12],[T+"57",8]],A,W+"Coin_of_Deceit","구리/주석 주괴 12 + 데모나이트/크림테인 주괴 8 · 철/납 모루");
+proofs[C+"CoinofDeceit"].groups=[25,31];proofs[C+"CoinofDeceit"].groupAlternatives={25:[T+"20",T+"703"],31:[T+"57",T+"1257"]};
+meta(C+"CoinofDeceit","offense",["rogue"],"로그 스텔스 운용을 보조하는 제작 후보","standard","coin");
+drop(C+"WulfrumBattery",C+"WulfrumRover",W+"Wulfrum_Battery","지표 울프럼 로버 드롭");
+meta(C+"WulfrumBattery","summon",["summon"],"소환 전용 초기 장신구","farm","battery");
+drop(C+"ScuttlersJewel",C+"CrawlerAmethyst",W+"Scuttler%27s_Jewel","지하 자수정 크롤러 드롭 · 다른 보석 크롤러도 가능");
+meta(C+"ScuttlersJewel","offense",["rogue"],"로그 스텔스 공격 추가 효과 후보","farm","jewel");
+drop(T+"1322",N+"60",V+"Magma_Stone","지옥 헬뱃 드롭");
+meta(T+"1322","offense",["melee"],"근접 공격에 화염 효과 부여 · 면역 대상에서는 효과 제한","farm","magma");
+expertBag(C+"FungalClump",crab,C+"CrabulonBag",W+"Fungal_Clump","크래뷸론 전문가 이상 보물 가방");
+meta(C+"FungalClump","survival",all,"독립 소환체의 공격 및 회복 보조","farm","clump");
+drop(C+"VoltaicJelly",C+"GhostBell",W+"Voltaic_Jelly","사막의 무법자 처치 후 심연 유령 종 드롭",false,[desert]);proofs[C+"VoltaicJelly"].exactConditions=["Drops: After defeating the Desert Scourge"];
+meta(C+"VoltaicJelly","summon",["summon"],"소환 전용 후속 후보","farm","battery");
+recipe(C+"JellyChargedBattery",3166,[[C+"WulfrumBattery",1],[C+"VoltaicJelly",1],[C+"PurifiedGel",10],[C+"StormlionMandible",2]],A,W+"Jelly_Charged_Battery","울프럼 배터리 + 볼테익 젤리 + 정화된 젤 10 + 스톰라이언 턱뼈 2",[desert,slime]);
+meta(C+"JellyChargedBattery","summon",["summon"],"울프럼 배터리·볼테익 젤리 상위 조합 · 하위 배터리와 중복 제외","standard","battery");
+recipe(C+"SkylineWings",3229,[[C+"AerialiteBar",10],[T+"320",5]],A,W+"Skyline_Wings","에어리얼라이트 주괴 10 + 깃털 5 · 악 지형 칼라미티 보스 중 하나 처치 후");
+proofs[C+"SkylineWings"].any=evil;meta(C+"SkylineWings","flight",all,"하드모드 이전 비행 후보","standard","wings");
+recipe(C+"ShieldoftheOcean",3192,[[C+"SeaRemains",5],[T+"2626",5]],A,W+"Shield_of_the_Ocean","바다의 잔재 5 + 조개 5 · 사막의 무법자 처치 이후",[desert]);
+meta(C+"ShieldoftheOcean","survival",all,"초기 방어력 및 생존 보조","standard","shield");
+for(const [id,boss,bag,slug] of [[C+"FilthyGlove",hive,C+"HiveMindBag","Filthy_Glove"],[C+"BloodstainedGlove",perf,C+"PerforatorBag","Bloodstained_Glove"]]){
+ bossdrop(id,boss,bag,W+slug,labels[boss]+" 선행 처치 보상");meta(id,"offense",["rogue"],"스텔스 로그 운용 보조 · 같은 계열 대체 후보","farm","rogueGlove");
+}
+meta(C+"ManaPolarizer","mana",["magic"],"슬라임 갓 전문가 이상 마법 장신구","farm");
+for(const [job,id,slug] of [["melee",T+"490","Warrior_Emblem"],["ranged",T+"491","Ranger_Emblem"],["magic",T+"489","Sorcerer_Emblem"],["summon",T+"2998","Summoner_Emblem"],["rogue",C+"RogueEmblem","Rogue_Emblem"]]){
+ bossdrop(id,wall,T+"3324",(job==="rogue"?W:V)+slug,"월 오브 플레시 선행 처치 · 직업 문장 확정 드롭 아님");
+ meta(id,"offense",[job],"선택한 직업 공격력 보조","standard","emblem");
+}
+recipe(T+"761",2610,[[T+"575",20],[T+"501",99]],A,W+"Wings","비행의 영혼 20 + 픽시 가루 99 · 일반 모루 · 기계 보스 미처치 가능",[wall]);
+meta(T+"761","flight",all,"기계 보스 이전에도 제작 가능한 비행 장비","standard","wings");
+hardDrop("1321","110","Magic_Quiver","하드모드 지하 해골 궁수 드롭");
+meta(T+"1321","offense",["ranged"],"화살 사용 무기 전용 보조 · 총에는 효과 제한","farm","quiver");
+for(const [id,boss,bag,slug,role,reason] of [[C+"FrostFlare",cryo,C+"CryogenBag","Frost_Flare","survival","크라이오젠 선행 보상 생존 후보"],[C+"CorrosiveSpine",aquatic,C+"AquaticScourgeBag","Corrosive_Spine","speed","황산 바다 전투와 이동 보조"],[C+"RoseStone",brim,C+"BrimstoneElementalBag","Rose_Stone","survival","보조 소환체를 통한 공격 지원"]]){
+ bossdrop(id,boss,bag,W+slug,labels[boss]+" 선행 처치 보상");if(boss!==cryo)proofs[id].minMechs=1;meta(id,role,all,reason,"farm");
+}
+for(const [id,role,reason,family] of [[T+"54","speed","수평 달리기","boots"],[T+"53","vertical","이단 점프","jump"],[C+"WulfrumAcrobaticsPack","vertical","갈고리 이동 보조","grapple"],[T+"49","survival","체력 재생 보조","regen"],[T+"216","survival","초기 방어력 보조","shackle"],[T+"3212","offense","방어 관통 · 낮은 피해의 다단 공격에서 비교","necklace"],[T+"3097","dash","전문가 이상 대시","dash"],[T+"3224","survival","전문가 이상 피해 감소 보조","evilDefense"],[T+"3223","survival","전문가 이상 회피 보조","evilDefense"],[C+"RottenBrain","survival","전문가 이상 생존 후보","evilDefense"],[C+"BloodyWormTooth","offense","근접 전용 공격 보조","wormTooth"],[T+"785","flight","하드모드 모루 제작 비행 장비","wings"]]){
+ meta(id,role,id===C+"BloodyWormTooth"?["melee"]:all,reason,id===T+"216"?"alternative":"standard",family);
+}
+const accessoryFocus={
+ [king]:["speed","vertical","survival","offense"],[desert]:["vertical","speed","offense","survival"],[eye]:["speed","dash","vertical","offense","survival"],[crab]:["vertical","speed","survival","offense"],
+ [eow]:["vertical","speed","offense","survival"],[brain]:["dash","vertical","offense","survival","speed"],[hive]:["speed","vertical","offense","survival"],[perf]:["vertical","survival","speed","offense"],
+ [bee]:["dash","speed","survival","vertical","offense"],[deer]:["speed","survival","vertical","offense"],[skel]:["flight","dash","speed","offense","survival","vertical"],[slime]:["flight","speed","dash","survival","offense"],[wall]:["speed","offense","survival","flight","dash"],
+ [queen]:["flight","speed","dash","offense","survival"],[cryo]:["flight","speed","survival","dash","offense"],[mechs[0]]:["flight","speed","dash","offense","survival"],[mechs[1]]:["flight","offense","survival","speed","dash"],[mechs[2]]:["flight","speed","survival","offense","dash"],[aquatic]:["flight","speed","offense","survival","dash"],[brim]:["flight","survival","speed","dash","offense"]
+};
+for(const [id,r] of Object.entries({...records,...hardRecords})){
+ if(r.hardmode)r.allowed=[...new Set([...r.allowed,desert,eye,crab,eow,brain,hive,perf,bee,skel,slime])].filter(k=>k!==id);
+ if(id===crab)r.allowed=[...new Set([...r.allowed,eye])];
+ r.accessoryCandidates=Object.keys(accessoryMeta).filter(k=>{const q=proofs[k];return q&&q.prerequisites.every(b=>r.allowed.includes(b))&&(!q.any||q.any.some(b=>r.allowed.includes(b)))&&(q.minMechs==null||r.hardmode)&&!(r.hardmode===false&&k===T+"761")});
+}
+function accessoryBounds(boss,w){const r=records[boss]||hardRecords[boss];if(!r||!worlds.includes(w))return null;const base=w==="master"?6:5;return [base,base+(r.hardmode&&w!=="classic"?1:0)]}
+function accessoryPlan(D,boss,w,job,profile,n,cleared=new Set()){
+ const r=records[boss]||hardRecords[boss],bounds=accessoryBounds(boss,w);
+ if(!r||!bounds||!jobs.includes(job)||!["standard","farm","alternative"].includes(profile)||!Number.isInteger(n)||n<bounds[0]||n>bounds[1])return null;
+ const focus=accessoryFocus[boss]||["speed","vertical","survival","offense"];
+ const pool=r.accessoryCandidates.filter(id=>accessoryMeta[id].jobs.includes(job)&&D.items[id]?.categories?.includes("accessory")&&proof(D,boss,id,w,new Set(),cleared));
+ const weight=id=>{const m=accessoryMeta[id];let s=m.jobs.length===1?35:m.jobs.length<5?18:0;s+=Math.max(0,18-focus.indexOf(m.role)*3);if(!focus.includes(m.role))s-=12;if(m.tier===profile)s+=profile==="alternative"?32:18;if(profile==="alternative"&&m.tier==="farm")s-=16;if(id===T+"761"&&r.hardmode)s+=10;if(id===C+"JellyChargedBattery")s+=25;return s};
+ pool.sort((a,b)=>weight(b)-weight(a)||a.localeCompare(b));
+ const selected=[],used=new Set();
+ const pick=test=>{const id=pool.find(k=>!selected.includes(k)&&!used.has(accessoryMeta[k].family)&&test(accessoryMeta[k],k));if(id){selected.push(id);used.add(accessoryMeta[id].family)}};
+ const specialty=m=>m.jobs.length<5;
+ for(const role of focus.slice(0,2))pick(m=>m.role===role);
+ if(selected.length<n)pick(specialty);
+ if(selected.length<n)pick(m=>m.role==="survival");
+ for(const role of focus){if(selected.length>=n)break;pick(m=>m.role===role)}
+ while(selected.length<n){const before=selected.length;pick(()=>true);if(before===selected.length)break}
+ return {slots:Array.from({length:n},(_,i)=>selected[i]||null),alternatives:pool.filter(id=>!selected.includes(id)),focus};
+}
 function proof(D,boss,id,w,seen=new Set(),cleared=null){
  const rec=records[boss]||hardRecords[boss],p=proofs[id],x=D?.items?.[id];if(!rec||D.version!==rec.version||!worlds.includes(w)||!p||!x||seen.has(id)||p.worlds&&!p.worlds.includes(w))return null;const permitted=k=>k!==boss&&rec.allowed.includes(k)&&!!D.npcs?.[k]&&(!cleared||cleared.has(k)||(rec.hardmode&&k===wall));if(p.minMechs!=null&&(!rec.hardmode||mechs.filter(permitted).length<p.minMechs))return null;if(p.prerequisites.some(k=>!permitted(k))||p.any&&!p.any.some(permitted))return null;
  const next=new Set(seen).add(id),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),loot=(item,source,kind,cond)=>item?.loot?.some(l=>l.kind===kind&&l.source===source&&l.rate>0&&cond(l.conditions||[]));
  const mode=c=>c.length===1&&(w==="classic"?c[0].endsWith("+NotExpert"):c[0]==="This is an Expert Mode drop rate");
  if(p.requiresAny&&!p.requiresAny.some(k=>proof(D,boss,k,w,next,cleared)))return null;
  if(p.kind==="natural")return p; // World-generation/collection path reviewed from documents, not simulated.
- if(p.kind==="enemy")return [p.npc,...(p.npcAlternatives||[])].some(n=>n!==boss&&D.npcs?.[n]&&loot(x,n,"npc",p.mode?mode:c=>!c.length))?p:null;
+ if(p.kind==="enemy")return [p.npc,...(p.npcAlternatives||[])].some(n=>n!==boss&&D.npcs?.[n]&&loot(x,n,"npc",p.exactConditions?c=>eq(c,p.exactConditions):p.mode?mode:c=>!c.length))?p:null;
  if(p.kind==="segment")return D.npcs?.[p.npc]&&loot(x,p.npc,"npc",c=>w==="master"?eq(c,["This is a Master Mode drop rate"]):c.length===2&&c.some(t=>t.endsWith("+NotMasterMode"))&&c.some(t=>w==="classic"?t.endsWith("+NotExpert"):t==="This is an Expert Mode drop rate"))?p:null;
  if(p.kind==="bossDrop")return w==="classic"?loot(x,p.npc,"npc",mode)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;
  if(p.kind==="recipe"){
@@ -286,5 +369,5 @@ function proof(D,boss,id,w,seen=new Set(),cleared=null){
  }
  return null;
 }
-window.bossEarlyV131={records,hardRecords,proofs,proof,jobs,worlds,mechs};
+window.bossEarlyV131={records,hardRecords,proofs,proof,jobs,worlds,mechs,accessoryMeta,accessoryBounds,accessoryPlan};
 })();
