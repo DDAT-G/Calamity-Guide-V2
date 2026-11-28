@@ -596,7 +596,47 @@ for(const [id,slug,spawn,pattern,arena,tips] of [
  hardRecords[id]=r;
 }
 
+/* V134-E: optional Ravager and pre-Moon Lord progression. */
+const rav=C+"RavagerBody",cult=N+"439",deus=C+"AstrumDeusHead";
+const pillars=[N+"517",N+"422",N+"507",N+"493"];
+Object.assign(labels,{[rav]:"궤멸자 (레이바저)",[cult]:"미친 광신도",[deus]:"아스트럼 데우스",[pillars[0]]:"태양의 기둥",[pillars[1]]:"소용돌이의 기둥",[pillars[2]]:"성운의 기둥",[pillars[3]]:"소성단의 기둥"});
+for(const [id,slug] of [["2611","Flairon"],["2624","Tsunami"],["2622","Razorblade_Typhoon"],["2623","Bubble_Gun"],["2621","Tempest_Staff"],["2609","Fishron_Wings"]]){
+ bossdrop(T+id,fishron,T+"3330",V+slug,"듀크 피시론 선행 처치 보상 · 일반 월드 기준");
+ proofs[T+id].normalSeedFishron=true;
+}
+bossdrop(C+"DukesDecapitator",fishron,T+"3330",W+"Duke%27s_Decapitator","듀크 피시론 선행 처치 보상 · 일반 월드 기준");proofs[C+"DukesDecapitator"].normalSeedFishron=true;
+bossdrop(C+"BrinyBaron",fishron,T+"3330",W+"Briny_Baron","듀크 피시론 희귀 보상 · 도감 드롭 확률 10%");
+meta(T+"2609","flight",all,"피시론 선행 드롭 날개 · 비행 이동 보조","farm","wings");accessoryMeta[T+"2609"].upgrade=true;
+for(const [key,slug] of [["UltimusCleaver","Ultimus_Cleaver"],["RealmRavager","Realm_Ravager"],["Hematemesis","Hematemesis"],["SpikecragStaff","Spikecrag_Staff"],["CraniumSmasher","Cranium_Smasher"],["CorpusAvertor","Corpus_Avertor"],["FleshTotem","Flesh_Totem"]]){
+ bossdrop(C+key,rav,C+"RavagerBag",W+slug,"궤멸자 선행 처치 보상 · 개별 획득 확정 아님");
+}
+expertBag(C+"BloodPact",rav,C+"RavagerBag",W+"Blood_Pact","궤멸자 전문가 이상 보물 가방");
+meta(C+"BloodPact","survival",all,"최대 체력 및 회복 물약 회복량 증가 · 출혈 계열 면역","farm","bloodPact");
+meta(C+"FleshTotem","mana",["magic"],"마나 저장 및 피격 시 유도 투사체 방출 · 마법 직업용","farm","fleshTotem");
+drop(T+"3549",cult,V+"Ancient_Manipulator","미친 광신도 처치 보상 · 고대의 머니퓰레이터",false,[cult]);
+for(const [i,id,slug] of [[0,"3458","Solar_Fragment"],[1,"3456","Vortex_Fragment"],[2,"3457","Nebula_Fragment"],[3,"3459","Stardust_Fragment"]]){
+ drop(T+id,pillars[i],V+slug,"광신도 이후 해당 천체 기둥 처치 보상 · 이벤트 적 드롭 경로는 별도",true,[cult,pillars[i]]);
+}
+const lunarWeapons={melee:["3473","3543"],ranged:["3475","3540"],magic:["3476","3542"],summon:["3474","3531"]};
+for(const [id,rid,frag,slug] of [["3473",2553,"3458","Solar_Eruption"],["3543",2554,"3458","Daybreak"],["3475",2563,"3456","Vortex_Beater"],["3540",2564,"3456","Phantasm"],["3476",2573,"3457","Nebula_Arcanum"],["3542",2574,"3457","Nebula_Blaze"],["3474",2583,"3459","Stardust_Cell_Staff"],["3531",2584,"3459","Stardust_Dragon_Staff"]]){
+ recipe(T+id,rid,[[T+frag,18]],"Terraria/LunarCraftingStation",V+slug,"해당 천체 파편 18 · 고대의 머니퓰레이터",[cult]);proofs[T+id].requiresAny=[T+"3549"];
+}
+hardRecords[fishron].spawn="송로버섯 지렁이를 미끼로 바다에서 낚시. 하드모드 버섯 지형에서 채집 가능하며 칼라미티의 버섯 신전 상자 이용 시 하드모드 이전 소환도 가능. 골렘 이후는 권장 시점.";
+for(const [id,slug,spawn,pattern,arena,tips] of [
+ [rav,"Ravager","지표에서 죽음의 호각 사용. 낙하하여 등장할 공간 필요. 골렘 이후 권장.",["점프 착지와 주먹을 피하고 머리와 팔다리를 먼저 파괴하세요. 몸체는 부위가 남아 있는 동안 공격할 수 없습니다.","돌 기둥과 화염 기둥, 유도 미사일이 이동 경로를 막지 않도록 회피하세요. 프로비던스 이후 강화된 재도전은 별도 구간입니다."],"넓은 지표 플랫폼에 착지 및 기둥 회피 공간 확보. 밀폐된 천장과 좁은 지형 피하기.",["여러 부위를 공격할 사거리 후보 비교.","점프 착지 경로에서 벗어나 부위 조준.","관통 및 유도 마법으로 부위와 본체 비교.","부위 추적과 본체 공격이 가능한 소환체 비교.","착지 지점 밖에서 스텔스 투척."]],
+ [cult,"Lunatic_Cultist","골렘 처치 후 던전 입구의 광신도 무리를 처치하거나 하드모드에 환상주의자가 드롭하는 Eidolon Tablet 사용. 천체 이벤트가 이미 진행 중일 때는 태블릿 사용 불가.",["화염구와 얼음 구체, 번개 공격을 구분하고 각 공격의 방향에서 벗어나세요.","분신 의식 중 진짜 광신도를 식별해 공격하고 가짜를 맞혀 추가 소환 적이 나타나지 않도록 주의하세요."],"던전 입구 주변에 넓은 수평 이동 및 상하 회피 공간을 준비하세요.",["접근이 위험한 본체에 원거리 근접 무기 비교.","분신 의식 중 조준을 우선하고 무분별한 연사 주의.","유도 및 범위 공격은 분신 의식 중 사용 주의.","소환체 추적과 분신 의식 시 공격 통제 비교.","스텔스 투척 전에 진짜 광신도를 확인."]],
+ [deus,"Astrum_Deus","밤에 아스트랄 봉화에 타이탄 심장을 사용. 첫 처치 이후 제작 가능한 스타코어는 반복 소환용. 광신도 이후 권장이나 실제로 초기 하드모드 소환도 가능.",["긴 몸통과 머리의 이동 경로를 구분하고 레이저 및 지뢰에서 벗어나세요.","두 개체로 분리된 뒤 양쪽 머리 위치와 공격을 관찰해 교차 경로를 피하세요. 난이도별 종료·격노 조건은 별도 확인."],"아스트랄 봉화 주변에 넓은 수평·수직 회피 공간. 지뢰가 밀집한 위치는 피하세요.",["다중 부위 타격과 접촉 회피를 비교.","관통 무기와 움직이는 머리 조준을 비교.","관통·지속 마법을 비교하고 마나 관리.","긴 몸통에 지속 타격하는 소환체 비교.","관통 가능한 로그 무기와 스텔스 일격 비교."]]
+]){
+ const r=JSON.parse(JSON.stringify(hardRecords[fishron]));
+ Object.assign(r,{revision:"V134-E",source:W+slug,allowed:[...new Set([...hardRecords[fishron].allowed,fishron,...(id===rav?[]:[rav]),...(id===deus?[cult,...pillars]:[])])],gateLabels:labels,spawn,route:id===deus?"권장: 광신도 이후 · 천체 기둥별 처치 여부로 제작 후보 해금 · 기둥 적 파밍 경로는 현재 미포함.":id===cult?"권장: 골렘 이후 선택 보스를 비교 · 광신도 첫 처치에는 천체 제작 장비 제외.":"권장: 골렘 이후 · 피시론 및 빛의 여제는 선택 선행.",pattern,arena,classTips:Object.fromEntries(jobs.map((j,i)=>[j,tips[i]+" "+classTips[j]]))});
+ for(const [job,ids] of Object.entries({melee:[T+"2611",C+"BrinyBaron"],ranged:[T+"2624"],magic:[T+"2622",T+"2623"],summon:[T+"2621"],rogue:[C+"DukesDecapitator"]}))r.weapons[job].farm.unshift(...ids);
+ if(id!==rav)for(const [job,keys] of Object.entries({melee:["UltimusCleaver"],ranged:["RealmRavager"],magic:["Hematemesis"],summon:["SpikecragStaff"],rogue:["CraniumSmasher","CorpusAvertor"]}))r.weapons[job].farm.unshift(...keys.map(k=>C+k));
+ if(id===deus)for(const [job,ids] of Object.entries(lunarWeapons))for(const tier of ["standard","farm"])r.weapons[job][tier].unshift(...ids.map(k=>T+k));
+ hardRecords[id]=r;
+}
+
 const accessoryFocus={
+ [rav]:["flight","speed","survival","dash","offense"],[cult]:["flight","speed","dash","offense","survival"],[deus]:["flight","speed","dash","offense","survival"],
  [empress]:["flight","speed","dash","survival","offense"],[fishron]:["dash","flight","speed","survival","offense"],
  [golem]:["survival","dash","offense","speed","flight"],[pbg]:["flight","speed","dash","survival","offense"],
  [lev]:["flight","speed","dash","survival","offense"],[aureus]:["flight","speed","survival","dash","offense"],
@@ -675,6 +715,7 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  if(p.kind==="segment")return D.npcs?.[p.npc]&&loot(x,p.npc,"npc",c=>w==="master"?eq(c,["This is a Master Mode drop rate"]):c.length===2&&c.some(t=>t.endsWith("+NotMasterMode"))&&c.some(t=>w==="classic"?t.endsWith("+NotExpert"):t==="This is an Expert Mode drop rate"))?p:null;
  if(p.kind==="bossDrop"){
  if(p.pairedEncounter){const both=[C+"Anahita",C+"Leviathan"];const dual=(c,expert)=>c.length===2&&c.includes("CalamityMod.DropHelper+LambdaDropRuleCondition")&&(expert?c.includes("This is an Expert Mode drop rate"):c.some(k=>k.endsWith("+NotExpert")));return w==="classic"?both.every(n=>loot(x,n,"npc",c=>dual(c,false)))?p:null:loot(x,p.bag,"item",c=>!c.length)&&both.every(n=>loot(D.items[p.bag],n,"npc",c=>dual(c,true)))?p:null;}
+ if(p.normalSeedFishron){const normal=c=>c.length===2&&c.some(k=>k.endsWith('+NotRemixSeed'))&&c.some(k=>k.endsWith('+NotExpert'));return w==='classic'?loot(x,p.npc,'npc',normal)?p:null:loot(x,p.bag,'item',c=>!c.length)&&loot(D.items[p.bag],p.npc,'npc',mode)?p:null;}
  if(p.twinSoul){const twinLoot=c=>c.length===2&&c.some(k=>k.endsWith("+MissingTwin"))&&c.some(k=>k.endsWith("+NotExpert"));return w==="classic"?loot(x,p.npc,"npc",twinLoot)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",c=>mode(c)||c.length===2&&c.some(k=>k.endsWith("+MissingTwin"))&&c.includes("This is an Expert Mode drop rate"))?p:null;}
  return w==="classic"?loot(x,p.npc,"npc",mode)?p:null:loot(x,p.bag,"item",c=>!c.length)&&loot(D.items[p.bag],p.npc,"npc",mode)?p:null;
  }

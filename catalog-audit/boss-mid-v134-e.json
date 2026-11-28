@@ -1,0 +1,30 @@
+{
+  "version": "V134-E",
+  "newBosses": [
+    "CalamityMod/RavagerBody",
+    "Terraria/npcs/439",
+    "CalamityMod/AstrumDeusHead"
+  ],
+  "accessoryCandidates": 89,
+  "previousCI": {
+    "run": 46176896746,
+    "conclusion": "success"
+  },
+  "sources": [
+    "https://calamitymod.wiki.gg/wiki/Mod_progression",
+    "https://calamitymod.wiki.gg/wiki/Ravager",
+    "https://calamitymod.wiki.gg/wiki/Lunatic_Cultist",
+    "https://calamitymod.wiki.gg/wiki/Astrum_Deus",
+    "https://calamitymod.wiki.gg/wiki/Starcore",
+    "https://calamitymod.wiki.gg/wiki/Duke_Fishron",
+    "https://calamitymod.wiki.gg/wiki/Flesh_Totem",
+    "https://calamitymod.wiki.gg/wiki/Blood_Pact"
+  ],
+  "deferred": [
+    "Astrum Deus drops and astral ore for subsequent bosses",
+    "pillar enemy fragment route",
+    "Providence-era Ravager rewards",
+    "game/browser tests"
+  ],
+  "status": "actual-catalog CI pending"
+}
