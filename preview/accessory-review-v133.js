@@ -60,6 +60,16 @@ const localFlags={
 };
 const localEvil={[T+"2319"]:"crimson",[T+"2305"]:"crimson",[T+"2318"]:"corruption",[T+"3007"]:"crimson",[T+"3008"]:"corruption",[T+"64"]:"corruption",[T+"1256"]:"crimson",[T+"619"]:"corruption",[T+"911"]:"crimson",[T+"46"]:"corruption",[T+"795"]:"crimson",[T+"44"]:"corruption",[T+"796"]:"crimson",[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
+"Terraria/items/938":["넉백 면역 · 팀원 피해 흡수",["knockbackImmunity","teamDamageTransfer"],"https://terraria.wiki.gg/wiki/Paladin%27s_Shield"],
+"Terraria/items/1253":["체력 절반 이하에서 피해 감소 25%",["conditionalDamageReduction"],"https://terraria.wiki.gg/wiki/Frozen_Turtle_Shell"],
+"Terraria/items/3997":["넉백 면역 · 체력 절반 이하 피해 감소 25% · 팀원 피해 흡수",["knockbackImmunity","conditionalDamageReduction","teamDamageTransfer"],"https://terraria.wiki.gg/wiki/Frozen_Shield"],
+"Terraria/items/1290":["피격 시 이동 속도 증가",["onHitMoveSpeed"],"https://terraria.wiki.gg/wiki/Panic_Necklace"],
+"Terraria/items/1578":["피격 시 꿀 버프·벌·이동 속도",["onHitRetaliation","onHitMoveSpeed","honey"],"https://terraria.wiki.gg/wiki/Sweetheart_Necklace"],
+"CalamityMod/DeificAmulet":["피격 무적시간 증가 · 잃은 체력에 비례하는 추가 무적시간",["invulnerabilityFrames","onHitRetaliation","honey"],"https://calamitymod.wiki.gg/wiki/Deific_Amulet"],
+"Terraria/items/857":["추가 점프",["extraJump"],"https://terraria.wiki.gg/wiki/Sandstorm_in_a_Bottle"],
+"Terraria/items/987":["추가 점프",["extraJump"],"https://terraria.wiki.gg/wiki/Blizzard_in_a_Bottle"],
+"Terraria/items/1163":["추가 점프와 점프 높이",["extraJump","jumpHeight"],"https://terraria.wiki.gg/wiki/Blizzard_in_a_Balloon"],
+"Terraria/items/983":["추가 점프와 점프 높이",["extraJump","jumpHeight"],"https://terraria.wiki.gg/wiki/Sandstorm_in_a_Balloon"],
  [T+"5000"]:["수평 이동 및 액체 이동 보조",["speed"],V+"Terraspark_Boots"],
  [C+"HarpyRing"]:["비행 시간 및 기동성 보조",["flight"],W+"Harpy_Ring"],
  [T+"1164"]:["세 가지 추가 점프",["extraJump"],V+"Bundle_of_Balloons"],
@@ -153,7 +163,7 @@ const effects={
  [C+"JellyChargedBattery"]:["미니언 공격으로 추가 에너지 구체 발생",["minionExtraHit"],W+"Jelly-Charged_Battery"],
  [C+"FrostFlare"]:["체력이 낮을 때 방어력 증가 및 공격에 동상 효과",["lowHealthDefense","frostbite"],W+"Combat_Accessories"],
  [C+"CorrosiveSpine"]:["황산 바다 독성 게이지 축적 완화 및 이동·디버프 보조",["sulphurMeter","moveSpeed","debuffDamage"],W+"2.1.0"],
- [C+"RoseStone"]:["소환 피해 보너스의 영향을 받는 공격 소환체 제공",["summonDamage"],W+"Rose_Stone"],
+ [C+"RoseStone"]:["공격 소환체 제공 · 소환 피해 보너스 적용 여부 미검증",["defensiveMinion"],W+"Rose_Stone"],
 
  [T+"111"]:["최대 마나 증가",["maxMana"],V+"Band_of_Starpower"],
  [T+"285"]:["이동 속도 증가",["moveSpeed"],V+"Aglet"],
