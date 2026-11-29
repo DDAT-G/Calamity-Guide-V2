@@ -3,7 +3,7 @@
   "phase": "integrated-audit-remainder",
   "asOf": "2026-11-30",
   "baseline": "b01d25028448dc34ce228f3fd166166852f4372a",
-  "previewContentCommit": "aa1acca6e82052336f69105c54066c88fe265ef9",
+  "previewContentCommit": "583563948c227a80591b6e82d6fa9802eba4f1cf",
   "principle": "Finish missing content across the agreed scope first. Then use one integrated audit; retain passed evidence, reopen only affected checks, separate blocked evidence from failures. Counts are work items, not accuracy percentages.",
   "active": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "id": "GEAR-04",
-      "scope": "44보스×5직업 무기 추천",
+      "scope": "45보스×5직업 무기 추천",
       "authoring": "45 recommended boss records; registered routes pass, remaining independent unlisted relevance review",
       "state": "pending",
       "criterion": "기존 44종 엔진·검수 결과 사용. 미등록 무기 중 실제 유용한 시기별 후보를 독립 모집단과 비교하여 작성; 도달 가능이라는 이유만으로 모든 무기 추천 금지. 추천의 선행 조건·직업·자기 보상 제외 검사.",
@@ -70,12 +70,12 @@
         "bee8bcffb03b9f1fc80679df9e891d49341e3484",
         "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46289789574"
       ],
-      "lastResult": "Prior 30 boss-drop weapons / 175 pairs passed full weapon inventory CI (1050 positive contexts, 924 prerequisite removal contexts, zero failures; job 141429336526). Pages 313b23e succeeded. From 500 recipe-bearing candidates, identified 141 exact recipes whose ingredients have existing proofs and no unresolved groups/conditions. Selected 98 weapons matched to original game_ko.zip damageClass and tooltips by stable ID; 604 stage-specific pairs, 1893 direct route attempts across all three modes, all retained pairs pass each mode, unqualified contexts filtered out. New full condition-engine regression pending. Remaining 674 unregistered route IDs; do not equate all with recommendation gaps."
+      "lastResult": "Previous 98 recipe weapons / 604 pairs passed actual catalog weapon inventory CI, 3624/3624 contexts ready, zero failures (job 141430550883). 496 recommended weapons, 674 unregistered routes remain; prior 176-ID worklist closed. Pages 685b34d succeeded. No further weapon changes this round."
     },
     {
       "id": "ACCESSORY-06",
       "scope": "장신구 조합·효과·슬롯",
-      "authoring": "142 registered candidates; 10 added using existing acquisition proofs and original tooltip effects; compatibility remains conservative",
+      "authoring": "172 registered candidates; 30 added from original static tooltip and exact recipe or prior acquisition routes, additional compatibility relationships and arrow filtering",
       "state": "pending",
       "criterion": "기존 675 장신구 그래프와 검토 후보 사용. 남은 실용적인 후보 및 합성 경로·효과 중첩·직업·슬롯 조건, 미확인 동시 착용 제한 분리.",
       "evidence": [
@@ -83,9 +83,14 @@
         "preview/accessory-review-v133.js",
         "e46e47a876c8a9405141c7cf5914a168bcff5c2e",
         "ea62da8801b5d4f210a7e7c65664eb0030fa1b49",
-        "2316fc1187f2cab3dd69a6ac1fa4bd9e42ca642f"
+        "2316fc1187f2cab3dd69a6ac1fa4bd9e42ca642f",
+        "catalog-audit/accessory-route-review-01.json",
+        "532b9ff46db53a846a4796ab387fea4f74931f2e",
+        "d0ef5815278277d7b3f5d758f0def8c5437ad48c",
+        "160b271f92d4a6d33eb6f4a5c29c07b7ab48ccbb",
+        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46291259619"
       ],
-      "lastResult": "2376 original roster balanced plans, 30 Wyrm plans, no known conflict or empty slots in original roster; 533 held candidates remain not recommended."
+      "lastResult": "Actual catalog shards loaded and evaluated: 675 accessory graph, 172 candidates, 503 held, graph issues 0; 8100 candidate contexts tested, all 30 reachable somewhere. 3375 full allowed-progression plans across 45 bosses / 3 modes / 5 classes / 3 profiles / slot bounds: empty 0, known rule conflict 0. Nucleogenesis and Elemental Gauntlet descendant nonstack rules, MOAB toggle-aware conservative exclusion, Stalker's Quiver bullet exclusion explicitly passed. Full regression pending; no runtime stacking measurements."
     },
     {
       "id": "COMBAT-07",
@@ -237,10 +242,10 @@
       ]
     }
   ],
-  "next": "Check CI 46289789574 recipeWeaponReview (98 weapons, 604 pairs) and latest Pages for previewContentCommit. Use saved 802-ID weapon-route-unreviewed-queue.json minus 30+98 reviewed IDs in weapon-route-review-01/02.json. No baseline re-review. Remaining 674: prioritize exact direct routes, candidate class and meaningful progression gaps; preserve blocked conditions and avoid automatically adding all low-value weapons. Also make substantive progress on other active scopes; do not let weapon candidate universe delay all other areas. Root stable.",
+  "next": "Check CI 46291259619 integratedAccessoryReview and latest Pages. Preserve prior 98 weapon route CI and 30 new accessory decisions. Continue remaining scopes in parallel, particularly CAT-01 and LOOT-02: use original source and existing confirmed results, do not repeat 176-ID omission work or re-extract originals. 674 unregistered weapon routes and 503 held accessories remain candidate universes, not all defects. Classify meaningful candidates, separate evidence blockers; root stable.",
   "lastBatch": {
-    "round": "INTEGRATED-08",
-    "summary": "30 previous boss rewards CI passed; 98 exact recipe weapons and 604 stage alternatives added using existing material and crafting station proof. 674 unregistered routes remain. Six active scopes remain.",
+    "round": "INTEGRATED-09",
+    "summary": "Previous recipe weapon regression confirmed. Added 30 accessory candidates and explicit conservative compatibility; actual shard plan tests pass. 172 candidates, 503 held. Six active scopes remain.",
     "remaining": 6
   },
   "blockedEvidence": [
@@ -604,6 +609,43 @@
       ],
       "limitations": [
         "Direct proof attempts include filtered invalid contexts; not all attempts passed. Retained targets pass all three modes. Condition-engine check for evil and other route restrictions pending. No actual DPS ranking or complete independent validation of inherited gates. Other active scopes unchanged."
+      ]
+    },
+    {
+      "id": "INTEGRATED-09",
+      "asOf": "2026-11-30",
+      "source": "catalog-audit/accessory-route-review-01.json",
+      "checks": {
+        "previousRecipeCI": "pass",
+        "previousRecipeContexts": 3624,
+        "previousPages": "success",
+        "accessoryAdded": 30,
+        "candidates": 172,
+        "held": 503,
+        "graphIssues": 0,
+        "candidateContexts": 8100,
+        "allCandidatesReachable": true,
+        "fullAllowedPlans": 3375,
+        "empty": 0,
+        "knownConflict": 0,
+        "newFullCI": "pending"
+      },
+      "fixes": [
+        {
+          "path": "preview/boss-early-v131.js",
+          "commit": "532b9ff46db53a846a4796ab387fea4f74931f2e"
+        },
+        {
+          "path": "preview/accessory-review-v133.js",
+          "commit": "d0ef5815278277d7b3f5d758f0def8c5437ad48c"
+        },
+        {
+          "path": "tools/check-boss-coverage-v140.mjs",
+          "commit": "160b271f92d4a6d33eb6f4a5c29c07b7ab48ccbb"
+        }
+      ],
+      "limitations": [
+        "3375 plans are full allowed progression, not all partial progression/preferences; complete CI pending. Static tooltip, no in-game stacking confirmation; conservative rules not equip bans. Other scopes remain pending."
       ]
     }
   ]
