@@ -88,6 +88,18 @@ const entries=[
  ...["MeldBlob","Terraria/items/3456","Terraria/items/3457","Terraria/items/3458","Terraria/items/3459"].flatMap(item=>[[classic,"클래식",16,24],[expert,"전문가 이상",20,32]].map(([mode,difficulty,min,max])=>({item:item.startsWith("Terraria/")?item:C+item,npc:C+"AstrumDeusHead",condition:"아스트럼 데우스 분열 이후 전투 완전 종료 보상 · 분열 전 처치에는 정상 보상 없음",location:"아스트랄 감염지",rate:1,min,max,conditions:[lambda,mode],rateLabel:difficulty+" 완전 처치 100% · "+min+"–"+max+"개",source:W+"Astrum_Deus"}))),
  {item:C+"AstrumDeusBag",npc:C+"AstrumDeusHead",condition:"아스트럼 데우스 분열 이후 전투 완전 종료 · 전문가 이상",location:"아스트랄 감염지",rate:1,min:1,max:1,conditions:[lambda,expert],rateLabel:"전문가 이상 정상 클리어 100% · 분열 전 처치 시 보물 가방 없음",source:W+"Astrum_Deus"}
 ];
+
+// Batch: source-specific gate descriptions backed by the original 2.2.4 report.
+// Starter Bag world ore variants and multiplayer rewards are mutually contextual, not simultaneous.
+for(const [ids,ore] of [[[3502,3498,740,3499],"주석"],[[3508,3504,739,3505],"구리"]])for(const id of ids)entries.push({item:"Terraria/items/"+id,npc:C+"StarterBag",condition:ore+" 광석으로 생성된 월드의 시작 가방 보상",location:"시작 가방 개봉",rate:1,min:1,max:1,rateLabel:"해당 월드 조건에서 1개 · 반대 광석 월드의 보상과 합산하지 않음",source:W+"Starter_Bag"});
+entries.push({item:"Terraria/items/2997",npc:C+"StarterBag",condition:"멀티플레이에서 시작 가방 개봉",location:"시작 가방 개봉",rate:1,min:3,max:3,rateLabel:"멀티플레이 조건에서 3개 · 싱글플레이 제외",source:W+"Starter_Bag"});
+// Bag contents depend on progression at opening, not when the bag was acquired.
+for(const [key,condition,boss] of [["FleshyGeode","프로비던스 처치 전 가방 개봉",null],["NecromanticGeode","프로비던스 처치 이후 가방 개봉",C+"Providence"],["BloodflareCore","프로비던스 처치 이후 가방 개봉",C+"Providence"],["InfernalBlood","리벤전스 모드 보상",null]])entries.push({item:C+key,npc:C+"RavagerBag",boss:boss||undefined,condition,location:"궤멸자 보물 가방",rate:1,min:1,max:1,rateLabel:"해당 조건의 등록 수량 1개 · 다른 조건 분기와 합산하지 않음",partial:key==="InfernalBlood",source:W+"Ravager",caveat:key==="InfernalBlood"?"마스터·데스 조합의 정확한 내부 판정은 미검증":"가방을 얻은 시점이 아니라 개봉 시점의 진행도를 확인"});
+entries.push({item:C+"FleshyGeode",npc:C+"RavagerBody",condition:"프로비던스 처치 전 궤멸자 전투 완료 · 클래식 직접 보상",location:"궤멸자",rate:1,min:1,max:1,conditions:[classic,lambda],rateLabel:"클래식 해당 조건 1개",source:W+"Ravager"});
+// Early Hardmode Progression Rework: known progression gate, exact predicate ordering not inspected.
+for(const id of ["125","126","127","134"])entries.push({item:"Terraria/items/1225",npc:"Terraria/npcs/"+id,condition:"초기 하드모드 진행 개편 활성화 시 기계 보스 3종 처치 진행도가 필요 · 쌍둥이는 전투 전체 종료 기준",location:"기계 보스 클래식 직접 보상",rate:1,min:15,max:30,conditions:[classic,lambda],rateLabel:"조건부 원본 등록 수량 15–30개 · 개별 보상 확률 미확정",partial:true,source:W+"Vanilla_changes",caveat:"진행 개편 비활성화 경로 및 세 번째 처치 직전/직후 판정 순서는 별도 확인 필요"});
+for(const id of ["3325","3326","3327"])entries.push({item:"Terraria/items/1225",npc:"Terraria/items/"+id,condition:"초기 하드모드 진행 개편 활성화 시 기계 보스 3종 처치 진행도가 필요",location:"기계 보스 보물 가방",rate:1,min:20,max:35,rateLabel:"조건부 원본 등록 수량 20–35개 · 개별 보상 확률 미확정",partial:true,source:W+"Vanilla_changes",caveat:"진행 개편 비활성화 및 가방 개봉 판정의 정확한 분기 미확인"});
+
 function lookup(item,npc,r){
  const c=r?.conditions;
  if(!Array.isArray(c)||!Number.isFinite(r.rate))return null;
