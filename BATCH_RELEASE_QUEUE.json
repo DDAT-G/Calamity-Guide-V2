@@ -3,7 +3,7 @@
   "phase": "integrated-audit-remainder",
   "asOf": "2026-11-30",
   "baseline": "b01d25028448dc34ce228f3fd166166852f4372a",
-  "previewContentCommit": "0c361a7e5f620a8428902be5fa3d14455c85a72f",
+  "previewContentCommit": "f0f70ed9471c31c11ed7836d791888345d91da20",
   "principle": "Finish missing content across the agreed scope first. Then use one integrated audit; retain passed evidence, reopen only affected checks, separate blocked evidence from failures. Counts are work items, not accuracy percentages.",
   "active": [
     {
@@ -55,9 +55,13 @@
         "catalog-audit/weapon-omission-review-02.json",
         "f5109a99272adc7dd22d09b64c9299bd793d07ee",
         "06fc0d392e2c7933f3bbd7240e827c1e6f0ecbd6",
-        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46285572615"
+        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46285572615",
+        "catalog-audit/weapon-omission-review-03.json",
+        "2e8caf8bcba21ecf63c2acc598e318bc4baafbb8",
+        "d106ad1c01fcf134fe3407d7b8f696b5d911bf63",
+        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46288325329"
       ],
-      "lastResult": "Previous 24 newly listed weapons passed actual catalog regression (73 pairs, 438 route contexts, 0 failures; run 46284716094). 40 already-listed weapons now reviewed against original damage classes, selected stage relevance, and prior route evidence; 167 new boss/item alternative pairs added. JavaScript registration passed, new actual catalog CI pending. Baseline 176 omission item IDs: 67 considered across two rounds, 109 not yet specifically considered; this does not imply all remaining reachable pairs need recommendations. 802 routes from baseline still lack reviewed route evidence; not automatic defects."
+      "lastResult": "Prior 64 weapon additions/reallocations passed actual catalog CI (240 pairs, 1440 contexts, 0 failures; all 12 jobs succeeded, Pages e9d0a8f passed). Remaining 109 baseline omission IDs classified using existing source proof, class and stage relevance: 42 selected for 140 additional boss/item pairs, 67 existing recommendation scopes retained. All 176 baseline IDs now have editorial decisions (27+40+109). New actual-catalog retest pending. 802 unreviewed routes outside baseline still need relevance triage, not automatic errors. No DPS certification."
     },
     {
       "id": "ACCESSORY-06",
@@ -224,10 +228,10 @@
       ]
     }
   ],
-  "next": "Check CI 46285572615 for integratedOmissionReview (64 items, 240 targeted pairs), and latest Pages for previewContentCommit. Use review-01 and review-02 to avoid repeating prior 67 item decisions. Review remaining 109 baseline omission IDs using stage relevance and actual source evidence; do not add every reachable older weapon. Complete other active scopes, separate blocked data, retain completed scope evidence and root stable.",
+  "next": "Check CI 46288325329 for integratedOmissionReview (106 items, 380 targeted pairs) and latest Pages for previewContentCommit. The 176-ID baseline omission review is exhausted; do not repeat it or try to drive raw reachable omission count to zero. Triage the distinct 802 unreviewed acquisition-route candidates for meaningful missing progression options using original sources; distinguish blocked or non-relevant from recommendation errors. Continue other active scopes, preserve passed evidence and root stable.",
   "lastBatch": {
-    "round": "INTEGRATED-05",
-    "summary": "Prior additions passed route CI; 40 already-listed weapons reallocated as relevant stage alternatives across 167 pairs. Unique listed remains 368. Six active scopes remain.",
+    "round": "INTEGRATED-06",
+    "summary": "Prior 240 targeted pairs passed; classified all 109 remaining baseline omission IDs, added 140 relevant pairs and retained 67 existing scopes. Baseline 176-item review exhausted; six active scopes remain.",
     "remaining": 6
   },
   "blockedEvidence": [
@@ -488,6 +492,39 @@
       ],
       "limitations": [
         "No DPS comparisons. Remaining 109 baseline omission item IDs have not been individually reviewed this round. Already reviewed items can still have other intentionally omitted pairs. Other five active scopes unchanged."
+      ]
+    },
+    {
+      "id": "INTEGRATED-06",
+      "asOf": "2026-11-30",
+      "source": "catalog-audit/weapon-omission-review-03.json",
+      "checks": {
+        "previousRealRoute": "pass",
+        "previousPairs": 240,
+        "previousRouteContexts": 1440,
+        "previousCI": "12/12 success",
+        "previousPages": "success",
+        "remainingBaselineReviewed": 109,
+        "selectedItems": 42,
+        "newBossItemPairs": 140,
+        "retainExisting": 67,
+        "baselineReviewedTotal": 176,
+        "baselineRemaining": 0,
+        "jsRegistration": "pass",
+        "newRealCatalogRoute": "pending"
+      },
+      "fixes": [
+        {
+          "path": "preview/boss-early-v131.js",
+          "commit": "2e8caf8bcba21ecf63c2acc598e318bc4baafbb8"
+        },
+        {
+          "path": "tools/check-weapon-inventory-v141.mjs",
+          "commit": "d106ad1c01fcf134fe3407d7b8f696b5d911bf63"
+        }
+      ],
+      "limitations": [
+        "Editorial relevance policy, not gameplay performance proof; no new raw extraction. 802 route-unreviewed baseline catalog weapons outside 176-item queue remain a coverage concern. Other five active scopes unchanged."
       ]
     }
   ]
