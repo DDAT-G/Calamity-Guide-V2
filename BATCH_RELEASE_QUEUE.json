@@ -74,7 +74,7 @@
         "f98b3361c4f9a9b9a4945b56582d6f0517c3c5c9",
         "https://calamitymod.wiki.gg/wiki/2.1.0"
       ],
-      "lastResult": "Fixed missing Primordial Wyrm; 45/45 ID match, targeted actual-catalog retest passed; real browser and remaining factual review pending."
+      "lastResult": "Fixed missing Primordial Wyrm; 45/45 ID match, targeted actual-catalog retest passed; real browser and remaining factual review pending. Real Chromium batch check also passed (45 bosses, 5 difficulty pairs, two practice panels) at 5a042e1; remaining factual review open."
     },
     {
       "id": "SHOPS-08",
@@ -88,7 +88,7 @@
         "2f6c82ac272a3b93eaae6328f7a1aeab1a72b10b"
       ],
       "blockedEvidence": "Full vanilla inventory not collected, 2.2.4 exact shop registry absent in prior export. Current official wiki page opens with 403 in web reader; search excerpts used for documented 39 additions, not full inventory certification.",
-      "lastResult": "19 NPC IDs present, 107 unique item matches, 3 pylon product groups and 1 out-of-scope music box explicitly distinguished; full inventory incomplete."
+      "lastResult": "19 NPC IDs present, 107 unique item matches, 3 pylon product groups and 1 out-of-scope music box explicitly distinguished; full inventory incomplete. Browser test blocked by closed mobile sidebar at 5a042e1; corrected test committed, result pending."
     },
     {
       "id": "UI-10",
@@ -101,9 +101,12 @@
         "preview/history-v128.js",
         "preview/index.html",
         "e3562538ca9016801faedab6a3f086c84b51a852",
-        "d7d88cc8897a479463acf484549e0c1d2ade4fd3"
+        "d7d88cc8897a479463acf484549e0c1d2ade4fd3",
+        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46281675938",
+        "c1f89e4e16a28c117d8e8ceb8207256c15bd1cca",
+        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46281889438"
       ],
-      "lastResult": "Actual Chromium and deployment status unavailable. Combined CI status and PR workflow query yielded no results; direct GitHub Pages reader failed."
+      "lastResult": "Prior real Chromium run on 5a042e1: existing boss, equipment, mobile gate, and drop assertions reached batch checks; GUIDE-03 and COMBAT-07 passed. SHOPS-08/MODS-09 timed out because the test retained 390px viewport and attempted to click the closed mobile sidebar. UI-10 history assertion then failed. Test corrected to restore desktop and exercise real mobile menu and browser history; new CI not yet verified. Pages at be0c507 succeeded."
     }
   ],
   "closed": [
@@ -191,10 +194,10 @@
       "round": "INTEGRATED-01"
     }
   ],
-  "next": "Only review remaining active IDs: CAT-01, LOOT-02, GEAR-04, ACCESSORY-06, COMBAT-07, SHOPS-08, UI-10. Preserve passed GUIDE-03, MODS-09, ARMOR-05 and previous subchecks; do not re-run unchanged passed checks. Obtain actual browser/CI evidence; prioritize concrete factual errors and unresolved acquisition issues. Do not re-extract data by default.",
+  "next": "Check CI for c1f89e4e16a28c117d8e8ceb8207256c15bd1cca first; if browser passes, record only applicable UI subchecks and retain any other unverified UI criteria. Continue remaining seven areas, preserving closed evidence; do not re-extract original files or rerun unchanged authoring. Keep root stable.",
   "lastBatch": {
-    "summary": "First integrated actual-catalog audit; 3 static-scope areas passed and removed from active queue. Two concrete omissions fixed. Seven areas remain, three evidence limitations separate.",
-    "round": "INTEGRATED-01",
+    "summary": "Recovered prior integrated audit and actual CI, 11/12 jobs passed at 5a042e1. Fixed browser test navigation and readiness, not application behavior. Existing 7 active work areas and 3 evidence gaps retained.",
+    "round": "INTEGRATED-02",
     "remaining": 7
   },
   "blockedEvidence": [
@@ -291,6 +294,33 @@
         "No exact probability inference from matching raw loot rows.",
         "No actual Chromium run or Pages status: GitHub PR-only workflow query returned empty and direct preview access unavailable. No deployment claim.",
         "No full unlisted equipment effectiveness certification or exact 2.2.4 shop registry."
+      ]
+    },
+    {
+      "id": "INTEGRATED-02",
+      "asOf": "2026-11-30",
+      "source": "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46281675938",
+      "head": "5a042e19c277db20da9ba6c731c2b34e0e88a267",
+      "checks": {
+        "jobsPassed": 11,
+        "jobsFailed": 1,
+        "guideBrowser": "pass",
+        "combatBrowser": "pass",
+        "shopsBrowser": "fail (test navigation)",
+        "modsBrowser": "fail (test navigation)",
+        "historyBrowser": "fail after navigation timeouts",
+        "pages": "success at be0c507"
+      },
+      "fixes": [
+        {
+          "path": "tools/check-boss-browser-v140.mjs",
+          "commit": "c1f89e4e16a28c117d8e8ceb8207256c15bd1cca",
+          "issue": "Desktop sidebar locators executed after viewport switched to mobile; wait for startup and history state, restore desktop, use actual mobile menu and back/forward"
+        }
+      ],
+      "limitations": [
+        "Previous CI ran on earlier commit, not corrected test or latest preview. No new pass claimed.",
+        "Existing static-area closure unchanged; factual and runtime evidence gaps remain."
       ]
     }
   ]
