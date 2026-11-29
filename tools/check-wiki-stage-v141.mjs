@@ -76,3 +76,25 @@ let eChecks=0;for(const [id,job,tier,targets,gate,flag] of eBatch)for(const boss
 }
 for(const id of [C+'DreadmineStaff',C+'UndinesRetribution'])assert.ok(!L.proof(D,C+'Anahita',id,'expert'));
 console.log(JSON.stringify({eChecks,errors:0}));
+
+const fMid=[C+'CalamitasClone',N+'262'],fAfter=[C+'Anahita',C+'AstrumAureus',N+'245'],fPost=[C+'PlaguebringerGoliath',N+'636',N+'370'];
+const fBatch=[
+ [C+'ForgottenApexWand','summon',fMid,null,'sandstorm'],
+ [C+'SandSharknadoStaff','summon',[...fAfter,...fPost],N+'262','greatSandShark'],
+ ['Terraria/items/4911','summon',fMid,null,'blizzardHunt'],
+ [C+'HivePod','summon',[N+'245',...fPost],C+'AstrumAureus',null],
+ [C+'ResurrectionButterfly','summon',fPost,N+'245',null],
+ ['Terraria/items/4607','summon',fAfter,N+'262','desertChest'],
+ ['Terraria/items/1572','summon',fAfter,N+'262','iceChest'],
+ ['Terraria/items/1260','magic',[...fAfter,...fPost],N+'262','hallowChest'],
+ ['Terraria/items/1569','melee',fAfter,N+'262','crimsonChest']
+];
+let fChecks=0;for(const [id,job,targets,gate,flag] of fBatch)for(const boss of targets)for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+ const r=L.hardRecords[boss],ctx={boss,world,evil,cleared:r.allowed,flags};
+ assert.ok(r.weapons[job].farm.includes(id));assert.equal(R.evaluateGear(id,ctx).state,'route-ready',boss+' '+id+' '+world+' '+evil);fChecks+=2;
+ if(gate){assert.equal(R.evaluateGear(id,{...ctx,cleared:r.allowed.filter(k=>k!==gate)}).state,'blocked',id+' missing '+gate);fChecks++;}
+ if(flag){assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,[flag]:false}}).state,'blocked',id+' flag '+flag);assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,[flag]:undefined}}).state,'conditional',id+' unknown '+flag);fChecks+=2;}
+}
+for(const id of [C+'SandSharknadoStaff','Terraria/items/4607','Terraria/items/1572','Terraria/items/1260','Terraria/items/1569'])assert.ok(!L.proof(D,N+'262',id,'expert'));
+assert.ok(!L.proof(D,C+'AstrumAureus',C+'HivePod','expert'));
+console.log(JSON.stringify({fChecks,errors:0}));

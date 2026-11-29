@@ -13,6 +13,6 @@ for(const [id,x] of Object.entries(D.items)){
  for(const l of row.loot){const key=l.kind+'|'+l.source;if(!sources.has(key))sources.set(key,{kind:l.kind,source:l.source,label:l.label,knownBossRecord:bossIds.has(l.source),items:[]});sources.get(key).items.push({id,registered,listed:row.listed,conditions:l.conditions,rate:l.rate});}
 }
 for(const r of sources.values()){summary[r.kind==='npc'?'npcSources':r.kind==='item'?'itemSources':'otherSources']++;}
-const grouped=[...sources.values()].map(r=>({...r,unreviewed:r.items.filter(i=>!i.registered).length})).sort((a,b)=>b.unreviewed-a.unreviewed);
+const grouped=[...sources.values()].map(r=>({...r,unreviewed:new Set(r.items.filter(i=>!i.registered).map(i=>i.id)).size})).sort((a,b)=>b.unreviewed-a.unreviewed);
 fs.mkdirSync('audit-v141',{recursive:true});fs.writeFileSync('audit-v141/equipment-loot.json',JSON.stringify({version:D.version,summary,items,sources:grouped},null,2));
-console.log(JSON.stringify({summary,topUnreviewedSources:grouped.slice(0,25).map(({items,...r})=>({...r,itemCount:new Set(items.map(i=>i.id)).size})),scope:'all catalog weapons/armor/accessories; raw loot source inventory, not verified event or progression; missing loot/recipe means external acquisition still needs review'}));
+console.log(JSON.stringify({summary,topUnreviewedSources:grouped.slice(0,25).map(({items,...r})=>({...r,itemCount:new Set(items.map(i=>i.id)).size})),scope:'all catalog weapons/armor/accessories; distinct unreviewed items per source, not verified event or progression; missing loot/recipe means external acquisition still needs review'}));

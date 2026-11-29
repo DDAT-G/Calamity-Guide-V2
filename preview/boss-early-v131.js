@@ -1227,6 +1227,33 @@ for(const [id,job,targets,tier,role,reason,source] of reviewedV141E)for(const ta
  if(tier==="standard")p.farm=[id,...p.farm.filter(k=>k!==id)];
  r.weaponReview={...(r.weaponReview||{}),[id]:{role,reason:reason+" 실측 DPS 순위는 미확정.",source}};r.revision="V141-E";
 }
+// V141-F: explicit chest, rare-monster and recursive crafting routes.
+drop(T+"3794",N+"524",V+"Ancient_Cloth","하드모드 지하 사막 구울 드롭",false,[wall]);proofs[T+"3794"].npcAlternatives=["525","526","527"].map(k=>N+k);
+recipe(C+"ForgottenApexWand",4932,[[T+"391",5],[T+"3783",2],[T+"181",4]],"Terraria/MythrilAnvil",W+"Forgotten_Apex_Wand","아다만타이트/티타늄 주괴 5 + 금지된 파편 2 + 자수정 4 · 기계 보스 2종 이후",[wall]);proofs[C+"ForgottenApexWand"].groups=[37];proofs[C+"ForgottenApexWand"].groupAlternatives={37:[T+"391",T+"1198"]};proofs[C+"ForgottenApexWand"].minMechs=2;proofs[C+"ForgottenApexWand"].requiresAny=[T+"525",T+"1220"];
+recipe(C+"SandSharknadoStaff",4944,[[C+"ForgottenApexWand",1],[T+"3794",2],[C+"GrandScale",1]],"Terraria/MythrilAnvil",W+"Sand_Sharknado_Staff","잊혀진 정점의 지팡이 + 고대의 옷감 2 + 거대한 비늘 1 · 플랜테라 이후",[wall,plantera]);proofs[C+"SandSharknadoStaff"].requiresAny=[T+"525",T+"1220"];
+drop(T+"2161",N+"243",V+"Frost_Core","하드모드 설원 눈보라 중 얼음 골렘 드롭",false,[wall]);
+recipe(T+"4911",2468,[[T+"520",8],[T+"521",8],[T+"2161",1]],A,V+"Cool_Whip","빛의 영혼 8 + 밤의 영혼 8 + 서리 코어 1 · 철/납 모루",[wall]);
+drop(C+"HivePod",C+"Astraglomerate",W+"Hive_Pod","아스트럼 아우레우스 처치 이후 아스트랄 감염지 아스트라글로머레이트 드롭",false,[aureus]);proofs[C+"HivePod"].exactConditions=["CalamityMod.DropHelper+LambdaDropRuleCondition"];
+drop(T+"1611",N+"205",V+"Butterfly_Dust","기계 보스 1종 이상 처치 이후 지하 정글 나방 드롭",false,[wall]);proofs[T+"1611"].minMechs=1;proofs[T+"1611"].exactConditions=["Drops after defeating any Mech Boss"];
+recipe(C+"ResurrectionButterfly",4943,[[C+"LifeAlloy",5],[T+"1611",2],[T+"225",40],[T+"1508",5]],L,W+"Resurrection_Butterfly","생명 합금 5 + 나비 가루 2 + 비단 40 + 엑토플라즘 5 · 베틀",[wall,plantera,golem,cryo,skel]);
+for(const [id,slug,note] of [["4607","Desert_Tiger_Staff","사막 열쇠로 던전 사막 상자 개방"],["1572","Staff_of_the_Frost_Hydra","얼어붙은 열쇠로 던전 얼음 상자 개방"],["1260","Rainbow_Gun","신성한 열쇠로 던전 신성 상자 개방"],["1569","Vampire_Knives","진홍색 열쇠로 진홍 상자 개방 · 반대 악 지형의 하늘섬 상자도 확인"]]){
+ natural(T+id,V+slug,"일반 시드 · 플랜테라 처치 이후 "+note+" · 해당 열쇠 및 상자 접근 필요");proofs[T+id].prerequisites=[wall,plantera,skel];
+}
+const reviewedV141F=[
+ [C+"ForgottenApexWand","summon",[clone,plantera],"farm","모래폭풍 재료 제작 미니언","금지된 파편 및 하드모드 광석을 모아 제작. 접촉 공격의 실제 명중을 비교하세요.",W+"Forgotten_Apex_Wand"],
+ [C+"SandSharknadoStaff","summon",[lev,aureus,golem,pbg,empress,fishron],"farm","거대 모래 상어 재료 제작 미니언","잊혀진 정점의 지팡이의 상위 무기. 모래폭풍과 거대 모래 상어 파밍, 구울 드롭이 필요합니다.",W+"Sand_Sharknado_Staff"],
+ [T+"4911","summon",[clone,plantera],"farm","설원 눈보라 재료 제작 채찍","미니언과 병행하는 채찍. 얼음 골렘 사냥으로 서리 코어를 확보하세요.",V+"Cool_Whip"],
+ [C+"HivePod","summon",[golem,pbg,empress,fishron],"farm","아우레우스 이후 일반 적 드롭 센트리","아스트랄 감염지에서 드롭을 확보하고 미니언과 별도 슬롯으로 활용하세요.",W+"Hive_Pod"],
+ [C+"ResurrectionButterfly","summon",[pbg,empress,fishron],"farm","골렘 이후 복합 제작 미니언","생명 합금 및 나방 드롭 등을 확보해야 합니다. 듀크 피시론 상대 후보로도 비교하세요.",W+"Resurrection_Butterfly"],
+ [T+"4607","summon",[lev,aureus,golem],"farm","사막 생물군계 상자 미니언","사막 열쇠 확보 후 사용. 추가 슬롯을 투입해 강화하는 단일 소환체 후보입니다.",V+"Desert_Tiger_Staff"],
+ [T+"1572","summon",[lev,aureus,golem],"farm","얼음 생물군계 상자 센트리","얼어붙은 열쇠 확보 후 배치형 공격 후보로 비교하세요.",V+"Staff_of_the_Frost_Hydra"],
+ [T+"1260","magic",[lev,aureus,golem,pbg,empress,fishron],"farm","신성 생물군계 상자 마법 무기","지속 공격이 필요한 구간에서 비교할 후보입니다.",V+"Rainbow_Gun"],
+ [T+"1569","melee",[lev,aureus,golem],"farm","진홍 생물군계 상자 근접 무기","생명력 흡수와 실전 공격 효율을 함께 비교하세요.",V+"Vampire_Knives"]
+];
+for(const [id,job,targets,tier,role,reason,source] of reviewedV141F)for(const target of targets){
+ const r=hardRecords[target],p=r.weapons[job];p[tier]=[id,...p[tier].filter(k=>k!==id)];
+ r.weaponReview={...(r.weaponReview||{}),[id]:{role,reason:reason+" 실측 DPS 순위는 미확정.",source}};r.revision="V141-F";
+}
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],

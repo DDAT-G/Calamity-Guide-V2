@@ -251,3 +251,6 @@
 
 ## V141-E 이벤트·몬스터·심연 무기 경로 및 전체 장비 드롭 인벤토리
 - V141-D Pages/Chromium/신규 378회 검사 성공. Wiki 39항목 중 미등록 경로 27, 모두 등록 11. 실제 도감과 개별 Wiki 대조 후 Raven Staff, Bat Scepter, Razorpine(웨이브별 드롭), Charged Blaster Cannon(일반 화성 적), Orthocera Shell(산성비 2단계), Daedalus Golem Staff, Igneous Exaltation, Dreadmine Staff, Undine's Retribution 9종 후보 추가 및 Voidstone 개복어치 드롭 포함 신규 경로 10종. 레비아탄 본인에게 심해 세포 제작 무기 금지, 심연·이벤트 미충족 필터. 신규 실제 도감 회귀 검사 추가. 사용자 요청에 따라 전체 도감 무기/방어구/장신구의 원본 드롭 출처 역색인 및 미검토 목록 별도 CI artifact 구축(출처 이름만으로 해금 시점 추론 금지, 상자/상점 등 외부 경로는 후속). Sand Sharknado Staff는 하위 재료 확인 전 보류. 신규 검사 및 배포 미확인, 실게임 성능 미검증.
+
+## V141-F 복합 제작·생물군계 상자·일반 적 보상
+- V141-E 전체 CI 9개 job 및 Pages 성공, 신규 1,050회 검사 성공. 전체 장비 2,223종, 드롭 677종, 몬스터 출처 430종, 미검토 드롭 장비 385종. Wiki 39항목 중 17 경로 미등록/20 구간 재검토. 실제 원본 제작식/드롭 및 개별 공식 문서 대조 후 Forgotten Apex Wand 4932, Sand Sharknado Staff 4944, Cool Whip 2468, Resurrection Butterfly 4943, Hive Pod 및 하위 재료 3종 추가. 생물군계 상자 4종은 도감에 직접 드롭 기록 없음(문서 기반 자연 획득 경로), 일반 시드 및 각각 열쇠/상자 확보 플래그와 플랜테라·스켈레트론 선행 조건; 진홍 상자는 반대 악 지형 하늘섬 접근도 고려. 신규 추천 9종, 조건 검사 추가. 드롭 역색인의 출처별 미검토 카운트를 중복 조건 행 대신 고유 아이템 수로 교정. 신규 CI/배포 미확인. 실게임 DPS, 특수 시드 및 기타 미등록 장비 검수 남음.

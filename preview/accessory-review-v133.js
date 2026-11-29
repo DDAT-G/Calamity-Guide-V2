@@ -3,6 +3,12 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ blizzardHunt:{label:"하드모드 설원 눈보라 얼음 골렘 사냥 가능",source:V+"Ice_Golem"},
+ desertChest:{label:"사막 열쇠 및 사막 상자 확보",source:V+"Biome_Chests"},
+ iceChest:{label:"얼어붙은 열쇠 및 얼음 상자 확보",source:V+"Biome_Chests"},
+ hallowChest:{label:"신성한 열쇠 및 신성 상자 확보",source:V+"Biome_Chests"},
+ crimsonChest:{label:"진홍색 열쇠 및 진홍 상자 확보 (반대 악 지형 하늘섬 포함)",source:W+"Vanilla_changes"},
+
  normalSeed:{label:"일반 시드 사용 (Remix·Zenith 제외)",source:V+"Remix"},
  sandstorm:{label:"하드모드 사막 모래폭풍 사냥 가능",source:V+"Sandstorm"},
  lavaBootMaterials:{label:"용암 부적·물 위를 걷는 부츠 등 탐색·낚시 재료 확보 가능",source:V+"Guide:Crafting_Terraspark_Boots"},
@@ -28,6 +34,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"2161"]:["blizzardHunt"],[T+"4607"]:["normalSeed","desertChest"],[T+"1572"]:["normalSeed","iceChest"],[T+"1260"]:["normalSeed","hallowChest"],[T+"1569"]:["normalSeed","crimsonChest"],
  [T+"1802"]:["pumpkinMoon"],[T+"1801"]:["pumpkinMoon"],[T+"1930"]:["frostMoon"],[T+"2882"]:["martianMadness"],[C+"OrthoceraShell"]:["acidRainTier2"],[C+"Voidstone"]:["abyssHunt"],
  [C+"NightsRay"]:["normalSeed"],[T+"157"]:["normalSeed"],
  [T+"3783"]:["sandstorm"],[T+"1344"]:["steampunker"],[C+"CalamarisLament"]:["abyssHunt"],
