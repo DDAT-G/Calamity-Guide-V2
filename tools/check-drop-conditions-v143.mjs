@@ -21,9 +21,11 @@ for(const [id,x] of Object.entries(D.items))for(const r of x.loot||[]){
  for(const key of c){const group=conditions.get(key)||{condition:key,label:labels[key]||null,rows:0};group.rows++;conditions.set(key,group);}
  }
 }
-for(const e of R.entries){const rows=D.items[e.item]?.loot?.filter(r=>R.lookup(e.item,e.npc,r))||[];assert.ok(rows.length,e.item+' item row missing');assert.ok(D.npcs[e.boss],e.boss);assert.ok(D.npcLoot[e.npc]?.some(r=>r.item===e.item&&R.lookup(e.item,e.npc,r)),e.item+' npc row missing');assert.equal(R.lookup(e.item,'bad',rows[0]),null);assert.equal(R.lookup(e.item,e.npc,{...rows[0],rate:.99}),null);assert.equal(R.lookup(e.item,e.npc,{...rows[0],conditions:[]}),null);}
+for(const e of R.entries){const rows=D.items[e.item]?.loot?.filter(r=>R.lookup(e.item,e.npc,r)===e)||[];assert.ok(rows.length,e.item+' item row missing');assert.ok(D.npcs[e.boss],e.boss);assert.ok(D.npcLoot[e.npc]?.some(r=>r.item===e.item&&R.lookup(e.item,e.npc,r)===e),e.item+' npc row missing');assert.equal(R.lookup(e.item,'bad',rows[0]),null);assert.equal(R.lookup(e.item,e.npc,{...rows[0],rate:.99}),null);assert.equal(R.lookup(e.item,e.npc,{...rows[0],conditions:[]}),null);if(e.min!=null)assert.equal(R.lookup(e.item,e.npc,{...rows[0],min:e.min-1}),null);}
 const ranked=[...sources.values()].map(x=>({...x,items:[...x.items],uniqueItems:x.items.size})).sort((a,b)=>b.uniqueItems-a.uniqueItems),groups=[...conditions.values()].sort((a,b)=>b.rows-a.rows);
 const opaquePriority=unknown.filter(x=>x.conditions.includes(lambda)&&x.categories?.some(c=>['weapon','armor','accessory','material'].includes(c)));
 fs.mkdirSync('audit-v143',{recursive:true});fs.writeFileSync('audit-v143/drop-conditions.json',JSON.stringify({version:D.version,counts,unresolvedItems:items.size,sources:ranked,groups,unknown,opaquePriority},null,2));
 console.log(JSON.stringify({counts,unresolvedItems:items.size,topSources:ranked.slice(0,15).map(({items,...x})=>x),topConditions:groups.slice(0,25),opaquePriority:opaquePriority.length,scope:'all item reverse loot rows, conditional/complex not synonymous with wrong; unresolved not verified'}));
 for(const x of opaquePriority.slice(0,80))console.log(JSON.stringify({opaqueReview:x}));
+
+const nextTargets=new Set(['CalamityMod/TitanArm','CalamityMod/StellarCannon','CalamityMod/StellarKnife','CalamityMod/GloriousEnd','CalamityMod/CausticCroakerStaff','CalamityMod/AshenStalactite','CalamityMod/BladecrestOathsword']);for(const x of unknown.filter(x=>nextTargets.has(x.id)))console.log(JSON.stringify({nextDropReview:x}));

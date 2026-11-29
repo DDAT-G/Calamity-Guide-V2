@@ -1,15 +1,24 @@
 /* V142-B2: source-specific reviewed gates. Never treat a raw report rate as a usable probability. */
 (function(root){
 "use strict";
+const C="CalamityMod/", W="https://calamitymod.wiki.gg/wiki/", lambda="CalamityMod.DropHelper+LambdaDropRuleCondition", classic="Terraria.GameContent.ItemDropRules.Conditions+NotExpert", expert="This is an Expert Mode drop rate";
 const entries=[
  {item:"CalamityMod/StarbusterCore",npc:"CalamityMod/StellarCulex",boss:"CalamityMod/AstrumAureus",condition:"아스트럼 아우레우스 처치 이후에만 드롭",location:"지하 아스트랄 감염지",rate:0.1,source:"https://calamitymod.wiki.gg/wiki/Starbuster_Core",enemySource:"https://calamitymod.wiki.gg/wiki/Stellar_Culex"},
  {item:"CalamityMod/HivePod",npc:"CalamityMod/Astraglomerate",boss:"CalamityMod/AstrumAureus",condition:"아스트럼 아우레우스 처치 이후에만 드롭",location:"지하 아스트랄 감염지",rate:0.1,source:"https://calamitymod.wiki.gg/wiki/Hive_Pod",enemySource:"https://calamitymod.wiki.gg/wiki/Astraglomerate"},
- {item:"CalamityMod/AbyssShocker",npc:"CalamityMod/MirageJelly",boss:"Terraria/npcs/35",condition:"스켈레트론 처치 이후에만 드롭",location:"심연 3층",rate:0.1,source:"https://calamitymod.wiki.gg/wiki/Abyss_Shocker",enemySource:"https://calamitymod.wiki.gg/wiki/Mirage_Jelly"}
+ {item:"CalamityMod/AbyssShocker",npc:"CalamityMod/MirageJelly",boss:"Terraria/npcs/35",condition:"스켈레트론 처치 이후에만 드롭",location:"심연 3층",rate:0.1,source:"https://calamitymod.wiki.gg/wiki/Abyss_Shocker",enemySource:"https://calamitymod.wiki.gg/wiki/Mirage_Jelly"},
+ ...[
+ ["AbandonedSlimeStaff","AstralSlime","Abandoned_Slime_Staff","Astral_Slime","아스트랄 감염지"],
+ ["AstralScythe","Mantis","Astral_Scythe","Mantis","아스트랄 감염지"],
+ ["AstralachneaStaff","AstralachneaGround","Astralachnea_Staff","Astralachnea","지하 아스트랄 감염지"],
+ ["AstralachneaStaff","AstralachneaWall","Astralachnea_Staff","Astralachnea","지하 아스트랄 감염지"]
+ ].map(([item,npc,slug,enemy,location])=>({item:C+item,npc:C+npc,boss:C+"AstrumAureus",condition:"아스트럼 아우레우스 처치 이후에만 드롭",location,rate:.1,source:W+slug,enemySource:W+enemy})),
+ ...[[classic,.02,"클래식"],[expert,.025,"전문가 이상"]].map(([mode,rate,difficulty])=>({item:C+"AbyssShocker",npc:C+"BoxJellyfish",boss:"Terraria/npcs/35",condition:"스켈레트론 처치 이후에만 드롭",location:"바다 또는 심연 1층",rate,conditions:[lambda,mode],difficulty,source:W+"Abyss_Shocker",enemySource:W+"Box_Jellyfish"})),
+ ...[[classic,"클래식",8,12],[expert,"전문가 이상",11,16]].map(([mode,difficulty,min,max])=>({item:C+"AstralOre",npc:C+"AstralSlime",boss:C+"AstrumDeusHead",condition:"아스트럼 데우스 처치 이후에만 드롭",location:"아스트랄 감염지",rate:1,conditions:[lambda,mode],difficulty,min,max,source:W+"Astral_Ore",enemySource:W+"Astral_Slime"}))
 ];
-const lambda="CalamityMod.DropHelper+LambdaDropRuleCondition";
 function lookup(item,npc,r){
- const e=entries.find(x=>x.item===item&&x.npc===npc);
- return e&&r?.conditions?.length===1&&r.conditions[0]===lambda&&Math.abs(r.rate-e.rate)<1e-8?e:null;
+ const c=r?.conditions;
+ if(!Array.isArray(c)||!Number.isFinite(r.rate))return null;
+ return entries.find(e=>{const expected=e.conditions||[lambda];return e.item===item&&e.npc===npc&&c.length===expected.length&&JSON.stringify(c.slice().sort())===JSON.stringify(expected.slice().sort())&&Math.abs(r.rate-e.rate)<1e-8&&(e.min==null||e.min===r.min&&e.max===r.max)})||null;
 }
 function unresolved(r,labels){
  const conditions=Array.isArray(r?.conditions)?r.conditions:[];
@@ -21,6 +30,7 @@ function recommendationEvidence(item,npc,r,proofs){
  if(!p||p.kind!=="enemy"||p.npc!==npc||!Array.isArray(p.exactConditions)||c.includes(lambda)||p.exactConditions.length!==c.length||!c.every(k=>p.exactConditions.includes(k)))return null;
  return {note:p.note,source:p.source,prerequisites:p.prerequisites||[]};
 }
-function message(e){return "필수 조건: "+e.condition+" · 처치 전 0% / 처치 후 "+(e.rate*100)+"% · "+e.location;}
-root.dropReviewV142={entries,lookup,unresolved,message,recommendationEvidence};
+function rateText(e,separator=" / "){return "처치 전 0%"+separator+"처치 후 "+(e.rate*100).toLocaleString("ko-KR",{maximumFractionDigits:5})+"%"+(e.difficulty?" ("+e.difficulty+")":"")+(e.min!=null?" · 수량 "+e.min+"–"+e.max+"개":"")+" · "+e.location;}
+function message(e){return "필수 조건: "+e.condition+" · "+rateText(e);}
+root.dropReviewV142={entries,lookup,unresolved,message,rateText,recommendationEvidence};
 })(typeof window==="undefined"?globalThis:window);

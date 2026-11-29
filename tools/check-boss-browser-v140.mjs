@@ -65,6 +65,15 @@ try{
  await page.evaluate(item=>openRef('items',item),item);const hero=page.locator('[data-drop-hero="'+item+'"]');assert.ok(await hero.isVisible());assert.ok((await hero.innerText()).includes(bossText));assert.ok((await hero.innerText()).includes('처치 전 0%'));
  await page.evaluate(npc=>openRef('npcs',npc),npc);const row=page.locator('[data-reviewed-drop="'+item+'"]');assert.ok(await row.first().isVisible());assert.ok((await row.first().innerText()).includes(bossText));
  }
+ // Different enemies, different difficulty rules, and distinct astral progression gates.
+ await page.evaluate(()=>openRef('items','CalamityMod/AbyssShocker'));
+ const shock=page.locator('[data-drop-hero="CalamityMod/AbyssShocker"]');assert.ok(await shock.count()>=3);
+ const shockText=(await shock.allTextContents()).join(' ');assert.ok(shockText.includes('2% (클래식)'));assert.ok(shockText.includes('2.5% (전문가 이상)'));assert.ok(shockText.includes('바다 또는 심연 1층'));assert.ok(shockText.includes('10%'));
+ await page.evaluate(()=>openRef('items','CalamityMod/AstralOre'));
+ const ore=page.locator('[data-drop-hero="CalamityMod/AstralOre"]');const oreText=(await ore.allTextContents()).join(' ');assert.ok(oreText.includes('아스트럼 데우스'));assert.ok(oreText.includes('8–12'));assert.ok(oreText.includes('11–16'));assert.ok(!oreText.includes('아스트럼 아우레우스'));
+ await page.evaluate(()=>openRef('npcs','CalamityMod/AstralSlime'));
+ assert.ok((await page.locator('[data-reviewed-drop="CalamityMod/AbandonedSlimeStaff"]').first().innerText()).includes('아스트럼 아우레우스'));
+ assert.ok((await page.locator('[data-reviewed-drop="CalamityMod/AstralOre"]').first().innerText()).includes('아스트럼 데우스'));
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
 }finally{await browser.close();}
