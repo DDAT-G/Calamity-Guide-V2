@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "version": "2.2.4",
+  "sourceCommit": "f5109a99272adc7dd22d09b64c9299bd793d07ee",
+  "source": "Original game_ko.zip damageClass checked in container against all 40 rows; tooltip and existing acquisition proof review; baseline weapon-omission-queue.json.",
+  "sourceHashes": {
+    "game_ko": "7e63a975df9785adb5bbfddfa920cea85c5e0e9765efa276418b4330a706833e",
+    "tooltips": "483a905a7e866cdb5c0e80b8c7c1c827c391af35862794aa9ddbc62222e0c582"
+  },
+  "counts": {
+    "reviewed": 40,
+    "added": 40,
+    "bossWeaponPairs": 167
+  },
+  "rows": [
+    {
+      "id": "CalamityMod/EyeOfNight",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127"
+      ],
+      "note": "하드모드 신규 소환 무기 전환 전 · 기존 소환수 활용",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/LunarianBow",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127"
+      ],
+      "note": "한 번에 화살 2발 · 하드모드 활 전환 전 기존 활 활용",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/NightsRay",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127"
+      ],
+      "note": "일반 시드에서 얻은 기존 광선 무기 · 하드모드 마법 무기 전환 전",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/OverloadedBlaster",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen"
+      ],
+      "note": "슬라임 갓 이후 확보한 원거리 무기 · 하드모드 신규 무기 전환 전",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/BlightedSlimeStaff",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen"
+      ],
+      "note": "기존 소환 무기 활용 · 하드모드 신규 소환 무기 전환 전",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/DaedalusGolemStaff",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127",
+        "CalamityMod/AquaticScourgeHead",
+        "CalamityMod/BrimstoneElemental"
+      ],
+      "note": "크라이오젠 및 기계 보스 2종 선행 조건 · 골렘 병사의 원거리 공격",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/ForgottenApexWand",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127",
+        "CalamityMod/AquaticScourgeHead",
+        "CalamityMod/BrimstoneElemental"
+      ],
+      "note": "기계 보스 2종 선행 조건 · 광물 상어 소환",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/IgneousExaltation",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127",
+        "CalamityMod/AquaticScourgeHead",
+        "CalamityMod/BrimstoneElemental"
+      ],
+      "note": "기계 보스 1종 선행 조건 · 슬롯이 찼을 때 칼날 발사",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/OrthoceraShell",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127",
+        "CalamityMod/BrimstoneElemental",
+        "CalamityMod/Anahita",
+        "CalamityMod/AstrumAureus",
+        "Terraria/npcs/245"
+      ],
+      "note": "수중의 무법자 선행 · 센트리 슬롯 보조 공격",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/SpearofPaleolith",
+      "job": "rogue",
+      "damageClass": "CalamityMod/RogueDamageClass",
+      "bosses": [
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127",
+        "CalamityMod/AquaticScourgeHead",
+        "CalamityMod/BrimstoneElemental"
+      ],
+      "note": "기계 보스 2종 선행 조건 · 스텔스 타격 시 추가 화석 파편",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/FlarefrostBlade",
+      "job": "melee",
+      "damageClass": "Terraria/MeleeDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Anahita",
+        "CalamityMod/AstrumAureus",
+        "Terraria/npcs/245"
+      ],
+      "note": "크라이오젠 이후 제작 · 유도 화염서리 투사체",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/ValkyrieRay",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "CalamityMod/AquaticScourgeHead",
+        "CalamityMod/BrimstoneElemental",
+        "CalamityMod/CalamitasClone"
+      ],
+      "note": "기계 보스 3종 선행 조건 · 광선 공격",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/2535",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127",
+        "CalamityMod/AquaticScourgeHead",
+        "CalamityMod/BrimstoneElemental"
+      ],
+      "note": "쌍둥이 선행 후 제작 · 남은 기계 보스 또는 선택 보스 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/4758",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127",
+        "CalamityMod/AquaticScourgeHead",
+        "CalamityMod/BrimstoneElemental",
+        "CalamityMod/CalamitasClone"
+      ],
+      "note": "퀸 슬라임 선행 보상 · 방어력 관통 소환 무기 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/4911",
+      "job": "summon",
+      "damageClass": "Terraria/SummonMeleeSpeedDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127",
+        "CalamityMod/AquaticScourgeHead",
+        "CalamityMod/BrimstoneElemental"
+      ],
+      "note": "초기 하드모드 채찍 · 미니언과 병행",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/495",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127",
+        "CalamityMod/AquaticScourgeHead",
+        "CalamityMod/BrimstoneElemental"
+      ],
+      "note": "쌍둥이 선행 후 제작 · 남은 기계 보스 및 선택 보스",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/1244",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/125",
+        "Terraria/npcs/127",
+        "CalamityMod/BrimstoneElemental",
+        "CalamityMod/CalamitasClone",
+        "Terraria/npcs/262"
+      ],
+      "note": "비 오는 날 얻는 설치형 지속 공격 · 고정된 표적에 보조 활용",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/272",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/HiveMind",
+        "CalamityMod/PerforatorHive",
+        "Terraria/npcs/222",
+        "Terraria/npcs/668"
+      ],
+      "note": "지옥 악마 선택 파밍 · 지옥 탐험 부담 고려",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/3852",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "CalamityMod/Anahita",
+        "CalamityMod/AstrumAureus",
+        "Terraria/npcs/245"
+      ],
+      "note": "기계 보스 1종 선행 및 고대의 군단 2단계 · 선택 파밍",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/3854",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "CalamityMod/Anahita",
+        "CalamityMod/AstrumAureus",
+        "Terraria/npcs/245"
+      ],
+      "note": "기계 보스 1종 선행 및 고대의 군단 2단계 · 선택 파밍",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/Brimlance",
+      "job": "melee",
+      "damageClass": "CalamityMod/TrueMeleeDamageClass",
+      "bosses": [
+        "CalamityMod/CalamitasClone",
+        "Terraria/npcs/262"
+      ],
+      "note": "브림스톤 엘레멘탈 선행 보상 · 근접 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/Hellborn",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "CalamityMod/CalamitasClone",
+        "Terraria/npcs/262"
+      ],
+      "note": "브림스톤 엘레멘탈 선행 보상 · 원거리 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/SeethingDischarge",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/CalamitasClone",
+        "Terraria/npcs/262"
+      ],
+      "note": "브림스톤 엘레멘탈 선행 보상 · 마법 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/BladedgeRailbow",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "플랜테라 이후 다년생 주괴 제작 활",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/VernalBolter",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "플랜테라 이후 제작 · 원거리 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/Photosynthesis",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "플랜테라 이후 제작 · 마법 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/SamsaraSlicer",
+      "job": "rogue",
+      "damageClass": "CalamityMod/RogueDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "플랜테라 이후 제작 · 로그 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/PlantationStaff",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "플랜테라 이후 제작 · 소환체 한 마리, 슬롯 부담 및 추적 비교",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/ViralSprout",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "플랜테라 이후 제작 · 영혼 수에 따라 디버프 강화",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/BlossomFlux",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "플랜테라 희귀 보상 · 이미 확보했다면 활용",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/DefectiveSphere",
+      "job": "rogue",
+      "damageClass": "CalamityMod/RogueDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "플랜테라 이후 일식 파밍 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/BorealisBomber",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "CalamityMod/RavagerBody",
+        "Terraria/npcs/439",
+        "CalamityMod/AstrumDeusHead",
+        "Terraria/npcs/396"
+      ],
+      "note": "아스트럼 아우레우스 선행 보상 · 소환수 슬롯을 사용하지 않는 보조 공격",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/DreadmineStaff",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "CalamityMod/RavagerBody",
+        "Terraria/npcs/439",
+        "CalamityMod/AstrumDeusHead",
+        "Terraria/npcs/396"
+      ],
+      "note": "레비아탄과 아나히타 선행 · 센트리 기뢰 공격",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/HivePod",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "CalamityMod/RavagerBody",
+        "Terraria/npcs/439",
+        "CalamityMod/AstrumDeusHead",
+        "Terraria/npcs/396"
+      ],
+      "note": "아스트럼 아우레우스 선행 · 센트리 및 감염 디버프",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/ResurrectionButterfly",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "CalamityMod/RavagerBody",
+        "Terraria/npcs/439",
+        "CalamityMod/AstrumDeusHead",
+        "Terraria/npcs/396"
+      ],
+      "note": "골렘 등 선행 조건 및 제작 재료 충족 · 나비 한 쌍 소환",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/UndinesRetribution",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/RavagerBody",
+        "Terraria/npcs/439",
+        "CalamityMod/AstrumDeusHead",
+        "Terraria/npcs/396"
+      ],
+      "note": "레비아탄과 아나히타 선행 · 적을 추적하는 창 다발",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/SandSharknadoStaff",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "CalamityMod/RavagerBody",
+        "Terraria/npcs/439",
+        "CalamityMod/AstrumDeusHead",
+        "Terraria/npcs/396"
+      ],
+      "note": "플랜테라 이후 제작 · 소환 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/EntropicClaymore",
+      "job": "melee",
+      "damageClass": "Terraria/MeleeDamageClass",
+      "bosses": [
+        "CalamityMod/AstrumDeusHead"
+      ],
+      "note": "멜드 재료 제작 · 적 또는 커서 추적 플라즈마",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/DazzlingStabberStaff",
+      "job": "summon",
+      "damageClass": "Terraria/SummonDamageClass",
+      "bosses": [
+        "CalamityMod/StormWeaverHead"
+      ],
+      "note": "프로비던스 선행 보상 · 단검 세 종류 소환",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/TheMutilator",
+      "job": "melee",
+      "damageClass": "CalamityMod/TrueMeleeDamageClass",
+      "bosses": [
+        "CalamityMod/StormWeaverHead"
+      ],
+      "note": "프로비던스 이후 혈석 제작 · 직접 타격과 혈액구 효과",
+      "state": "added-pending-ci"
+    }
+  ],
+  "limit": "40 items already present elsewhere; not 40 new unique weapons. Only selected near-stage and optional boss-order pairs; other reachable omissions not automatically defects. Actual catalog route check pending; DPS not measured."
+}
