@@ -3,7 +3,7 @@
   "phase": "integrated-audit-remainder",
   "asOf": "2026-11-30",
   "baseline": "b01d25028448dc34ce228f3fd166166852f4372a",
-  "previewContentCommit": "f0f70ed9471c31c11ed7836d791888345d91da20",
+  "previewContentCommit": "6838486d5c9f11473c163d761db5a39735078b2f",
   "principle": "Finish missing content across the agreed scope first. Then use one integrated audit; retain passed evidence, reopen only affected checks, separate blocked evidence from failures. Counts are work items, not accuracy percentages.",
   "active": [
     {
@@ -59,9 +59,14 @@
         "catalog-audit/weapon-omission-review-03.json",
         "2e8caf8bcba21ecf63c2acc598e318bc4baafbb8",
         "d106ad1c01fcf134fe3407d7b8f696b5d911bf63",
-        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46288325329"
+        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46288325329",
+        "catalog-audit/weapon-route-unreviewed-queue.json",
+        "catalog-audit/weapon-route-review-01.json",
+        "e28b79147b80bcfdee113c591869ab197778d836",
+        "ebe42dfc5cb45f3c6c96b98f97c05bcce534e903",
+        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46289408793"
       ],
-      "lastResult": "Prior 64 weapon additions/reallocations passed actual catalog CI (240 pairs, 1440 contexts, 0 failures; all 12 jobs succeeded, Pages e9d0a8f passed). Remaining 109 baseline omission IDs classified using existing source proof, class and stage relevance: 42 selected for 140 additional boss/item pairs, 67 existing recommendation scopes retained. All 176 baseline IDs now have editorial decisions (27+40+109). New actual-catalog retest pending. 802 unreviewed routes outside baseline still need relevance triage, not automatic errors. No DPS certification."
+      "lastResult": "Prior 106 weapon expansions passed actual catalog CI (380 pairs, 2280 contexts, zero failures; weapon inventory job 141425937167; Pages 2d943b4 passed). Persisted all 802 previously unregistered weapon route IDs and exact recipe/loot evidence: 483 recipe only, 209 loot only, 17 both, 93 no recipe or loot. Registered 30 previously unlisted boss rewards, 175 stage-specific pairs, 525 positive and 462 negative direct proof checks against actual catalog shards all passed; 772 unreviewed routes remain. Independent real catalog CI pending. No measured DPS."
     },
     {
       "id": "ACCESSORY-06",
@@ -228,10 +233,10 @@
       ]
     }
   ],
-  "next": "Check CI 46288325329 for integratedOmissionReview (106 items, 380 targeted pairs) and latest Pages for previewContentCommit. The 176-ID baseline omission review is exhausted; do not repeat it or try to drive raw reachable omission count to zero. Triage the distinct 802 unreviewed acquisition-route candidates for meaningful missing progression options using original sources; distinguish blocked or non-relevant from recommendation errors. Continue other active scopes, preserve passed evidence and root stable.",
+  "next": "Check CI 46289408793 newBossRouteReview (30 weapons, 175 pairs) and latest Pages for previewContentCommit. Use saved 802-ID weapon-route-unreviewed-queue.json minus 30 decisions in weapon-route-review-01.json; no repeated catalog retrieval or baseline 176-ID review. Triage remaining 772 by direct documented routes, exact recipe dependency gates and practical relevance. Join original game_ko.zip and tooltips.json by stable key + owner (numeric mod item IDs differ). Keep runtime predicate/shop/gameplay blockers separate; complete other active scopes without reopening passed checks; root stable.",
   "lastBatch": {
-    "round": "INTEGRATED-06",
-    "summary": "Prior 240 targeted pairs passed; classified all 109 remaining baseline omission IDs, added 140 relevant pairs and retained 67 existing scopes. Baseline 176-item review exhausted; six active scopes remain.",
+    "round": "INTEGRATED-07",
+    "summary": "Prior 380 pairs confirmed; exact 802 route inventory saved; 30 direct/bag boss drop weapons and 175 pairs added, 987 direct proof checks passed. Remaining 772 unreviewed route IDs. Six active scopes remain.",
     "remaining": 6
   },
   "blockedEvidence": [
@@ -525,6 +530,43 @@
       ],
       "limitations": [
         "Editorial relevance policy, not gameplay performance proof; no new raw extraction. 802 route-unreviewed baseline catalog weapons outside 176-item queue remain a coverage concern. Other five active scopes unchanged."
+      ]
+    },
+    {
+      "id": "INTEGRATED-07",
+      "asOf": "2026-11-30",
+      "source": "catalog-audit/weapon-route-review-01.json",
+      "checks": {
+        "previousRealRoute": "pass",
+        "previousPairs": 380,
+        "previousRouteContexts": 2280,
+        "previousPages": "success",
+        "newInventory802": {
+          "recipe": 483,
+          "loot": 209,
+          "both": 17,
+          "neither": 93
+        },
+        "newWeapons": 30,
+        "newPairs": 175,
+        "directPositive": 525,
+        "directNegative": 462,
+        "directFailures": 0,
+        "remainingRouteIds": 772,
+        "newRealCatalogRoute": "pending"
+      },
+      "fixes": [
+        {
+          "path": "preview/boss-early-v131.js",
+          "commit": "e28b79147b80bcfdee113c591869ab197778d836"
+        },
+        {
+          "path": "tools/check-weapon-inventory-v141.mjs",
+          "commit": "ebe42dfc5cb45f3c6c96b98f97c05bcce534e903"
+        }
+      ],
+      "limitations": [
+        "Numeric Calamity mod item IDs differ between raw and tooltip exports; join by stable owner/key, not numeric ID. No DPS testing. Wall of Flesh implicit prerequisite in hardmode; negative checks only for other bosses. New full CI and Pages not yet confirmed. Other active scopes unchanged."
       ]
     }
   ]
