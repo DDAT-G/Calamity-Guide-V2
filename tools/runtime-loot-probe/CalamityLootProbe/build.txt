@@ -1,0 +1,4 @@
+displayName = Calamity Loot Probe
+author = Guide audit
+version = 0.1.0
+modReferences = CalamityMod
