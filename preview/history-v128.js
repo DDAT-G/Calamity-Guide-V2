@@ -1,6 +1,6 @@
 /* V47: native browser history for in-page guide navigation. */
 (()=>{
-const key='calamityNavigationV461',views=['home','catalog','guides','shelf','about','roadmap','search','bosscombat'];
+const key='calamityNavigationV461',views=['home','catalog','guides','shelf','about','roadmap','search','bosscombat','shops','mods'];
 let restoring=false,enabled=true,position=0,scrollTimer,eventTimer,epoch=0,composing=false,travelling=false;
 const browser=window.history;
 function capture(){return {bossCombat:window.bossCombatV128.snapshot(),reader:currentView==='guides'?window.guideReaderV91?.capture()||null:null,guideReturn:currentView==='catalog'?guideReturnV43:null,roadReturn:currentView==='catalog'&&!guideReturnV43?window.roadReturnV100.capture():null,view:currentView,globalQuery:$('globalQueryV47').value,table,entry:currentEntry?{...currentEntry}:null,selected,query:$('query').value,scope:$('scope').value,itemKind,npcKind,specialFilter,page,compact,mode:uiV43.mode,chapter:uiV43.chapters[uiV43.mode],y:window.scrollY,listY:$('results').scrollTop,detailY:$('detail').scrollTop,catalogY:document.querySelector('#view-catalog .layout').scrollTop,roadY:$('roadScrollV59').scrollTop,searchY:document.querySelector('.global-results-v47').scrollTop,details:currentView==='catalog'?[...$('detail').querySelectorAll('details')].map(d=>d.open):[]}}
