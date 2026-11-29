@@ -119,3 +119,27 @@ console.log(JSON.stringify({batchChecks,errors:0}));
  }
  assert.equal(newPairs,newBossRouteReview.counts.pairs);
  console.log(JSON.stringify({newBossRouteReview:{items:newBossRouteReview.rows.length,pairs:newPairs,contexts:newContexts,negativeContexts,failures:0}}));
+
+ // Exact-recipe additions: require real catalog proof and at least one admissible evil context in each mode.
+ const recipeWeaponReview=JSON.parse(fs.readFileSync('catalog-audit/weapon-route-review-02.json','utf8'));
+ let recipePairs=0,recipeContexts=0,recipeReady=0;
+ for(const x of recipeWeaponReview.rows){
+  const p=L.proofs[x.id];assert.equal(p.rid,x.rid);assert.deepEqual(Array.from(p.requiresAny||[]),x.requiresAny);
+  assert.ok(D.items[x.id]?.categories?.includes('weapon'));
+  for(const boss of x.targets){
+   const r=bosses[boss];assert.ok(r.weapons[x.job].alternative.includes(x.id));
+   for(const job of L.jobs.filter(j=>j!==x.job))assert.ok(!Object.values(r.weapons[job]).flat().includes(x.id));
+   for(const world of L.worlds){
+    assert.ok(L.proof(D,boss,x.id,world,new Set(),new Set(r.allowed)),x.id+' '+boss+' '+world);
+    let possible=false;
+    for(const evil of ['corruption','crimson']){
+     const state=R.evaluateGear(x.id,{boss,world,evil,cleared:r.allowed,flags}).state;
+     recipeContexts++;if(['route-ready','conditional'].includes(state)){possible=true;recipeReady++;}
+    }
+    assert.ok(possible,x.id+' '+boss+' '+world+' no admissible route');
+   }
+   recipePairs++;
+  }
+ }
+ assert.equal(recipePairs,recipeWeaponReview.counts.pairs);
+ console.log(JSON.stringify({recipeWeaponReview:{items:recipeWeaponReview.rows.length,pairs:recipePairs,contexts:recipeContexts,ready:recipeReady,failures:0}}));
