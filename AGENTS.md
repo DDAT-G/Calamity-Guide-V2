@@ -1,7 +1,7 @@
 # 칼라미티 공략집 — 작업 재개 규칙 (필독)
 
 ## 현재 인수인계 (통합 작성 회차)
-- **[BATCH_RELEASE_QUEUE.json](BATCH_RELEASE_QUEUE.json)** 을 먼저 읽는다. 현재 phase=integrated-draft-audit, 활성 10개, 하위 구조/원본 검사 통과 5개, 별도 근거 부족 3개. 전체 초안 기준 통합 검수 시작; 통과 항목 재검수 금지. 아직 완성 인증 아님.
+- **[BATCH_RELEASE_QUEUE.json](BATCH_RELEASE_QUEUE.json)** 을 먼저 읽는다. phase=integrated-audit-remainder, 활성 7개, 완료 이력 8개(하위 검사 5개 + 통합 범위 3개), 근거 부족 3개. 1차 실제 도감 데이터 검수 완료. 통과한 GUIDE-03, MODS-09, ARMOR-05는 변경 영향이 없는 한 재검수하지 않는다.
 - 최신 개발판 batch3: 44보스 전투, 344 무기, 142 장신구, 21 물약, 19 NPC 판매 섹션(문서 111행 + 기존 구매 경로 13), 추천 모드 7, 공략 한글화·도감 연동·난이도 제한 수정. 실제 CI/브라우저/배포 및 상점 정확성 미확인. 정식 루트 유지.
 - 기존 Library에서 game_ko.zip (871968 bytes; SHA256 7e63a975df9785adb5bbfddfa920cea85c5e0e9765efa276418b4330a706833e), tooltips.json (1823709 bytes; SHA256 483a905a7e866cdb5c0e80b8c7c1c827c391af35862794aa9ddbc62222e0c582) 복구 확인. game_ko manifest: Calamity 2.2.4, 8126 items, 1058 NPCs, 4963 recipes, 665 buffs. 기존 데이터 재추출 금지.
 
