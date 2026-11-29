@@ -82,6 +82,17 @@ try{
  const endText=(await page.locator('[data-drop-hero="CalamityMod/GloriousEnd"]').allTextContents()).join(' ');assert.ok(endText.includes('자폭 시 10%'));assert.ok(endText.includes('선행 처치 불필요'));assert.ok(!endText.includes('처치 전 0%'));
  await page.evaluate(()=>openRef('items','CalamityMod/StellarCannon'));
  const cannonText=(await page.locator('[data-drop-hero="CalamityMod/StellarCannon"]').allTextContents()).join(' ');assert.ok(cannonText.includes('아스트럼 아우레우스'));assert.ok(cannonText.includes('자폭하기 전에'));
+ // V143-D: mandatory gates, source isolation, and pre-boss probability.
+ for(const [id,enemy,label,rate] of [['CalamityMod/HadarianWings','CalamityMod/Hadarian','아스트럼 아우레우스','10%'],['CalamityMod/Hellkite','CalamityMod/RenegadeWarlock','플랜테라','12.5%'],['CalamityMod/MantisClaws','CalamityMod/MantisShrimp','플랜테라','20%'],['CalamityMod/EidolonStaff','CalamityMod/EidolonWyrmHead','폴터가스트','33.33%'],['Terraria/items/2270','CalamityMod/Trasher','하드모드','10%']]){
+  await page.evaluate(id=>openRef('items',id),id);
+  const hero=page.locator('[data-drop-hero="'+id+'"]'),text=(await hero.allTextContents()).join(' ');
+  assert.ok(await hero.count()>0,id);assert.ok(text.includes(label),id+' '+label);assert.ok(text.includes(rate),id+' '+rate);assert.ok(text.includes('처치 전 0%'),id);
+  // For grouped monsters use the item direction and the exact reverse catalog row audit below.
+  if(enemy!=='CalamityMod/EidolonWyrmHead'){await page.evaluate(enemy=>openRef('npcs',enemy),enemy);const row=page.locator('[data-reviewed-drop="'+id+'"]');assert.ok(await row.first().isVisible(),id);assert.ok((await row.first().innerText()).includes(label));}
+ }
+ await page.evaluate(()=>openRef('items','CalamityMod/OldLordClaymore'));
+ const oldLordText=(await page.locator('[data-drop-hero="CalamityMod/OldLordClaymore"]').allTextContents()).join(' ');
+ assert.ok(oldLordText.includes('4%'));assert.ok(oldLordText.includes('12.5%'));assert.ok(!oldLordText.includes('처치 전 0%'));
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
 }finally{await browser.close();}

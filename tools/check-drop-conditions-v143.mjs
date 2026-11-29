@@ -31,3 +31,8 @@ for(const x of opaquePriority.slice(0,80))console.log(JSON.stringify({opaqueRevi
 const nextTargets=new Set(['CalamityMod/TitanArm','CalamityMod/StellarCannon','CalamityMod/StellarKnife','CalamityMod/GloriousEnd','CalamityMod/CausticCroakerStaff','CalamityMod/AshenStalactite','CalamityMod/BladecrestOathsword']);for(const x of unknown.filter(x=>nextTargets.has(x.id)))console.log(JSON.stringify({nextDropReview:x}));
 
 const nextOrdinary=unknown.filter(x=>x.kind==='npc'&&x.conditions.includes(lambda)&&x.categories?.some(c=>['weapon','accessory','armor'].includes(c))&&!Object.keys({...L.records,...L.hardRecords}).includes(x.source));for(const x of nextOrdinary.slice(0,90))console.log(JSON.stringify({ordinaryDropReview:x}));
+
+const encounterParts=new Set(['CalamityMod/Leviathan','CalamityMod/Apollo','CalamityMod/ThanatosHead','CalamityMod/AresBody','CalamityMod/Anahita','CalamityMod/AstrumDeusBody','CalamityMod/AstrumDeusTail']);
+const nextOrdinaryAll=unknown.filter(x=>x.kind==='npc'&&x.conditions.includes(lambda)&&!Object.hasOwn({...L.records,...L.hardRecords},x.source)&&!encounterParts.has(x.source)&&!['Terraria/npcs/85','Terraria/npcs/629'].includes(x.source));
+const groupsByNpc=new Map();for(const x of nextOrdinaryAll){if(!groupsByNpc.has(x.source))groupsByNpc.set(x.source,[]);groupsByNpc.get(x.source).push(x);}
+for(const [npc,list] of [...groupsByNpc].sort((a,b)=>b[1].length-a[1].length).slice(0,50))console.log(JSON.stringify({ordinarySourceReview:{npc,name:D.npcs[npc]?.en,rows:list.slice(0,20),total:list.length}}));

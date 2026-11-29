@@ -28,7 +28,18 @@ const entries=[
  {item:C+item,npc:"Terraria/npcs/"+npc,bosses:["Terraria/npcs/13","Terraria/npcs/266"],condition:"세상을 먹는 자 또는 크툴루의 뇌 처치 전에도 획득 가능",location:"지옥",rate:pre,rateLabel:"두 보스 모두 미처치: "+preText,source:W+slug,enemySource:W+enemy},
  {item:C+item,npc:"Terraria/npcs/"+npc,bosses:["Terraria/npcs/13","Terraria/npcs/266"],condition:"세상을 먹는 자 또는 크툴루의 뇌 중 하나를 처치하면 확률 상승",location:"지옥",rate:post,rateLabel:"둘 중 하나 처치 후: "+postText,source:W+slug,enemySource:W+enemy}
  ]),
- {item:C+"CausticCroakerStaff",npc:C+"NuclearToad",condition:"산성비 1단계 핵 두꺼비 드롭",location:"황산 바다 · 산성비 이벤트",rate:.05,rateLabel:"1단계 5% · 공식 위키의 2·3단계 1%는 도감 원본에 대응 행이 없어 별도 검증 필요",source:W+"Caustic_Croaker_Staff",enemySource:W+"Nuclear_Toad"}
+ {item:C+"CausticCroakerStaff",npc:C+"NuclearToad",condition:"산성비 1단계 핵 두꺼비 드롭",location:"황산 바다 · 산성비 이벤트",rate:.05,rateLabel:"1단계 5% · 공식 위키의 2·3단계 1%는 도감 원본에 대응 행이 없어 별도 검증 필요",source:W+"Caustic_Croaker_Staff",enemySource:W+"Nuclear_Toad"},
+ // V143-D: verified item/NPC-specific progression gates; match the original row, not a name alone.
+ ...[
+ ["HadarianWings","Hadarian","Hadarian_Wings","Hadarian","CalamityMod/AstrumAureus","아스트럼 아우레우스","아스트랄 감염지",.1],
+ ["Hellkite","RenegadeWarlock","Hellkite","Renegade_Warlock","Terraria/npcs/262","플랜테라","던전",.125],
+ ["MantisClaws","MantisShrimp","Mantis_Claws","Mantis_Shrimp","Terraria/npcs/262","플랜테라","바다",.2]
+ ].map(([item,npc,slug,enemy,boss,label,location,rate])=>({item:C+item,npc:C+npc,boss,condition:label+" 처치 이후에만 드롭",location,rate,source:W+slug,enemySource:W+enemy})),
+ ...[
+ ["EidolicWail","Eidolic_Wail"],["EidolonStaff","Eidolon_Staff"],["GrandDad","Grand_Dad"]
+ ].map(([item,slug])=>({item:C+item,npc:C+"EidolonWyrmHead",boss:C+"Polterghast",condition:"폴터가스트 처치 이후 에이돌론 웜 드롭",location:"심연",rate:.33333334,conditions:[lambda,lambda],rateLabel:"해당 몬스터: 처치 전 0% / 처치 후 약 33.33% · 개별 무기 확률, 동시 획득 여부 미검증",source:W+slug,enemySource:W+"Eidolon_Wyrm"})),
+ ...[[.04,"세상을 먹는 자 또는 크툴루의 뇌 처치 전에도 획득 가능","두 보스 모두 미처치: 4%"],[.125,"세상을 먹는 자 또는 크툴루의 뇌 중 하나 처치 후 확률 상승","둘 중 하나 처치 후: 12.5%"]].map(([rate,condition,rateLabel])=>({item:C+"OldLordClaymore",npc:"Terraria/npcs/39",bosses:["Terraria/npcs/13","Terraria/npcs/266"],condition,location:"지옥",rate,rateLabel,source:W+"Old_Lord_Claymore",enemySource:"https://terraria.wiki.gg/wiki/Bone_Serpent"})),
+ {item:"Terraria/items/2270",npc:C+"Trasher",boss:"Terraria/npcs/113",condition:"하드모드 진입 이후에만 이 몬스터에게서 드롭 · 다른 구매 경로와 별개",location:"황산 바다",rate:.1,source:W+"Trasher",enemySource:W+"Trasher"}
 ];
 function lookup(item,npc,r){
  const c=r?.conditions;

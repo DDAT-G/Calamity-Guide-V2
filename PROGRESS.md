@@ -278,3 +278,6 @@
 
 ## V143-C 자폭 여부, 악 지형 보스 전후 확률, 산성비 조건
 - V143-B Pages 성공, 11개 CI 중 10개 성공, drop-condition-audit 성공(검토 11행, 미해석 조건 1429행, 미해결 복합 5165행/1343 아이템). browser-smoke 실패는 AbyssShocker의 3개 조건 카드에 대한 strict locator 오류; 복수 카드 전체 검사로 수정. 공식 Wiki Titan Arm, Stellar Knife, Stellar Cannon, Glorious End, Nova, Ashen Stalactite, Bladecrest Oathsword, Nuclear Toad, Minions 및 2.2.2 변경 내역과 실제 등록 로그 대조. 신규 조건 11행(타이탄 팔/스텔라 나이프/스텔라 캐논/글로리어스 엔드 4행, 지옥 무기 6행, 산성비 1단계 1행). 노바 자폭 여부와 보스 조건 분리, 악 지형 보스 전에도 드롭되는 두 무기의 확률 차이 분리; 모든 조건을 보스 전 0%로 해석하지 않도록 표시 규칙 개선. 산성비 2·3단계 1%는 Wiki에 있지만 도감 원본에 대응 행 없음, 추가 검증 필요로 명시. 실제 게임 재현 및 신규 CI/배포 미확인. 일반 적 장비 미해석 목록 우선 출력 확대.
+
+## V143-D 일반 몬스터 장비 선행 조건 확대
+- V143-C 전체 11개 CI 및 Pages 성공 확인. 원본 1440 Lambda 행 중 명시 검토 22행, 미해석 1418행, 복합 미해결 5154행/1336 아이템. 2.2.4 실제 로그와 공식 Wiki Hadarian Wings, Hellkite, Mantis Claws, Old Lord Claymore 및 2.1/2.2.2 변경 내역, Trasher, Eidolon Wyrm 및 3개 아이템 문서 비교. 9개 신규 조건행: 하다리안/헬카이트/갯가재 앞발 3행, 심연 에이돌론 웜 3행, 옛 군주 클레이모어 2행(4%→12.5%), Trasher 게틀리게이터 1행(하드모드). 에이돌론 무기 동시 획득 여부 및 다른 출처 일반화 금지. 전수 검사에서 보스 부위와 일반 적을 구분해 후속 출처별 미해석 재료/장비 로그 확대. 신규 자동검사/Pages 및 실게임 재현 미확인. 예상 31행 등록, 확정 검토 수는 CI 결과 확인 후 업데이트.
