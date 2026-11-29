@@ -3,7 +3,7 @@
   "phase": "whole-scope-authoring",
   "asOf": "2026-11-30",
   "baseline": "b01d25028448dc34ce228f3fd166166852f4372a",
-  "previewContentCommit": "e3eb4732138fd5a4fc4890abacc04e4061d097d7",
+  "previewContentCommit": "320cb4255ae25dbceb9cdd1ee0bff62aa97632df",
   "principle": "Finish missing content across the agreed scope first. Then use one integrated audit; retain passed evidence, reopen only affected checks, separate blocked evidence from failures. Counts are work items, not accuracy percentages.",
   "active": [
     {
@@ -20,14 +20,15 @@
     {
       "id": "LOOT-02",
       "scope": "드롭 및 획득 조건",
-      "authoring": "existing-with-evidence-gaps",
+      "authoring": "21 additional exact-source rule descriptions written; original source rows and public documents used; CI matching pending",
       "state": "pending",
       "criterion": "기존 game_loot.zip 원본과 이전 검수 재사용. 검증 가능한 남은 출처별 조건을 일괄 작성, 내부 판정 미확인 행은 조건부 경고로 분리. 원본 보고율을 실제 확률로 표시 금지.",
       "evidence": [
         "game_loot.zip (Library)",
-        "preview/drop-conditions-v142.js"
+        "preview/drop-conditions-v142.js",
+        "8234143fe10ab1db24acf5767915f90d34146a6f"
       ],
-      "blockedEvidence": "Anonymous predicates/IL absent in original schema 1; no re-export by default. 155 full reviewed rows as last logged; no new rate certifications this batch."
+      "blockedEvidence": "Anonymous predicates/IL absent in original schema 1. 155 fully reviewed rows as last confirmed; 13 proposed additional nonpartial and 8 partial entries are not counted as passed before CI."
     },
     {
       "id": "GUIDE-03",
@@ -43,34 +44,40 @@
     {
       "id": "GEAR-04",
       "scope": "44보스×5직업 무기 추천",
-      "authoring": "existing-needs-coverage-review",
+      "authoring": "28 missing alternatives added; independent original damage-class comparison for 316 prior + 28 new weapons",
       "state": "pending",
       "criterion": "기존 44종 엔진·검수 결과 사용. 미등록 무기 중 실제 유용한 시기별 후보를 독립 모집단과 비교하여 작성; 도달 가능이라는 이유만으로 모든 무기 추천 금지. 추천의 선행 조건·직업·자기 보상 제외 검사.",
       "evidence": [
         "preview/boss-early-v131.js",
-        "tools/check-weapon-inventory-v141.mjs"
+        "tools/check-weapon-inventory-v141.mjs",
+        "9aefe7090b4791e367ee6bf6ae87c62a4a097f78",
+        "original game_ko.zip class fields"
       ]
     },
     {
       "id": "ARMOR-05",
       "scope": "44보스×5직업 방어구 및 버프/물약",
-      "authoring": "existing-needs-coverage-review",
+      "authoring": "five class sets and all 44 boss potion preparations expanded; Snow Ruffian corrected to ranged",
       "state": "pending",
       "criterion": "직업별 머리/세트 및 탄종 조건 확인, 공용 대안 분리, 비현실적 시기·미완성 세트·불가능한 소비품 제외; 기존 V142 통과 이력 활용.",
       "evidence": [
         "tools/check-armor-priority-v142.mjs",
-        "preview/boss-early-v131.js"
+        "preview/boss-early-v131.js",
+        "22910ae1776e31d9525c66127ae3ee5c7a2d0893",
+        "9b80181aa17b1dfa533b62f6f372f8f98acefb2a",
+        "original tooltips.json and game_ko.zip"
       ]
     },
     {
       "id": "ACCESSORY-06",
       "scope": "장신구 조합·효과·슬롯",
-      "authoring": "existing-needs-coverage-review",
+      "authoring": "Frost Flare and Rose Stone effect/role corrections from original tooltips; remaining candidate coverage and stacking review open",
       "state": "pending",
       "criterion": "기존 675 장신구 그래프와 검토 후보 사용. 남은 실용적인 후보 및 합성 경로·효과 중첩·직업·슬롯 조건, 미확인 동시 착용 제한 분리.",
       "evidence": [
         "preview/accessory-knowledge-v133.js",
-        "preview/accessory-review-v133.js"
+        "preview/accessory-review-v133.js",
+        "e46e47a876c8a9405141c7cf5914a168bcff5c2e"
       ]
     },
     {
@@ -109,7 +116,7 @@
     {
       "id": "UI-10",
       "scope": "PC·모바일 UI, 미니도감, 브라우저 뒤로가기 및 배포",
-      "authoring": "new-pages-connected",
+      "authoring": "batch2 cache refreshed for updated weapon, potion and drop code",
       "state": "pending",
       "criterion": "통합 작성 이후 실 Chromium에서 새 탭·검색·도감 링크·브라우저 뒤로가기·모바일 넘침 및 기존 핵심 기능 회귀. preview 배포 확인, 정식 루트는 승인 전 유지.",
       "evidence": [
@@ -133,7 +140,35 @@
       "state": "pass",
       "result": "72 vendor cards, 7 mod cards, 2 nav buttons, both views switch in mock DOM; JS syntax compiled.",
       "limit": "Mock empty catalog; real catalog, links, responsive and actual browser not yet tested."
+    },
+    {
+      "id": "GEAR-CLASS-RAW-01",
+      "scope": "이전 무기 316종의 직업별 피해 유형 대조",
+      "state": "pass",
+      "result": "316/316 matched the original game_ko.zip damageClass field; 0 mismatch. 28 added types also checked against original raw classes.",
+      "limit": "Damage-class check only; performance, acquisition and completeness not certified."
+    },
+    {
+      "id": "BATCH-STRUCT-02",
+      "scope": "통합 추가 데이터 문법 및 참조 구조 확인",
+      "state": "pass",
+      "result": "{\"bosses\":44,\"weaponIds\":344,\"armorHeads\":90,\"potions\":21,\"dropEntries\":200}; no missing registered proof or wrong-class head within records.",
+      "limit": "No shipped catalog or browser runtime; real acquisition evaluation pending."
     }
   ],
-  "next": "Continue bulk authoring across all remaining active content categories; do not begin incremental boss-by-boss or condition-by-condition release cycles. Reuse original files. After authoring, run integrated audit and shrink active queue; do not count unknown evidence as pass."
+  "next": "Finish remaining material authoring in CAT-01, GUIDE-03, ACCESSORY-06 and SHOPS-08, then freeze scope and perform one integrated audit. Reuse previous passed evidence, do not re-extract game data. Existing 10 content groups are not closed yet; avoid repeating class-only and structure checks unless data changes.",
+  "lastBatch": {
+    "summary": "Original game_ko and tooltips used, no new extraction. 316 previously listed weapons independently matched damage class; added 28 weapon types / 142 boss-weapon pairs, 5 armor sets / 43 boss-set pairs, Snow Ruffian reclassified as ranged, 21 total potion types over 44 records, 21 source-specific drop entries (13 nonpartial, 8 partial pending live catalog match).",
+    "structural": {
+      "bosses": 44,
+      "weaponIds": 344,
+      "armorHeads": 90,
+      "potions": 21,
+      "dropEntries": 200
+    },
+    "issues": 0,
+    "liveCatalogTests": "not yet confirmed",
+    "browser": "not yet confirmed",
+    "release": "preview only"
+  }
 }
