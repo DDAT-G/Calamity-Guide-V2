@@ -58,7 +58,7 @@ const localFlags={
  [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
-const localEvil={[T+"3007"]:"crimson",[T+"3008"]:"corruption",[T+"64"]:"corruption",[T+"1256"]:"crimson",[T+"619"]:"corruption",[T+"911"]:"crimson",[T+"46"]:"corruption",[T+"795"]:"crimson",[T+"44"]:"corruption",[T+"796"]:"crimson",[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
+const localEvil={[T+"2319"]:"crimson",[T+"2305"]:"crimson",[T+"2318"]:"corruption",[T+"3007"]:"crimson",[T+"3008"]:"corruption",[T+"64"]:"corruption",[T+"1256"]:"crimson",[T+"619"]:"corruption",[T+"911"]:"crimson",[T+"46"]:"corruption",[T+"795"]:"crimson",[T+"44"]:"corruption",[T+"796"]:"crimson",[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
  [T+"5000"]:["수평 이동 및 액체 이동 보조",["speed"],V+"Terraspark_Boots"],
  [C+"HarpyRing"]:["비행 시간 및 기동성 보조",["flight"],W+"Harpy_Ring"],
@@ -153,7 +153,7 @@ const effects={
  [C+"JellyChargedBattery"]:["미니언 공격으로 추가 에너지 구체 발생",["minionExtraHit"],W+"Jelly-Charged_Battery"],
  [C+"FrostFlare"]:["체력이 낮을 때 방어력 증가 및 공격에 동상 효과",["lowHealthDefense","frostbite"],W+"Combat_Accessories"],
  [C+"CorrosiveSpine"]:["황산 바다 독성 게이지 축적 완화 및 이동·디버프 보조",["sulphurMeter","moveSpeed","debuffDamage"],W+"2.1.0"],
- [C+"RoseStone"]:["별도 공격 소환체 제공",["defensiveMinion"],W+"Rose_Stone"],
+ [C+"RoseStone"]:["소환 피해 보너스의 영향을 받는 공격 소환체 제공",["summonDamage"],W+"Rose_Stone"],
 
  [T+"111"]:["최대 마나 증가",["maxMana"],V+"Band_of_Starpower"],
  [T+"285"]:["이동 속도 증가",["moveSpeed"],V+"Aglet"],
