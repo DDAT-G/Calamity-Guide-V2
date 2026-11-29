@@ -632,7 +632,7 @@ function loot(p,x){
   else add(line,'span',miniTextV120.localize(r.label)||'획득처 미확인');
   const e=window.dropReviewV142?.lookup(x.id,r.source,r),q=miniTextV120.quantity(r),c=e?window.dropReviewV142.message(e):miniTextV120.conditions(r);if(q)add(line,'small',' · '+(group.quantityVaries?'대표 수량 ':'')+q,'muted');
   const reviewed=[...new Set((x.loot||[]).filter(v=>v.kind===r.kind&&v.source===r.source).map(v=>window.dropReviewV142?.lookup(x.id,v.source,v)).filter(Boolean))];
-  if(reviewed.length){for(const e of reviewed)add(line,'strong',' · '+window.dropReviewV142.message(e));}
+  if(reviewed.length){for(const e of reviewed)add(line,'strong',' · '+window.dropReviewV142.message(e));const remaining=(x.loot||[]).filter(v=>v.kind===r.kind&&v.source===r.source&&!window.dropReviewV142?.lookup(x.id,v.source,v)&&window.dropReviewV142?.unresolved(v,{}));if(remaining.length)add(line,'small',' · 같은 획득처의 다른 조건 기록 '+remaining.length+'건은 아직 미검증','muted');}
   else{if(c)add(line,'small',' · '+c,'muted');if(window.dropReviewV142?.unresolved(r,{}))add(line,'small',' · 파밍 전 조건 확인 필요','muted');}
   if(group.count>1)add(line,'small',' · 조건별 기록 '+group.count+'건 중 1건 표시','muted');
  }

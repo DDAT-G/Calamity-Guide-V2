@@ -38,3 +38,10 @@ const groupsByNpc=new Map();for(const x of nextOrdinaryAll){if(!groupsByNpc.has(
 for(const [npc,list] of [...groupsByNpc].sort((a,b)=>b[1].length-a[1].length).slice(0,50))console.log(JSON.stringify({ordinarySourceReview:{npc,name:D.npcs[npc]?.en,rows:list.slice(0,20),total:list.length}}));
 
 const discrepancies=['CalamityMod/GrandScale','CalamityMod/EidolonTablet','CalamityMod/Voidstone','CalamityMod/Lumenyl','CalamityMod/AbyssShellFossil','Terraria/items/1508'];for(const x of unknown.filter(x=>discrepancies.includes(x.id)&&x.kind==='npc'&&x.conditions.includes(lambda)))console.log(JSON.stringify({remainingMaterialReview:x}));
+
+const bossSources=new Set(Object.keys({...L.records,...L.hardRecords}));const encounterNames=new Set(['CalamityMod/Anahita','CalamityMod/Leviathan','CalamityMod/Apollo','CalamityMod/ThanatosHead','CalamityMod/AresBody','Terraria/npcs/126','Terraria/npcs/14','Terraria/npcs/15']);
+const remainingBoss=unknown.filter(x=>x.conditions.includes(lambda)&&x.kind==='npc'&&(bossSources.has(x.source)||encounterNames.has(x.source)));
+const byBoss=new Map();for(const x of remainingBoss){if(!byBoss.has(x.source))byBoss.set(x.source,[]);byBoss.get(x.source).push(x);}
+for(const [npc,list] of [...byBoss].sort((a,b)=>b[1].length-a[1].length).slice(0,30))console.log(JSON.stringify({bossOpaqueReview:{npc,name:D.npcs[npc]?.en,total:list.length,rows:list.slice(0,20)}}));
+const bagSources=new Map();for(const x of unknown.filter(x=>x.conditions.includes(lambda)&&x.kind==='item')){if(!bagSources.has(x.source))bagSources.set(x.source,[]);bagSources.get(x.source).push(x);}
+for(const [source,list] of [...bagSources].sort((a,b)=>b[1].length-a[1].length).slice(0,20))console.log(JSON.stringify({containerOpaqueReview:{source,name:D.items[source]?.en,total:list.length,rows:list.slice(0,12)}}));

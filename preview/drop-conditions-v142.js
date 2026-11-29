@@ -50,7 +50,20 @@ const entries=[
  {item:C+"MolluskHusk",npc:C+"Clam",boss:"Terraria/npcs/113",condition:"하드모드 진입 이후 일반 조개에게서 드롭 · 거대 조개 보상과 별개",location:"침몰한 바다",rate:.5,min:1,max:1,rateLabel:"하드모드 이전 0% / 하드모드 50% · 1개",source:W+"Mollusk_Husk",enemySource:W+"Clam"},
  {item:"Terraria/items/1328",npc:C+"Gnasher",boss:"Terraria/npcs/113",condition:"하드모드 진입 이후에만 이 몬스터에게서 드롭",location:"황산 바다",rate:.1,min:1,max:1,rateLabel:"하드모드 이전 0% / 하드모드 10% · 1개",source:W+"Gnasher",enemySource:W+"Gnasher"},
  ...["AstralachneaGround","AstralachneaWall"].flatMap(npc=>[[.5,"클래식",2,3],[1,"전문가 이상",1,4]].map(([rate,difficulty,min,max])=>({item:C+"StarblightSoot",npc:C+npc,condition:"하드모드 아스트랄 감염지의 성간거미 드롭 · 아우레우스 선행 처치 불필요",location:"아스트랄 감염지",rate,min,max,difficulty,rateLabel:difficulty+" "+(rate*100)+"% · "+min+"–"+max+"개",source:W+"Starblight_Soot",enemySource:W+"Astralachnea"}))),
- ...[[classic,"클래식",2,3],[expert,"전문가 이상",3,4]].map(([mode,difficulty,min,max])=>({item:C+"StarblightSoot",npc:C+"Nova",condition:"노바 자폭 전에 직접 처치해야 드롭 · 아우레우스 선행 처치 불필요",location:"지표 아스트랄 감염지",rate:1,conditions:[lambda,mode],min,max,difficulty,rateLabel:difficulty+" · 직접 처치 시 100% · "+min+"–"+max+"개",source:W+"Starblight_Soot",enemySource:W+"Nova"}))
+ ...[[classic,"클래식",2,3],[expert,"전문가 이상",3,4]].map(([mode,difficulty,min,max])=>({item:C+"StarblightSoot",npc:C+"Nova",condition:"노바 자폭 전에 직접 처치해야 드롭 · 아우레우스 선행 처치 불필요",location:"지표 아스트랄 감염지",rate:1,conditions:[lambda,mode],min,max,difficulty,rateLabel:difficulty+" · 직접 처치 시 100% · "+min+"–"+max+"개",source:W+"Starblight_Soot",enemySource:W+"Nova"})),
+ // V143-F: ordinary naturally spawned abyss enemies, not summons during Primordial Wyrm.
+ ...[
+ ["EidolonWyrmHead","Eidolon_Wyrm",[lambda,lambda],6,8,8,11,"심연 4층"],
+ ["Eidolist","Eidolist",[lambda,"Drops: After defeating the Leviathan and Anahita"],8,10,10,14,"심연 3·4층"]
+ ].flatMap(([npc,slug,conditionArray,cmin,cmax,emin,emax,location])=>[[classic,"클래식",cmin,cmax],[expert,"전문가 이상",emin,emax]].map(([mode,difficulty,min,max])=>({item:C+"Lumenyl",npc:C+npc,boss:C+"Anahita",condition:"레비아탄과 아나히타 처치 이후 자연 등장한 해당 적 사냥",location,rate:1,conditions:[...conditionArray,mode],difficulty,min,max,source:W+"Lumenyl",enemySource:W+slug,caveat:"태고의 웜이 소환한 개체의 드롭 판정은 별도 미검증"}))),
+ ...[
+ ["EidolonWyrmHead","Eidolon_Wyrm","Terraria.GameContent.ItemDropRules.Conditions+DownedPlantera",8,12,"심연 4층"],
+ ["Eidolist","Eidolist","Drops: After defeating Plantera",3,5,"심연 3·4층"]
+ ].map(([npc,slug,c,min,max,location])=>({item:"Terraria/items/1508",npc:C+npc,boss:"Terraria/npcs/262",condition:"플랜테라 처치 이후 자연 등장한 해당 적 사냥 · 던전 스피릿 경로와 별개",location,rate:1,conditions:[lambda,c],min,max,source:W+slug,enemySource:W+slug,caveat:"태고의 웜이 소환한 개체의 드롭 판정은 별도 미검증"})),
+ {item:C+"Voidstone",npc:C+"EidolonWyrmHead",condition:"자연 등장한 에이돌론 웜 처치 · 공식 위키에 별도 선행 보스 조건 없음 · 채광과 별개",location:"심연 4층",rate:1,min:30,max:40,rateLabel:"100% · 30–40개",source:W+"Voidstone",enemySource:W+"Eidolon_Wyrm",caveat:"태고의 웜이 소환한 개체의 드롭 판정은 별도 미검증"},
+ {item:C+"AbyssShellFossil",npc:C+"EidolonWyrmHead",condition:"자연 등장한 에이돌론 웜 처치 · 공식 위키에 별도 선행 보스 조건 없음",location:"심연 4층",rate:.02,min:1,max:1,rateLabel:"2% · 1개 · 심연 4층 화석에서 얻는 별도 경로도 있음",source:W+"Abyss_Shell_Fossil",enemySource:W+"Eidolon_Wyrm",caveat:"태고의 웜이 소환한 개체의 드롭 판정은 별도 미검증"},
+ {item:C+"EidolonTablet",npc:C+"Eidolist",condition:"달의 이벤트가 진행 중이지 않을 때 자연 등장한 에이돌리스트 처치",location:"심연 3·4층",rate:.25,min:1,max:1,conditions:[lambda,lambda],rateLabel:"조건 충족 시 25% · 달의 이벤트 진행 중 0% · 골렘 선행 처치 불필요",source:W+"Eidolon_Tablet",enemySource:W+"Eidolist",caveat:"태고의 웜이 소환한 개체의 드롭 판정은 별도 미검증"},
+ {item:C+"GrandScale",npc:C+"GreatSandShark",boss:"Terraria/npcs/262",condition:"플랜테라 처치 이후 거대 모래 상어 사냥 · 이 기록은 전문가 이상 추가 1개 보상",location:"사막 · 모래폭풍 또는 소환 아이템",rate:.33333334,min:1,max:1,rateLabel:"공식 위키 기준 기본 1개 100% · 전문가 이상 추가 1개 33.33%",source:W+"Grand_Scale",enemySource:W+"Great_Sand_Shark",caveat:"원본 33.33% 행은 추가 보상과 일치하며 기본 보상 행은 별도 대조 대상"}
 ];
 function lookup(item,npc,r){
  const c=r?.conditions;
@@ -68,6 +81,6 @@ function recommendationEvidence(item,npc,r,proofs){
  return {note:p.note,source:p.source,prerequisites:p.prerequisites||[]};
 }
 function rateText(e,separator=" / "){if(e.rateLabel)return e.rateLabel+" · "+e.location;return "처치 전 0%"+separator+"처치 후 "+(e.rate*100).toLocaleString("ko-KR",{maximumFractionDigits:5})+"%"+(e.difficulty?" ("+e.difficulty+")":"")+(e.min!=null?" · 수량 "+e.min+"–"+e.max+"개":"")+" · "+e.location;}
-function message(e){return (e.boss&&!e.rateLabel?"필수 조건: ":"획득 조건: ")+e.condition+" · "+rateText(e);}
+function message(e){return (e.boss&&!e.rateLabel?"필수 조건: ":"획득 조건: ")+e.condition+" · "+rateText(e)+(e.caveat?" · "+e.caveat:"");}
 root.dropReviewV142={entries,lookup,unresolved,message,rateText,recommendationEvidence};
 })(typeof window==="undefined"?globalThis:window);

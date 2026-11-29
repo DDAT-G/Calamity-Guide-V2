@@ -99,6 +99,13 @@ try{
  const cards=page.locator('[data-drop-hero="'+id+'"]'),body=(await cards.allTextContents()).join(' ');
  assert.ok(await cards.count()>0,id);for(const e of expected)assert.ok(body.includes(e),id+' '+e);
  }
+ // V143-F: abyss gates, lunar-event exclusion, and extra vs base loot.
+ for(const [id,expected] of [['CalamityMod/Lumenyl',['레비아탄과 아나히타','6–8','8–11','10–14']],['Terraria/items/1508',['플랜테라','8–12','3–5']],['CalamityMod/Voidstone',['30–40개','채광과 별개']],['CalamityMod/AbyssShellFossil',['2%','화석']],['CalamityMod/EidolonTablet',['달의 이벤트 진행 중 0%','25%','골렘 선행 처치 불필요']],['CalamityMod/GrandScale',['기본 1개 100%','추가 1개 33.33%','플랜테라']]]){
+ await page.evaluate(id=>openRef('items',id),id);const cards=page.locator('[data-drop-hero="'+id+'"]'),body=(await cards.allTextContents()).join(' ');
+ assert.ok(await cards.count()>0,id);for(const e of expected)assert.ok(body.includes(e),id+' '+e);
+ }
+ await page.evaluate(()=>openRef('npcs','CalamityMod/Eidolist'));
+ assert.ok((await page.locator('[data-reviewed-drop="CalamityMod/EidolonTablet"]').first().innerText()).includes('달의 이벤트'));
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
 }finally{await browser.close();}

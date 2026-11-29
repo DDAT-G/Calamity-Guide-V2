@@ -284,3 +284,6 @@
 
 ## V143-E 제작 재료 조건 정확화
 - V143-D CI 11개 및 Pages 성공 확인: 내부 Lambda 1440행 중 검토 31행, 미해석 1409행, 복합 미해결 5145행/1328 아이템. 공식 Wiki Energy Core/Wulfrum enemies, Corroded Fossil, Scoria Ore, Exodium Cluster/Shockstorm Shuttle, Vanilla changes/Drops, Essence of Sunlight, Mollusk Husk/Clam, Gnasher, Starblight Soot/Astralachnea/Nova와 실제 2.2.4 로그를 대조하여 신규 24행 등록. 증폭기 강화 조건, 수중의 무법자 이후 산성비, 골렘 이후 몬스터 광석 드롭(채광과 분리), 문 로드 이후 엑소듐, 하드모드 재료, 자폭하지 않은 노바 및 난이도별 성간거미 보상. Grand Scale는 원본 33.33%와 Wiki 수량/조건 간 추가 대조 필요로 보류. 심연의 복수 Lambda 재료도 별도 검토 대상으로 남김. 기존 원본 매칭/양방향 검사와 브라우저 검사 확대. 신규 CI/Pages 및 실게임 재현 미확인. 예상 총 55행(원본 확인 전).
+
+## V143-F 심연 재료 및 추가 보상 분리
+- V143-E Pages, drop-condition-audit, browser-smoke 포함 10개 CI 성공; actual-catalog 확인 당시 진행 중. 55행 등록 확인, 미해석 1385행/복합 미해결 5121행/1322 아이템. 공식 위키 Eidolon Wyrm, Eidolist, Lumenyl, Voidstone, Abyss Shell Fossil, Eidolon Tablet, Grand Scale 및 Great Sand Shark 문서와 실제 원본 조건행 대조. 루메닐 4행, 심령체 2행, 공허석/심연 조개 화석/환상의 석판 각 1행, 거대한 비늘 추가 보상 1행 총 10행 신규 등록. 자연 등장 개체 기준으로 명시, 태고의 웜 소환 개체 내부 판정은 미검증. 거대한 비늘 원본 33.33%는 위키 추가 보상과 일치하며 기본 1개 100%는 공식 문서 정보로 표시, 기본행 원본 별도 대조 필요. 미니도감에서 같은 획득처의 미검증 변형 행도 별도 경고. 보스 부위·가방/상자 별도 잔여 조건 출력 추가. 신규 CI/Pages 및 실게임 재현 미확인; 예상 65행, 실제 확인 전 확정 수치로 취급하지 않음.
