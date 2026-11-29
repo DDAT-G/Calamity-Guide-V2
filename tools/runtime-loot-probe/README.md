@@ -1,4 +1,4 @@
-# V143-J runtime loot evidence probe (draft)
+# V143-K runtime loot evidence probe (draft)
 
 ## Why
 The public Calamity source checked at commit 1a8cebd27ec5615316b78f71973446b5528d2b78 declares 2.2.2. The catalog target is 2.2.4. A condition type name such as LambdaDropRuleCondition is not a predicate. This tool exports the registered rule graph and delegate method evidence from the actually loaded mod, without executing predicates or changing world progress.
@@ -15,7 +15,10 @@ The public Calamity source checked at commit 1a8cebd27ec5615316b78f71973446b5528
 - No calls to CanDrop, TryDroppingItem, arbitrary delegate predicates or game-state setters. No probability simulation. No game save modification.
 - Version and loaded-mod manifest are mandatory. Other enabled gameplay mods can alter rules; do not silently accept their output.
 - A field name referenced by an IL method does not establish its logical polarity or complete meaning. Review the full IL/branch sequence and nested methods before interpreting a predicate; never promote a match from a name alone.
-- Global rules via NPC 0 are a diagnostic, not a validated global-only export.
+- Global rules use the documented GlobalLoot.Get() API in schema 2. Public chain edges are captured explicitly.
 - Private field layouts, API compatibility, opaque closures, missing method bodies, reflection failures and chain completeness require real compilation and runtime validation. No verified 2.2.4 probabilities are claimed in this version.
 
 API reference: https://docs.tmodloader.net/docs/stable/class_item_drop_database.html
+
+## Validate and match to catalog
+From the repository root, run `node tools/runtime-loot-probe/check-export.mjs PATH_TO_EXPORT_JSON`. This writes a local `.index.json` of source-level candidates and unmatched rows. Only exact source keys and known item-ID fields are linked; condition polarity and actual probabilities are never inferred. Extra mods, graph warnings and source errors are blockers. The fixture regression tests the importer only, not the real mod. Share the original export if you want to continue the audit. Do not commit or upload it publicly by default.

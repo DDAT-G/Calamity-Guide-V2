@@ -41,7 +41,7 @@ public class ExportCommand : ModCommand
             string key = n.ModNPC == null ? "Terraria/npcs/" + pair.Key : n.ModNPC.Mod.Name + "/" + n.ModNPC.Name;
             Export("npc", key, pair.Key, () => Main.ItemDropsDB.GetRulesForNPCID(pair.Key, false));
         }
-        Export("global", "global", 0, () => Main.ItemDropsDB.GetRulesForNPCID(0, true));
+        Export("global", "global", 0, () => new GlobalLoot(Main.ItemDropsDB).Get());
         foreach (var pair in ContentSamples.ItemsByType.OrderBy(p => p.Key))
         {
             var item = pair.Value;
@@ -50,12 +50,12 @@ public class ExportCommand : ModCommand
             Export("item", key, pair.Key, () => Main.ItemDropsDB.GetRulesForItemID(pair.Key));
         }
         var ids = ContentSamples.ItemsByType.OrderBy(p=>p.Key).Select(p=>new {type=p.Key,key=p.Value.ModItem==null?"Terraria/items/"+p.Key:p.Value.ModItem.Mod.Name+"/"+p.Value.ModItem.Name}).ToArray();
-        var result = new {schema=1, calamityVersion=cal.Version.ToString(), tmlAssembly=typeof(Mod).Assembly.FullName,
+        var result = new {schema=2, calamityVersion=cal.Version.ToString(), tmlAssembly=typeof(Mod).Assembly.FullName,
             tmlInformationalVersion=typeof(Mod).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion,
             calamityModule=cal.GetType().Assembly.ManifestModule.ModuleVersionId.ToString(),
             loadedMods=ModLoader.Mods.Select(m=>new {name=m.Name,version=m.Version.ToString()}).ToArray(),
             sources, itemIds=ids, nodes=graph.Nodes, errors, graphWarnings=graph.Warnings,
-            scope="registered roots, fields, chain graph and condition delegate IL; no condition invocation, no simulated drops, no live world mutation; global lookup via NPC ID 0 may include NPC-0 rules"};
+            scope="registered roots, fields, chain graph and condition delegate IL; no condition invocation, no simulated drops, no live world mutation; global-only roots via GlobalLoot.Get"};
         string path = Path.Combine(Main.SavePath, "loot-probe-" + cal.Version + "-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss") + ".json");
         File.WriteAllText(path, JsonSerializer.Serialize(result, new JsonSerializerOptions { WriteIndented=true }));
         caller.Reply("Loot evidence saved: " + path);
@@ -86,6 +86,9 @@ internal sealed class RuleGraph
             node["methods"]=del.GetInvocationList().Select(MethodEvidence).ToArray();
             return id;
         }
+        // Explicit public interface edges, independent of private field layouts.
+        if(v is IItemDropRule rule)node["chains"]=rule.ChainedRules.Select(chain=>new {node=Visit(chain)}).ToArray();
+        if(v is IItemDropRuleChainAttempt chainAttempt)node["next"]=new {node=Visit(chainAttempt.RuleToChain)};
         var fields=new Dictionary<string,object?>();node["fields"]=fields;
         foreach(var f in Fields(v.GetType()))
         {

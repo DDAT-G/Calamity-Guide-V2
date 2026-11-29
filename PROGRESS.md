@@ -299,3 +299,6 @@
 
 ## V143-J 실행 버전 내부 조건 근거 추출 도구
 - V143-I Pages, browser-smoke 및 drop-condition-audit 포함 10개 CI 성공, actual-catalog 확인 당시 진행 중. 크레이트 188쌍의 이전 소스 비교 일치 354분기, 미확인 18, 후보 제외 192, 확정 확률 0. 기존 저장소 tools에는 실행 환경 추출 C# 원본이 없어 독립 진단 모드 초안 tools/runtime-loot-probe/CalamityLootProbe 추가. tModLoader 공식 ItemDropDatabase API 기반 NPC/개봉 루트 분리, 실제 등록 규칙/조건/체인 그래프, 조건 델리게이트 IL 및 참조 멤버/스칼라 캡처, 버전/모드 목록, 실패 기록 추출. 판정 함수 호출이나 월드 상태 변경 금지. JSON 검증/색인 스크립트 및 설치 안내 추가. 현재 환경에 tModLoader 2.2.4 실행 환경 없음: C# 컴파일/실행 및 실제 내보내기 미검증. 기존 완전 검토 155행 유지; 추출 성공이나 판정 의미 확인으로 간주하지 않음. 신규 배포/CI 미확인.
+
+## V143-K 실행 데이터 수집/도감 연결 준비
+- V143-J Pages 성공; 기존 CI 경로 필터로 진단 도구 전용 변경에 대한 자동 검사 미실행. 공식 tModLoader API GlobalLoot.Get, IItemDropRule.ChainedRules 및 IItemDropRuleChainAttempt.RuleToChain 확인 후 schema 2로 전역 룰/명시적 체인 연결 개선. 실제 catalog의 source key와 숫자 itemId/dropIds 필드만 후보로 연결하고, 판정식 의미/확률 자동 확정 금지. 버전 불일치/미등록 그래프/외부 모드/경고 차단과 합성 회귀 fixture CI 추가. 실행된 2.2.4 환경과 원본 JSON 미확보로 실제 컴파일/실행/데이터 검증 불가. 사이트 표시 데이터는 변경하지 않고 155행 유지. 신규 CI 미확인.

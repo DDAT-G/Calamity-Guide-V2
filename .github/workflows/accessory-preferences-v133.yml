@@ -37,6 +37,7 @@ on:
       - 'preview/catalog-core-v98.js'
       - 'preview/mini-catalog-v128.js'
       - 'tools/check-drop-conditions-v143.mjs'
+      - 'tools/runtime-loot-probe/**'
       - '.github/workflows/accessory-preferences-v133.yml'
 permissions:
   contents: read
@@ -213,3 +214,13 @@ jobs:
         with:
           name: drop-conditions-v143
           path: audit-v143/
+
+  runtime-loot-probe-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/runtime-loot-probe/check-fixture.mjs
