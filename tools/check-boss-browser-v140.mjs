@@ -62,7 +62,7 @@ try{
  const enemyDrop=page.locator('[data-reviewed-drop="CalamityMod/StarbusterCore"]');assert.ok(await enemyDrop.isVisible());assert.ok((await enemyDrop.innerText()).includes('처치 전 0%'));
  await page.evaluate(()=>{const r={rate:.1,min:1,max:1,simple:false,conditions:['CalamityMod.DropHelper+LambdaDropRuleCondition']};if(!window.dropReviewV142.unresolved(r,{}))throw Error('opaque condition must be unresolved');if(window.dropReviewV142.lookup('CalamityMod/StarbusterCore','CalamityMod/WrongNpc',r))throw Error('wrong NPC matched');});
  for(const [item,npc,bossText] of [['CalamityMod/HivePod','CalamityMod/Astraglomerate','아스트럼 아우레우스'],['CalamityMod/AbyssShocker','CalamityMod/MirageJelly','스켈레트론']]){
- await page.evaluate(item=>openRef('items',item),item);const hero=page.locator('[data-drop-hero="'+item+'"]');assert.ok(await hero.isVisible());assert.ok((await hero.innerText()).includes(bossText));assert.ok((await hero.innerText()).includes('처치 전 0%'));
+ await page.evaluate(item=>openRef('items',item),item);const hero=page.locator('[data-drop-hero="'+item+'"]');assert.ok(await hero.count()>0);for(const el of await hero.all())assert.ok(await el.isVisible());const heroText=(await hero.allTextContents()).join(' ');assert.ok(heroText.includes(bossText));assert.ok(heroText.includes('처치 전 0%'));
  await page.evaluate(npc=>openRef('npcs',npc),npc);const row=page.locator('[data-reviewed-drop="'+item+'"]');assert.ok(await row.first().isVisible());assert.ok((await row.first().innerText()).includes(bossText));
  }
  // Different enemies, different difficulty rules, and distinct astral progression gates.
@@ -74,6 +74,14 @@ try{
  await page.evaluate(()=>openRef('npcs','CalamityMod/AstralSlime'));
  assert.ok((await page.locator('[data-reviewed-drop="CalamityMod/AbandonedSlimeStaff"]').first().innerText()).includes('아스트럼 아우레우스'));
  assert.ok((await page.locator('[data-reviewed-drop="CalamityMod/AstralOre"]').first().innerText()).includes('아스트럼 데우스'));
+ // Conditional probabilities are not always zero before a boss.
+ await page.evaluate(()=>openRef('items','CalamityMod/BladecrestOathsword'));
+ const swordText=(await page.locator('[data-drop-hero="CalamityMod/BladecrestOathsword"]').allTextContents()).join(' ');
+ assert.ok(swordText.includes('2%'));assert.ok(swordText.includes('6.67%'));assert.ok(swordText.includes('미처치'));assert.ok(!swordText.includes('처치 전 0%'));
+ await page.evaluate(()=>openRef('items','CalamityMod/GloriousEnd'));
+ const endText=(await page.locator('[data-drop-hero="CalamityMod/GloriousEnd"]').allTextContents()).join(' ');assert.ok(endText.includes('자폭 시 10%'));assert.ok(endText.includes('선행 처치 불필요'));assert.ok(!endText.includes('처치 전 0%'));
+ await page.evaluate(()=>openRef('items','CalamityMod/StellarCannon'));
+ const cannonText=(await page.locator('[data-drop-hero="CalamityMod/StellarCannon"]').allTextContents()).join(' ');assert.ok(cannonText.includes('아스트럼 아우레우스'));assert.ok(cannonText.includes('자폭하기 전에'));
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
 }finally{await browser.close();}

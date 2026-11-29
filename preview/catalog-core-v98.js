@@ -25,7 +25,7 @@ function catalogDropText(r){
 function catalogDropLabel(r){return (r?.simple===true?'단순 ':'복합/조건부 또는 미분류 ')+catalogDropText(r)}
 function catalogReviewedDrop(p,r,itemId,npcId){
  const review=window.dropReviewV142,entry=review?.lookup(itemId,npcId,r);
- if(entry){const box=add(p,'div',undefined,'drop-required-v142');box.dataset.reviewedDrop=itemId;add(box,'strong',entry.condition);ref(box,'npcs',entry.boss,'필수 선행 보스 · '+name(D.npcs[entry.boss]));add(box,'p',review.rateText(entry,' · '));add(box,'small','공식 위키와 도감 등록률 일치 · 실제 게임 재현 미검증','muted');const link=add(box,'a','획득 조건 근거');link.href=entry.source;link.target='_blank';link.rel='noopener noreferrer';return;}
+ if(entry){const box=add(p,'div',undefined,'drop-required-v142');box.dataset.reviewedDrop=itemId;add(box,'strong',entry.condition);if(entry.boss)ref(box,'npcs',entry.boss,'필수 선행 보스 · '+name(D.npcs[entry.boss]));for(const b of entry.bosses||[])ref(box,'npcs',b,'확률 변화 관련 보스 · '+name(D.npcs[b]));add(box,'p',review.rateText(entry,' · '));add(box,'small','공식 위키와 도감 등록률 일치 · 실제 게임 재현 미검증','muted');const link=add(box,'a','획득 조건 근거');link.href=entry.source;link.target='_blank';link.rel='noopener noreferrer';return;}
  const unresolved=review?.unresolved(r,dropLabelsV37);
  if(unresolved){
   const box=add(p,'div',undefined,'drop-unresolved-v142');box.dataset.unresolvedDrop='true';add(box,'strong','주의: 실제 드롭 조건 또는 최종 확률 미검증');add(box,'p','파밍 전에 선행 보스·이벤트·난이도·지형 조건을 확인하세요. 현재 보고율만으로 획득 가능 여부를 판단할 수 없습니다.','muted');
@@ -38,7 +38,7 @@ function catalogReviewedDrop(p,r,itemId,npcId){
 function catalogDropWarning(p,x){
  const rows=catalogArray(x.loot),review=window.dropReviewV142;
  const known=[...new Set(rows.map(r=>review?.lookup(x.id,r.source,r)).filter(Boolean))];
- for(const e of known){const box=add(p,'div',undefined,'drop-required-v142');box.dataset.dropHero=x.id;add(box,'strong','파밍 전 필수 확인 · '+name(D.npcs[e.npc]));add(box,'p',review.message(e));ref(box,'npcs',e.boss,'필수 선행 보스 확인');}
+ for(const e of known){const box=add(p,'div',undefined,'drop-required-v142');box.dataset.dropHero=x.id;add(box,'strong','파밍 전 필수 확인 · '+name(D.npcs[e.npc]));add(box,'p',review.message(e));if(e.boss)ref(box,'npcs',e.boss,'필수 선행 보스 확인');for(const b of e.bosses||[])ref(box,'npcs',b,'확률 변화 관련 보스 · '+name(D.npcs[b]));}
  const explicit=rows.filter(r=>!review?.lookup(x.id,r.source,r)).flatMap(r=>catalogArray(r.conditions).filter(c=>/defeating|DownedAllMechBosses/i.test(c)&&dropLabelsV37[c]).map(c=>({source:r.source,label:r.label,condition:dropLabelsV37[c]})));
  const unique=new Map(explicit.map(e=>[e.source+'|'+e.condition,e]));
  if(unique.size){const box=add(p,'div',undefined,'drop-required-v142');add(box,'strong','획득처별 등록 선행 조건');for(const e of unique.values())add(box,'p',(name(D.npcs[e.source]||D.items[e.source])==='이름 없음'?(e.label||'공통 드롭'):name(D.npcs[e.source]||D.items[e.source]))+' · '+e.condition);add(box,'small','해당 드롭 기록에 적용되는 조건이며 다른 획득 경로에는 적용하지 않습니다.','muted');}

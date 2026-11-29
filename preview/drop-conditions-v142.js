@@ -13,7 +13,22 @@ const entries=[
  ["AstralachneaStaff","AstralachneaWall","Astralachnea_Staff","Astralachnea","지하 아스트랄 감염지"]
  ].map(([item,npc,slug,enemy,location])=>({item:C+item,npc:C+npc,boss:C+"AstrumAureus",condition:"아스트럼 아우레우스 처치 이후에만 드롭",location,rate:.1,source:W+slug,enemySource:W+enemy})),
  ...[[classic,.02,"클래식"],[expert,.025,"전문가 이상"]].map(([mode,rate,difficulty])=>({item:C+"AbyssShocker",npc:C+"BoxJellyfish",boss:"Terraria/npcs/35",condition:"스켈레트론 처치 이후에만 드롭",location:"바다 또는 심연 1층",rate,conditions:[lambda,mode],difficulty,source:W+"Abyss_Shocker",enemySource:W+"Box_Jellyfish"})),
- ...[[classic,"클래식",8,12],[expert,"전문가 이상",11,16]].map(([mode,difficulty,min,max])=>({item:C+"AstralOre",npc:C+"AstralSlime",boss:C+"AstrumDeusHead",condition:"아스트럼 데우스 처치 이후에만 드롭",location:"아스트랄 감염지",rate:1,conditions:[lambda,mode],difficulty,min,max,source:W+"Astral_Ore",enemySource:W+"Astral_Slime"}))
+ ...[[classic,"클래식",8,12],[expert,"전문가 이상",11,16]].map(([mode,difficulty,min,max])=>({item:C+"AstralOre",npc:C+"AstralSlime",boss:C+"AstrumDeusHead",condition:"아스트럼 데우스 처치 이후에만 드롭",location:"아스트랄 감염지",rate:1,conditions:[lambda,mode],difficulty,min,max,source:W+"Astral_Ore",enemySource:W+"Astral_Slime"})),
+ ...[
+ ["TitanArm","Atlas","Titan_Arm","Atlas"],
+ ["StellarKnife","Aries","Stellar_Knife","Aries"]
+ ].map(([item,npc,slug,enemy])=>({item:C+item,npc:C+npc,boss:C+"AstrumAureus",condition:"아스트럼 아우레우스 처치 이후에만 드롭",location:"아스트랄 감염지",rate:.1,source:W+slug,enemySource:W+enemy})),
+ {item:C+"StellarCannon",npc:C+"Nova",boss:C+"AstrumAureus",condition:"아스트럼 아우레우스 처치 이후 노바가 자폭하기 전에 직접 처치",location:"아스트랄 감염지",rate:.1,conditions:[lambda,lambda],rateLabel:"조건 충족 시 10% · 자폭한 경우 해당 드롭 없음",source:W+"Stellar_Cannon",enemySource:W+"Nova"},
+ {item:C+"GloriousEnd",npc:C+"Nova",condition:"노바가 자폭해야 드롭 · 아스트럼 아우레우스 선행 처치 불필요",location:"아스트랄 감염지",rate:.1,rateLabel:"자폭 시 10% · 자폭 전 직접 처치 시 해당 드롭 없음",source:W+"Glorious_End",enemySource:W+"Nova"},
+ ...[
+ ["AshenStalactite","24","Ashen_Stalactite","Fire_Imp",.04,.083333336,"4%","8.33%"],
+ ["BladecrestOathsword","62","Bladecrest_Oathsword","Demon",.02,.06666667,"2%","6.67%"],
+ ["BladecrestOathsword","66","Bladecrest_Oathsword","Voodoo_Demon",.02,.06666667,"2%","6.67%"]
+ ].flatMap(([item,npc,slug,enemy,pre,post,preText,postText])=>[
+ {item:C+item,npc:"Terraria/npcs/"+npc,bosses:["Terraria/npcs/13","Terraria/npcs/266"],condition:"세상을 먹는 자 또는 크툴루의 뇌 처치 전에도 획득 가능",location:"지옥",rate:pre,rateLabel:"두 보스 모두 미처치: "+preText,source:W+slug,enemySource:W+enemy},
+ {item:C+item,npc:"Terraria/npcs/"+npc,bosses:["Terraria/npcs/13","Terraria/npcs/266"],condition:"세상을 먹는 자 또는 크툴루의 뇌 중 하나를 처치하면 확률 상승",location:"지옥",rate:post,rateLabel:"둘 중 하나 처치 후: "+postText,source:W+slug,enemySource:W+enemy}
+ ]),
+ {item:C+"CausticCroakerStaff",npc:C+"NuclearToad",condition:"산성비 1단계 핵 두꺼비 드롭",location:"황산 바다 · 산성비 이벤트",rate:.05,rateLabel:"1단계 5% · 공식 위키의 2·3단계 1%는 도감 원본에 대응 행이 없어 별도 검증 필요",source:W+"Caustic_Croaker_Staff",enemySource:W+"Nuclear_Toad"}
 ];
 function lookup(item,npc,r){
  const c=r?.conditions;
@@ -30,7 +45,7 @@ function recommendationEvidence(item,npc,r,proofs){
  if(!p||p.kind!=="enemy"||p.npc!==npc||!Array.isArray(p.exactConditions)||c.includes(lambda)||p.exactConditions.length!==c.length||!c.every(k=>p.exactConditions.includes(k)))return null;
  return {note:p.note,source:p.source,prerequisites:p.prerequisites||[]};
 }
-function rateText(e,separator=" / "){return "처치 전 0%"+separator+"처치 후 "+(e.rate*100).toLocaleString("ko-KR",{maximumFractionDigits:5})+"%"+(e.difficulty?" ("+e.difficulty+")":"")+(e.min!=null?" · 수량 "+e.min+"–"+e.max+"개":"")+" · "+e.location;}
-function message(e){return "필수 조건: "+e.condition+" · "+rateText(e);}
+function rateText(e,separator=" / "){if(e.rateLabel)return e.rateLabel+" · "+e.location;return "처치 전 0%"+separator+"처치 후 "+(e.rate*100).toLocaleString("ko-KR",{maximumFractionDigits:5})+"%"+(e.difficulty?" ("+e.difficulty+")":"")+(e.min!=null?" · 수량 "+e.min+"–"+e.max+"개":"")+" · "+e.location;}
+function message(e){return (e.boss&&!e.rateLabel?"필수 조건: ":"획득 조건: ")+e.condition+" · "+rateText(e);}
 root.dropReviewV142={entries,lookup,unresolved,message,rateText,recommendationEvidence};
 })(typeof window==="undefined"?globalThis:window);
