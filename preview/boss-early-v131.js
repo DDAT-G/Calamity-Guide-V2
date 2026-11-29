@@ -1385,6 +1385,43 @@ for(const [job,label,parts,station,url,gates,targets,note] of batchArmor){
  for(const target of targets){const r=records[target]||hardRecords[target];if(!r||gates.some(g=>!r.allowed.includes(g)))continue;if(!r.armor[job].some(a=>a.ids[0]===ids[0]))r.armor[job].push({label,ids,note});}
 }
 
+
+// Entire roster support consumables: raw game_ko recipe records, documented gathering routes.
+for(const [id,slug,note] of [
+ ["314","Moonglow","밤에 정글에서 달빛꽃 채집"],["2358","Shiverthorn","설원에서 서리가시 채집"],["317","Waterleaf","사막에서 물잎 채집"],
+ ["316","Deathweed","오염지대 또는 진홍지대에서 사망초 채집"],["2303","Armored_Cavefish","지하 동굴에서 낚시"],
+ ["2310","Prismite","하드모드 신성지대 낚시"],["2319","Hemopiranha","진홍지대 낚시"],["2318","Ebonkoi","오염지대 낚시"],
+ ["2305","Crimson_Tigerfish","진홍지대 낚시"],["2313","Double_Cod","정글 지표 낚시"],["2311","Variegated_Lardfish","지하 정글 낚시"],
+ ["318","Fireblossom","지옥에서 화염초 채집"]
+])if(!proofs[T+id])natural(T+id,V+slug,note);
+proofs[T+"2310"].prerequisites=[wall];
+const potionRows=[
+ ["2346",254,["126","2303","315"],"Endurance_Potion","피해 감소 보조 · 동굴 낚시 재료",[],"all"],
+ ["2345",252,["126","2310","314","2358","317"],"Lifeforce_Potion","최대 체력 증가 · 하드모드 신성지대 낚시",[wall],"hard"],
+ ["2347",258,["126","2319","316"],"Rage_Potion","치명타 보조 · 진홍지대 낚시",[],"all"],
+ ["2349",260,["126","2318","316"],"Wrath_Potion","공격 피해 보조 · 오염지대 낚시",[],"all"],
+ ["2323",244,["126","2305","313"],"Heartreach_Potion","하트 수집 거리 보조 · 진홍지대 낚시",[],"all"],
+ ["303",222,["126","313","38"],"Archery_Potion","활·화살 운용용",[],"ranged"],
+ ["2344",250,["126","2313","314"],"Ammo_Reservation_Potion","탄약 소모 감소 · 정글 낚시",[],"ranged"],
+ ["294",202,["126","314","316","75"],"Magic_Power_Potion","마법 공격력 보조",[],"magic"],
+ ["293",200,["126","314","313","75"],"Mana_Regeneration_Potion","마나 회복 보조",[],"magic"],
+ ["2328",248,["126","2311","314"],"Summoning_Potion","미니언 최대 수 보조 · 지하 정글 낚시",[],"summon"],
+ ["295",204,["126","313","315","320"],"Featherfall_Potion","낙하 제어 · 이동 감각이 달라지므로 연습 후 사용",[],"mobility"],
+ ["288",189,["126","318","317","173"],"Obsidian_Skin_Potion","용암 안전 보조 · 모든 화염 공격 면역 아님",[],"lava"]
+];
+for(const [id,rid,ingredients,slug,note,gates] of potionRows)recipe(T+id,rid,ingredients.map(k=>[T+k,1]),B,V+slug,note,gates);
+recipe(T+"3544",183,[[T+"499",4],[T+"3457",1],[T+"3458",1],[T+"3459",1],[T+"3456",1]],B,V+"Super_Healing_Potion","상급 치유 물약 4 + 천체 파편 4종 · 4개 생산",[wall],4);
+recipe(C+"SupremeHealingPotion",4409,[[T+"3544",4],[C+"Bloodstone",3]],B,W+"Supreme_Healing_Potion","슈퍼 치유 물약 4 + 혈석 3 · 프로비던스 이후",[prov],4);
+recipe(C+"OmegaHealingPotion",4398,[[C+"SupremeHealingPotion",20],[C+"AscendantSpiritEssence",1]],B,W+"Omega_Healing_Potion","최상급 치유 물약 20 + 승천한 영혼 정수 1 · 20개 생산",[dog],20);
+for(const [boss,r] of Object.entries({...records,...hardRecords})){
+ r.classBuffs=Object.fromEntries(jobs.map(j=>[j,potionRows.filter(x=>x[6]===j).map(x=>T+x[0])]));
+ const general=potionRows.filter(x=>x[6]==="all"||x[6]==="hard"&&r.hardmode||x[6]==="mobility"&&r.hardmode||x[6]==="lava"&&[wall,brim,prov,signus].includes(boss)).map(x=>T+x[0]);
+ r.buffs=[...new Set([...r.buffs,...general])];
+ if(boss===moon||r.postMoon)r.healing=[...new Set([T+"3544",...r.healing])];
+ if(r.postMoon&&r.allowed.includes(prov))r.healing=[...new Set([C+"SupremeHealingPotion",...r.healing])];
+ if(r.postMoon&&r.allowed.includes(dog))r.healing=[...new Set([C+"OmegaHealingPotion",...r.healing])];
+}
+
 function armorWeaponFit(set,job,type="any"){return job!=="ranged"||type==="any"||!set.ammo||set.ammo.includes(type);}
 const commonArmorHeads=new Set([T+"92",T+"696",T+"102",T+"792",T+"4982",C+"AstralHelm",C+"ReaverHeadTank",C+"ReaverHeadMobility"]);
 function armorRole(set,job){
