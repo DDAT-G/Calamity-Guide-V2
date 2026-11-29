@@ -111,6 +111,12 @@ try{
  await page.evaluate(id=>openRef('items',id),id);const cards=page.locator('[data-drop-hero="'+id+'"]'),body=(await cards.allTextContents()).join(' ');assert.ok(await cards.count()>0,id);for(const e of expected)assert.ok(body.includes(e),id+' '+e);
  }
  await page.evaluate(()=>openRef('items','CalamityMod/DraedonBag'));const bagRow=page.locator('[data-reviewed-drop="CalamityMod/AresExoskeleton"]');assert.ok(await bagRow.first().isVisible());assert.ok((await bagRow.first().innerText()).includes('아레스'));
+ // V143-H: the same gate in both catalog directions, with raw branch rates hidden and never summed.
+ await page.evaluate(()=>openRef('items','Terraria/items/1105'));
+ const crateHero=page.locator('[data-crate-hero="Terraria/items/1105"]');assert.ok(await crateHero.isVisible());const crateText=await crateHero.innerText();assert.ok(crateText.includes('기계 보스 1종'));assert.ok(crateText.includes('설정'));assert.ok(crateText.includes('미검증'));
+ const crateItem=page.locator('[data-crate-gate="Terraria/items/1105"][data-crate-source="CalamityMod/AstralCrate"]');assert.equal(await crateItem.count(),1);assert.equal(await crateItem.getAttribute('data-min-mechs'),'1');
+ await page.evaluate(()=>openRef('items','CalamityMod/AstralCrate'));
+ for(const [id,min] of [['Terraria/items/1104','0'],['Terraria/items/1105','1'],['Terraria/items/1106','2']]){const box=page.locator('[data-crate-gate="'+id+'"][data-crate-source="CalamityMod/AstralCrate"]');assert.equal(await box.count(),1);assert.ok(await box.isVisible());assert.equal(await box.getAttribute('data-min-mechs'),min);assert.equal(await box.locator('details').first().getAttribute('open'),null);assert.ok((await box.innerText()).includes('확률 합산 금지'));}
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
 }finally{await browser.close();}

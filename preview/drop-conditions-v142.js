@@ -93,6 +93,19 @@ function lookup(item,npc,r){
  if(!Array.isArray(c)||!Number.isFinite(r.rate))return null;
  return entries.find(e=>{const expected=e.conditions||[lambda];return e.item===item&&e.npc===npc&&c.length===expected.length&&JSON.stringify(c.slice().sort())===JSON.stringify(expected.slice().sort())&&Math.abs(r.rate-e.rate)<1e-8&&(e.min==null||e.min===r.min&&e.max===r.max)})||null;
 }
+// V143-H: progression gates verified independently from unknown branch probabilities.
+// Limit to known crate IDs from actual catalog and official crate implementation.
+// Do not assign the public source's current branch to a particular 2.2.4 raw rule.
+const crateSources=new Set(["3980","3981","3982","3983","3984","3985","3986","3987","4406","4408","4878","5003"].map(id=>"Terraria/items/"+id).concat(["AstralCrate","BrimstoneCrate","HydrothermalCrate","PrismCrate"].map(id=>C+id)));
+const crateMetalTiers={Cobalt:0,Palladium:0,Mythril:1,Orichalcum:1,Adamantite:2,Titanium:2};
+function crateEvidence(D,item,source,r){
+ if(D?.version!=="2.2.4"||!crateSources.has(source)||!D.items?.[source]||!item.startsWith("Terraria/items/")||!Array.isArray(r?.conditions)||!r.conditions.length||!r.conditions.every(c=>c===lambda)||!Number.isFinite(r.rate)||r.rate<=0)return null;
+ const m=/^(Cobalt|Palladium|Mythril|Orichalcum|Adamantite|Titanium) (Ore|Bar)$/.exec(D.items?.[item]?.en||"");
+ if(!m)return null;
+ const minMechs=crateMetalTiers[m[1]];
+ return {item,source,minMechs,partial:true,condition:"초기 하드모드 진행 개편 설정 활성화 시: "+(minMechs?"기계 보스 "+minMechs+"종 이상 처치 이후":"하드모드 진입 이후")+" 개봉 보상 후보",caveat:"진행 개편 설정을 끈 경우 기계 보스 조건이 달라집니다. 이 조건은 해당 크레이트 개봉 경로에만 적용됩니다. 개별 광석·주괴의 최종 확률 및 조건 분기별 원본 보고율은 미검증이며 합산하지 않습니다.",wiki:W+"Vanilla_changes"};
+}
+function crateGateText(e){return e.condition+" · "+e.caveat;}
 function unresolved(r,labels){
  const conditions=Array.isArray(r?.conditions)?r.conditions:[];
  return conditions.some(c=>c===lambda||!Object.prototype.hasOwnProperty.call(labels||{},c))||r?.simple!==true;
@@ -105,5 +118,5 @@ function recommendationEvidence(item,npc,r,proofs){
 }
 function rateText(e,separator=" / "){if(e.rateLabel)return e.rateLabel+" · "+e.location;return "처치 전 0%"+separator+"처치 후 "+(e.rate*100).toLocaleString("ko-KR",{maximumFractionDigits:5})+"%"+(e.difficulty?" ("+e.difficulty+")":"")+(e.min!=null?" · 수량 "+e.min+"–"+e.max+"개":"")+" · "+e.location;}
 function message(e){return (e.boss&&!e.rateLabel?"필수 조건: ":"획득 조건: ")+e.condition+" · "+rateText(e)+(e.caveat?" · "+e.caveat:"");}
-root.dropReviewV142={entries,lookup,unresolved,message,rateText,recommendationEvidence};
+root.dropReviewV142={entries,lookup,unresolved,message,rateText,recommendationEvidence,crateEvidence,crateGateText,crateSources};
 })(typeof window==="undefined"?globalThis:window);

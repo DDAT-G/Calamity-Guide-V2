@@ -7,12 +7,18 @@ const R=s.window.dropReviewV142,L=s.window.bossEarlyV131,lambda='CalamityMod.Dro
 const core=fs.readFileSync('preview/catalog-core-v98.js','utf8');
 const line=core.split('\n').find(l=>l.startsWith('const dropLabelsV37='));
 const labels=vm.runInNewContext(line+'\ndropLabelsV37');
-const counts={partialGateRows:0,items:Object.keys(D.items).length,rows:0,conditionalRows:0,opaqueRows:0,reviewedRows:0,unresolvedRows:0,unknownConditionRows:0,explicitBossRows:0,linkedRecommendationRows:0},unknown=[],sources=new Map(),conditions=new Map(),items=new Set();
+const counts={crateGateRows:0,crateGatePairs:0,partialGateRows:0,items:Object.keys(D.items).length,rows:0,conditionalRows:0,opaqueRows:0,reviewedRows:0,unresolvedRows:0,unknownConditionRows:0,explicitBossRows:0,linkedRecommendationRows:0},unknown=[],sources=new Map(),conditions=new Map(),items=new Set();
+const cratePairs=new Map(),crateBySource=new Map();
 for(const [id,x] of Object.entries(D.items))for(const r of x.loot||[]){
  counts.rows++;const c=r.conditions||[],opaque=c.includes(lambda),reviewed=R.lookup(id,r.source,r);
  if(c.length||r.simple!==true)counts.conditionalRows++;
  if(opaque)counts.opaqueRows++;
  if(reviewed&&!reviewed.partial)counts.reviewedRows++;if(reviewed?.partial)counts.partialGateRows++;
+ const crate=r.kind==='item'&&R.crateEvidence(D,id,r.source,r);
+ if(crate){assert.ok(!reviewed);const reverse=D.containerLootV40?.[r.source]?.rows;assert.ok(reverse?.some(z=>z.item===id&&z.rate===r.rate&&z.min===r.min&&z.max===r.max&&JSON.stringify(z.conditions||[])===JSON.stringify(r.conditions||[])),id+' crate reverse mismatch '+r.source);
+ counts.crateGateRows++;const k=id+'|'+r.source;cratePairs.set(k,crate);crateBySource.set(r.source,(crateBySource.get(r.source)||0)+1);
+ assert.equal(R.crateEvidence(D,id,'unknown',r),null);assert.equal(R.crateEvidence(D,id,r.source,{...r,conditions:[]}),null);assert.equal(R.crateEvidence({...D,version:'wrong'},id,r.source,r),null);
+ }
  if(R.recommendationEvidence(id,r.source,r,L.proofs))counts.linkedRecommendationRows++;
  if(c.some(k=>/defeating|DownedAllMechBosses/i.test(k)&&labels[k]))counts.explicitBossRows++;
  if((!reviewed||reviewed.partial)&&R.unresolved(r,labels)){counts.unresolvedRows++;items.add(id);if(c.some(k=>!labels[k]||k===lambda))counts.unknownConditionRows++;
@@ -22,9 +28,10 @@ for(const [id,x] of Object.entries(D.items))for(const r of x.loot||[]){
  }
 }
 for(const e of R.entries){const rows=D.items[e.item]?.loot?.filter(r=>R.lookup(e.item,e.npc,r)===e)||[];assert.ok(rows.length,e.item+' item row missing');if(e.boss)assert.ok(D.npcs[e.boss],e.boss);for(const b of e.bosses||[])assert.ok(D.npcs[b],b);const reverse=D.npcs[e.npc]?D.npcLoot[e.npc]:D.containerLootV40?.[e.npc]?.rows;assert.ok(reverse?.some(r=>r.item===e.item&&R.lookup(e.item,e.npc,r)===e),e.item+' reverse row missing '+e.npc);assert.equal(R.lookup(e.item,'bad',rows[0]),null);assert.equal(R.lookup(e.item,e.npc,{...rows[0],rate:.99}),null);assert.equal(R.lookup(e.item,e.npc,{...rows[0],conditions:[]}),null);if(e.min!=null)assert.equal(R.lookup(e.item,e.npc,{...rows[0],min:e.min-1}),null);}
+counts.crateGatePairs=cratePairs.size;assert.ok(counts.crateGateRows>0);assert.equal(crateBySource.size,R.crateSources.size);console.log(JSON.stringify({crateGateAudit:{rows:counts.crateGateRows,pairs:counts.crateGatePairs,sources:[...crateBySource],scope:'partial progression only; no rate assignment and no reduction of unresolved counts'}}));
 const ranked=[...sources.values()].map(x=>({...x,items:[...x.items],uniqueItems:x.items.size})).sort((a,b)=>b.uniqueItems-a.uniqueItems),groups=[...conditions.values()].sort((a,b)=>b.rows-a.rows);
 const opaquePriority=unknown.filter(x=>x.conditions.includes(lambda)&&x.categories?.some(c=>['weapon','armor','accessory','material'].includes(c)));
-fs.mkdirSync('audit-v143',{recursive:true});fs.writeFileSync('audit-v143/drop-conditions.json',JSON.stringify({version:D.version,counts,unresolvedItems:items.size,sources:ranked,groups,unknown,opaquePriority},null,2));
+fs.mkdirSync('audit-v143',{recursive:true});fs.writeFileSync('audit-v143/drop-conditions.json',JSON.stringify({version:D.version,counts,unresolvedItems:items.size,sources:ranked,groups,unknown,opaquePriority,crateGatePairs:[...cratePairs.values()]},null,2));
 console.log(JSON.stringify({counts,unresolvedItems:items.size,topSources:ranked.slice(0,15).map(({items,...x})=>x),topConditions:groups.slice(0,25),opaquePriority:opaquePriority.length,scope:'all item reverse loot rows, conditional/complex not synonymous with wrong; unresolved not verified'}));
 for(const x of opaquePriority.slice(0,80))console.log(JSON.stringify({opaqueReview:x}));
 
