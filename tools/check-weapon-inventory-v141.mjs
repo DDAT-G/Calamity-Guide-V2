@@ -67,6 +67,10 @@ console.log(JSON.stringify({batchChecks,errors:0}));
 
  // Integrated review: independently persisted list of raw-class reviewed additions.
  const omissionReview=JSON.parse(fs.readFileSync('catalog-audit/weapon-omission-review-01.json','utf8'));
+ const stageGapReview=JSON.parse(fs.readFileSync('catalog-audit/weapon-omission-review-02.json','utf8'));
+ omissionReview.rows.push(...stageGapReview.rows);
+ omissionReview.counts.bossWeaponPairs+=stageGapReview.counts.bossWeaponPairs;
+ omissionReview.counts.added+=stageGapReview.counts.added;
  let reviewedPairs=0,routeContexts=0;
  for(const row of omissionReview.rows){
   if(row.state!=='added-pending-ci')continue;
