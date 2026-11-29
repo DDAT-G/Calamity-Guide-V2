@@ -1,20 +1,22 @@
 {
   "schema": 1,
-  "phase": "whole-scope-authoring",
+  "phase": "integrated-draft-audit",
   "asOf": "2026-11-30",
   "baseline": "b01d25028448dc34ce228f3fd166166852f4372a",
-  "previewContentCommit": "320cb4255ae25dbceb9cdd1ee0bff62aa97632df",
+  "previewContentCommit": "e3562538ca9016801faedab6a3f086c84b51a852",
   "principle": "Finish missing content across the agreed scope first. Then use one integrated audit; retain passed evidence, reopen only affected checks, separate blocked evidence from failures. Counts are work items, not accuracy percentages.",
   "active": [
     {
       "id": "CAT-01",
       "scope": "통합도감 (아이템·NPC·버프, 한글명 및 설명)",
-      "authoring": "existing",
+      "authoring": "existing tooltip fallback and shared acquisition route notes connected",
       "state": "pending",
       "criterion": "기존 V40 및 V127 근거 보존. 주요 미완성/충돌 텍스트만 해결, 불확실 데이터 명시; 도감/미니도감의 정확한 ID·한글명·설명 대조.",
       "evidence": [
         "PROJECT_STATE_V43.md (Library)",
-        "PROGRESS.md"
+        "PROGRESS.md",
+        "e62b70af3b1dd0528f9c3eb5e383f92ff26d61b5",
+        "2d74d1a58a6019357bedbadf71367c093772bded"
       ]
     },
     {
@@ -33,12 +35,16 @@
     {
       "id": "GUIDE-03",
       "scope": "초보·일반·심화 3종 전체 진행 공략 및 로드맵",
-      "authoring": "existing",
+      "authoring": "181 localized text occurrences and 9 synchronized anchor occurrences; structural integrity passed",
       "state": "pending",
       "criterion": "기존 V127 통과 결과 유지. 새 기능과 연결된 변경점, 실제로 발견된 누락, 3버전별 목적과 잘못된 획득 시점 중심 통합 검수.",
       "evidence": [
         "preview/walkthrough-data-v115.js",
-        "PROGRESS.md"
+        "PROGRESS.md",
+        "8666d94c006140ef5189d8b2f0f85081991fb223",
+        "549e88c0c6fd5c41e117dd0d1386dcd960e24c0e",
+        "32b0d86bc936be7fcac34e821783c3b6bd5a4443",
+        "6ffc632be49ca091535f1e139d2c644e895eb590"
       ]
     },
     {
@@ -71,37 +77,42 @@
     {
       "id": "ACCESSORY-06",
       "scope": "장신구 조합·효과·슬롯",
-      "authoring": "Frost Flare and Rose Stone effect/role corrections from original tooltips; remaining candidate coverage and stacking review open",
+      "authoring": "142 registered candidates; 10 added using existing acquisition proofs and original tooltip effects; compatibility remains conservative",
       "state": "pending",
       "criterion": "기존 675 장신구 그래프와 검토 후보 사용. 남은 실용적인 후보 및 합성 경로·효과 중첩·직업·슬롯 조건, 미확인 동시 착용 제한 분리.",
       "evidence": [
         "preview/accessory-knowledge-v133.js",
         "preview/accessory-review-v133.js",
-        "e46e47a876c8a9405141c7cf5914a168bcff5c2e"
+        "e46e47a876c8a9405141c7cf5914a168bcff5c2e",
+        "ea62da8801b5d4f210a7e7c65664eb0030fa1b49",
+        "2316fc1187f2cab3dd69a6ac1fa4bd9e42ca642f"
       ]
     },
     {
       "id": "COMBAT-07",
       "scope": "44보스 전투 전략 및 난이도별 정보",
-      "authoring": "practice-draft-added-for-all",
+      "authoring": "44 practice drafts; fixed valid difficulty pairings based on official 2.1.0 notes",
       "state": "pending",
       "criterion": "44개 신규 회피/공격/실패 원인 제안과 기존 소환·패턴·아레나 연결. 정확한 난이도별 체력·피해·페이즈·내성은 버전 일치 근거 없는 값 확정 금지. 기존 상세 포식자 자료 유지.",
       "evidence": [
         "preview/boss-combat-v128.js",
-        "6e941bd769eb031185945fdd20d7254f1b04b7e2"
+        "6e941bd769eb031185945fdd20d7254f1b04b7e2",
+        "f98b3361c4f9a9b9a4945b56582d6f0517c3c5c9",
+        "https://calamitymod.wiki.gg/wiki/2.1.0"
       ]
     },
     {
       "id": "SHOPS-08",
       "scope": "NPC 판매 목록",
-      "authoring": "reference-draft-added",
+      "authoring": "19 NPC sections: 5 Calamity and 14 vanilla changed shops, 111 documented item rows + 13 existing purchase paths; full vanilla inventories and runtime prices remain incomplete",
       "state": "pending",
       "criterion": "5개 칼라미티 NPC, 72개 문서 판매 항목, 기존 근거 13개 구매 경로의 실제 도감 연결 및 검색 검사. 바닐라 전 상점 목록은 미완성; 원본에는 상점 등록 정보 없음. 실제 2.2.4 가격·해금 검증 없이 확정 금지.",
       "evidence": [
         "preview/supplement-batch.js",
-        "https://calamitymod.wiki.gg/wiki/NPCs/Items_sold"
+        "https://calamitymod.wiki.gg/wiki/NPCs/Items_sold",
+        "2f6c82ac272a3b93eaae6328f7a1aeab1a72b10b"
       ],
-      "blockedEvidence": "Version-specific complete shop registry unavailable; current wiki is reference only."
+      "blockedEvidence": "Full vanilla inventory not collected, 2.2.4 exact shop registry absent in prior export. Current official wiki page opens with 403 in web reader; search excerpts used for documented 39 additions, not full inventory certification."
     },
     {
       "id": "MODS-09",
@@ -116,13 +127,15 @@
     {
       "id": "UI-10",
       "scope": "PC·모바일 UI, 미니도감, 브라우저 뒤로가기 및 배포",
-      "authoring": "batch2 cache refreshed for updated weapon, potion and drop code",
+      "authoring": "batch3 assets refreshed, integrated Chromium checks extended",
       "state": "pending",
       "criterion": "통합 작성 이후 실 Chromium에서 새 탭·검색·도감 링크·브라우저 뒤로가기·모바일 넘침 및 기존 핵심 기능 회귀. preview 배포 확인, 정식 루트는 승인 전 유지.",
       "evidence": [
         "preview/loader.js",
         "preview/history-v128.js",
-        "preview/index.html"
+        "preview/index.html",
+        "e3562538ca9016801faedab6a3f086c84b51a852",
+        "d7d88cc8897a479463acf484549e0c1d2ade4fd3"
       ]
     }
   ],
@@ -154,21 +167,50 @@
       "state": "pass",
       "result": "{\"bosses\":44,\"weaponIds\":344,\"armorHeads\":90,\"potions\":21,\"dropEntries\":200}; no missing registered proof or wrong-class head within records.",
       "limit": "No shipped catalog or browser runtime; real acquisition evaluation pending."
+    },
+    {
+      "id": "GUIDE-STRUCT-BATCH3",
+      "scope": "한글화 수정 후 공략 구조·인수인계 앵커 검사",
+      "state": "pass",
+      "result": "Executed actual repository data with guideIntegrityCheckV107: 18 chapters, 143 steps, 454 topics, 215 anchors, 762 refs; 0 structural issues.",
+      "limit": "No live catalog passed to this execution; semantic review and real browser pending."
     }
   ],
-  "next": "Finish remaining material authoring in CAT-01, GUIDE-03, ACCESSORY-06 and SHOPS-08, then freeze scope and perform one integrated audit. Reuse previous passed evidence, do not re-extract game data. Existing 10 content groups are not closed yet; avoid repeating class-only and structure checks unless data changes.",
+  "next": "Do not continue indefinite authoring rounds. All 10 current draft areas have content; initiate one integrated review of the existing draft with the current browser, coverage, armor, drop and weapon checks. Read actual CI failure details and fix only failed/dependent items. Missing version-specific shop registry, full vanilla shop inventory, opaque predicates, real difficulty combat measurements, and complete independent gear effectiveness are explicit unresolved scope; do not mark them passed or infer missing data. No new game export by default.",
   "lastBatch": {
-    "summary": "Original game_ko and tooltips used, no new extraction. 316 previously listed weapons independently matched damage class; added 28 weapon types / 142 boss-weapon pairs, 5 armor sets / 43 boss-set pairs, Snow Ruffian reclassified as ranged, 21 total potion types over 44 records, 21 source-specific drop entries (13 nonpartial, 8 partial pending live catalog match).",
-    "structural": {
-      "bosses": 44,
-      "weaponIds": 344,
-      "armorHeads": 90,
-      "potions": 21,
-      "dropEntries": 200
+    "summary": "10 accessory candidates and 342 declared boss-candidate pairs added from existing proofs and static tooltip descriptions; 39 documented shop entries for 14 vanilla NPC sections; 181 Korean text occurrences and 9 anchor occurrences synchronized; original tooltip fallback and existing acquisition proof notes shared in catalog and mini-catalog; world/difficulty pair restrictions corrected for Calamity 2.1+; existing browser and coverage tests extended for changed scope.",
+    "structure": {
+      "guideChapters": 18,
+      "guideSteps": 143,
+      "guideTopics": 454,
+      "guideAnchors": 215,
+      "guideReferences": 762,
+      "guideStructuralIssues": 0,
+      "accessories": 142,
+      "proofs": 950
     },
-    "issues": 0,
-    "liveCatalogTests": "not yet confirmed",
-    "browser": "not yet confirmed",
+    "liveCatalogTests": "CI result not obtained",
+    "browser": "CI result not obtained",
     "release": "preview only"
-  }
+  },
+  "blockedEvidence": [
+    {
+      "id": "BLOCK-LOOT",
+      "scope": "opaque runtime drop predicates and exact conditional probability",
+      "reason": "existing schema 1 lacks predicate semantics; 2.2.2 source mismatch",
+      "state": "blocked"
+    },
+    {
+      "id": "BLOCK-SHOP",
+      "scope": "full vanilla shop inventory and exact 2.2.4 shop registration",
+      "reason": "prior exports do not contain shop registry; partial current docs available",
+      "state": "blocked"
+    },
+    {
+      "id": "BLOCK-GAMEPLAY",
+      "scope": "actual damage, phase timings, accessory stacking and DPS ranking",
+      "reason": "runtime gameplay tests not performed",
+      "state": "blocked"
+    }
+  ]
 }
