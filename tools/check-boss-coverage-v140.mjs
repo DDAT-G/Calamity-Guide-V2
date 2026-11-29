@@ -11,7 +11,7 @@ const L=sandbox.window.bossEarlyV131,I=sandbox.window.accessoryKnowledgeV133.bui
 assert.equal(D.version,'2.2.4');assert.equal(I.issues.length,0);
 const records={...L.records,...L.hardRecords},tiers=['standard','farm','alternative'],allFlags=Object.fromEntries(Object.keys(R.flags).map(k=>[k,true]));
 const totals={bosses:Object.keys(records).length,contexts:0,weaponChecks:0,armorChecks:0,supportChecks:0,emptyStandard:0,emptyArmor:0,conditionalWeapons:0,blockedWeapons:0,missingRefs:0,duplicates:0,unreachableCandidates:0,exceptions:0};
-const issues=[],refIssues=new Set(),reached=new Set(),declared=new Set();
+const issues=[],refIssues=new Set(),reached=new Set(),declared=new Set(),supportReached=new Set(),supportDeclared=new Set();
 const note=(kind,boss,detail)=>issues.push({kind,boss,...detail});
 for(const [boss,r] of Object.entries(records)){
  assert.ok(D.npcs[boss],boss);assert.ok(!r.allowed.includes(boss),boss+' self-gate');
@@ -25,7 +25,7 @@ for(const [boss,r] of Object.entries(records)){
   }
   for(const set of r.armor[job])refs.push(...set.ids);
  }
- refs.push(...r.buffs,...r.healing);
+ refs.push(...r.buffs,...r.healing,...Object.values(r.classBuffs||{}).flat());for(const id of new Set([...r.buffs,...r.healing,...Object.values(r.classBuffs||{}).flat()]))supportDeclared.add(boss+'|'+id);
  for(const id of new Set(refs))if(!D.items[id]||!L.proofs[id]){const key=boss+'|'+id;if(!refIssues.has(key)){refIssues.add(key);totals.missingRefs++;note('missing-item-or-proof',boss,{id,item:!!D.items[id],proof:!!L.proofs[id]});}}
  const stats={boss,stage:r.postMoon?'postMoon':r.hardmode?'hard':'pre',emptyStandard:0,emptyArmor:0,contexts:0};
  for(const world of L.worlds)for(const evil of ['corruption','crimson'])for(const phase of ['minimal','full']){
@@ -51,13 +51,15 @@ for(const [boss,r] of Object.entries(records)){
    const sets=r.armor[job];totals.armorChecks+=sets.length;
    if(!sets.some(set=>set.ids.length&&set.ids.every(usable))){totals.emptyArmor++;stats.emptyArmor++;note('empty-armor',boss,{world,evil,phase,job});}
   }
-  for(const id of new Set([...r.buffs,...r.healing])){totals.supportChecks++;evaluate(id);}
+  for(const id of new Set([...r.buffs,...r.healing,...Object.values(r.classBuffs||{}).flat()])){totals.supportChecks++;if(usable(id))supportReached.add(boss+'|'+id);}
  }
  console.log(JSON.stringify({bossCoverage:stats}));
 }
 for(const key of declared)if(!reached.has(key)){totals.unreachableCandidates++;const [boss,job,id]=key.split('|');note('unreachable-weapon',boss,{job,id});}
+for(const key of supportDeclared)if(!supportReached.has(key)){const [boss,id]=key.split('|');note('unreachable-support',boss,{id});}
 for(const issue of issues)console.log(JSON.stringify({issue}));
-console.log(JSON.stringify({summary:totals,uniqueWeaponCandidates:declared.size,reachableWeaponCandidates:reached.size,scope:'integrated records; both evil routes, 3 difficulties, minimal/full gates; all optional flags true'}));
+console.log(JSON.stringify({summary:totals,uniqueWeaponCandidates:declared.size,reachableWeaponCandidates:reached.size,supportCandidates:supportDeclared.size,reachableSupport:supportReached.size,scope:'integrated records; both evil routes, 3 difficulties, minimal/full gates; all optional flags true'}));
 // Coverage gaps are diagnostics, not automatically proven bugs. Missing references and route exceptions are hard errors.
 assert.equal(totals.exceptions,0,'gear route exceptions');
 assert.equal(totals.missingRefs,0,'missing item/proof references');
+assert.equal(supportReached.size,supportDeclared.size,'unreachable potion/support candidate');
