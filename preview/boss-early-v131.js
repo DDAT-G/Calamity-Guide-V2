@@ -1317,6 +1317,69 @@ for(const [job,label,ids,note,ammo,gate] of armorV142B){
   r.armor[job].unshift({label,ids,note,ammo});r.revision="V142-B";
  }
 }
+
+// Whole-scope gear completion: independent runtime damage-class check and original recipes.
+// Additional choices are alternatives, not measured rankings. Existing proof gates remain mandatory.
+const batchEarly=[king,desert,eye,crab,eow,brain,hive,perf,bee,deer,skel,slime,wall];
+const batchEarlyHard=[queen,cryo,...mechs,aquatic,brim,clone,plantera];
+const batchLateHard=[lev,aureus,golem,pbg,empress,fishron,rav,cult,deus,moon];
+const batchPostEarly=[guardians,folly,prov,weaver,voidBoss,signus];
+const batchPostLate=[polter,oldDuke,dog];
+const batchGearRows=[
+ ["IronFrancisca","rogue",[king,desert,eye,crab,eow,brain],"초기 철 광석 월드의 제작 대안"],
+ ["LeadTomahawk","rogue",[king,desert,eye,crab,eow,brain],"초기 납 광석 월드의 제작 대안"],
+ ["BelladonnaSpiritStaff","summon",batchEarly,"정글 탐색 후 제작하는 소환 무기"],
+ ["FishboneBoomerang","rogue",[eye,crab,eow,brain,hive,perf,bee,deer,skel,slime,wall],"사막의 무법자 이후 바다 재료 제작"],
+ ["VileFeeder","summon",[hive,bee,deer,skel,slime,wall],"오염지대 보스 이후 소환 대안"],
+ ["ScabRipper","summon",[perf,bee,deer,skel,slime,wall],"진홍지대 보스 이후 소환 대안"],
+ ["StaffOfNecrosteocytes","summon",[slime,wall],"던전 사냥으로 얻는 소환 대안"],
+ ["EnchantedAxe","rogue",[slime,wall],"던전 재료를 이용한 제작 대안"],
+ ["LunarianBow","ranged",[wall,queen,cryo,...mechs],"슬라임 갓 이후 기존 활을 합성하는 원거리 대안"],
+ ["EyeOfNight","summon",[wall,queen,cryo,...mechs],"슬라임 갓 이후 기존 소환 무기를 합성하는 대안"],
+ ["NightsRay","magic",[wall,queen,cryo,...mechs],"일반 시드에서 슬라임 갓 이후 제작하는 대안"],
+ ["BlackHawkRemote","summon",batchEarlyHard,"월 오브 플레시 보상 · 빠른 표적 추적 비교"],
+ ["Equanimity","rogue",batchEarlyHard,"하드모드 재료와 기존 부메랑을 합성"],
+ ["Brimblade","rogue",batchEarlyHard,"하드모드 모루 및 부정한 코어 제작 경로"],
+ ["FlarefrostBlade","melee",[...mechs,aquatic,brim,clone,plantera],"크라이오젠 이후 재료 제작 대안"],
+ ["EntropicClaymore","melee",[moon,...batchPostEarly],"멜드 재료 확보 후 제작 대안"],
+ ["Lightspeed","melee",batchPostEarly,"직접 타격형 무기 · 접촉 위험을 고려"],
+ ["PlanetaryAnnihilation","ranged",batchPostEarly,"문 로드 이후 제작 활 · 일반 나무 화살 운용 참고"],
+ ["Nucleosynthesis","magic",batchPostEarly,"문 로드 이후 제작 마법 대안"],
+ ["LegionofCelestia","summon",batchPostEarly,"기존 소환 무기와 문 로드 이후 재료 합성"],
+ ["ReboundingRainbow","rogue",batchPostEarly,"문 로드 이후 제작 로그 대안"],
+ ["Terratomere","melee",[weaver,voidBoss,signus,...batchPostLate],"프로비던스 이후 율리블룸 재료 제작"],
+ ["Cosmilamp","summon",[weaver,voidBoss,polter,oldDuke,dog],"시그너스 선행 보상"],
+ ["CadaverousCarrion","summon",[dog],"늙은 공작 선행 보상"],
+ ["FetidEmesis","ranged",[dog],"늙은 공작 선행 보상"],
+ ["ToxicantTwister","rogue",[dog],"늙은 공작 선행 보상"],
+ ["TheObliterator","melee",[yharon],"신들의 포식자 선행 보상 · 요요 사거리 비교"],
+ ["CosmicDischarge","melee",[yharon],"신들의 포식자 선행 보상 · 별도 희귀 획득"]
+];
+for(const [key,job,targets,reason] of batchGearRows){
+ const id=C+key,p=proofs[id];if(!p)throw Error("Missing batch proof "+id);
+ for(const target of targets){const r=records[target]||hardRecords[target];if(!r||target===p.npc&&p.kind==="bossDrop"||(p.prerequisites||[]).some(g=>g===target||!r.allowed.includes(g)))continue;
+ const profile=r.weapons[job];if(Object.values(profile).flat().includes(id))continue;
+ profile.alternative.push(id);
+ r.weaponReview={...(r.weaponReview||{}),[id]:{role:"획득 경로가 있는 추가 대안",reason:reason+" · 실제 획득 조건을 충족하는 경우만 표시. 실측 성능 순위 미확정.",source:p.source}};
+ }
+}
+// Original game_ko recipe indices and game_loot source rows; no inferred rates.
+bossdrop(T+"2431",bee,T+"3322",V+"Bee_Wax","여왕벌 처치 보상 · 클래식 직접 / 전문가 이상 가방");
+drop(T+"1328",N+"153",V+"Turtle_Shell","하드모드 정글 거대 거북이 드롭 · 황산 바다 별도 경로는 이 제작 근거에 사용하지 않음",false,[wall]);
+natural(T+"2503",V+"Boreal_Wood","설원 나무 벌목");
+const batchArmor=[
+ ["magic","정글 마법 방어구",[[T+"228",2346,[[T+"331",8]]],[T+"229",2347,[[T+"331",16],[T+"209",10]]],[T+"230",2348,[[T+"331",8],[T+"210",2]]]],A,V+"Jungle_armor",[],batchEarly,"초기 마법 피해 및 마나 운용 대안"],
+ ["ranged","네크로 원거리 방어구",[[T+"151",2337,[[T+"154",40],[T+"150",40]]],[T+"152",2338,[[T+"154",60],[T+"150",50]]],[T+"153",2339,[[T+"154",50],[T+"150",45]]]],WB,V+"Necro_armor",[skel],[slime,wall],"스켈레트론 이후 원거리 전용 대안"],
+ ["summon","벌 소환사 방어구",[[T+"2361",2350,[[T+"2431",8]]],[T+"2362",2351,[[T+"2431",12]]],[T+"2363",2352,[[T+"2431",10]]]],A,V+"Bee_armor",[bee],[deer,skel,slime,wall],"여왕벌 이후 소환 피해와 미니언 운용 대안"],
+ ["rogue","설원 불한당 로그 방어구",[[C+"SnowRuffianMask",3352,[[T+"2503",10],[T+"225",4],[T+"5070",1]]],[C+"SnowRuffianChestplate",3353,[[T+"2503",20],[T+"225",6],[T+"5070",2]]],[C+"SnowRuffianGreaves",3354,[[T+"2503",15],[T+"225",5],[T+"5070",1]]]],A,W+"Snow_Ruffian_armor",[],batchEarly,"초기 로그 전용 제작 대안"],
+ ["melee","거북 근접 방어구",[[T+"1316",2516,[[T+"1006",12],[T+"1328",1]]],[T+"1317",2517,[[T+"1006",24],[T+"1328",1]]],[T+"1318",2518,[[T+"1006",18],[T+"1328",1]]]],"Terraria/MythrilAnvil",V+"Turtle_armor",[wall],[clone,plantera,...batchLateHard],"기계 보스 3종 이후 녹조류와 거북 등껍질 · 방어 중심 대안"]
+];
+for(const [job,label,parts,station,url,gates,targets,note] of batchArmor){
+ const ids=parts.map(x=>x[0]);armorClass(ids[0],job);
+ for(const [id,rid,ingredients] of parts){recipe(id,rid,ingredients,station,url,note,gates);if(station==="Terraria/MythrilAnvil")proofs[id].requiresAny=[T+"525",T+"1220"];}
+ for(const target of targets){const r=records[target]||hardRecords[target];if(!r||gates.some(g=>!r.allowed.includes(g)))continue;if(!r.armor[job].some(a=>a.ids[0]===ids[0]))r.armor[job].push({label,ids,note});}
+}
+
 function armorWeaponFit(set,job,type="any"){return job!=="ranged"||type==="any"||!set.ammo||set.ammo.includes(type);}
 const commonArmorHeads=new Set([T+"92",T+"696",T+"102",T+"792",T+"4982",C+"AstralHelm",C+"ReaverHeadTank",C+"ReaverHeadMobility"]);
 function armorRole(set,job){
