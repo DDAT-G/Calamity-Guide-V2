@@ -61,6 +61,10 @@ try{
  await page.evaluate(()=>openRef('npcs','CalamityMod/StellarCulex'));
  const enemyDrop=page.locator('[data-reviewed-drop="CalamityMod/StarbusterCore"]');assert.ok(await enemyDrop.isVisible());assert.ok((await enemyDrop.innerText()).includes('처치 전 0%'));
  await page.evaluate(()=>{const r={rate:.1,min:1,max:1,simple:false,conditions:['CalamityMod.DropHelper+LambdaDropRuleCondition']};if(!window.dropReviewV142.unresolved(r,{}))throw Error('opaque condition must be unresolved');if(window.dropReviewV142.lookup('CalamityMod/StarbusterCore','CalamityMod/WrongNpc',r))throw Error('wrong NPC matched');});
+ for(const [item,npc,bossText] of [['CalamityMod/HivePod','CalamityMod/Astraglomerate','아스트럼 아우레우스'],['CalamityMod/AbyssShocker','CalamityMod/MirageJelly','스켈레트론']]){
+ await page.evaluate(item=>openRef('items',item),item);const hero=page.locator('[data-drop-hero="'+item+'"]');assert.ok(await hero.isVisible());assert.ok((await hero.innerText()).includes(bossText));assert.ok((await hero.innerText()).includes('처치 전 0%'));
+ await page.evaluate(npc=>openRef('npcs',npc),npc);const row=page.locator('[data-reviewed-drop="'+item+'"]');assert.ok(await row.first().isVisible());assert.ok((await row.first().innerText()).includes(bossText));
+ }
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
 }finally{await browser.close();}
