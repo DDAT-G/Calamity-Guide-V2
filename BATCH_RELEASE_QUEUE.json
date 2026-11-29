@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "phase": "integrated-draft-audit",
+  "phase": "integrated-audit-remainder",
   "asOf": "2026-11-30",
   "baseline": "b01d25028448dc34ce228f3fd166166852f4372a",
-  "previewContentCommit": "e3562538ca9016801faedab6a3f086c84b51a852",
+  "previewContentCommit": "0127d998549af940f13946cf06a8f49784f9e2c4",
   "principle": "Finish missing content across the agreed scope first. Then use one integrated audit; retain passed evidence, reopen only affected checks, separate blocked evidence from failures. Counts are work items, not accuracy percentages.",
   "active": [
     {
@@ -30,27 +30,13 @@
         "preview/drop-conditions-v142.js",
         "8234143fe10ab1db24acf5767915f90d34146a6f"
       ],
-      "blockedEvidence": "Anonymous predicates/IL absent in original schema 1. 155 fully reviewed rows as last confirmed; 13 proposed additional nonpartial and 8 partial entries are not counted as passed before CI."
-    },
-    {
-      "id": "GUIDE-03",
-      "scope": "초보·일반·심화 3종 전체 진행 공략 및 로드맵",
-      "authoring": "181 localized text occurrences and 9 synchronized anchor occurrences; structural integrity passed",
-      "state": "pending",
-      "criterion": "기존 V127 통과 결과 유지. 새 기능과 연결된 변경점, 실제로 발견된 누락, 3버전별 목적과 잘못된 획득 시점 중심 통합 검수.",
-      "evidence": [
-        "preview/walkthrough-data-v115.js",
-        "PROGRESS.md",
-        "8666d94c006140ef5189d8b2f0f85081991fb223",
-        "549e88c0c6fd5c41e117dd0d1386dcd960e24c0e",
-        "32b0d86bc936be7fcac34e821783c3b6bd5a4443",
-        "6ffc632be49ca091535f1e139d2c644e895eb590"
-      ]
+      "blockedEvidence": "Anonymous predicates/IL absent in original schema 1. 155 fully reviewed rows as last confirmed; 13 proposed additional nonpartial and 8 partial entries are not counted as passed before CI.",
+      "lastResult": "200/200 entries match actual catalog rows; exact condition semantics and remaining known source review still open."
     },
     {
       "id": "GEAR-04",
       "scope": "44보스×5직업 무기 추천",
-      "authoring": "28 missing alternatives added; independent original damage-class comparison for 316 prior + 28 new weapons",
+      "authoring": "45 recommended boss records; registered routes pass, remaining independent unlisted relevance review",
       "state": "pending",
       "criterion": "기존 44종 엔진·검수 결과 사용. 미등록 무기 중 실제 유용한 시기별 후보를 독립 모집단과 비교하여 작성; 도달 가능이라는 이유만으로 모든 무기 추천 금지. 추천의 선행 조건·직업·자기 보상 제외 검사.",
       "evidence": [
@@ -58,21 +44,8 @@
         "tools/check-weapon-inventory-v141.mjs",
         "9aefe7090b4791e367ee6bf6ae87c62a4a097f78",
         "original game_ko.zip class fields"
-      ]
-    },
-    {
-      "id": "ARMOR-05",
-      "scope": "44보스×5직업 방어구 및 버프/물약",
-      "authoring": "five class sets and all 44 boss potion preparations expanded; Snow Ruffian corrected to ranged",
-      "state": "pending",
-      "criterion": "직업별 머리/세트 및 탄종 조건 확인, 공용 대안 분리, 비현실적 시기·미완성 세트·불가능한 소비품 제외; 기존 V142 통과 이력 활용.",
-      "evidence": [
-        "tools/check-armor-priority-v142.mjs",
-        "preview/boss-early-v131.js",
-        "22910ae1776e31d9525c66127ae3ee5c7a2d0893",
-        "9b80181aa17b1dfa533b62f6f372f8f98acefb2a",
-        "original tooltips.json and game_ko.zip"
-      ]
+      ],
+      "lastResult": "7276 combined full progression unique checks; 0 unreachable registered weapons; Wyrm targeted retest passed."
     },
     {
       "id": "ACCESSORY-06",
@@ -86,12 +59,13 @@
         "e46e47a876c8a9405141c7cf5914a168bcff5c2e",
         "ea62da8801b5d4f210a7e7c65664eb0030fa1b49",
         "2316fc1187f2cab3dd69a6ac1fa4bd9e42ca642f"
-      ]
+      ],
+      "lastResult": "2376 original roster balanced plans, 30 Wyrm plans, no known conflict or empty slots in original roster; 533 held candidates remain not recommended."
     },
     {
       "id": "COMBAT-07",
       "scope": "44보스 전투 전략 및 난이도별 정보",
-      "authoring": "44 practice drafts; fixed valid difficulty pairings based on official 2.1.0 notes",
+      "authoring": "45 roadmap IDs now have integrated records and practice guidance",
       "state": "pending",
       "criterion": "44개 신규 회피/공격/실패 원인 제안과 기존 소환·패턴·아레나 연결. 정확한 난이도별 체력·피해·페이즈·내성은 버전 일치 근거 없는 값 확정 금지. 기존 상세 포식자 자료 유지.",
       "evidence": [
@@ -99,7 +73,8 @@
         "6e941bd769eb031185945fdd20d7254f1b04b7e2",
         "f98b3361c4f9a9b9a4945b56582d6f0517c3c5c9",
         "https://calamitymod.wiki.gg/wiki/2.1.0"
-      ]
+      ],
+      "lastResult": "Fixed missing Primordial Wyrm; 45/45 ID match, targeted actual-catalog retest passed; real browser and remaining factual review pending."
     },
     {
       "id": "SHOPS-08",
@@ -112,17 +87,8 @@
         "https://calamitymod.wiki.gg/wiki/NPCs/Items_sold",
         "2f6c82ac272a3b93eaae6328f7a1aeab1a72b10b"
       ],
-      "blockedEvidence": "Full vanilla inventory not collected, 2.2.4 exact shop registry absent in prior export. Current official wiki page opens with 403 in web reader; search excerpts used for documented 39 additions, not full inventory certification."
-    },
-    {
-      "id": "MODS-09",
-      "scope": "추천 모드",
-      "authoring": "draft-added",
-      "state": "pending",
-      "criterion": "7개 창작마당 링크/역할, 기준 버전·추가 콘텐츠 주의 안내 확인. 실행 호환성 미확인 표시 유지.",
-      "evidence": [
-        "preview/supplement-batch.js"
-      ]
+      "blockedEvidence": "Full vanilla inventory not collected, 2.2.4 exact shop registry absent in prior export. Current official wiki page opens with 403 in web reader; search excerpts used for documented 39 additions, not full inventory certification.",
+      "lastResult": "19 NPC IDs present, 107 unique item matches, 3 pylon product groups and 1 out-of-scope music box explicitly distinguished; full inventory incomplete."
     },
     {
       "id": "UI-10",
@@ -136,7 +102,8 @@
         "preview/index.html",
         "e3562538ca9016801faedab6a3f086c84b51a852",
         "d7d88cc8897a479463acf484549e0c1d2ade4fd3"
-      ]
+      ],
+      "lastResult": "Actual Chromium and deployment status unavailable. Combined CI status and PR workflow query yielded no results; direct GitHub Pages reader failed."
     }
   ],
   "closed": [
@@ -174,24 +141,61 @@
       "state": "pass",
       "result": "Executed actual repository data with guideIntegrityCheckV107: 18 chapters, 143 steps, 454 topics, 215 anchors, 762 refs; 0 structural issues.",
       "limit": "No live catalog passed to this execution; semantic review and real browser pending."
+    },
+    {
+      "id": "GUIDE-03",
+      "scope": "초보·일반·심화 3종 전체 진행 공략 및 로드맵",
+      "authoring": "181 localized text occurrences and 9 synchronized anchor occurrences; structural integrity passed",
+      "state": "pass",
+      "criterion": "기존 V127 통과 결과 유지. 새 기능과 연결된 변경점, 실제로 발견된 누락, 3버전별 목적과 잘못된 획득 시점 중심 통합 검수.",
+      "evidence": [
+        "preview/walkthrough-data-v115.js",
+        "PROGRESS.md",
+        "8666d94c006140ef5189d8b2f0f85081991fb223",
+        "549e88c0c6fd5c41e117dd0d1386dcd960e24c0e",
+        "32b0d86bc936be7fcac34e821783c3b6bd5a4443",
+        "6ffc632be49ca091535f1e139d2c644e895eb590"
+      ],
+      "result": "Previous V127 guide verification retained. Current actual catalog integrity executed: 18 chapters, 143 steps, 454 topics, 215 anchors, 762 valid references, 0 issues. Original Korean localization names checked against game_ko.",
+      "limit": "Existing guide content and changed localization/reference integrity, not new gameplay certification. Reopen only affected content if a specific factual error is found.",
+      "round": "INTEGRATED-01"
+    },
+    {
+      "id": "ARMOR-05",
+      "scope": "44보스×5직업 방어구 및 버프/물약",
+      "authoring": "five class sets and all 44 boss potion preparations expanded; Snow Ruffian corrected to ranged",
+      "state": "pass",
+      "criterion": "직업별 머리/세트 및 탄종 조건 확인, 공용 대안 분리, 비현실적 시기·미완성 세트·불가능한 소비품 제외; 기존 V142 통과 이력 활용.",
+      "evidence": [
+        "tools/check-armor-priority-v142.mjs",
+        "preview/boss-early-v131.js",
+        "22910ae1776e31d9525c66127ae3ee5c7a2d0893",
+        "9b80181aa17b1dfa533b62f6f372f8f98acefb2a",
+        "original tooltips.json and game_ko.zip"
+      ],
+      "result": "Existing V142 armor-role evidence preserved. Actual catalog route checks: no registered armor/support candidates unreachable at full progression, no empty armor profiles in 264 contexts, no wrong mapped class, plus newly added Wyrm six contexts with no empty armor or role ordering issues.",
+      "limit": "Static registered candidate scope, not all possible builds or measured performance. Reopen only affected equipment if dependency or concrete gameplay evidence changes.",
+      "round": "INTEGRATED-01"
+    },
+    {
+      "id": "MODS-09",
+      "scope": "추천 모드",
+      "authoring": "draft-added",
+      "state": "pass",
+      "criterion": "7개 창작마당 링크/역할, 기준 버전·추가 콘텐츠 주의 안내 확인. 실행 호환성 미확인 표시 유지.",
+      "evidence": [
+        "preview/supplement-batch.js"
+      ],
+      "result": "All 7 Steam Workshop page titles and IDs verified; role descriptions consistent; existing warnings for compatibility and progression changes retained.",
+      "limit": "No installation or compatibility test. UI rendering/navigation covered by UI-10.",
+      "round": "INTEGRATED-01"
     }
   ],
-  "next": "Do not continue indefinite authoring rounds. All 10 current draft areas have content; initiate one integrated review of the existing draft with the current browser, coverage, armor, drop and weapon checks. Read actual CI failure details and fix only failed/dependent items. Missing version-specific shop registry, full vanilla shop inventory, opaque predicates, real difficulty combat measurements, and complete independent gear effectiveness are explicit unresolved scope; do not mark them passed or infer missing data. No new game export by default.",
+  "next": "Only review remaining active IDs: CAT-01, LOOT-02, GEAR-04, ACCESSORY-06, COMBAT-07, SHOPS-08, UI-10. Preserve passed GUIDE-03, MODS-09, ARMOR-05 and previous subchecks; do not re-run unchanged passed checks. Obtain actual browser/CI evidence; prioritize concrete factual errors and unresolved acquisition issues. Do not re-extract data by default.",
   "lastBatch": {
-    "summary": "10 accessory candidates and 342 declared boss-candidate pairs added from existing proofs and static tooltip descriptions; 39 documented shop entries for 14 vanilla NPC sections; 181 Korean text occurrences and 9 anchor occurrences synchronized; original tooltip fallback and existing acquisition proof notes shared in catalog and mini-catalog; world/difficulty pair restrictions corrected for Calamity 2.1+; existing browser and coverage tests extended for changed scope.",
-    "structure": {
-      "guideChapters": 18,
-      "guideSteps": 143,
-      "guideTopics": 454,
-      "guideAnchors": 215,
-      "guideReferences": 762,
-      "guideStructuralIssues": 0,
-      "accessories": 142,
-      "proofs": 950
-    },
-    "liveCatalogTests": "CI result not obtained",
-    "browser": "CI result not obtained",
-    "release": "preview only"
+    "summary": "First integrated actual-catalog audit; 3 static-scope areas passed and removed from active queue. Two concrete omissions fixed. Seven areas remain, three evidence limitations separate.",
+    "round": "INTEGRATED-01",
+    "remaining": 7
   },
   "blockedEvidence": [
     {
@@ -211,6 +215,83 @@
       "scope": "actual damage, phase timings, accessory stacking and DPS ranking",
       "reason": "runtime gameplay tests not performed",
       "state": "blocked"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "INTEGRATED-01",
+      "asOf": "2026-11-30",
+      "catalogBlob": "133c3d5265dbfaa9ee47c74261bbb2546e332e57",
+      "baseContent": "e3562538ca9016801faedab6a3f086c84b51a852",
+      "fixedContent": "0127d998549af940f13946cf06a8f49784f9e2c4",
+      "source": "Actual repository catalog JSON parsed from Git blob, not a mock. Version 2.2.4, items 8126, NPCs 1058, enabled recipes 4960.",
+      "checks": {
+        "fullProgressionUniqueBossItemRouteEvaluations": 7276,
+        "registeredWeaponUnreachable": 0,
+        "registeredArmorUnreachable": 0,
+        "registeredSupportUnreachable": 0,
+        "dropEntriesMatched": 200,
+        "dropEntryMismatch": 0,
+        "accessoryGraphIssues": 0,
+        "accessoryIndex": 675,
+        "accessoryCandidates": 142,
+        "heldAccessories": 533,
+        "contexts44Bosses": 264,
+        "weaponCandidateOccurrences": 22752,
+        "armorSetOccurrences": 11166,
+        "supportOccurrences": 15930,
+        "accessoryPlans": 2376,
+        "emptyStandardProfiles": 0,
+        "emptyArmorProfiles": 0,
+        "wrongRoleMapping": 0,
+        "wrongAmmo": 0,
+        "duplicateSlots": 0,
+        "knownPairConflict": 0,
+        "unfilledSlots": 0,
+        "guideRefs": 762,
+        "guideIntegrityIssues": 0,
+        "shopsNpcSections": 19,
+        "shopItemRows": 111,
+        "uniqueCatalogMatches": 107,
+        "groupRows": 3,
+        "excludedMusicRows": 1,
+        "modsLinkTitlesMatched": 7
+      },
+      "fixes": [
+        {
+          "id": "COMBAT-07",
+          "issue": "45 roadmap IDs vs 44 loadout records",
+          "fix": "Added Primordial Wyrm endgame profile, shared source-gated existing gear, practice and documented early spawn caveat. No new DPS ranking.",
+          "commits": [
+            "55c0a1f8138c9d21fa0e26ca9b69b1cb3e39c0dc",
+            "09e2ce96e0d1dcb68c05acfdaf15ff83365b073b",
+            "5a042e19c277db20da9ba6c731c2b34e0e88a267"
+          ],
+          "retest": {
+            "roadmap": 45,
+            "records": 45,
+            "missing": 0,
+            "contexts": 6,
+            "weaponOccurrences": 1188,
+            "armorOccurrences": 462,
+            "accessoryPlans": 30,
+            "unreachable": 0,
+            "failures": 0
+          }
+        },
+        {
+          "id": "SHOPS-08",
+          "issue": "3 generic pylon rows and 1 music box have no unique item ID",
+          "fix": "Show pylon as a product group, distinguish catalog-excluded music box and link to source; no fabricated item ID.",
+          "commit": "f4eb3c8a6a9c69bfd2f704df4779e3d0f0d40f5d"
+        }
+      ],
+      "limitations": [
+        "Candidate occurrence counts are not independent gameplay checks; full progression route evaluation is across distinct boss/item pairs. Armor roles and compatibility are evaluated against registered rule mappings.",
+        "No exact probability inference from matching raw loot rows.",
+        "No actual Chromium run or Pages status: GitHub PR-only workflow query returned empty and direct preview access unavailable. No deployment claim.",
+        "No full unlisted equipment effectiveness certification or exact 2.2.4 shop registry."
+      ]
     }
   ]
 }
