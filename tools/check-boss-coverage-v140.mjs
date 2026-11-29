@@ -63,3 +63,30 @@ console.log(JSON.stringify({summary:totals,uniqueWeaponCandidates:declared.size,
 assert.equal(totals.exceptions,0,'gear route exceptions');
 assert.equal(totals.missingRefs,0,'missing item/proof references');
 assert.equal(supportReached.size,supportDeclared.size,'unreachable potion/support candidate');
+
+// Integrated accessory candidates: exact source routes, class and conservative compatibility.
+const accReview=JSON.parse(fs.readFileSync('catalog-audit/accessory-route-review-01.json','utf8'));
+let accessoryContexts=0,accessoryReachable=0,accessoryPlans=0,accessoryEmpty=0;
+for(const x of accReview.rows){
+ assert.ok(D.items[x.id]?.categories?.includes('accessory'));assert.ok(R.details(x.id));
+ if(x.rid!==null){assert.equal(L.proofs[x.id].rid,x.rid);assert.deepEqual(Array.from(L.proofs[x.id].requiresAny||[]),x.requiresAny);}
+ let reachable=0;
+ for(const [boss,r] of Object.entries(records))for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+  const cleared=new Set(r.allowed),ctx={boss,world,evil,cleared,flags:allFlags};accessoryContexts++;
+  if(L.proof(D,boss,x.id,world,new Set(),cleared)&&['route-ready','conditional'].includes(R.evaluate(x.id,ctx).state)&&r.accessoryCandidates.includes(x.id)){reachable++;accessoryReachable++;}
+ }
+ assert.ok(reachable,x.id+' no reachable candidate');
+}
+for(const [boss,r] of Object.entries(records))for(const world of L.worlds)for(const job of L.jobs)for(const profile of tiers){
+ const cleared=new Set(r.allowed),ctx={boss,world,evil:'both',cleared,flags:allFlags},cache=new Map();
+ const eligible=id=>{if(!cache.has(id))cache.set(id,['route-ready','conditional'].includes(R.evaluate(id,ctx).state));return cache.get(id)};
+ const [lo,hi]=L.accessoryBounds(boss,world);for(let n=lo;n<=hi;n++){
+  const p=L.accessoryPlan(D,boss,world,job,profile,n,cleared,eligible,R.recommendationPair),items=p.slots.filter(Boolean);accessoryPlans++;
+  if(items.length<n)accessoryEmpty++;
+  assert.ok(items.every((id,i)=>L.accessoryMeta[id].jobs.includes(job)&&eligible(id)&&items.slice(0,i).every(k=>R.recommendationPair(id,k).allowed)));
+ }
+}
+assert.equal(accessoryEmpty,0);
+for(const [a,b] of [['CalamityMod/Nucleogenesis','CalamityMod/StatisCurse'],['CalamityMod/ElementalGauntlet','Terraria/items/1343'],['CalamityMod/MOAB','Terraria/items/3468']])assert.equal(R.recommendationPair(a,b).allowed,false);
+assert.equal(R.weaponFit('Terraria/items/4006','ranged','bullet'),false);
+console.log(JSON.stringify({integratedAccessoryReview:{items:accReview.rows.length,accessoryContexts,accessoryReachable,accessoryPlans,accessoryEmpty,failures:0}}));
