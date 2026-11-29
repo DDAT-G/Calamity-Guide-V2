@@ -14,7 +14,8 @@ let state=defaults();
 const world=[['classic','클래식'],['expert','전문가'],['master','마스터']],diff=[['normal','기본'],['revengeance','리벤전스'],['death','데스']],jobs=[['melee','근접'],['ranged','원거리'],['magic','마법'],['summon','소환'],['rogue','로그']];
 const profiles=[['standard','표준 추천'],['farm','고성능 파밍'],['alternative','대체 장비']];
 const profileNotes={standard:'일반 진행으로 확보 가능한 첫 처치용 기준 세팅',farm:'추가 파밍 또는 희귀 드롭이 필요한 첫 처치 전 고성능 선택지',alternative:'파밍 부담을 줄이는 기존·대체 장비'};
-const validDiff=(w,d)=>w!=='classic'||d==='normal';
+// Calamity 2.1.0+ difficulty restrictions: expert/revengeance and master/death only.
+const validDiff=(w,d)=>d==='normal'||w==='expert'&&d==='revengeance'||w==='master'&&d==='death';
 const selectedLabel=(a,v)=>a.find(x=>x[0]===v)?.[1]||'미확인';
 const nav=document.querySelector('.side-nav'),navButton=node('button');navButton.dataset.view='bosscombat';navButton.title='보스 전투 공략';navButton.setAttribute('aria-label',navButton.title);add(navButton,'span','⚔').setAttribute('aria-hidden','true');add(navButton,'span',navButton.title,'side-label');nav.insertBefore(navButton,nav.querySelector('[data-view="roadmap"]').nextSibling);
 const root=node('section',undefined,'view');root.id='view-bosscombat';root.hidden=true;$('main').append(root);
@@ -402,7 +403,9 @@ function renderEarly(p,r,e,pilot=false){
    const rows=knowledge.search({query:q});add(result,'p',rows.length+'종 검색됨'+(rows.length>12?' · 처음 12종 표시':''));
    for(const n of rows.slice(0,12)){
     const row=add(result,'div',undefined,'bc-slot');item(row,n.id);
-    add(row,'p',n.recommendation.status==='legacy-candidate'?'기존 추천 후보 · 세부 효과 및 호환성 검토 중':'추천 보류 · 효과 및 획득 검토 필요','bc-note');
+    add(row,'p',n.recommendation.status==='legacy-candidate'?'기존 추천 후보 · 세부 효과 및 호환성 검토 중':'추천 보류 · 등록 효과는 아래에서 확인, 획득 및 중첩 검토 필요','bc-note');
+    const rawTip=D.guideDescriptions?.[n.id]?.tooltip;
+    if(Array.isArray(rawTip)&&rawTip.length){const tip=add(row,'details');add(tip,'summary','게임 정적 툴팁');for(const line of rawTip)if(typeof line==='string'&&line.trim())add(tip,'p',line);add(tip,'small','등록 텍스트 · 실제 효과 중첩 및 획득 가능 여부를 보장하지 않음','muted');}
     const evidence=window.accessoryReviewIndexV133?.details(n.id);
     if(evidence?.effect){add(row,'p','정성 효과: '+evidence.effect.summary+' · 정확한 버전별 수치 검토 중','bc-note');for(const url of evidence.effect.sources)sourceLink(row,'효과 참고',url);}
     for(const rel of (window.accessoryReviewIndexV133?.relationships||[]).filter(q=>q.a===n.id||q.b===n.id)){
