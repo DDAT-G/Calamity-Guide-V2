@@ -1,6 +1,7 @@
 /* V61: reader-focused display. Source data remains intact for attribution and audit. */
 (()=>{
 const main=$('main'), pop=$('miniCatalogV58');
+// V143-I: crate-raw-v143 and crate-reference-v143 intentionally retained for optional audit.
 const sourceBlock='.guide-source,.walk-source-v49,.tutorial-source-v483,.drop-raw-v37,.recipe-condition-v38,.review-visible-v38,.stat-review-v33';
 const sourceHeading=/^(?:부위 )?출처(?: 및|·| |$)|^채광 정보 출처|^설명 근거|^게임 원문|^참고 (?:문서|자료)|^등록 조건 원문|^게임 등록 제작 조건 원문/;
 const sourceText=/^(?:설명|채광 정보|세트 효과|전투 기믹) 검수 등급:|^획득 설명 C ·|^사용 조건 C ·|^채광력 등록값 B ·|^등록 드롭 대조 |^등록 제작법 대조 |^등록 consumable=|^한글패치 원문:|^공식 위키 변경 기록 기준 ·|^문서 및 등록값 기반 ·/;

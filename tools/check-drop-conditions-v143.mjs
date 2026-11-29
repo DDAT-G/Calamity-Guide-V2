@@ -52,3 +52,9 @@ const byBoss=new Map();for(const x of remainingBoss){if(!byBoss.has(x.source))by
 for(const [npc,list] of [...byBoss].sort((a,b)=>b[1].length-a[1].length).slice(0,30))console.log(JSON.stringify({bossOpaqueReview:{npc,name:D.npcs[npc]?.en,total:list.length,rows:list.slice(0,20)}}));
 const bagSources=new Map();for(const x of unknown.filter(x=>x.conditions.includes(lambda)&&x.kind==='item')){if(!bagSources.has(x.source))bagSources.set(x.source,[]);bagSources.get(x.source).push(x);}
 for(const [source,list] of [...bagSources].sort((a,b)=>b[1].length-a[1].length).slice(0,20))console.log(JSON.stringify({containerOpaqueReview:{source,name:D.items[source]?.en,total:list.length,rows:list.slice(0,12)}}));
+
+// Source reconstruction is an explicitly versioned comparison, not a reviewed-row increment.
+let referenceMatched=0,referenceUnknown=0,referenceExcluded=0;const referencePairs=[];
+for(const e of cratePairs.values()){const rows=D.items[e.item].loot.filter(r=>r.source===e.source&&R.crateEvidence(D,e.item,e.source,r));const ref=R.crateReference(D,e.item,e.source,rows);assert.ok(ref);assert.equal(ref.version,'2.2.2');assert.equal(ref.verifiedVersion,false);for(const st of ref.states){if(!st.eligible)referenceExcluded++;else if(st.matches){referenceMatched++;assert.ok(rows.some(r=>Math.abs(r.rate-st.referenceRate)<1e-7&&r.min===st.min&&r.max===st.max));}else referenceUnknown++;}referencePairs.push({item:e.item,source:e.source,...ref});}
+fs.writeFileSync('audit-v143/crate-source-comparison.json',JSON.stringify({proof:R.crateSourceProof,referenceMatched,referenceUnknown,referenceExcluded,pairs:referencePairs},null,2));
+console.log(JSON.stringify({crateSourceComparison:{referenceMatched,referenceUnknown,referenceExcluded,pairs:referencePairs.length,sourceVersion:'2.2.2',targetVersion:D.version,certifiedRates:0}}));

@@ -29,7 +29,9 @@ function catalogCrateGroup(p,itemId,source,rows){
  const box=add(p,'div',undefined,'drop-required-v142');box.dataset.crateGate=itemId;box.dataset.crateSource=source;box.dataset.minMechs=String(e.minMechs);
  add(box,'strong',e.condition);add(box,'p',e.caveat);add(box,'small','획득 가능 시점만 검토 · 최종 확률 미검증','muted');
  const a=add(box,'a','진행 개편 근거');a.href=e.wiki;a.target='_blank';a.rel='noopener noreferrer';
- const raw=add(box,'details',undefined,'drop-raw-v37');add(raw,'summary','검수용 원본 '+rows.length+'건 (확률 합산 금지)');for(const r of rows){const l=add(raw,'div');add(l,'small',catalogDropText(r));if(catalogArray(r.conditions).length)dropConditionsV37(l,r);}
+ const model=review.crateReference(D,itemId,source,rows);
+ if(model){const compare=add(box,'details',undefined,'crate-reference-v143');compare.dataset.crateReference='2.2.2';add(compare,'summary','이전 버전 소스 비교 · 2.2.4 확률 미확정');add(compare,'p','공개 소스 2.2.2의 진행 개편 활성화 기준입니다. 현재 도감의 확정 확률이 아닙니다.');for(const stage of model.states){const label=stage.stage===0?'기계 보스 미처치':stage.stage===1?'기계 보스 1종 처치':'기계 보스 2종 이상 처치';const matched=stage.eligible&&stage.matches;add(compare,'p',label+' · '+(!stage.eligible?'2.2.2 보상 후보 제외':matched?'원본과 일치한 참고 보고율 '+(stage.referenceRate*100).toLocaleString('ko-KR',{maximumFractionDigits:4})+'% · '+stage.min+'–'+stage.max+'개':'해당 분기 확률 미확인'));}const a=add(compare,'a','2.2.2 소스 코드');a.href=model.url;a.target='_blank';a.rel='noopener noreferrer';}
+ const raw=add(box,'details',undefined,'crate-raw-v143');raw.dataset.crateRaw='true';add(raw,'summary','검수용 원본 '+rows.length+'건 (확률 합산 금지)');for(const r of rows){const l=add(raw,'div');add(l,'small',catalogDropText(r));if(catalogArray(r.conditions).length)dropConditionsV37(l,r);}
  return true;
 }
 function catalogReviewedDrop(p,r,itemId,npcId){

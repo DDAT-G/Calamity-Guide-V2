@@ -105,6 +105,28 @@ function crateEvidence(D,item,source,r){
  const minMechs=crateMetalTiers[m[1]];
  return {item,source,minMechs,partial:true,condition:"초기 하드모드 진행 개편 설정 활성화 시: "+(minMechs?"기계 보스 "+minMechs+"종 이상 처치 이후":"하드모드 진입 이후")+" 개봉 보상 후보",caveat:"진행 개편 설정을 끈 경우 기계 보스 조건이 달라집니다. 이 조건은 해당 크레이트 개봉 경로에만 적용됩니다. 개별 광석·주괴의 최종 확률 및 조건 분기별 원본 보고율은 미검증이며 합산하지 않습니다.",wiki:W+"Vanilla_changes"};
 }
+// Official public source commit 1a8cebd... has build.txt version 2.2.2, not 2.2.4.
+// Reconstruct only reported rule probabilities; these are not certified live 2.2.4 probabilities.
+// Standard crate sequential rules can select bars only after the ore branch fails.
+const crateSourceProof={version:"2.2.2",commit:"1a8cebd27ec5615316b78f71973446b5528d2b78",url:"https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Utilities/DropHelper.cs"};
+function crateReference(D,item,source,rows){
+ const metal=/^(Cobalt|Palladium|Mythril|Orichalcum|Adamantite|Titanium) (Ore|Bar)$/.exec(D?.items?.[item]?.en||"");
+ if(!metal||!crateSources.has(source)||!rows.length||!rows.every(r=>crateEvidence(D,item,source,r)))return null;
+ const tier=crateMetalTiers[metal[1]],bar=metal[2]==="Bar",type=source==="Terraria/items/3980"?"mythril":source==="Terraria/items/3981"?"titanium":"biome";
+ const states=[];
+ for(let stage=0;stage<3;stage++){
+  const pool=type==="biome"?stage===0?[0]:stage===1?[0,1]:[0,1,2]:type==="mythril"?stage===0?[0]:[0,1]:stage===0?[0]:stage===1?[1]:[1,2];
+  if(!pool.includes(tier)){states.push({stage,eligible:false,referenceRate:0});continue}
+  const n=pool.length*2;
+  // For sequential standard crate pools, bar probability depends on the preceding ore/fallback rules.
+  // Biome ore/bar rules are separate. The bar rule is 1/4 * 2/3 before choosing one item.
+  const rate=type==="biome"?(bar?1/6:1/14)/n:bar?null:(type==="mythril"?1/12:1/10)/n;
+  const qty=type==="biome"?(bar?[5,16]:[20,35]):type==="mythril"?(bar?[3,7]:[12,21]):bar?[8,11]:[25,34];
+  const matches=rate!==null&&rows.some(r=>Math.abs(r.rate-rate)<1e-7&&r.min===qty[0]&&r.max===qty[1]);
+  states.push({stage,eligible:true,referenceRate:rate,min:qty[0],max:qty[1],matches});
+ }
+ return {type,states,version:crateSourceProof.version,url:crateSourceProof.url,verifiedVersion:false};
+}
 function crateGateText(e){return e.condition+" · "+e.caveat;}
 function unresolved(r,labels){
  const conditions=Array.isArray(r?.conditions)?r.conditions:[];
@@ -118,5 +140,5 @@ function recommendationEvidence(item,npc,r,proofs){
 }
 function rateText(e,separator=" / "){if(e.rateLabel)return e.rateLabel+" · "+e.location;return "처치 전 0%"+separator+"처치 후 "+(e.rate*100).toLocaleString("ko-KR",{maximumFractionDigits:5})+"%"+(e.difficulty?" ("+e.difficulty+")":"")+(e.min!=null?" · 수량 "+e.min+"–"+e.max+"개":"")+" · "+e.location;}
 function message(e){return (e.boss&&!e.rateLabel?"필수 조건: ":"획득 조건: ")+e.condition+" · "+rateText(e)+(e.caveat?" · "+e.caveat:"");}
-root.dropReviewV142={entries,lookup,unresolved,message,rateText,recommendationEvidence,crateEvidence,crateGateText,crateSources};
+root.dropReviewV142={entries,lookup,unresolved,message,rateText,recommendationEvidence,crateEvidence,crateGateText,crateSources,crateReference,crateSourceProof};
 })(typeof window==="undefined"?globalThis:window);
