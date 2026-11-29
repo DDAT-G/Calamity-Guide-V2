@@ -1,9 +1,9 @@
 # 칼라미티 공략집 — 작업 재개 규칙 (필독)
 
 ## 현재 인수인계 (통합 작성 회차)
-- **최신 체크포인트 INTEGRATED-06 (2026-11-30):** 이전 240쌍 실제 CI 12/12 통과 (46285572615, 1440 획득 문맥, 오류 0), Pages e9d0a8f 성공. 잔여 109종 검토: 42종·140쌍 보완, 67종 기존 추천 범위 유지. 기준 176종 분류 전부 종료, 재검토 금지(변경 영향 제외). 신규 CI `46288325329` 결과 미확인. `catalog-audit/weapon-omission-review-01.json`~`03.json`, `BATCH_RELEASE_QUEUE.json` 기준 재개. 별개 802종 미검증 획득 경로의 실용적 후보 선별 필요. 활성 6개·근거 부족 3개 유지. 원본 재추출 금지, 정식 루트 유지.
+- **최신 체크포인트 INTEGRATED-07 (2026-11-30):** 이전 380쌍 실제 CI 통과 (2280 문맥, 오류 0; 46288325329 weapon-inventory-audit), Pages 2d943b4 성공. 별개 802종 미등록 획득 경로 정확한 목록 `catalog-audit/weapon-route-unreviewed-queue.json` 저장. 직접/가방 보스 드롭 30종·175쌍 추가, 실제 원본 shard 직접 검증 987건 오류 0. `catalog-audit/weapon-route-review-01.json` 참조. 신규 전체 CI `46289408793` 미확인. 남은 772종 경로 선별, 기준 176종 재검토 금지. 원본 피해 유형/툴팁 연결은 숫자 ID가 아니라 owner+key 사용. 활성 6개·근거 부족 3개 유지. `BATCH_RELEASE_QUEUE.json` 기준 재개, 정식 루트 유지.
 - **[BATCH_RELEASE_QUEUE.json](BATCH_RELEASE_QUEUE.json)** 을 먼저 읽는다. phase=integrated-audit-remainder, 활성 6개, 완료 이력 10개(하위 검사 6개 + 통합 범위 4개), 근거 부족 3개. 1차 실제 도감 데이터 검수 완료. 통과한 GUIDE-03, MODS-09, ARMOR-05, UI-10은 변경 영향이 없는 한 재검수하지 않는다.
-- 최신 개발판 batch3: 44보스 전투, 368 무기(누적 240쌍 CI 통과, 추가 140쌍 CI 확인 전), 142 장신구, 21 물약, 19 NPC 판매 섹션(문서 111행 + 기존 구매 경로 13), 추천 모드 7, 공략 한글화·도감 연동·난이도 제한 수정. 수정된 실제 브라우저 검사와 Pages 성공 확인, 상점 전체 등록 및 정확성은 미확인. 정식 루트 유지.
+- 최신 개발판 batch3: 44보스 전투, 398 무기(누적 380쌍 CI 통과, 신규 30종·175쌍 전체 CI 확인 전), 142 장신구, 21 물약, 19 NPC 판매 섹션(문서 111행 + 기존 구매 경로 13), 추천 모드 7, 공략 한글화·도감 연동·난이도 제한 수정. 수정된 실제 브라우저 검사와 Pages 성공 확인, 상점 전체 등록 및 정확성은 미확인. 정식 루트 유지.
 - 기존 Library에서 game_ko.zip (871968 bytes; SHA256 7e63a975df9785adb5bbfddfa920cea85c5e0e9765efa276418b4330a706833e), tooltips.json (1823709 bytes; SHA256 483a905a7e866cdb5c0e80b8c7c1c827c391af35862794aa9ddbc62222e0c582) 복구 확인. game_ko manifest: Calamity 2.2.4, 8126 items, 1058 NPCs, 4963 recipes, 665 buffs. 기존 데이터 재추출 금지.
 
 ## 최우선 작업 방식 — 사용자 지시 (2026-11-30)
