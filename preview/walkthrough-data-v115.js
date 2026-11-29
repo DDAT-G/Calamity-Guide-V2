@@ -2133,7 +2133,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "던전",
-              "text": "플랜테라를 잡고 던전에 들어가 적을 사냥하면 Dungeon Spirit이라는 영혼 형태의 적이 나타납니다. 이 적을 처치하면 심령체를 얻을 수 있습니다. 일반 던전 몬스터에서 심령체가 바로 떨어지는 것으로 생각하지 말고 나타난 영혼을 잡으세요."
+              "text": "플랜테라를 잡고 던전에 들어가 적을 사냥하면 던전 스피릿이라는 영혼 형태의 적이 나타납니다. 이 적을 처치하면 심령체를 얻을 수 있습니다. 일반 던전 몬스터에서 심령체가 바로 떨어지는 것으로 생각하지 말고 나타난 영혼을 잡으세요."
             }
           ],
           "refs": [
@@ -2261,7 +2261,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "보상",
-              "text": "Aureus Cell과 Starblight Soot, 직업별 드롭을 확인합니다. 아우레우스는 아스트랄 광석 채광 제한을 해제하지 않습니다. 2.2.2 이후에는 데우스 처치 전 아스트랄 광석을 파괴할 수 없으므로 아우레우스 보상과 데우스 이후 제작 장비를 구분하세요."
+              "text": "Aureus Cell과 별의 그을음, 직업별 드롭을 확인합니다. 아우레우스는 아스트랄 광석 채광 제한을 해제하지 않습니다. 2.2.2 이후에는 데우스 처치 전 아스트랄 광석을 파괴할 수 없으므로 아우레우스 보상과 데우스 이후 제작 장비를 구분하세요."
             }
           ],
           "refs": [
@@ -2339,7 +2339,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "제작",
-              "text": "Scoria Bar는 Life Alloy와 상위 제작에 쓰입니다. Ornate Shield를 보유했다면 Asgard's Valor 합성 경로도 비교하세요. 근접 Fallen Paladin's Hammer는 2.2.2부터 Scoria Bar 8개와 Ashes of Calamity를 요구합니다."
+              "text": "Scoria Bar는 생명 합금괴와 상위 제작에 쓰입니다. Ornate Shield를 보유했다면 Asgard's Valor 합성 경로도 비교하세요. 근접 Fallen Paladin's Hammer는 2.2.2부터 Scoria Bar 8개와 재앙의 잿가루를 요구합니다."
             },
             {
               "label": "전환",
@@ -2415,7 +2415,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "소환",
-              "text": "골렘 이후 정글에서 Plague Cell Canister를 모읍니다. Abombination은 정글 연구소 설계도 해독이 필요하며 2.1.0부터 Mysterious Circuitry 12개를 사용합니다. 공중 해독→센서 설치→정글 해독을 먼저 완료하세요."
+              "text": "골렘 이후 정글에서 Plague Cell Canister를 모읍니다. 어봄비네이션은 정글 연구소 설계도 해독이 필요하며 2.1.0부터 Mysterious Circuitry 12개를 사용합니다. 공중 해독→센서 설치→정글 해독을 먼저 완료하세요."
             },
             {
               "label": "전투",
@@ -2582,7 +2582,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "보상",
-              "text": "2.2.2부터 아스트럼 데우스 처치 전에는 아스트랄 광석 블록 자체를 파괴할 수 없으며 Starblight Soot도 채광으로 얻을 수 없습니다. 데우스 처치 후 210% 이상 채광력의 픽소우 등으로 광석을 캡니다. Astral Bar 한 개에는 광석 2개와 Starblight Soot 3개가 필요하므로 재는 아스트랄 지역 적 또는 보스 드롭으로 별도 확보하세요. 로그는 Regulus Riot도 후보입니다."
+              "text": "2.2.2부터 아스트럼 데우스 처치 전에는 아스트랄 광석 블록 자체를 파괴할 수 없으며 별의 그을음도 채광으로 얻을 수 없습니다. 데우스 처치 후 210% 이상 채광력의 픽소우 등으로 광석을 캡니다. Astral Bar 한 개에는 광석 2개와 별의 그을음 3개가 필요하므로 재는 아스트랄 지역 적 또는 보스 드롭으로 별도 확보하세요. 로그는 Regulus Riot도 후보입니다."
             }
           ],
           "refs": [
@@ -2678,7 +2678,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "직업별 방어구",
-              "text": "근접 Solar Flare, 원거리 Vortex, 마법 Nebula, 소환 Stardust 방어구를 비교합니다. 로그는 Meld Blob과 루미나이트 주괴를 사용하는 Empyrean 세트를 선택할 수 있습니다. Exodus Wings는 Empyrean 세트와 함께 사용할 후보입니다."
+              "text": "근접 Solar Flare, 원거리 Vortex, 마법 Nebula, 소환 Stardust 방어구를 비교합니다. 로그는 멜드 점액질과 루미나이트 주괴를 사용하는 Empyrean 세트를 선택할 수 있습니다. Exodus Wings는 Empyrean 세트와 함께 사용할 후보입니다."
             },
             {
               "label": "무기",
@@ -2727,11 +2727,11 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "광석",
-              "text": "문 로드 이후 새 소행성에 Exodium Cluster와 루미나이트가 생성됩니다. 엑소디엄은 225% 이상 채광력이 필요하므로 루미나이트 곡괭이 또는 Genesis Pickaxe를 준비하세요."
+              "text": "문 로드 이후 새 소행성에 엑소듐 물질와 루미나이트가 생성됩니다. 엑소디엄은 225% 이상 채광력이 필요하므로 루미나이트 곡괭이 또는 Genesis Pickaxe를 준비하세요."
             },
             {
               "label": "제작",
-              "text": "Exodium Cluster 및 루미나이트를 사용하는 무기와 장신구의 제작법을 확인합니다. 이전 단계에서 확보한 Life Alloy와 Core of Calamity 등도 재료로 쓰일 수 있으니 보관하세요."
+              "text": "엑소듐 물질 및 루미나이트를 사용하는 무기와 장신구의 제작법을 확인합니다. 이전 단계에서 확보한 생명 합금괴와 재앙의 코어 등도 재료로 쓰일 수 있으니 보관하세요."
             },
             {
               "label": "탐험",
@@ -2883,7 +2883,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "장비",
-              "text": "문 로드 직업 방어구와 충분한 화력의 무기를 갖춥니다. 발판과 비행 회복 공간, 대시, 회복 물약을 준비하세요. 이전 구간에서 가져온 Life Alloy 제작 장신구도 비교합니다."
+              "text": "문 로드 직업 방어구와 충분한 화력의 무기를 갖춥니다. 발판과 비행 회복 공간, 대시, 회복 물약을 준비하세요. 이전 구간에서 가져온 생명 합금괴 제작 장신구도 비교합니다."
             },
             {
               "label": "전투 장소",
@@ -3327,7 +3327,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "소환",
-              "text": "Cosmic Worm은 하드모드 모루에서 Armored Shell·Twisting Nether·Dark Plasma 각 1개로 제작합니다. 대체 등록법은 루미나이트 주괴 40개, 네 천체 파편·Meld Blob 각 10개, Necroplasm 40개입니다. 문 로드 이후 소환 가능하지만 첫 플레이는 센티널·폴터가스트 이후를 권장합니다."
+              "text": "Cosmic Worm은 하드모드 모루에서 Armored Shell·Twisting Nether·Dark Plasma 각 1개로 제작합니다. 대체 등록법은 루미나이트 주괴 40개, 네 천체 파편·멜드 점액질 각 10개, Necroplasm 40개입니다. 문 로드 이후 소환 가능하지만 첫 플레이는 센티널·폴터가스트 이후를 권장합니다."
             },
             {
               "label": "장비",
@@ -3419,11 +3419,11 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "기본 재료",
-              "text": "Cosmilite Bar를 확보합니다. God Slayer armor(근접·원거리·로그 계열) 및 Silva armor(마법·소환 계열) 등 자신의 직업에 맞는 방어구의 등록 제작법을 확인하세요."
+              "text": "코스밀라이트 주괴를 확보합니다. God Slayer armor(근접·원거리·로그 계열) 및 Silva armor(마법·소환 계열) 등 자신의 직업에 맞는 방어구의 등록 제작법을 확인하세요."
             },
             {
               "label": "제작대",
-              "text": "Cosmic Anvil은 하드모드 모루 1개, Cosmilite Bar 10개, 루미나이트 주괴 10개, Exodium Cluster 20개를 고대의 매니퓰레이터에서 조합합니다. 2.2.0에서 추가된 천체 파편 4종과 Meld Blob 각 12개는 2.2.2에서 삭제되었습니다. 2.2.4 등록 제작법과 공식 변경 기록이 일치하므로 추가 파편 파밍은 필요하지 않습니다."
+              "text": "Cosmic Anvil은 하드모드 모루 1개, 코스밀라이트 주괴 10개, 루미나이트 주괴 10개, 엑소듐 물질 20개를 고대의 매니퓰레이터에서 조합합니다. 2.2.0에서 추가된 천체 파편 4종과 멜드 점액질 각 12개는 2.2.2에서 삭제되었습니다. 2.2.4 등록 제작법과 공식 변경 기록이 일치하므로 추가 파편 파밍은 필요하지 않습니다."
             },
             {
               "label": "호박달",
@@ -3435,11 +3435,11 @@ const walkthroughModesV52 = {
             },
             {
               "label": "일식",
-              "text": "Solar Eclipse의 강화된 적에서 Darksun Fragment를 얻습니다. Solar Tablet을 낮에 사용하는 경로를 확인하고 후반 제작에 필요한 만큼 확보하세요."
+              "text": "Solar Eclipse의 강화된 적에서 암흑태양의 파편를 얻습니다. Solar Tablet을 낮에 사용하는 경로를 확인하고 후반 제작에 필요한 만큼 확보하세요."
             },
             {
               "label": "합성 재료",
-              "text": "Ascendant Spirit Essence 1개는 Necroplasm 2개·Nightmare Fuel 5개·Endothermic Energy 5개·Darksun Fragment 2개를 미스릴/오리칼쿰 모루에서 조합합니다. Cosmic Anvil은 상위 장비 제작용으로 별도 확보하세요."
+              "text": "고대 영혼의 정수 1개는 Necroplasm 2개·Nightmare Fuel 5개·Endothermic Energy 5개·암흑태양의 파편 2개를 미스릴/오리칼쿰 모루에서 조합합니다. Cosmic Anvil은 상위 장비 제작용으로 별도 확보하세요."
             }
           ],
           "refs": [
@@ -3492,7 +3492,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "제작",
-              "text": "Cosmilite Bar와 이벤트 재료를 사용해 자신의 직업에 맞는 방어구와 무기를 제작합니다. 야론 소환이나 처치 이후에만 얻을 수 있는 재료가 필요한 장비는 아직 만들지 않습니다."
+              "text": "코스밀라이트 주괴와 이벤트 재료를 사용해 자신의 직업에 맞는 방어구와 무기를 제작합니다. 야론 소환이나 처치 이후에만 얻을 수 있는 재료가 필요한 장비는 아직 만들지 않습니다."
             },
             {
               "label": "장비 후보",
@@ -3562,7 +3562,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "소환",
-              "text": "Life Alloy 10개와 Effulgent Feather 15개를 미스릴/오리칼쿰 모루에서 조합해 Blessed Phoenix Egg를 제작하고 정글에서 사용합니다. 앞서 드래곤폴리를 처치하지 않았다면 정글에 등장하는 Draconic Swarmer의 깃털 드롭도 확인하세요. 보스 처치만이 유일한 획득 경로는 아닙니다."
+              "text": "생명 합금괴 10개와 Effulgent Feather 15개를 미스릴/오리칼쿰 모루에서 조합해 Blessed Phoenix Egg를 제작하고 정글에서 사용합니다. 앞서 드래곤폴리를 처치하지 않았다면 정글에 등장하는 Draconic Swarmer의 깃털 드롭도 확인하세요. 보스 처치만이 유일한 획득 경로는 아닙니다."
             },
             {
               "label": "아레나",
@@ -3603,7 +3603,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "보상",
-              "text": "Yharon Soul Fragment를 보관하세요. 야론 처치 후 동굴층에 생성되는 Auric Ore는 250% 이상인 Blossom Pickaxe 등으로 채광합니다. Blossom Pickaxe의 유리블룸 주괴 18개 비용을 확인하고 6장의 오릭 주괴 제작법에 맞춰 채광량을 정하세요."
+              "text": "야론의 영혼 파편를 보관하세요. 야론 처치 후 동굴층에 생성되는 Auric Ore는 250% 이상인 Blossom Pickaxe 등으로 채광합니다. Blossom Pickaxe의 유리블룸 주괴 18개 비용을 확인하고 6장의 오릭 주괴 제작법에 맞춰 채광량을 정하세요."
             },
             {
               "label": "방어구",
@@ -3661,7 +3661,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "채광",
-              "text": "야론 처치 후 동굴층의 Auric Ore를 250% 이상 곡괭이로 채광합니다. 광석 50개와 Yharon Soul Fragment 1개로 하드모드 제련로에서 Auric Bar 5개를 제작합니다. 2.1.0 이전의 Cosmic Anvil 제련법과 구분하고, 필요한 주괴를 5개 단위로 계산하세요."
+              "text": "야론 처치 후 동굴층의 Auric Ore를 250% 이상 곡괭이로 채광합니다. 광석 50개와 야론의 영혼 파편 1개로 하드모드 제련로에서 Auric Bar 5개를 제작합니다. 2.1.0 이전의 Cosmic Anvil 제련법과 구분하고, 필요한 주괴를 5개 단위로 계산하세요."
             },
             {
               "label": "방어구",
@@ -3669,7 +3669,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "체력",
-              "text": "최종 체력 강화 Sacred Strawberry(구 Dragonfruit)를 제작합니다. 등록 제작법은 Life Fruit 1개, Yharon Soul Fragment 5개, Ascendant Spirit Essence 1개를 Cosmic Anvil에서 조합하며 사용 시 최대 생명력 25 증가로 안내됩니다. 다른 선행 체력 강화와 제작 조건은 도감에서 확인하세요."
+              "text": "최종 체력 강화 Sacred Strawberry(구 Dragonfruit)를 제작합니다. 등록 제작법은 Life Fruit 1개, 야론의 영혼 파편 5개, 고대 영혼의 정수 1개를 Cosmic Anvil에서 조합하며 사용 시 최대 생명력 25 증가로 안내됩니다. 다른 선행 체력 강화와 제작 조건은 도감에서 확인하세요."
             },
             {
               "label": "이동",
@@ -3734,7 +3734,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "로그",
-              "text": "야론 드롭 The Final Dawn과 제작 무기 Eclipse's Fall을 비교합니다. 2.2.0 이후 Eclipse's Fall은 Auric Bar 5개·Darksun Fragment 15개가 필요합니다. 이전 DoG 직후 레시피를 사용하지 않습니다."
+              "text": "야론 드롭 The Final Dawn과 제작 무기 Eclipse's Fall을 비교합니다. 2.2.0 이후 Eclipse's Fall은 Auric Bar 5개·암흑태양의 파편 15개가 필요합니다. 이전 DoG 직후 레시피를 사용하지 않습니다."
             },
             {
               "label": "주의",
@@ -3785,7 +3785,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "엑소 메카 먼저",
-              "text": "엑소 메카부터 잡으면 Exo Prism과 기체별 드롭을 얻습니다. Draedon's Forge와 Miracle Matter를 제작하면 Exoblade, Heavenly Gale, Vivid Clarity, Cosmic Immaterializer, Celestus 등의 직업별 엑소 제작 무기도 후보가 됩니다. 칼라미타스 처치는 이 제작 경로 자체의 필수 조건이 아닙니다."
+              "text": "엑소 메카부터 잡으면 엑소 프리즘과 기체별 드롭을 얻습니다. 드레이돈의 용광로와 Miracle Matter를 제작하면 Exoblade, Heavenly Gale, Vivid Clarity, Cosmic Immaterializer, Celestus 등의 직업별 엑소 제작 무기도 후보가 됩니다. 칼라미타스 처치는 이 제작 경로 자체의 필수 조건이 아닙니다."
             },
             {
               "label": "칼라미타스 먼저",
@@ -3947,7 +3947,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "제작",
-              "text": "설원 설계도 해독 후 Cosmic Anvil에서 Auric Quantum Cooling Cell을 제작합니다. 재료는 Auric Bar 5개·Mysterious Circuitry 8개·Dubious Plating 8개·Endothermic Energy 40개·Essence of Eleum 6개입니다. 현재 레시피는 구버전 Core of Eleum과 구분하세요."
+              "text": "설원 설계도 해독 후 Cosmic Anvil에서 Auric Quantum Cooling Cell을 제작합니다. 재료는 Auric Bar 5개·Mysterious Circuitry 8개·Dubious Plating 8개·Endothermic Energy 40개·혹한의 정수 6개입니다. 현재 레시피는 구버전 Core of Eleum과 구분하세요."
             },
             {
               "label": "설치",
@@ -4088,11 +4088,11 @@ const walkthroughModesV52 = {
             },
             {
               "label": "보상",
-              "text": "세 그룹 처치 후 Exo Prism과 보상을 받습니다. 마지막에 처치한 그룹에 따라 주요 무기 보상이 달라집니다. 예를 들어 The Jailor는 Ares, Refraction Rotor는 Thanatos를 마지막으로 잡는 경로입니다. 이전 처치 이력에 따른 추가 드롭 예외도 있으므로 모든 보상이 마지막 그룹에만 묶인다고 단정하지 않습니다."
+              "text": "세 그룹 처치 후 엑소 프리즘과 보상을 받습니다. 마지막에 처치한 그룹에 따라 주요 무기 보상이 달라집니다. 예를 들어 The Jailor는 Ares, Refraction Rotor는 Thanatos를 마지막으로 잡는 경로입니다. 이전 처치 이력에 따른 추가 드롭 예외도 있으므로 모든 보상이 마지막 그룹에만 묶인다고 단정하지 않습니다."
             },
             {
               "label": "다음",
-              "text": "Exo Box는 이동 수단 후보이며 Draedon's Heart는 전문가 이상 엑소 메카 보상입니다. Exo Prism은 Draedon's Forge 12개, Miracle Matter 1개당 5개 및 Shadowspec 제작에 쓰이므로 목표 재료를 나눠 보관하세요."
+              "text": "Exo Box는 이동 수단 후보이며 Draedon's Heart는 전문가 이상 엑소 메카 보상입니다. 엑소 프리즘은 드레이돈의 용광로 12개, Miracle Matter 1개당 5개 및 Shadowspec 제작에 쓰이므로 목표 재료를 나눠 보관하세요."
             }
           ],
           "refs": [
@@ -4127,7 +4127,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "재료",
-              "text": "Altar of the Accursed는 Brimstone Slag 30개, Auric Bar 5개, Core of Calamity 1개를 미스릴/오리칼쿰 모루에서 제작합니다. Cosmic Anvil은 필요하지 않습니다. 소환용 Ashes of Calamity는 별도입니다."
+              "text": "Altar of the Accursed는 Brimstone Slag 30개, Auric Bar 5개, 재앙의 코어 1개를 미스릴/오리칼쿰 모루에서 제작합니다. Cosmic Anvil은 필요하지 않습니다. 소환용 재앙의 잿가루는 별도입니다."
             },
             {
               "label": "설치",
@@ -4135,7 +4135,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "소환",
-              "text": "Calamitas Clone이 드롭한 Ashes of Calamity를 소지하고 제단을 우클릭해 소환합니다. 첫 처치 뒤에는 Ashes of Annihilation 5개와 Ashes of Calamity 15개를 Altar of the Accursed에서 조합해 Ceremonial Urn을 제작할 수 있습니다."
+              "text": "Calamitas Clone이 드롭한 재앙의 잿가루를 소지하고 제단을 우클릭해 소환합니다. 첫 처치 뒤에는 Ashes of Annihilation 5개와 재앙의 잿가루 15개를 Altar of the Accursed에서 조합해 Ceremonial Urn을 제작할 수 있습니다."
             },
             {
               "label": "경계",
@@ -4259,11 +4259,11 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "제작대",
-              "text": "엑소 메카 처치 후 Cosmic Anvil, 아다만타이트/티타늄 제련로, Tinkerer's Workshop, Ancient Manipulator 각 1개와 Auric Bar 15개, Exo Prism 12개, Ascendant Spirit Essence 15개로 Draedon's Forge를 제작합니다. 별도 제작대 없이 제작할 수 있고 두 보스 처치를 모두 기다릴 필요는 없습니다."
+              "text": "엑소 메카 처치 후 Cosmic Anvil, 아다만타이트/티타늄 제련로, Tinkerer's Workshop, Ancient Manipulator 각 1개와 Auric Bar 15개, 엑소 프리즘 12개, 고대 영혼의 정수 15개로 드레이돈의 용광로를 제작합니다. 별도 제작대 없이 제작할 수 있고 두 보스 처치를 모두 기다릴 필요는 없습니다."
             },
             {
               "label": "합성",
-              "text": "Shadowspec Bar는 엑소 메카의 Exo Prism, 칼라미타스의 Ashes of Annihilation, Auric Bar로 만드는 두 보스 이후 재료입니다. 반면 Miracle Matter는 엑소 메카만 처치해도 제작할 수 있습니다. 두 제작 계통을 구분하세요."
+              "text": "Shadowspec Bar는 엑소 메카의 엑소 프리즘, 칼라미타스의 Ashes of Annihilation, Auric Bar로 만드는 두 보스 이후 재료입니다. 반면 Miracle Matter는 엑소 메카만 처치해도 제작할 수 있습니다. 두 제작 계통을 구분하세요."
             },
             {
               "label": "방어구",
@@ -4372,11 +4372,11 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "획득",
-              "text": "Terminus는 심연 4층 바닥의 성소에 있는 Void Chest에서 얻습니다. 두 최종 보스 처치는 아이템 획득 자체의 필수 조건이 아니라 권장 도전 시점입니다. 심연 진입 전 Chaos State가 남아 있지 않은지 확인하고 호흡·귀환 수단을 준비하세요."
+              "text": "종착점는 심연 4층 바닥의 성소에 있는 Void Chest에서 얻습니다. 두 최종 보스 처치는 아이템 획득 자체의 필수 조건이 아니라 권장 도전 시점입니다. 심연 진입 전 Chaos State가 남아 있지 않은지 확인하고 호흡·귀환 수단을 준비하세요."
             },
             {
               "label": "시작",
-              "text": "Terminus를 사용하면 바닐라와 칼라미티 보스들이 강화된 형태로 정해진 순서에 따라 등장합니다. 두 최종 보스를 이미 잡은 세팅으로 도전하세요."
+              "text": "종착점를 사용하면 바닐라와 칼라미티 보스들이 강화된 형태로 정해진 순서에 따라 등장합니다. 두 최종 보스를 이미 잡은 세팅으로 도전하세요."
             },
             {
               "label": "전투",
@@ -4384,7 +4384,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "종료",
-              "text": "Terminus로 이벤트를 시작하거나 취소할 수 있습니다. 완주 보상은 The Rock입니다. 2.1.0부터 보스 러시 내부의 최초 처치는 일반 월드 보스 처치로 기록되지 않으므로 진행 해금 우회 수단으로 사용하지 않습니다."
+              "text": "종착점로 이벤트를 시작하거나 취소할 수 있습니다. 완주 보상은 The Rock입니다. 2.1.0부터 보스 러시 내부의 최초 처치는 일반 월드 보스 처치로 기록되지 않으므로 진행 해금 우회 수단으로 사용하지 않습니다."
             }
           ],
           "refs": [
@@ -4993,7 +4993,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "재료",
-              "text": "다년생 광석: 플랜테라 처치 후 200% 이상 곡괭이, 광석 4개 → 주괴 1개(아다만타이트/티타늄 제련로). 재앙의 코어: 재앙의 잿가루·심령체·Essence of Sunlight·Essence of Eleum·Essence of Havoc 각 1개, 미스릴/오리칼쿰 모루. 광석 파밍과 코어 제작은 별개이며 생명의 파편도 별도 재료입니다."
+              "text": "다년생 광석: 플랜테라 처치 후 200% 이상 곡괭이, 광석 4개 → 주괴 1개(아다만타이트/티타늄 제련로). 재앙의 코어: 재앙의 잿가루·심령체·태양광 정수·혹한의 정수·대혼란의 정수 각 1개, 미스릴/오리칼쿰 모루. 광석 파밍과 코어 제작은 별개이며 생명의 파편도 별도 재료입니다."
             }
           ],
           "refs": [
@@ -5050,7 +5050,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "필수 경로",
-              "text": "권장 주요 경로: 사원 열쇠 → 골렘 첫 처치 픽소우(210%). 스코리아와 Life Alloy는 목표 장비가 요구할 때 선택 파밍. 골렘 처치 자체는 스코리아 채광의 독립 조건이 아니며 처치 후 적 드롭도 해금."
+              "text": "권장 주요 경로: 사원 열쇠 → 골렘 첫 처치 픽소우(210%). 스코리아와 생명 합금괴는 목표 장비가 요구할 때 선택 파밍. 골렘 처치 자체는 스코리아 채광의 독립 조건이 아니며 처치 후 적 드롭도 해금."
             }
           ],
           "refs": [
@@ -5093,7 +5093,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "선택",
-              "text": "피시론·여제·골리앗·래비저는 필요한 보상만. 골리앗 Abombination은 정글 설계도 해독 및 회로 12개 조건. 골렘 이후 Apollyon·Fallen Paladin's Hammer 제작 조건을 확인."
+              "text": "피시론·여제·골리앗·래비저는 필요한 보상만. 골리앗 어봄비네이션은 정글 설계도 해독 및 회로 12개 조건. 골렘 이후 Apollyon·Fallen Paladin's Hammer 제작 조건을 확인."
             },
             {
               "label": "루트",
@@ -5151,7 +5151,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "전환",
-              "text": "루미나이트와 보상 무기 확보 → 5장. 아스트랄 광석은 데우스 처치 후 210% 이상 도구로 채광합니다. 2.2.2부터 처치 전 파괴 및 채광을 통한 Starblight Soot 획득이 불가능합니다."
+              "text": "루미나이트와 보상 무기 확보 → 5장. 아스트랄 광석은 데우스 처치 후 210% 이상 도구로 채광합니다. 2.2.2부터 처치 전 파괴 및 채광을 통한 별의 그을음 획득이 불가능합니다."
             }
           ],
           "refs": [
@@ -5362,11 +5362,11 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "제작대",
-              "text": "Cosmic Anvil: 하드모드 모루 1·Cosmilite 10·루미나이트 10·Exodium 20, 고대의 매니퓰레이터. 2.2.2에서 파편 4종·Meld Blob 각 12개 요구량 삭제. Ascendant Spirit Essence 1개는 Necroplasm 2·Nightmare Fuel 5·Endothermic Energy 5·Darksun Fragment 2, 하드모드 모루."
+              "text": "Cosmic Anvil: 하드모드 모루 1·Cosmilite 10·루미나이트 10·Exodium 20, 고대의 매니퓰레이터. 2.2.2에서 파편 4종·멜드 점액질 각 12개 요구량 삭제. 고대 영혼의 정수 1개는 Necroplasm 2·Nightmare Fuel 5·Endothermic Energy 5·암흑태양의 파편 2, 하드모드 모루."
             },
             {
               "label": "전환",
-              "text": "Cosmilite Bar 확보 → 강화 호박달(Nightmare Fuel), 서리달(Endothermic Energy), 일식(Darksun Fragment). 필요한 재료만 파밍."
+              "text": "코스밀라이트 주괴 확보 → 강화 호박달(Nightmare Fuel), 서리달(Endothermic Energy), 일식(암흑태양의 파편). 필요한 재료만 파밍."
             },
             {
               "label": "장비",
@@ -5424,11 +5424,11 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "루트",
-              "text": "드래곤폴리 또는 문 로드 이후 지상 정글 Draconic Swarmer로 깃털 15개 확보 → Life Alloy 10개와 Blessed Phoenix Egg 제작 → 정글 야론. 불기둥 경계 안에서 돌진 회피."
+              "text": "드래곤폴리 또는 문 로드 이후 지상 정글 Draconic Swarmer로 깃털 15개 확보 → 생명 합금괴 10개와 Blessed Phoenix Egg 제작 → 정글 야론. 불기둥 경계 안에서 돌진 회피."
             },
             {
               "label": "보상",
-              "text": "Yharon Soul Fragment + Auric Ore(250% 이상 채광력, Blossom Pickaxe) → Auric Bar·Auric Tesla. 중간 세트 보존 및 코드브레이커 준비 후 6장."
+              "text": "야론의 영혼 파편 + Auric Ore(250% 이상 채광력, Blossom Pickaxe) → Auric Bar·Auric Tesla. 중간 세트 보존 및 코드브레이커 준비 후 6장."
             }
           ],
           "refs": [
@@ -5530,7 +5530,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "냉각 셀",
-              "text": "Auric Bar 5, 회로 8, 도금 8, Endothermic Energy 40, Essence of Eleum 6 (공식 문서 기준, 실제 제작법 확인). Cosmic Anvil에서 제작 후 통신."
+              "text": "Auric Bar 5, 회로 8, 도금 8, Endothermic Energy 40, 혹한의 정수 6 (공식 문서 기준, 실제 제작법 확인). Cosmic Anvil에서 제작 후 통신."
             }
           ],
           "refs": [
@@ -5576,7 +5576,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "보상",
-              "text": "마지막 그룹별 무기 보상 및 이전 처치 이력 예외 확인. Forge용 Exo Prism 12·Miracle Matter당 5를 따로 확보. 엑소 제작 무기는 칼라미타스 이전에도 가능하며 Draedon's Heart는 전문가 이상 보상."
+              "text": "마지막 그룹별 무기 보상 및 이전 처치 이력 예외 확인. Forge용 엑소 프리즘 12·Miracle Matter당 5를 따로 확보. 엑소 제작 무기는 칼라미타스 이전에도 가능하며 Draedon's Heart는 전문가 이상 보상."
             }
           ],
           "refs": [
@@ -5619,7 +5619,7 @@ const walkthroughModesV52 = {
           "lines": [
             {
               "label": "소환",
-              "text": "Brimstone Slag 30·Auric Bar 5·Core of Calamity 1로 하드모드 모루에서 제단 제작 → Ashes of Calamity 소지 후 우클릭. 첫 처치 후 재 5·15로 제단에서 Ceremonial Urn 제작 가능. 두 최종 보스 순서 자유."
+              "text": "Brimstone Slag 30·Auric Bar 5·재앙의 코어 1로 하드모드 모루에서 제단 제작 → 재앙의 잿가루 소지 후 우클릭. 첫 처치 후 재 5·15로 제단에서 Ceremonial Urn 제작 가능. 두 최종 보스 순서 자유."
             },
             {
               "label": "전투",
@@ -5668,7 +5668,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "선택",
-              "text": "심연 4층에서 Chaos State로 Primordial Wyrm 도전(다른 층 격노). 머리만 피해를 받으며 몸통·꼬리는 접촉 피해도 없음. 처치 후 Chaos State가 남으면 즉시 재소환 가능 → Halibut Cannon. Terminus로 Boss Rush 시작/취소, 완주 The Rock. 러시 내 처치는 2.1.0부터 일반 진행 해금에 반영되지 않음."
+              "text": "심연 4층에서 Chaos State로 Primordial Wyrm 도전(다른 층 격노). 머리만 피해를 받으며 몸통·꼬리는 접촉 피해도 없음. 처치 후 Chaos State가 남으면 즉시 재소환 가능 → Halibut Cannon. 종착점로 Boss Rush 시작/취소, 완주 The Rock. 러시 내 처치는 2.1.0부터 일반 진행 해금에 반영되지 않음."
             }
           ],
           "refs": [
@@ -6847,7 +6847,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "최적화와 다음 계획",
-              "text": "신들의 포식자 처치 → Cosmilite Bar 확보 → Cosmic Anvil 및 이벤트 파밍"
+              "text": "신들의 포식자 처치 → 코스밀라이트 주괴 확보 → Cosmic Anvil 및 이벤트 파밍"
             }
           ],
           "refs": [
@@ -7192,7 +7192,7 @@ const walkthroughModesV52 = {
             },
             {
               "label": "최적화와 다음 계획",
-              "text": "세 그룹 처치 → Exo Prism·원하는 무기 확보 → 칼라미타스 또는 최종 제작대로 이동"
+              "text": "세 그룹 처치 → 엑소 프리즘·원하는 무기 확보 → 칼라미타스 또는 최종 제작대로 이동"
             }
           ],
           "refs": [
