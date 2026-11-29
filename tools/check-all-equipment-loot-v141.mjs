@@ -16,3 +16,10 @@ for(const r of sources.values()){summary[r.kind==='npc'?'npcSources':r.kind==='i
 const grouped=[...sources.values()].map(r=>({...r,unreviewed:new Set(r.items.filter(i=>!i.registered).map(i=>i.id)).size})).sort((a,b)=>b.unreviewed-a.unreviewed);
 fs.mkdirSync('audit-v141',{recursive:true});fs.writeFileSync('audit-v141/equipment-loot.json',JSON.stringify({version:D.version,summary,items,sources:grouped},null,2));
 console.log(JSON.stringify({summary,topUnreviewedSources:grouped.slice(0,25).map(({items,...r})=>({...r,itemCount:new Set(items.map(i=>i.id)).size})),scope:'all catalog weapons/armor/accessories; distinct unreviewed items per source, not verified event or progression; missing loot/recipe means external acquisition still needs review'}));
+
+// Full diagnostic of prioritized enemy families; includes nonweapon equipment and all condition rows.
+const prioritySources=new Set(['85','629','471','473','474','475','212','213','214','215','216','491','576','577'].map(k=>'Terraria/npcs/'+k).concat(['CalamityMod/GiantClam','CalamityMod/MirageJelly']));
+for(const source of grouped.filter(r=>prioritySources.has(r.source))){
+ const detail={source:source.source,label:source.label,items:[...new Set(source.items.map(i=>i.id))].map(id=>({id,en:D.items[id]?.en,ko:D.items[id]?.ko,categories:D.items[id]?.categories,proof:!!L.proofs[id],loot:D.items[id]?.loot?.filter(l=>l.source===source.source)}))};
+ console.log(JSON.stringify({prioritySource:detail}));
+}

@@ -98,3 +98,23 @@ let fChecks=0;for(const [id,job,targets,gate,flag] of fBatch)for(const boss of t
 for(const id of [C+'SandSharknadoStaff','Terraria/items/4607','Terraria/items/1572','Terraria/items/1260','Terraria/items/1569'])assert.ok(!L.proof(D,N+'262',id,'expert'));
 assert.ok(!L.proof(D,C+'AstrumAureus',C+'HivePod','expert'));
 console.log(JSON.stringify({fChecks,errors:0}));
+
+const gTargets=['Terraria/npcs/657',C+'Cryogen',...L.mechs,C+'AquaticScourgeHead',C+'BrimstoneElemental',C+'CalamitasClone',N+'262'];
+const gOgreTargets=gTargets.slice(2);
+const gBatch=[['3052','ranged',gTargets,'hardGoblinArmy',false],['3053','magic',gTargets,'hardGoblinArmy',false],['3054','melee',gTargets,'hardGoblinArmy',false],['2584','summon',gTargets,'pirateInvasion',false],['3852','magic',gOgreTargets,'oldOnesArmyTier2',true],['3854','ranged',gOgreTargets,'oldOnesArmyTier2',true]];
+let gChecks=0,gReady=0,gBlocked=0;
+for(const [key,job,targets,flag,mechRequired] of gBatch){
+ const id='Terraria/items/'+key;console.log(JSON.stringify({invasionDiagnostic:{id,en:D.items[id]?.en,loot:D.items[id]?.loot}}));
+ for(const boss of targets)for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+  const r=L.hardRecords[boss],ctx={boss,world,evil,cleared:r.allowed,flags};assert.ok(r.weapons[job].farm.includes(id));gChecks++;
+  const state=R.evaluateGear(id,ctx).state;
+  if(state==='route-ready'){gReady++;assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,[flag]:false}}).state,'blocked');assert.equal(R.evaluateGear(id,{...ctx,flags:{...flags,[flag]:undefined}}).state,'conditional');gChecks+=2;}
+  else{gBlocked++;console.log(JSON.stringify({invasionBlocked:{id,boss,world,evil,state,proof:!!L.proof(D,boss,id,world,new Set(),new Set(r.allowed))}}));}
+  if(mechRequired){assert.equal(R.evaluateGear(id,{...ctx,cleared:r.allowed.filter(k=>!L.mechs.includes(k))}).state,'blocked');gChecks++;}
+ }
+}
+for(const [id,good,bad] of [['Terraria/items/3007','crimson','corruption'],['Terraria/items/3008','corruption','crimson']])for(const world of L.worlds){
+ const boss=C+'Cryogen',r=L.hardRecords[boss],ctx={boss,world,cleared:r.allowed,flags,evil:good};assert.equal(R.evaluateGear(id,ctx).state,'route-ready');assert.equal(R.evaluateGear(id,{...ctx,evil:bad}).state,'blocked');gChecks+=2;
+}
+console.log(JSON.stringify({gChecks,gReady,gBlocked,scope:'candidate activation requires exact catalog route; unresolved routes remain hidden'}));
+assert.equal(gBlocked,0,'invasion route coverage requires actual catalog confirmation');

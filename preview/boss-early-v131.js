@@ -1254,6 +1254,29 @@ for(const [id,job,targets,tier,role,reason,source] of reviewedV141F)for(const ta
  const r=hardRecords[target],p=r.weapons[job];p[tier]=[id,...p[tier].filter(k=>k!==id)];
  r.weaponReview={...(r.weaponReview||{}),[id]:{role,reason:reason+" 실측 DPS 순위는 미확정.",source}};r.revision="V141-F";
 }
+// V141-G: source-reviewed early hardmode invasion candidates.
+// The actual catalog proof must still match the declared NPC and exact loot conditions.
+const earlyHardTargets=[queen,cryo,...mechs,aquatic,brim,clone,plantera];
+for(const [id,job,slug,role,reason] of [
+ ["3054","melee","Shadowflame_Knife","그림자불꽃 단검","근접 피해의 투척형 무기로 접촉을 줄이는 후보입니다."],
+ ["3052","ranged","Shadowflame_Bow","그림자불꽃 활","화살을 사용하는 원거리 후보입니다."],
+ ["3053","magic","Shadowflame_Hex_Doll","그림자불꽃 인형","짧은 공격 거리와 실제 명중을 고려할 마법 후보입니다."]
+]){
+ drop(T+id,N+"471",V+slug,"하드모드 고블린 부대 고블린 워록 드롭 · 확정 획득 아님",true,[wall]);
+ for(const target of earlyHardTargets){
+  const r=hardRecords[target],p=r.weapons[job];p.farm=[T+id,...p.farm.filter(k=>k!==T+id)];r.weaponReview={...(r.weaponReview||{}),[T+id]:{role,reason:reason+" 실측 DPS 순위는 미확정.",source:V+slug}};r.revision="V141-G";
+ }
+}
+drop(T+"2584",N+"214",V+"Pirate_Staff","하드모드 해적 침공의 해적 드롭 · 희귀 획득",false,[wall]);proofs[T+"2584"].npcAlternatives=["212","213","215","216","491"].map(k=>N+k);
+for(const target of earlyHardTargets){
+ const r=hardRecords[target],id=T+"2584",p=r.weapons.summon;p.farm=[id,...p.farm.filter(k=>k!==id)];r.weaponReview={...(r.weaponReview||{}),[id]:{role:"해적 침공 희귀 소환 무기",reason:"지상과 공중 표적에 대한 소환체 추적 효율을 비교하세요. 실측 DPS 순위는 미확정.",source:V+"Pirate_Staff"}};r.revision="V141-G";
+}
+for(const [id,job,slug,role] of [["3852","magic","Tome_of_Infinite_Wisdom","무한한 지혜의 고서"],["3854","ranged","Phantom_Phoenix","팬텀 피닉스"]]){
+ drop(T+id,N+"576",V+slug,"고대의 군단 2단계 오거 드롭 · 기계 보스 최소 1종 선행",true,[wall]);proofs[T+id].minMechs=1;
+ for(const target of [...mechs,aquatic,brim,clone,plantera]){
+  const r=hardRecords[target],p=r.weapons[job];p.farm=[T+id,...p.farm.filter(k=>k!==T+id)];r.weaponReview={...(r.weaponReview||{}),[T+id]:{role:role+" · 고대의 군단 2단계",reason:"기계 보스 1종 이후 이벤트 보상 후보입니다. 전투 상성과 파밍 부담을 비교하세요. 실측 DPS 순위는 미확정.",source:V+slug}};r.revision="V141-G";
+ }
+}
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],

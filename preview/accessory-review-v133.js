@@ -3,6 +3,9 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ pirateInvasion:{label:"하드모드 해적 침공 전투 가능",source:V+"Pirate_Invasion"},
+ oldOnesArmyTier2:{label:"고대의 군단 2단계 오거 사냥 가능",source:V+"Old_One%27s_Army"},
+
  blizzardHunt:{label:"하드모드 설원 눈보라 얼음 골렘 사냥 가능",source:V+"Ice_Golem"},
  desertChest:{label:"사막 열쇠 및 사막 상자 확보",source:V+"Biome_Chests"},
  iceChest:{label:"얼어붙은 열쇠 및 얼음 상자 확보",source:V+"Biome_Chests"},
@@ -34,6 +37,9 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"3052"]:["hardGoblinArmy"],[T+"3053"]:["hardGoblinArmy"],[T+"3054"]:["hardGoblinArmy"],
+ [T+"2584"]:["pirateInvasion"],[T+"3852"]:["oldOnesArmyTier2"],[T+"3854"]:["oldOnesArmyTier2"],
+
  [T+"2161"]:["blizzardHunt"],[T+"4607"]:["normalSeed","desertChest"],[T+"1572"]:["normalSeed","iceChest"],[T+"1260"]:["normalSeed","hallowChest"],[T+"1569"]:["normalSeed","crimsonChest"],
  [T+"1802"]:["pumpkinMoon"],[T+"1801"]:["pumpkinMoon"],[T+"1930"]:["frostMoon"],[T+"2882"]:["martianMadness"],[C+"OrthoceraShell"]:["acidRainTier2"],[C+"Voidstone"]:["abyssHunt"],
  [C+"NightsRay"]:["normalSeed"],[T+"157"]:["normalSeed"],
@@ -49,7 +55,7 @@ const localFlags={
  [C+"NuclearFuelRod"]:["acidRainTier2"],
  [T+"128"]:["goblinArmy","tinkerer"],[T+"110"]:["merchant"],[T+"2121"]:["merchant"],[T+"1158"]:["witchDoctor","night"]
 };
-const localEvil={[T+"64"]:"corruption",[T+"1256"]:"crimson",[T+"619"]:"corruption",[T+"911"]:"crimson",[T+"46"]:"corruption",[T+"795"]:"crimson",[T+"44"]:"corruption",[T+"796"]:"crimson",[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
+const localEvil={[T+"3007"]:"crimson",[T+"3008"]:"corruption",[T+"64"]:"corruption",[T+"1256"]:"crimson",[T+"619"]:"corruption",[T+"911"]:"crimson",[T+"46"]:"corruption",[T+"795"]:"crimson",[T+"44"]:"corruption",[T+"796"]:"crimson",[T+"1290"]:"crimson",[T+"3015"]:"corruption",[T+"111"]:"corruption",[T+"68"]:"corruption",[T+"1330"]:"crimson",[T+"3016"]:"crimson"};
 const effects={
  [T+"5000"]:["수평 이동 및 액체 이동 보조",["speed"],V+"Terraspark_Boots"],
  [C+"HarpyRing"]:["비행 시간 및 기동성 보조",["flight"],W+"Harpy_Ring"],
