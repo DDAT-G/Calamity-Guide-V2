@@ -36,7 +36,7 @@ function catalogCrateGroup(p,itemId,source,rows){
 }
 function catalogReviewedDrop(p,r,itemId,npcId){
  const review=window.dropReviewV142,entry=review?.lookup(itemId,npcId,r);
- if(entry){const box=add(p,'div',undefined,'drop-required-v142');box.dataset.reviewedDrop=itemId;add(box,'strong',entry.condition);if(entry.boss)ref(box,'npcs',entry.boss,'필수 선행 보스 · '+name(D.npcs[entry.boss]));for(const b of entry.bosses||[])ref(box,'npcs',b,'확률 변화 관련 보스 · '+name(D.npcs[b]));add(box,'p',review.rateText(entry,' · '));if(entry.caveat)add(box,'p',entry.caveat,'muted');add(box,'small',entry.partial?'전투 완료 조건 확인 · 최종 개별 확률 미검증':'공식 위키와 도감 등록률 일치 · 실제 게임 재현 미검증','muted');const link=add(box,'a','획득 조건 근거');link.href=entry.source;link.target='_blank';link.rel='noopener noreferrer';return;}
+ if(entry){const box=add(p,'div',undefined,'drop-required-v142');box.dataset.reviewedDrop=itemId;add(box,'strong',entry.condition);if(entry.boss)ref(box,'npcs',entry.boss,'필수 선행 보스 · '+name(D.npcs[entry.boss]));for(const b of entry.bosses||[])ref(box,'npcs',b,'확률 변화 관련 보스 · '+name(D.npcs[b]));add(box,'p',review.rateText(entry,' · '));if(entry.caveat)add(box,'p',entry.caveat,'muted');add(box,'small',entry.partial?'일부 획득 조건 확인 · 최종 개별 확률 및 내부 분기 미검증':'공식 위키와 도감 등록률 일치 · 실제 게임 재현 미검증','muted');const link=add(box,'a','획득 조건 근거');link.href=entry.source;link.target='_blank';link.rel='noopener noreferrer';return;}
  const unresolved=review?.unresolved(r,dropLabelsV37);
  if(unresolved){
   const box=add(p,'div',undefined,'drop-unresolved-v142');box.dataset.unresolvedDrop='true';add(box,'strong','주의: 실제 드롭 조건 또는 최종 확률 미검증');add(box,'p','파밍 전에 선행 보스·이벤트·난이도·지형 조건을 확인하세요. 현재 보고율만으로 획득 가능 여부를 판단할 수 없습니다.','muted');
