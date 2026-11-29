@@ -71,6 +71,10 @@ console.log(JSON.stringify({batchChecks,errors:0}));
  omissionReview.rows.push(...stageGapReview.rows);
  omissionReview.counts.bossWeaponPairs+=stageGapReview.counts.bossWeaponPairs;
  omissionReview.counts.added+=stageGapReview.counts.added;
+ const finalStageGapReview=JSON.parse(fs.readFileSync('catalog-audit/weapon-omission-review-03.json','utf8'));
+ omissionReview.rows.push(...finalStageGapReview.rows);
+ omissionReview.counts.bossWeaponPairs+=finalStageGapReview.counts.bossWeaponPairs;
+ omissionReview.counts.added+=finalStageGapReview.counts.added;
  let reviewedPairs=0,routeContexts=0;
  for(const row of omissionReview.rows){
   if(row.state!=='added-pending-ci')continue;
