@@ -1131,7 +1131,7 @@ const guideRefsV89 = {
       "topic": "소환"
     }
   ],
-  "advanced/4/3/2|투자 및 전투 판단|Ascendant Spirit Essence 제작대와 이를 사용하는 장비 제작대를 구분합니다. 세 이벤트를 필요한 재료 중심으로 분리.": [
+  "advanced/4/3/2|투자 및 전투 판단|고대 영혼의 정수 제작대와 이를 사용하는 장비 제작대를 구분합니다. 세 이벤트를 필요한 재료 중심으로 분리.": [
     {
       "mode": "normal",
       "ch": 4,
@@ -1347,7 +1347,7 @@ const guideRefsV89 = {
       "topic": "로그"
     }
   ],
-  "advanced/5/0/2|투자 및 전투 판단|두 최종 보스 순서는 자유. 첫 보스에 필요한 장비에는 Exo Prism과 Ashes of Annihilation이 들어가지 않아야 합니다.": [
+  "advanced/5/0/2|투자 및 전투 판단|두 최종 보스 순서는 자유. 첫 보스에 필요한 장비에는 엑소 프리즘과 Ashes of Annihilation이 들어가지 않아야 합니다.": [
     {
       "mode": "beginner",
       "ch": 5,
@@ -1419,7 +1419,7 @@ const guideRefsV89 = {
       "topic": "후반"
     }
   ],
-  "advanced/5/3/2|투자 및 전투 판단|Draedon's Forge 제작용 Exo Prism 12개를 먼저 남기고 필요한 최종 장비 재료를 별도 계산합니다.": [
+  "advanced/5/3/2|투자 및 전투 판단|드레이돈의 용광로 제작용 엑소 프리즘 12개를 먼저 남기고 필요한 최종 장비 재료를 별도 계산합니다.": [
     {
       "mode": "beginner",
       "ch": 5,
@@ -2031,7 +2031,7 @@ const guideRefsV89 = {
       "topic": "엑소 메카 먼저"
     }
   ],
-  "advanced/5/3/1|Exo Prism 배분|Draedon's Forge": [
+  "advanced/5/3/1|엑소 프리즘 배분|드레이돈의 용광로": [
     {
       "mode": "beginner",
       "ch": 5,
@@ -2039,7 +2039,7 @@ const guideRefsV89 = {
       "topic": "다음"
     }
   ],
-  "advanced/5/3/1|Exo Prism 배분|Miracle Matter 1개": [
+  "advanced/5/3/1|엑소 프리즘 배분|Miracle Matter 1개": [
     {
       "mode": "beginner",
       "ch": 5,
@@ -2047,7 +2047,7 @@ const guideRefsV89 = {
       "topic": "다음"
     }
   ],
-  "advanced/5/3/1|Exo Prism 배분|Forge + Matter 1개": [
+  "advanced/5/3/1|엑소 프리즘 배분|Forge + Matter 1개": [
     {
       "mode": "beginner",
       "ch": 5,
@@ -2055,7 +2055,7 @@ const guideRefsV89 = {
       "topic": "다음"
     }
   ],
-  "advanced/5/3/1|Exo Prism 배분|Shadowspec Bar": [
+  "advanced/5/3/1|엑소 프리즘 배분|Shadowspec Bar": [
     {
       "mode": "beginner",
       "ch": 5,
