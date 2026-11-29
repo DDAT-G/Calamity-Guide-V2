@@ -1435,6 +1435,15 @@ for(const r of Object.values({...records,...hardRecords}))for(const job of jobs)
  // Record role explicitly without claiming an unmeasured DPS order within a class.
  for(const a of r.armor[job])a.role=armorRole(a,job);
 }
+// Batch candidates use actual static tooltip effects and existing route proofs; conservative family separation.
+for(const [id,role,j,reason,family] of [["Terraria/items/938","survival","all","넉백 면역 · 팀원 피해 흡수는 멀티플레이 전용","shield"],["Terraria/items/1253","survival","all","체력 50% 이하에서 피해 감소 25% · 상시 효과 아님","shield"],["Terraria/items/3997","survival","all","넉백 면역 및 체력 50% 이하 피해 감소 25% · 팀원 피해 흡수는 멀티플레이 전용","shield"],["Terraria/items/1290","speed","all","피격 시 이동 속도 증가 · 상시 속도 증가 아님","honey"],["Terraria/items/1578","survival","all","피격 시 꿀 버프와 벌 방출, 이동 속도 증가","honey"],["CalamityMod/DeificAmulet","survival","all","피격 무적시간 증가 및 잃은 체력에 비례한 추가 무적시간 · 피격 반응 보조","honey"],["Terraria/items/857","vertical","all","추가 점프 · 피라미드 또는 낚시 획득 경로","balloon"],["Terraria/items/987","vertical","all","추가 점프 · 설원 상자 또는 낚시 획득 경로","balloon"],["Terraria/items/1163","vertical","all","추가 점프 및 점프 높이 증가","balloon"],["Terraria/items/983","vertical","all","추가 점프 및 점프 높이 증가","balloon"]])meta(id,role,j==="all"?all:[j],reason,"farm",family);
+accessoryMeta[T+"3997"].upgrade=true;accessoryMeta[T+"3997"].upgradeRank=2;
+accessoryMeta[C+"DeificAmulet"].upgrade=true;accessoryMeta[C+"DeificAmulet"].upgradeRank=2;
+accessoryMeta[C+"RoseStone"].reason="브림스톤 엘레멘탈 공격 소환체 제공 · 소환 피해 보너스 적용 여부 미검증";
+accessoryMeta[C+"RuinMedallion"].reason="스텔스 일격 시 최대 스텔스의 75% 소모 · 로그 공격력 및 치명타 확률 6% 증가 (정적 툴팁)";
+accessoryMeta[C+"BloodyWormScarf"].reason="근접 공격력 및 피해 감소 10% (정적 툴팁)";
+accessoryMeta[C+"StarTaintedGenerator"].reason="미니언 슬롯 +2, 소환 공격력 +7%, 아스트랄 폭발 · 하위 아이템 효과 중첩 제한 (정적 툴팁)";
+
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],
