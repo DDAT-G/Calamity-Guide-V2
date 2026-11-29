@@ -3,7 +3,7 @@
   "phase": "integrated-audit-remainder",
   "asOf": "2026-11-30",
   "baseline": "b01d25028448dc34ce228f3fd166166852f4372a",
-  "previewContentCommit": "0127d998549af940f13946cf06a8f49784f9e2c4",
+  "previewContentCommit": "7e25e94eceb2dcbb587604a82d67a799fab25c0f",
   "principle": "Finish missing content across the agreed scope first. Then use one integrated audit; retain passed evidence, reopen only affected checks, separate blocked evidence from failures. Counts are work items, not accuracy percentages.",
   "active": [
     {
@@ -46,9 +46,13 @@
         "original game_ko.zip class fields",
         "catalog-audit/weapon-omission-queue.json",
         "8cd8bc5daad60e352811ff6fedba5a0a5bb7dbe9",
-        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46283708585"
+        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46283708585",
+        "catalog-audit/weapon-omission-review-01.json",
+        "05af1a6d58d548753f08219ca94ed6c65ef4dabe",
+        "20521dce13c13ff2f1849043d47d635f7910cbee",
+        "https://github.com/DDAT-G/Calamity-Guide-V2/actions/runs/46284716094"
       ],
-      "lastResult": "Existing route checks pass. Actual CI inventory: 1173 weapons, 344 listed, 371 registered routes, 802 unreviewed routes; 4373 reachable-but-not-listed boss/item pairs deduplicated into 176 items, including 27 never listed. These are review candidates, not 176 proven errors."
+      "lastResult": "Reviewed 27 never-listed reachable candidates using original game_ko.zip and tooltips: 24 added as stage-specific alternatives for 73 boss/item pairs, 3 not class-recommended (average damage Claret Cannon, material Bone, biome-conversion Holy Water). Actual JS registration executed and all pairs present. Real catalog route CI pending. 149 other omission candidates remain, 802 unreviewed acquisition routes in baseline overlap; not proven errors."
     },
     {
       "id": "ACCESSORY-06",
@@ -215,10 +219,10 @@
       ]
     }
   ],
-  "next": "Continue six active IDs only. Prioritize GEAR-04: use catalog-audit/weapon-omission-queue.json (27 never-listed with registered routes first, then plausible stage-relevant gaps), original game_ko.zip damageClass and existing route proofs. Do not redo CI inventory or previously closed areas; keep unknown drop/shop/gameplay evidence explicit. Check actual-catalog job result of current run if still pending. Maintain root stable.",
+  "next": "Check latest real-catalog weapon test run 46284716094 (integratedOmissionReview) and Pages for previewContentCommit. Keep 27 review decisions from catalog-audit/weapon-omission-review-01.json; do not re-review them unless regression. Review remaining plausible stage-relevant omissions from the existing 176-item queue, not automatically listing all reachable low-stage weapons. Continue other active scopes; preserve historical closed evidence and root stable.",
   "lastBatch": {
-    "round": "INTEGRATED-03",
-    "summary": "Corrected browser and Pages deployment confirmed, UI-10 static regression scope closed; remaining weapon omission evidence deduplicated and saved.",
+    "round": "INTEGRATED-04",
+    "summary": "Original class and tooltip review of all 27 never-listed reachable weapons; 24 added for 73 pairs, three classified outside class recommendations. Actual route retest pending; six active scopes remain.",
     "remaining": 6
   },
   "blockedEvidence": [
@@ -424,6 +428,32 @@
       },
       "limitations": [
         "No full factual, runtime or shop registry certification. No recommendation data changed in this round."
+      ]
+    },
+    {
+      "id": "INTEGRATED-04",
+      "asOf": "2026-11-30",
+      "source": "catalog-audit/weapon-omission-review-01.json",
+      "checks": {
+        "rawClassReviewed": 27,
+        "weaponAlternativesAdded": 24,
+        "targetPairs": 73,
+        "excluded": 3,
+        "jsRegistration": "pass",
+        "realCatalogRoute": "pending"
+      },
+      "fixes": [
+        {
+          "path": "preview/boss-early-v131.js",
+          "commit": "05af1a6d58d548753f08219ca94ed6c65ef4dabe"
+        },
+        {
+          "path": "tools/check-weapon-inventory-v141.mjs",
+          "commit": "20521dce13c13ff2f1849043d47d635f7910cbee"
+        }
+      ],
+      "limitations": [
+        "Alternative recommendations based on source damage class, tooltip and prior route evidence; no measured DPS. New CI pending. No changes to other five active scopes."
       ]
     }
   ]
