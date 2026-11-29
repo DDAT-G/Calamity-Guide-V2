@@ -1367,11 +1367,16 @@ for(const [key,job,targets,reason] of batchGearRows){
 bossdrop(T+"2431",bee,T+"3322",V+"Bee_Wax","여왕벌 처치 보상 · 클래식 직접 / 전문가 이상 가방");
 drop(T+"1328",N+"153",V+"Turtle_Shell","하드모드 정글 거대 거북이 드롭 · 황산 바다 별도 경로는 이 제작 근거에 사용하지 않음",false,[wall]);
 natural(T+"2503",V+"Boreal_Wood","설원 나무 벌목");
+// Runtime tooltip evidence: Frost Flare has offense/survival by health; Rose Stone summons an offensive minion.
+accessoryMeta[C+"FrostFlare"].reason="체력 50% 이상 공격 보조, 미만 방어·이동 보조 · 냉기 디버프 저항";
+accessoryMeta[C+"FrostFlare"].secondaryRoles=["offense","speed"];
+accessoryMeta[C+"RoseStone"].role="offense";
+accessoryMeta[C+"RoseStone"].reason="브림스톤 엘레멘탈 공격 소환체 · 소환 피해 보너스의 영향, 직접적인 방어 효과 아님";
 const batchArmor=[
  ["magic","정글 마법 방어구",[[T+"228",2346,[[T+"331",8]]],[T+"229",2347,[[T+"331",16],[T+"209",10]]],[T+"230",2348,[[T+"331",8],[T+"210",2]]]],A,V+"Jungle_armor",[],batchEarly,"초기 마법 피해 및 마나 운용 대안"],
  ["ranged","네크로 원거리 방어구",[[T+"151",2337,[[T+"154",40],[T+"150",40]]],[T+"152",2338,[[T+"154",60],[T+"150",50]]],[T+"153",2339,[[T+"154",50],[T+"150",45]]]],WB,V+"Necro_armor",[skel],[slime,wall],"스켈레트론 이후 원거리 전용 대안"],
  ["summon","벌 소환사 방어구",[[T+"2361",2350,[[T+"2431",8]]],[T+"2362",2351,[[T+"2431",12]]],[T+"2363",2352,[[T+"2431",10]]]],A,V+"Bee_armor",[bee],[deer,skel,slime,wall],"여왕벌 이후 소환 피해와 미니언 운용 대안"],
- ["rogue","설원 불한당 로그 방어구",[[C+"SnowRuffianMask",3352,[[T+"2503",10],[T+"225",4],[T+"5070",1]]],[C+"SnowRuffianChestplate",3353,[[T+"2503",20],[T+"225",6],[T+"5070",2]]],[C+"SnowRuffianGreaves",3354,[[T+"2503",15],[T+"225",5],[T+"5070",1]]]],A,W+"Snow_Ruffian_armor",[],batchEarly,"초기 로그 전용 제작 대안"],
+ ["ranged","설원의 무법자 원거리 방어구",[[C+"SnowRuffianMask",3352,[[T+"2503",10],[T+"225",4],[T+"5070",1]]],[C+"SnowRuffianChestplate",3353,[[T+"2503",20],[T+"225",6],[T+"5070",2]]],[C+"SnowRuffianGreaves",3354,[[T+"2503",15],[T+"225",5],[T+"5070",1]]]],A,W+"Snow_Ruffian_armor",[],batchEarly,"초기 원거리 전용 제작 대안 · 2.1 이후 직업 변경"],
  ["melee","거북 근접 방어구",[[T+"1316",2516,[[T+"1006",12],[T+"1328",1]]],[T+"1317",2517,[[T+"1006",24],[T+"1328",1]]],[T+"1318",2518,[[T+"1006",18],[T+"1328",1]]]],"Terraria/MythrilAnvil",V+"Turtle_armor",[wall],[clone,plantera,...batchLateHard],"기계 보스 3종 이후 녹조류와 거북 등껍질 · 방어 중심 대안"]
 ];
 for(const [job,label,parts,station,url,gates,targets,note] of batchArmor){
