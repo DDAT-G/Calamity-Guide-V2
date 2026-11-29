@@ -1,0 +1,1087 @@
+{
+  "schema": 1,
+  "version": "2.2.4",
+  "source": "Original tooltips.json (owner+key for Calamity, vanilla IDs stable); catalog recipe shards; existing acquisition proof registry",
+  "counts": {
+    "added": 30,
+    "previous": 142,
+    "current": 172
+  },
+  "rows": [
+    {
+      "id": "CalamityMod/AscendantInsignia",
+      "rid": 3127,
+      "role": "speed",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "날개 비행 시간 +4%, 이동·점프 속도 +15%, 가속 강화 · 단축키로 1.5초 무한 비행(재사용 4초)",
+      "family": "insignia",
+      "rank": 2,
+      "secondary": [
+        "flight"
+      ],
+      "tags": [
+        "moveSpeed",
+        "wingFlight",
+        "ascent"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Ascendant_Insignia",
+      "ingredients": [
+        [
+          "Terraria/items/4989",
+          1
+        ],
+        [
+          "CalamityMod/EffulgentFeather",
+          5
+        ],
+        [
+          "CalamityMod/DivineGeode",
+          5
+        ],
+        [
+          "Terraria/items/575",
+          10
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/AureateBooster",
+      "rid": 3222,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공 · 위 키로 빠르게 상승",
+      "family": "wings",
+      "rank": 2,
+      "secondary": [
+        "vertical"
+      ],
+      "tags": [
+        "wingFlight",
+        "ascent"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Aureate_Booster",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "CalamityMod/PerennialBar",
+          10
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/DeadshotBrooch",
+      "rid": 3143,
+      "role": "offense",
+      "jobs": [
+        "ranged"
+      ],
+      "reason": "원거리 피해 +12%, 치명타 +7%, 탄약 소모 확률 -20% · 단축키로 현재 탄종의 탄약 순서 변경",
+      "family": "emblem",
+      "rank": 2,
+      "secondary": [],
+      "tags": [
+        "rangedDamage",
+        "rangedCrit",
+        "ammoSave"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Deadshot_Brooch",
+      "ingredients": [
+        [
+          "Terraria/items/491",
+          1
+        ],
+        [
+          "CalamityMod/CoreofCalamity",
+          2
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/ElementalGauntlet",
+      "rid": 3151,
+      "role": "offense",
+      "jobs": [
+        "melee"
+      ],
+      "reason": "근접 피해·속도 +15%, 치명타 +5%, 트루 밀리 피해 +20% · 자동 공격, 크기, 넉백 및 원소 혼합 디버프 · 하위 아이템 중첩 불가",
+      "family": "glove",
+      "rank": 6,
+      "secondary": [],
+      "tags": [
+        "meleeDamage",
+        "meleeSpeed",
+        "meleeCrit",
+        "trueMeleeDamage",
+        "meleeDebuff"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Elemental_Gauntlet",
+      "ingredients": [
+        [
+          "Terraria/items/1343",
+          1
+        ],
+        [
+          "CalamityMod/AscendantSpiritEssence",
+          4
+        ]
+      ],
+      "tile": "CalamityMod/CalamityMod/CosmicAnvil",
+      "requiresAny": [
+        "CalamityMod/CosmicAnvilItem"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/ExodusWings",
+      "rid": 3223,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공 · 엠피리언(최고천) 방어구 장착 시 전용 버프",
+      "family": "wings",
+      "rank": 2,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Exodus_Wings",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "CalamityMod/MeldBlob",
+          14
+        ],
+        [
+          "Terraria/items/3467",
+          10
+        ]
+      ],
+      "tile": "Terraria/LunarCraftingStation",
+      "requiresAny": [
+        "Terraria/items/3549"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/MOAB",
+      "rid": 3225,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행·빠른 상승·점프 속도 +32%·자동 점프 및 3종 추가 점프 · 제트팩 효과 끄기 가능",
+      "family": "wings",
+      "rank": 2,
+      "secondary": [
+        "vertical"
+      ],
+      "tags": [
+        "wingFlight",
+        "ascent",
+        "doubleJump"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/MOAB",
+      "ingredients": [
+        [
+          "Terraria/items/2423",
+          1
+        ],
+        [
+          "Terraria/items/5331",
+          1
+        ],
+        [
+          "Terraria/items/748",
+          1
+        ],
+        [
+          "Terraria/items/547",
+          1
+        ],
+        [
+          "Terraria/items/548",
+          1
+        ],
+        [
+          "Terraria/items/549",
+          1
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/NecklaceofVexation",
+      "rid": 3173,
+      "role": "offense",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "잃은 체력에 따라 피해 최대 +30% · 모든 공격에 맹독 부여, 낮은 체력을 일부러 유지하지 말 것",
+      "family": "emblem",
+      "rank": 2,
+      "secondary": [],
+      "tags": [
+        "damage",
+        "lowHealthDamage",
+        "venom"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Necklace_of_Vexation",
+      "ingredients": [
+        [
+          "Terraria/items/935",
+          1
+        ],
+        [
+          "CalamityMod/PerennialBar",
+          10
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/Nucleogenesis",
+      "rid": 3174,
+      "role": "summon",
+      "jobs": [
+        "summon"
+      ],
+      "reason": "최대 미니언 슬롯 +4, 소환 피해 +15%, 소환 넉백 및 추가 불꽃·디버프 · 하위 아이템 중첩 불가",
+      "family": "battery",
+      "rank": 5,
+      "secondary": [],
+      "tags": [
+        "minionCapacity",
+        "summonDamage",
+        "minionExtraHit"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Nucleogenesis",
+      "ingredients": [
+        [
+          "CalamityMod/StarTaintedGenerator",
+          1
+        ],
+        [
+          "CalamityMod/StatisCurse",
+          1
+        ],
+        [
+          "CalamityMod/AscendantSpiritEssence",
+          4
+        ]
+      ],
+      "tile": "CalamityMod/CalamityMod/CosmicAnvil",
+      "requiresAny": [
+        "CalamityMod/CosmicAnvilItem"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/OrnateShield",
+      "rid": 3176,
+      "role": "dash",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "돌진 제공 · 돌진으로 적을 들이받을 때 피해 없이 통과 가능",
+      "family": "dash",
+      "rank": 2,
+      "secondary": [
+        "survival"
+      ],
+      "tags": [
+        "dash"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Ornate_Shield",
+      "ingredients": [
+        [
+          "CalamityMod/CryonicBar",
+          12
+        ],
+        [
+          "Terraria/items/502",
+          20
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/RadiantOoze",
+      "rid": 3184,
+      "role": "survival",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "잃은 체력에 비례하여 체력 재생 +0.5~+2.5",
+      "family": "regen",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "lifeRegen"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Radiant_Ooze",
+      "ingredients": [
+        [
+          "CalamityMod/BlightedGel",
+          45
+        ],
+        [
+          "CalamityMod/PurifiedGel",
+          15
+        ]
+      ],
+      "tile": "Terraria/Anvils",
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/ShieldoftheHighRuler",
+      "rid": 3191,
+      "role": "dash",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "최대 체력 +10, 넉백·다수 디버프 면역, 강화 돌진 · 마주 보는 투사체 피해 15% 감소",
+      "family": "dash",
+      "rank": 3,
+      "secondary": [
+        "survival"
+      ],
+      "tags": [
+        "dash",
+        "knockbackImmunity",
+        "projectileDamageReduction"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Shield_of_the_High_Ruler",
+      "ingredients": [
+        [
+          "Terraria/items/3097",
+          1
+        ],
+        [
+          "Terraria/items/156",
+          1
+        ],
+        [
+          "CalamityMod/LifeAlloy",
+          4
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "CalamityMod/StarlightWings",
+      "rid": 3230,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공",
+      "family": "wings",
+      "rank": 2,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://calamitymod.wiki.gg/wiki/Starlight_Wings",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "CalamityMod/CryonicBar",
+          10
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/1301",
+      "rid": 2928,
+      "role": "offense",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "공격력 +10%, 치명타 확률 +8% (정적 툴팁)",
+      "family": "emblem",
+      "rank": 2,
+      "secondary": [],
+      "tags": [
+        "damage",
+        "crit"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Destroyer_Emblem",
+      "ingredients": [
+        [
+          "Terraria/items/935",
+          1
+        ],
+        [
+          "Terraria/items/1248",
+          1
+        ]
+      ],
+      "tile": "Terraria/TinkerersWorkbench",
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/3991",
+      "rid": 2836,
+      "role": "mana",
+      "jobs": [
+        "magic"
+      ],
+      "reason": "마나 소모율 -8%, 마나 포션 자동 사용, 어그로 감소",
+      "family": "manaFlower",
+      "rank": 2,
+      "secondary": [],
+      "tags": [
+        "manaCost",
+        "autoManaPotion"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Arcane_Flower",
+      "ingredients": [
+        [
+          "Terraria/items/555",
+          1
+        ],
+        [
+          "Terraria/items/3015",
+          1
+        ]
+      ],
+      "tile": "Terraria/TinkerersWorkbench",
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/3998",
+      "rid": 2831,
+      "role": "survival",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "넉백 면역 · 체력 25% 이상이면 팀원 피해 25% 흡수 · 어그로 증가, 솔로에서는 팀 효과 없음",
+      "family": "shield",
+      "rank": 2,
+      "secondary": [],
+      "tags": [
+        "knockbackImmunity",
+        "teamDamageRedirect"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Hero_Shield",
+      "ingredients": [
+        [
+          "Terraria/items/938",
+          1
+        ],
+        [
+          "Terraria/items/3016",
+          1
+        ]
+      ],
+      "tile": "Terraria/TinkerersWorkbench",
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/4006",
+      "rid": 2834,
+      "role": "offense",
+      "jobs": [
+        "ranged"
+      ],
+      "reason": "화살 피해 +10%, 탄속 증가, 20% 화살 절약, 어그로 감소",
+      "family": "quiver",
+      "rank": 2,
+      "secondary": [],
+      "tags": [
+        "arrowWeapon",
+        "arrowDamage",
+        "ammoSave"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Stalker%27s_Quiver",
+      "ingredients": [
+        [
+          "Terraria/items/1321",
+          1
+        ],
+        [
+          "Terraria/items/3015",
+          1
+        ]
+      ],
+      "tile": "Terraria/TinkerersWorkbench",
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/1165",
+      "rid": 2616,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공",
+      "family": "wings",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Bat_Wings",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/1520",
+          1
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/1866",
+      "rid": 2622,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공 · 아래 키 호버링",
+      "family": "wings",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Hoverboard",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/1552",
+          18
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/3468",
+      "rid": 2623,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공",
+      "family": "wings",
+      "rank": 3,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Solar_Wings",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/3458",
+          14
+        ],
+        [
+          "Terraria/items/3467",
+          10
+        ]
+      ],
+      "tile": "Terraria/LunarCraftingStation",
+      "requiresAny": [
+        "Terraria/items/3549"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/3469",
+      "rid": 2624,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공 · 아래 키 호버링",
+      "family": "wings",
+      "rank": 3,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Vortex_Booster",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/3456",
+          14
+        ],
+        [
+          "Terraria/items/3467",
+          10
+        ]
+      ],
+      "tile": "Terraria/LunarCraftingStation",
+      "requiresAny": [
+        "Terraria/items/3549"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/3470",
+      "rid": 2625,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공 · 아래 키 호버링",
+      "family": "wings",
+      "rank": 3,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Nebula_Mantle",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/3457",
+          14
+        ],
+        [
+          "Terraria/items/3467",
+          10
+        ]
+      ],
+      "tile": "Terraria/LunarCraftingStation",
+      "requiresAny": [
+        "Terraria/items/3549"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/3471",
+      "rid": 2626,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공",
+      "family": "wings",
+      "rank": 3,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Stardust_Wings",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/3459",
+          14
+        ],
+        [
+          "Terraria/items/3467",
+          10
+        ]
+      ],
+      "tile": "Terraria/LunarCraftingStation",
+      "requiresAny": [
+        "Terraria/items/3549"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/492",
+      "rid": 2609,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공",
+      "family": "wings",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Demon_Wings",
+      "ingredients": [
+        [
+          "Terraria/items/320",
+          10
+        ],
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/521",
+          15
+        ]
+      ],
+      "tile": "Terraria/Anvils",
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/493",
+      "rid": 2608,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공",
+      "family": "wings",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Angel_Wings",
+      "ingredients": [
+        [
+          "Terraria/items/320",
+          10
+        ],
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/520",
+          15
+        ]
+      ],
+      "tile": "Terraria/Anvils",
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/749",
+      "rid": 2612,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공",
+      "family": "wings",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Butterfly_Wings",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/1611",
+          1
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/823",
+      "rid": 2620,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공",
+      "family": "wings",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "wingFlight"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Spectre_Wings",
+      "ingredients": [
+        [
+          "Terraria/items/575",
+          20
+        ],
+        [
+          "Terraria/items/3261",
+          10
+        ]
+      ],
+      "tile": "Terraria/MythrilAnvil",
+      "requiresAny": [
+        "Terraria/items/525",
+        "Terraria/items/1220"
+      ],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/748",
+      "rid": null,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "비행 및 활공 · 위 키 빠른 상승 · 스팀펑커 구매 조건 확인",
+      "family": "wings",
+      "rank": 1,
+      "secondary": [
+        "vertical"
+      ],
+      "tags": [
+        "wingFlight",
+        "ascent"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Jetpack",
+      "ingredients": [],
+      "tile": null,
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/934",
+      "rid": null,
+      "role": "flight",
+      "jobs": [
+        "melee",
+        "ranged",
+        "magic",
+        "summon",
+        "rogue"
+      ],
+      "reason": "몇 초간 체공 · 일반 날개와 동일한 지속 비행은 아님",
+      "family": "carpet",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "hover"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Flying_Carpet",
+      "ingredients": [],
+      "tile": null,
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/536",
+      "rid": null,
+      "role": "offense",
+      "jobs": [
+        "melee"
+      ],
+      "reason": "근접 넉백 및 무기 크기 증가",
+      "family": "glove",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "meleeKnockback",
+        "meleeSize"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Titan_Glove",
+      "ingredients": [],
+      "tile": null,
+      "requiresAny": [],
+      "stack": 1
+    },
+    {
+      "id": "Terraria/items/2219",
+      "rid": null,
+      "role": "mana",
+      "jobs": [
+        "magic"
+      ],
+      "reason": "마나 별 수집 범위 증가",
+      "family": "manaPickup",
+      "rank": 1,
+      "secondary": [],
+      "tags": [
+        "manaPickup"
+      ],
+      "source": "https://terraria.wiki.gg/wiki/Celestial_Magnet",
+      "ingredients": [],
+      "tile": null,
+      "requiresAny": [],
+      "stack": 1
+    }
+  ],
+  "limitations": [
+    "Static tooltip values not gameplay measurements; same-family and hybrid restrictions are conservative recommendation exclusions, not all equip bans. Full actual catalog CI pending."
+  ]
+}
