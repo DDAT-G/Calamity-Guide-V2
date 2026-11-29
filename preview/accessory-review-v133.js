@@ -205,6 +205,8 @@ const effects={
  [C+"AmalgamatedBrain"]:["피격 대응 효과",["onHitRetaliation"],W+"Amalgamated_Brain"]
 
 };
+const integratedAccessoryEffects={"CalamityMod/AscendantInsignia":["날개 비행 시간 +4%, 이동·점프 속도 +15%, 가속 강화 · 단축키로 1.5초 무한 비행(재사용 4초)",["moveSpeed","wingFlight","ascent"],"https://calamitymod.wiki.gg/wiki/Ascendant_Insignia"],"CalamityMod/AureateBooster":["비행 및 활공 · 위 키로 빠르게 상승",["wingFlight","ascent"],"https://calamitymod.wiki.gg/wiki/Aureate_Booster"],"CalamityMod/DeadshotBrooch":["원거리 피해 +12%, 치명타 +7%, 탄약 소모 확률 -20% · 단축키로 현재 탄종의 탄약 순서 변경",["rangedDamage","rangedCrit","ammoSave"],"https://calamitymod.wiki.gg/wiki/Deadshot_Brooch"],"CalamityMod/ElementalGauntlet":["근접 피해·속도 +15%, 치명타 +5%, 트루 밀리 피해 +20% · 자동 공격, 크기, 넉백 및 원소 혼합 디버프 · 하위 아이템 중첩 불가",["meleeDamage","meleeSpeed","meleeCrit","trueMeleeDamage","meleeDebuff"],"https://calamitymod.wiki.gg/wiki/Elemental_Gauntlet"],"CalamityMod/ExodusWings":["비행 및 활공 · 엠피리언(최고천) 방어구 장착 시 전용 버프",["wingFlight"],"https://calamitymod.wiki.gg/wiki/Exodus_Wings"],"CalamityMod/MOAB":["비행·빠른 상승·점프 속도 +32%·자동 점프 및 3종 추가 점프 · 제트팩 효과 끄기 가능",["wingFlight","ascent","doubleJump"],"https://calamitymod.wiki.gg/wiki/MOAB"],"CalamityMod/NecklaceofVexation":["잃은 체력에 따라 피해 최대 +30% · 모든 공격에 맹독 부여, 낮은 체력을 일부러 유지하지 말 것",["damage","lowHealthDamage","venom"],"https://calamitymod.wiki.gg/wiki/Necklace_of_Vexation"],"CalamityMod/Nucleogenesis":["최대 미니언 슬롯 +4, 소환 피해 +15%, 소환 넉백 및 추가 불꽃·디버프 · 하위 아이템 중첩 불가",["minionCapacity","summonDamage","minionExtraHit"],"https://calamitymod.wiki.gg/wiki/Nucleogenesis"],"CalamityMod/OrnateShield":["돌진 제공 · 돌진으로 적을 들이받을 때 피해 없이 통과 가능",["dash"],"https://calamitymod.wiki.gg/wiki/Ornate_Shield"],"CalamityMod/RadiantOoze":["잃은 체력에 비례하여 체력 재생 +0.5~+2.5",["lifeRegen"],"https://calamitymod.wiki.gg/wiki/Radiant_Ooze"],"CalamityMod/ShieldoftheHighRuler":["최대 체력 +10, 넉백·다수 디버프 면역, 강화 돌진 · 마주 보는 투사체 피해 15% 감소",["dash","knockbackImmunity","projectileDamageReduction"],"https://calamitymod.wiki.gg/wiki/Shield_of_the_High_Ruler"],"CalamityMod/StarlightWings":["비행 및 활공",["wingFlight"],"https://calamitymod.wiki.gg/wiki/Starlight_Wings"],"Terraria/items/1301":["공격력 +10%, 치명타 확률 +8% (정적 툴팁)",["damage","crit"],"https://terraria.wiki.gg/wiki/Destroyer_Emblem"],"Terraria/items/3991":["마나 소모율 -8%, 마나 포션 자동 사용, 어그로 감소",["manaCost","autoManaPotion"],"https://terraria.wiki.gg/wiki/Arcane_Flower"],"Terraria/items/3998":["넉백 면역 · 체력 25% 이상이면 팀원 피해 25% 흡수 · 어그로 증가, 솔로에서는 팀 효과 없음",["knockbackImmunity","teamDamageRedirect"],"https://terraria.wiki.gg/wiki/Hero_Shield"],"Terraria/items/4006":["화살 피해 +10%, 탄속 증가, 20% 화살 절약, 어그로 감소",["arrowWeapon","arrowDamage","ammoSave"],"https://terraria.wiki.gg/wiki/Stalker%27s_Quiver"],"Terraria/items/1165":["비행 및 활공",["wingFlight"],"https://terraria.wiki.gg/wiki/Bat_Wings"],"Terraria/items/1866":["비행 및 활공 · 아래 키 호버링",["wingFlight"],"https://terraria.wiki.gg/wiki/Hoverboard"],"Terraria/items/3468":["비행 및 활공",["wingFlight"],"https://terraria.wiki.gg/wiki/Solar_Wings"],"Terraria/items/3469":["비행 및 활공 · 아래 키 호버링",["wingFlight"],"https://terraria.wiki.gg/wiki/Vortex_Booster"],"Terraria/items/3470":["비행 및 활공 · 아래 키 호버링",["wingFlight"],"https://terraria.wiki.gg/wiki/Nebula_Mantle"],"Terraria/items/3471":["비행 및 활공",["wingFlight"],"https://terraria.wiki.gg/wiki/Stardust_Wings"],"Terraria/items/492":["비행 및 활공",["wingFlight"],"https://terraria.wiki.gg/wiki/Demon_Wings"],"Terraria/items/493":["비행 및 활공",["wingFlight"],"https://terraria.wiki.gg/wiki/Angel_Wings"],"Terraria/items/749":["비행 및 활공",["wingFlight"],"https://terraria.wiki.gg/wiki/Butterfly_Wings"],"Terraria/items/823":["비행 및 활공",["wingFlight"],"https://terraria.wiki.gg/wiki/Spectre_Wings"],"Terraria/items/748":["비행 및 활공 · 위 키 빠른 상승 · 스팀펑커 구매 조건 확인",["wingFlight","ascent"],"https://terraria.wiki.gg/wiki/Jetpack"],"Terraria/items/934":["몇 초간 체공 · 일반 날개와 동일한 지속 비행은 아님",["hover"],"https://terraria.wiki.gg/wiki/Flying_Carpet"],"Terraria/items/536":["근접 넉백 및 무기 크기 증가",["meleeKnockback","meleeSize"],"https://terraria.wiki.gg/wiki/Titan_Glove"],"Terraria/items/2219":["마나 별 수집 범위 증가",["manaPickup"],"https://terraria.wiki.gg/wiki/Celestial_Magnet"]};
+Object.assign(effects,integratedAccessoryEffects);
 const sharedSource=W+"Vanilla_changes";
 function create(D,legacy,index){
  const records=Object.create(null);
@@ -218,7 +220,7 @@ function create(D,legacy,index){
   const base={item:id,kind:p.kind,source:p.source,allBosses:arr(p.prerequisites),anyBosses:arr(p.any),minMechs:p.minMechs||0,worlds:p.worlds||legacy.worlds,
    flags:uniq([...(localFlags[id]||[]),...(gear&&id===C+"BloodOrb"?["bloodMoon"]:[]),...(arr(p.tiles).includes("Terraria/TinkerersWorkbench")?["goblinArmy","tinkerer","workshop"]:[])]),evil:localEvil[id]||null,lootConditions:p.exactConditions||null,materials:[],recipe:null,note:p.note};
   const conversion=p.conversion?[{...base,kind:"conversion",source:p.conversion.source,allBosses:[],anyBosses:[],minMechs:0,flags:["goblinArmy","tinkerer","workshop","graveyard"],recipe:p.conversion.rid,materials:[{quantity:1,choices:[{id:p.conversion.material,routes:routes(p.conversion.material,next,gear)}]}]}]:[];
-  if(gear&&p.requiresAny?.length)base.materials.push({quantity:null,choices:p.requiresAny.map(k=>({id:k,routes:routes(k,next,gear)}))});
+  if((gear||integratedAccessoryEffects[id])&&p.requiresAny?.length)base.materials.push({quantity:null,choices:p.requiresAny.map(k=>({id:k,routes:routes(k,next,gear)}))});
   if(p.kind!=="recipe")return [base,...conversion];
   return [p,...(p.alternate?[p.alternate]:[])].map(q=>{
    const recipe=D.recipes[q.rid];
@@ -263,7 +265,7 @@ function create(D,legacy,index){
  {a:T+"3224",b:C+"BloodyWormScarf",kind:"effect-stacks",effect:"피해 감소 효과 중첩 가능 · 칼라미티 피해 감소 계산 규칙 별도",source:W+"Bloody_Worm_Scarf"},
  {a:T+"159",b:T+"2423",kind:"effect-stacks",effect:"점프 보너스 중첩 (바닐라 문서 기준)",source:V+"Shiny_Red_Balloon",scope:"vanilla-reference"}
  ];
- const wings=[C+"SkylineWings",T+"761",T+"785",C+"HadalMantle",T+"2609",T+"4954",C+"ElysianWings",C+"TarragonWings",C+"SilvaWings",C+"WingsofRebirth"];
+ const wings=Object.keys(legacy.accessoryMeta).filter(k=>legacy.accessoryMeta[k].family==='wings'&&![C+'MoonWalkers',C+'VoidStriders',C+'SeraphTracers',C+'MOAB'].includes(k));
  for(let i=0;i<wings.length;i++)for(let j=i+1;j<wings.length;j++)relationships.push({a:wings[i],b:wings[j],kind:"equip-conflict",effect:"날개 동시 장착 제한",source:W+"Wings"});
  // Hybrid movement gear is recommended in its wing-enabled default form; do not treat the toggle as an unconditional equip ban.
  const hybrids=[C+"MoonWalkers",C+"VoidStriders",C+"SeraphTracers"].filter(k=>legacy.accessoryMeta[k]);
@@ -277,6 +279,13 @@ function create(D,legacy,index){
   const family=legacy.accessoryMeta[b].family;
   if((a===C+"AngelTreads"&&["boots","harpyRing"].includes(family))||(a!==C+"AngelTreads"&&["jump","balloon"].includes(family)))relationships.push({a,b,kind:"family-conservative",effect:"이동 하위 효과 중복 검토 전 보수적으로 교체 추천",source:W+"Movement_Accessories"});
  }
+ // Tooltip explicitly states descendant nonstacking, not equipment ban.
+ for(const b of [C+'StarTaintedGenerator',C+'StatisCurse',C+'StatisBlessing',C+'StarbusterCore',C+'NuclearFuelRod',C+'VoltaicJelly',C+'JellyChargedBattery',T+'1864',T+'1845',T+'1158',C+'TheFirstShadowflame'])relationships.push({a:C+'Nucleogenesis',b,kind:'effect-nonstack',effect:'하위 소환 장신구 효과 중첩 제한 · 장착 금지와 구분',source:W+'Nucleogenesis'});
+ for(const b of [T+'211',T+'536',T+'897',T+'936',T+'1343',T+'1322'])relationships.push({a:C+'ElementalGauntlet',b,kind:'effect-nonstack',effect:'하위 근접 장신구 효과 중첩 제한',source:W+'Elemental_Gauntlet'});
+ for(const b of Object.keys(legacy.accessoryMeta).filter(k=>k!==C+'MOAB'&&['wings','jump','balloon'].includes(legacy.accessoryMeta[k].family)))relationships.push({a:C+'MOAB',b,kind:'family-conservative',effect:'제트팩 활성 또는 하위 점프 효과 중복 · 끄기 옵션 고려, 보수적 추천 제외',source:W+'MOAB'});
+ for(const b of Object.keys(legacy.accessoryMeta).filter(k=>k!==C+'ShieldoftheHighRuler'&&['shield','dash'].includes(legacy.accessoryMeta[k].family)))relationships.push({a:C+'ShieldoftheHighRuler',b,kind:'family-conservative',effect:'돌진·넉백 면역 중복 가능성 · 보수적 추천 제외',source:W+'Shield_of_the_High_Ruler'});
+ for(const b of [T+'555',T+'4000',T+'4001'])relationships.push({a:T+'3991',b,kind:'family-conservative',effect:'자동 마나 포션 및 마나 소비 감소 중복 검토 전 보수적 제외',source:V+'Arcane_Flower'});
+ for(const b of [T+'1321',T+'4002'])relationships.push({a:T+'4006',b,kind:'family-conservative',effect:'화살집 효과 중첩 실측 전 보수적 제외',source:V+'Stalker%27s_Quiver'});
  const heldEffects={
  [C+"RuinMedallion"]:["스텔스 일격에 필요한 스텔스 감소",["stealthCost"],W+"Ruin_Medallion"],
  [C+"BloodyWormScarf"]:["근접 공격 및 피해 감소 보조",["meleeDamage","damageReduction"],W+"Bloody_Worm_Scarf"],
@@ -327,7 +336,7 @@ function create(D,legacy,index){
   return choose(rec.routes.map(one));
  }
  function label(k){return flagInfo[k]?.label||(k==="boss-route"?"선행 보스 조건":null)||(k==="evil:corruption"?"오염지대 획득 경로":k==="evil:crimson"?"진홍지대 획득 경로":k==="material-route"?"재료 세부 획득 경로":k);}
- function weaponFit(id,job,type="any"){if(type==="any")return true;if(job==="ranged"&&[T+"1321",T+"4002"].includes(id))return type==="arrow"||type==="stake";return true;}
+ function weaponFit(id,job,type="any"){if(type==="any")return true;if(job==="ranged"&&[T+"1321",T+"4002",T+"4006"].includes(id))return type==="arrow"||type==="stake";return true;}
  return {records,held,relationships,pair,recommendationPair,details,evaluate,evaluateGear,label,weaponFit,flags:flagInfo};
 }
 root.accessoryReviewV133={create};
