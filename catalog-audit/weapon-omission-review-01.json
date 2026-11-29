@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "version": "2.2.4",
+  "source": "Original game_ko.zip and tooltips.json inspected in this turn; existing CI route evidence from weapon-omission-queue.json.",
+  "sourceHashes": {
+    "game_ko": "7e63a975df9785adb5bbfddfa920cea85c5e0e9765efa276418b4330a706833e",
+    "tooltips": "483a905a7e866cdb5c0e80b8c7c1c827c391af35862794aa9ddbc62222e0c582"
+  },
+  "contentCommit": "05af1a6d58d548753f08219ca94ed6c65ef4dabe",
+  "counts": {
+    "reviewed": 27,
+    "added": 24,
+    "bossWeaponPairs": 73,
+    "excluded": 3
+  },
+  "rows": [
+    {
+      "id": "CalamityMod/InfernalRift",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "적중 시 추가 칼날 생성 · 스코리아 주괴 제작 조건",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/Lucrecia",
+      "job": "melee",
+      "damageClass": "Terraria/MeleeDamageClass",
+      "bosses": [
+        "CalamityMod/PlaguebringerGoliath",
+        "Terraria/npcs/636",
+        "Terraria/npcs/370",
+        "CalamityMod/RavagerBody"
+      ],
+      "note": "검신 타격으로 에너지 충전, 우클릭 혜성 · 접촉 위험 고려",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/PhantasmalFury",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/OldDuke",
+        "CalamityMod/DevourerofGodsHead"
+      ],
+      "note": "폭발 후 분열하는 환영 구체 · 파멸의 영혼 제작 조건",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/ProfanedPartisan",
+      "job": "rogue",
+      "damageClass": "CalamityMod/RogueDamageClass",
+      "bosses": [
+        "CalamityMod/ProfanedGuardianCommander",
+        "CalamityMod/Dragonfolly",
+        "CalamityMod/Providence"
+      ],
+      "note": "명중 시 작은 창 생성 · 스텔스 타격 후 별 파편",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/ShadowboltStaff",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/OldDuke",
+        "CalamityMod/DevourerofGodsHead"
+      ],
+      "note": "반사 및 관통 시 피해가 증가하는 광선 · 열린 아레나에서는 반사 이점 제한",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/TheBallista",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "CalamityMod/Anahita",
+        "CalamityMod/AstrumAureus",
+        "Terraria/npcs/245"
+      ],
+      "note": "나무 화살을 방어력 감소 및 파편을 발생시키는 거대 화살로 변환",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/UltraLiquidator",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/ProfanedGuardianCommander",
+        "CalamityMod/Dragonfolly",
+        "CalamityMod/Providence"
+      ],
+      "note": "적중 시 추가 칼날 생성 · 문 로드 이후 제작 경로",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/Vega",
+      "job": "rogue",
+      "damageClass": "CalamityMod/RogueDamageClass",
+      "bosses": [
+        "CalamityMod/OldDuke",
+        "CalamityMod/DevourerofGodsHead"
+      ],
+      "note": "별 파편 및 스타버스트 생성, 20개 소모 우클릭 스텔스 공격",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/VenusianTrident",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/OldDuke",
+        "CalamityMod/DevourerofGodsHead"
+      ],
+      "note": "폭발 후 불과 용암 파편 · 폴터가스트 및 시그너스 선행 조건",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/113",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/SlimeGodCore",
+        "Terraria/npcs/113"
+      ],
+      "note": "조종 가능한 미사일 · 던전 상자 획득, 상위 무기 제작 전 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/1130",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "Terraria/npcs/35",
+        "CalamityMod/SlimeGodCore",
+        "Terraria/npcs/113"
+      ],
+      "note": "소모성 폭발 및 벌 공격 · 여왕벌 선행 보상, 충분한 수량 필요",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/1256",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/50",
+        "CalamityMod/DesertScourgeHead",
+        "Terraria/npcs/4",
+        "CalamityMod/Crabulon"
+      ],
+      "note": "피의 비 구름 지속 공격 · 진홍지대 획득 경로 및 보조 공격용",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/1444",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/Anahita",
+        "CalamityMod/AstrumAureus",
+        "Terraria/npcs/245"
+      ],
+      "note": "벽에서 반사되는 광선 · 플랜테라 이후 던전",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/1445",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/Anahita",
+        "CalamityMod/AstrumAureus",
+        "Terraria/npcs/245"
+      ],
+      "note": "지옥불 폭발 화염구 · 플랜테라 이후 던전",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/1446",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/Anahita",
+        "CalamityMod/AstrumAureus",
+        "Terraria/npcs/245"
+      ],
+      "note": "표적을 추격하는 영혼 · 플랜테라 이후 던전",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/157",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "CalamityMod/SlimeGodCore",
+        "Terraria/npcs/113"
+      ],
+      "note": "물줄기 공격 · 일반 시드 던전 상자 경로, 공격 거리 고려",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/164",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "CalamityMod/SlimeGodCore",
+        "Terraria/npcs/113"
+      ],
+      "note": "총알을 사용하는 권총 · 피닉스 블래스터 제작 전 임시 대안",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/273",
+      "job": "melee",
+      "damageClass": "CalamityMod/TrueMeleeDamageClass",
+      "bosses": [
+        "Terraria/npcs/113",
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen"
+      ],
+      "note": "트루 밀리 피해 유형 · 정화된 젤 필요, 접촉 위험 고려",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/3069",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/50",
+        "CalamityMod/DesertScourgeHead"
+      ],
+      "note": "초기 작은 불꽃 공격 · 더 나은 무기를 얻기 전 임시 선택",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/3377",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/50",
+        "CalamityMod/DesertScourgeHead",
+        "Terraria/npcs/4",
+        "CalamityMod/Crabulon"
+      ],
+      "note": "호박석 지팡이 제작 대안 · 화석 및 호박 확보 필요",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/3787",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127"
+      ],
+      "note": "하드모드 제작 마법 무기 · 빛의 영혼 및 모루 필요",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/5147",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/50",
+        "CalamityMod/DesertScourgeHead",
+        "Terraria/npcs/4"
+      ],
+      "note": "작은 서리 공격 · 초기 제작 대안, 얼음 횃불 99개 필요",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/64",
+      "job": "magic",
+      "damageClass": "Terraria/MagicDamageClass",
+      "bosses": [
+        "Terraria/npcs/50",
+        "CalamityMod/DesertScourgeHead",
+        "Terraria/npcs/4",
+        "CalamityMod/Crabulon"
+      ],
+      "note": "가시 공격 · 오염지대 획득 경로, 짧은 사거리 고려",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "Terraria/items/682",
+      "job": "ranged",
+      "damageClass": "Terraria/RangedDamageClass",
+      "bosses": [
+        "Terraria/npcs/657",
+        "CalamityMod/Cryogen",
+        "Terraria/npcs/125",
+        "Terraria/npcs/134",
+        "Terraria/npcs/127"
+      ],
+      "note": "화살을 사용하는 골수 활 · 하드모드 스켈레톤 궁수 희귀 드롭",
+      "state": "added-pending-ci"
+    },
+    {
+      "id": "CalamityMod/ClaretCannon",
+      "state": "not-class-recommended",
+      "reason": "AverageDamageClass: class-neutral average of all damage modifiers. Do not mislabel as ranged; independent utility weapon presentation not yet supported."
+    },
+    {
+      "id": "Terraria/items/154",
+      "state": "not-class-recommended",
+      "reason": "RangedDamageClass, consumable bone. Keep as material and catalog entry; not a practical primary or alternate boss recommendation in reviewed stages."
+    },
+    {
+      "id": "Terraria/items/422",
+      "state": "not-class-recommended",
+      "reason": "DefaultDamageClass, biome conversion consumable; not a class combat weapon."
+    }
+  ],
+  "test": "Actual JS registration executed; all 73 targeted entries present. Real catalog regression pending. Not measured DPS or full candidate certification.",
+  "remaining": "149 other unique reachable omission candidates; 802 unreviewed acquisition routes in original inventory; counts overlap and are not proven errors."
+}
