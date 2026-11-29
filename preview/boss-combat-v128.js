@@ -385,7 +385,7 @@ function renderEarly(p,r,e,pilot=false){
  armorGroup('직업 전용 방어구 · 우선 추천',classArmor,'class','현재 직업의 전용 세트를 먼저 비교하세요. 세트 순서는 진행도 기준 후보이며 실측 성능 순위가 아닙니다.');
  if(commonArmor.length)armorGroup('공용 방어구 · 생존·기동 등 대안',commonArmor,'common','직업 공격 세트를 대체하는 기본 추천이 아닙니다. 생존·기동 또는 직업 전용 장비가 없는 경우에만 비교하세요.');
  if(unreviewedArmor.length)armorGroup('직업 적합성 검토 중',unreviewedArmor,'unreviewed','획득 경로만 확인된 후보입니다. 직업 전용 추천과 분리합니다.');
- card(gg,'버프 물약',e.buffs.filter(allowed));card(gg,'회복 물약',e.healing.filter(allowed));
+ card(gg,'공통 버프 물약',e.buffs.filter(allowed),'낚시·재료 수급에 따라 선택. 실제 보유를 보장하지 않습니다.');const ammoType=state.accessoryConditionsV133?.rangedWeapon||'any';const classPotions=(e.classBuffs?.[state.job]||[]).filter(id=>allowed(id)&&(id!=='Terraria/items/303'||['arrow','stake','any'].includes(ammoType)));if(classPotions.length)card(gg,'직업별 버프 물약',classPotions,'선택한 직업 및 탄종에 맞춘 준비 후보');card(gg,'회복 물약',e.healing.filter(allowed));
  }
  updateGear();
  const acc=add(gear,'div',undefined,'bc-sub');add(acc,'h3','직업별 장신구 슬롯 추천');
