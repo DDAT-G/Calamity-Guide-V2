@@ -27,7 +27,7 @@ function vendorRow(parent,v,rows){
  add(panel,'h2',D.npcs[v.id]?name(D.npcs[v.id]):v.label);add(panel,'p',v.arrival);if(D.npcs[v.id])ref(panel,'npcs',v.id,'생명체 도감');
  const table=add(panel,'div',undefined,'bc-gear-grid');
  for(const [en,price,condition] of rows){const card=add(table,'article',undefined,'bc-gear');const matches=names.get(en.toLowerCase())||[];const id=matches.length===1?matches[0]:null;
- catalogItem(card,id,id?name(D.items[id]):en);if(id)add(card,'small',en,'muted');else if(en!=='Any Pylon')add(card,'small','도감 연결 미확인','muted');add(card,'p','문서 가격: '+price);add(card,'p','판매 조건: '+condition); }
+ catalogItem(card,id,id?name(D.items[id]):en==='Any Pylon'?'해당 지형의 파일런':en);if(id)add(card,'small',en,'muted');else if(en==='Any Pylon'){add(card,'small','개별 상품이 아닌 지형별 조건에 따른 상품군 · 모든 파일런을 판매한다는 의미 아님','muted');}else if(en==='Music Box (Interlude 1)'){add(card,'small','현재 공략집의 도감 범위에 개별 등록 ID가 없음 · 음악 모드 구성 및 판매 조건 확인 필요','muted');official(card,W+'Music_Boxes','음악 상자 참고');}else add(card,'small','도감 연결 미확인','muted');add(card,'p','문서 가격: '+price);add(card,'p','판매 조건: '+condition); }
  if(!v.rows.length)add(panel,'p','인챈트 서비스의 별도 효과·가격 목록은 미검증입니다.','muted');
  official(panel,W+v.source,'상점 조건 참고 문서');
 }
