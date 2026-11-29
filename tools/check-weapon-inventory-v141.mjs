@@ -94,3 +94,28 @@ console.log(JSON.stringify({batchChecks,errors:0}));
  }
  assert.equal(reviewedPairs,omissionReview.counts.bossWeaponPairs);
  console.log(JSON.stringify({integratedOmissionReview:{items:omissionReview.counts.added,pairs:reviewedPairs,routeContexts,failures:0}}));
+
+ // Independent assertions for newly registered boss rewards, including removal of prerequisite.
+ const newBossRouteReview=JSON.parse(fs.readFileSync('catalog-audit/weapon-route-review-01.json','utf8'));
+ let newPairs=0,newContexts=0,negativeContexts=0;
+ for(const x of newBossRouteReview.rows){
+  assert.equal(L.proofs[x.id].npc,x.npc);assert.equal(L.proofs[x.id].bag,x.bag);
+  assert.ok(D.items[x.id]?.categories?.includes('weapon'));
+  for(const boss of x.targets){
+   const r=bosses[boss];assert.ok(r.weapons[x.job].farm.includes(x.id));assert.notEqual(boss,x.npc);
+   for(const job of L.jobs.filter(j=>j!==x.job))assert.ok(!Object.values(r.weapons[job]).flat().includes(x.id));
+   for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+    const ctx={boss,world,evil,cleared:r.allowed,flags};
+    assert.ok(L.proof(D,boss,x.id,world,new Set(),new Set(r.allowed)),x.id+' '+boss+' '+world);
+    assert.equal(R.evaluateGear(x.id,ctx).state,'route-ready',x.id+' '+boss+' '+world);
+    newContexts++;
+    if(x.npc!=='Terraria/npcs/113'){
+     assert.equal(R.evaluateGear(x.id,{...ctx,cleared:r.allowed.filter(k=>k!==x.npc)}).state,'blocked',x.id+' missing '+x.npc);
+     negativeContexts++;
+    }
+   }
+   newPairs++;
+  }
+ }
+ assert.equal(newPairs,newBossRouteReview.counts.pairs);
+ console.log(JSON.stringify({newBossRouteReview:{items:newBossRouteReview.rows.length,pairs:newPairs,contexts:newContexts,negativeContexts,failures:0}}));
