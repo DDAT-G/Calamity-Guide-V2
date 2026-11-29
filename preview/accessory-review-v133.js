@@ -3,6 +3,7 @@
 "use strict";
 const T="Terraria/items/", C="CalamityMod/", V="https://terraria.wiki.gg/wiki/", W="https://calamitymod.wiki.gg/wiki/";
 const flagInfo={
+ autohammer:{label:"플랜테라 이후 트러플 입주 및 자동망치 구매",source:V+"Autohammer"},
  pirateInvasion:{label:"하드모드 해적 침공 전투 가능",source:V+"Pirate_Invasion"},
  oldOnesArmyTier2:{label:"고대의 군단 2단계 오거 사냥 가능",source:V+"Old_One%27s_Army"},
 
@@ -37,6 +38,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"1729"]:["pumpkinMoon"],[T+"1552"]:["autohammer"],
  [T+"1159"]:["witchDoctor"],[T+"1160"]:["witchDoctor"],[T+"1161"]:["witchDoctor"],
  [T+"3052"]:["hardGoblinArmy"],[T+"3053"]:["hardGoblinArmy"],[T+"3054"]:["hardGoblinArmy"],
  [T+"2584"]:["pirateInvasion"],[T+"3852"]:["oldOnesArmyTier2"],[T+"3854"]:["oldOnesArmyTier2"],

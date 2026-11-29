@@ -371,7 +371,7 @@ function renderEarly(p,r,e,pilot=false){
  if(!actual.length&&!baseline.length)add(gearStatus,'p','현재 조건에서 검증된 무기가 없습니다. 선행 처치 상태와 월드 난이도를 확인하세요.','bc-note');
  add(gearStatus,'p','현재 목록은 2.2.4 도감에서 획득 경로가 검증된 일부 후보입니다. 전체 무기 누락 및 실전 적합성 재검토 진행 중이며 최적 세팅을 보장하지 않습니다.','bc-note');
  sourceLink(gearStatus,e.hardmode?'공식 하드모드 직업별 세팅 참고':'공식 하드모드 이전 직업별 세팅 참고','https://calamitymod.wiki.gg/wiki/Guide:Class_setups/'+(e.hardmode?'Hardmode':'Pre-Hardmode'));
- const availableArmor=e.armor[state.job].filter(a=>a.ids.length&&a.ids.every(allowed));
+ const availableArmor=e.armor[state.job].filter(a=>a.ids.length&&a.ids.every(allowed)&&early.armorWeaponFit(a,state.job,state.accessoryConditionsV133?.rangedWeapon||'any'));
  const classArmor=availableArmor.filter(a=>early.armorRole(a,state.job)==='class');
  const commonArmor=availableArmor.filter(a=>early.armorRole(a,state.job)==='common');
  const unreviewedArmor=availableArmor.filter(a=>early.armorRole(a,state.job)==='unreviewed');
@@ -435,8 +435,8 @@ function renderEarly(p,r,e,pilot=false){
   const weapon=add(label,'select');weapon.setAttribute('aria-label','주력 원거리 무기 유형');
   for(const [v,l] of [['any','미정·혼합 사용'],['arrow','활·화살 사용'],['stake','말뚝 사용'],['bullet','총기·총알 사용'],['other','기타 원거리 무기']]){const o=add(weapon,'option',l);o.value=v;}
   weapon.value=conditions.rangedWeapon||'any';
-  weapon.addEventListener('change',()=>{conditions.rangedWeapon=weapon.value;updateAccessories()});
-  add(acc,'p','화살집은 화살·말뚝 사용 무기에 맞는 후보입니다. 총기 등 다른 탄종을 선택하면 제외됩니다. 미정·혼합은 후보로만 표시합니다.','bc-note');
+  weapon.addEventListener('change',()=>{conditions.rangedWeapon=weapon.value;updateGear();updateAccessories()});
+  add(acc,'p','화살집과 쉬루마이트 머리 장비는 선택한 탄종에 맞춰 표시합니다. 미정·혼합에서는 각 탄종 후보를 구분해 비교하세요.','bc-note');
  }
  const routeStatus=id=>review?.evaluate(id,{boss:r.id,world:state.world,cleared,flags,evil:conditions.evil});
  function showRouteStatus(parent,id){

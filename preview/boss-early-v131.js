@@ -1291,6 +1291,33 @@ for(const [label,min,ore,bar,br,m,r,rog,ar] of hardTiers)for(const [i,j] of ["me
 for(const [job,head] of [["melee","559"],["ranged","553"],["magic","558"],["summon","4873"]])armorClass(T+head,job);
 for(const [job,[label,id]] of Object.entries(lunarArmor))armorClass(T+id,job);
 for(const [head,job] of [[T+"231","melee"],[T+"2370","summon"],[T+"1159","summon"],[C+"WulfrumHat","summon"],[C+"DesertProwlerHat","rogue"],[C+"TitanHeartMask","rogue"],[C+"EmpyreanMask","rogue"],[C+"GodSlayerHeadMelee","melee"],[C+"GodSlayerHeadRanged","ranged"],[C+"GodSlayerHeadRogue","rogue"],[C+"SilvaHeadMagic","magic"],[C+"SilvaHeadSummon","summon"]])armorClass(head,job);
+// V142-B: independently checked class sets, with exact recipe IDs from the shipped 2.2.4 catalog.
+proofs[T+"1729"]={kind:"segment",npc:N+"325",source:V+"Spooky_Wood",note:"플랜테라 이후 호박 달 탄식하는 나무 드롭 · 난이도별 수량",prerequisites:[plantera]};
+for(const [id,rid,n] of [["1832",1643,200],["1833",1644,300],["1834",1645,250]])recipe(T+id,rid,[[T+"1729",n]],WB,V+"Spooky_armor","으스스한 나무 "+n+" · 작업대",[plantera]);
+for(const [id,rid,sea,mush,depth] of [["FathomSwarmerVisage",3300,6,25,10],["FathomSwarmerBreastplate",3301,12,75,20],["FathomSwarmerBoots",3302,9,50,15]]){
+ recipe(C+id,rid,[[C+"SeaRemains",sea],[C+"PlantyMush",mush],[C+"DepthCells",depth]],"Terraria/MythrilAnvil",W+"Fathom_Swarmer_armor","바다의 잔재 "+sea+" + 심연 식물 "+mush+" + 심해 세포 "+depth+" · 레비아탄과 아나히타 이후",[wall,lev]);proofs[C+id].requiresAny=[T+"525",T+"1220"];
+}
+recipe(T+"3261",2530,[[T+"1006",2],[T+"1508",1]],"Terraria/AdamantiteForge",V+"Spectre_Bar","녹조류 주괴 2 + 엑토플라즘 1 → 유령 주괴 2",[wall,plantera],2);
+for(const [id,rid,n] of [["2189",2531,12],["1503",2532,12],["1504",2533,24],["1505",2534,18]]){recipe(T+id,rid,[[T+"3261",n]],"Terraria/MythrilAnvil",V+"Spectre_armor","유령 주괴 "+n+" · 플랜테라 이후",[wall,plantera]);proofs[T+id].requiresAny=[T+"525",T+"1220"];}
+recipe(T+"1552",2523,[[T+"1006",1],[T+"183",5]],"Terraria/Autohammer",V+"Shroomite_Bar","녹조류 주괴 1 + 발광 버섯 5 · 플랜테라 이후 트러플에게 자동망치 구매",[wall,plantera]);
+for(const [id,rid,n] of [["1546",2524,12],["1547",2525,12],["1548",2526,12],["1549",2527,24],["1550",2528,18]]){recipe(T+id,rid,[[T+"1552",n]],"Terraria/MythrilAnvil",V+"Shroomite_armor","쉬루마이트 주괴 "+n+" · 플랜테라 이후",[wall,plantera]);proofs[T+id].requiresAny=[T+"525",T+"1220"];}
+const armorV142B=[
+ ["summon","으스스한 소환사 세트",["1832","1833","1834"].map(k=>T+k),"미니언 피해 중심 · 호박 달 재료 750개 필요",null,plantera],
+ ["summon","수심 군단장 소환사 세트",["FathomSwarmerVisage","FathomSwarmerBreastplate","FathomSwarmerBoots"].map(k=>C+k),"소환 피해 및 미니언 슬롯 강화 · 액체 속 추가 효과는 지상 전투에서 가정하지 않음",null,lev],
+ ["magic","유령 마스크 세트 · 공격형",["2189","1504","1505"].map(k=>T+k),"마법 명중 시 추가 공격 효과",null,plantera],
+ ["magic","유령 후드 세트 · 회복형",["1503","1504","1505"].map(k=>T+k),"공격력 감소를 감수하고 회복 효과 활용",null,plantera],
+ ["ranged","쉬루마이트 헤드기어 · 화살/말뚝",["1546","1549","1550"].map(k=>T+k),"활·화살 및 말뚝 강화",["arrow","stake"],plantera],
+ ["ranged","쉬루마이트 마스크 · 총알",["1547","1549","1550"].map(k=>T+k),"총기·총알 강화",["bullet"],plantera],
+ ["ranged","쉬루마이트 헬멧 · 기타 원거리",["1548","1549","1550"].map(k=>T+k),"다트·로켓 등 기타 비소모성 원거리 무기 강화",["other"],plantera]
+];
+for(const [job,label,ids,note,ammo,gate] of armorV142B){
+ armorClass(ids[0],job);
+ for(const target of [lev,aureus,golem,pbg,empress,fishron,rav,cult,deus,moon]){
+  const r=hardRecords[target];if(!r.allowed.includes(gate))continue;
+  r.armor[job].unshift({label,ids,note,ammo});r.revision="V142-B";
+ }
+}
+function armorWeaponFit(set,job,type="any"){return job!=="ranged"||type==="any"||!set.ammo||set.ammo.includes(type);}
 const commonArmorHeads=new Set([T+"92",T+"696",T+"102",T+"792",T+"4982",C+"AstralHelm",C+"ReaverHeadTank",C+"ReaverHeadMobility"]);
 function armorRole(set,job){
  const head=set.ids[0],owner=armorHeadClasses[head];
@@ -1405,5 +1432,5 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  }
  return null;
 }
-window.bossEarlyV131={records,hardRecords,proofs,proof,jobs,worlds,mechs,armorRole,accessoryMeta,accessoryBounds,accessoryPlan,slotRules,slotOptions};
+window.bossEarlyV131={records,hardRecords,proofs,proof,jobs,worlds,mechs,armorRole,armorWeaponFit,accessoryMeta,accessoryBounds,accessoryPlan,slotRules,slotOptions};
 })();
