@@ -1,9 +1,9 @@
 # 칼라미티 공략집 — 작업 재개 규칙 (필독)
 
 ## 현재 인수인계 (통합 작성 회차)
-- **최신 체크포인트 INTEGRATED-03 (2026-11-30):** 수정된 실제 Chromium 검사 `46283708585` 통과, 브라우저 오류 0건. Pages `46283759681` (6d9b358) 성공. UI-10은 기존 V127 미니도감 근거와 최신 회귀검사 범위에서 종료. 활성 6개, 근거 부족 3개 유지. 무기 176종(그중 미등록 추천 27종)의 실제 검사 근거를 `catalog-audit/weapon-omission-queue.json`에 저장. `BATCH_RELEASE_QUEUE.json`의 next/rounds 기준으로 재개. 정식 루트 유지.
+- **최신 체크포인트 INTEGRATED-04 (2026-11-30):** 기존 원본 game_ko.zip, tooltips.json에서 미추천 27종 직업/효과 대조 완료. 24종·73 보스/무기 쌍 추가 대안, 3종 별도 제외. `catalog-audit/weapon-omission-review-01.json` 및 `BATCH_RELEASE_QUEUE.json` 참조. 실제 CI `46284716094` 결과 미확인. 활성 6개 유지, 근거 부족 3개 유지. 기존 176종 후보 중 149종 나머지 검토 대상으로 보존. 원본 재추출 금지, 정식 루트 유지.
 - **[BATCH_RELEASE_QUEUE.json](BATCH_RELEASE_QUEUE.json)** 을 먼저 읽는다. phase=integrated-audit-remainder, 활성 6개, 완료 이력 10개(하위 검사 6개 + 통합 범위 4개), 근거 부족 3개. 1차 실제 도감 데이터 검수 완료. 통과한 GUIDE-03, MODS-09, ARMOR-05, UI-10은 변경 영향이 없는 한 재검수하지 않는다.
-- 최신 개발판 batch3: 44보스 전투, 344 무기, 142 장신구, 21 물약, 19 NPC 판매 섹션(문서 111행 + 기존 구매 경로 13), 추천 모드 7, 공략 한글화·도감 연동·난이도 제한 수정. 수정된 실제 브라우저 검사와 Pages 성공 확인, 상점 전체 등록 및 정확성은 미확인. 정식 루트 유지.
+- 최신 개발판 batch3: 44보스 전투, 368 무기(24종 추가, 실제 CI 확인 전), 142 장신구, 21 물약, 19 NPC 판매 섹션(문서 111행 + 기존 구매 경로 13), 추천 모드 7, 공략 한글화·도감 연동·난이도 제한 수정. 수정된 실제 브라우저 검사와 Pages 성공 확인, 상점 전체 등록 및 정확성은 미확인. 정식 루트 유지.
 - 기존 Library에서 game_ko.zip (871968 bytes; SHA256 7e63a975df9785adb5bbfddfa920cea85c5e0e9765efa276418b4330a706833e), tooltips.json (1823709 bytes; SHA256 483a905a7e866cdb5c0e80b8c7c1c827c391af35862794aa9ddbc62222e0c582) 복구 확인. game_ko manifest: Calamity 2.2.4, 8126 items, 1058 NPCs, 4963 recipes, 665 buffs. 기존 데이터 재추출 금지.
 
 ## 최우선 작업 방식 — 사용자 지시 (2026-11-30)
