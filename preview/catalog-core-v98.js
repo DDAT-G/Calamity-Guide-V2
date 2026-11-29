@@ -140,13 +140,16 @@ function guideDescription(p,x){
    else{
      if(e.base&&!e.base.includes('개별 설명을 확인')&&!e.base.includes('개별 효과는')&&!e.base.includes('별도로 확인')&&!e.base.includes('개별 확인'))add(c,'p',e.base,'guide-main');
      if(e.effectPreviewV11?.length){add(c,'h4','등록 툴팁에 적힌 효과 (실제 동작 미검증)');list(c,e.effectPreviewV11)}
-     else if(!e.miningV30)add(c,'small','개별 설명 보완 중','muted');
+     else if(Array.isArray(info.tooltip)&&info.tooltip.some(t=>typeof t==='string'&&t.trim())){add(c,'h4','게임 등록 효과');list(c,info.tooltip.filter(t=>typeof t==='string'&&t.trim()));add(c,'small','정적 툴팁 기반 · 실제 효과 및 수치 적용 방식 미검증','muted');}else if(!e.miningV30)add(c,'small','개별 설명 근거 미확인 · 제작법·능력치·획득 기록 참고','muted');
    }
    if(e.registrationV18){add(c,'h4','등록 정보 · 기능 미확인');add(c,'p',e.registrationV18.text);if(e.registrationV18.usage)add(c,'p',e.registrationV18.usage,'muted')}
    if(e.encounterTargetsV12?.length){add(c,'h4','관련 생명체');const box=add(c,'div',undefined,'guide-uses');for(const id of e.encounterTargetsV12)ref(box,'npcs',id)}
    const routes=[];if(catalogArray(x.recipes).length)routes.push(`등록 제작법 ${x.recipes.length}개`);if(x.loot?.length)routes.push(`드롭·개봉 기록 ${catalogArray(x.loot).length}개`);
    if(e.miningV30){const v=e.miningV30;const ore=add(c,'div',undefined,'ore-mining-v30');add(ore,'h3','광석 획득 · 채광 가이드');for(const [label,value] of [['생성 · 해금 조건',v.generation],['발견 위치',v.location],['채광 조건',v.miningCondition]]){add(ore,'h4',label);add(ore,'p',value,'guide-main')}if(v.tools.length){add(ore,'h4','채광 가능 도구 예시');const tools=add(ore,'div',undefined,'guide-uses');for(const t of v.tools){const r=add(tools,'div');ref(r,'items',t.id);add(r,'small',' · 게임 등록 채광력 '+t.registeredPower+'%','muted')}}add(ore,'h4','획득 팁');add(ore,'p',v.tip,'guide-main');add(ore,'small','채광 정보 검수 등급: C · 문서 기준 / 실제 동작 미검증','muted');add(ore,'p',v.note,'muted');const src=add(ore,'details');add(src,'summary','채광 정보 출처');for(const u of v.sources){const l=add(src,'a',u.includes('oldid=')?'수집 위키 원문':'공식 위키 문서');l.href=u;l.target='_blank';l.rel='noopener noreferrer';add(src,'span',' · ')}}
    if(e.acquisitionV14){add(c,'h4','획득 조건 · 추가 설명');add(c,'p',e.acquisitionV14,'guide-main')}
+   const proof=window.bossEarlyV131?.proofs?.[x.id];
+   if(proof?.note){const path=add(c,'div',undefined,'guide-uses');add(path,'h4','보스 공략에서 사용하는 획득 경로');add(path,'p',proof.note);for(const id of proof.prerequisites||[])if(D.npcs[id])ref(path,'npcs',id,'선행 처치 · '+name(D.npcs[id]));if(proof.minMechs)add(path,'p','기계 보스 '+proof.minMechs+'종 이상 처치 조건');if(proof.worlds?.length)add(path,'small','해당 경로의 월드 난이도: '+proof.worlds.map(w=>({classic:'클래식',expert:'전문가',master:'마스터'})[w]||w).join(' · '),'muted');add(path,'small','검토된 한 가지 경로입니다. 다른 경로의 조건과 동일하다는 뜻은 아니며 실제 보유를 보장하지 않습니다.','muted');}
+
    if(routes.length){add(c,'h4','획득 방법');add(c,'p',routes.join(' · ')+' — 아래 상세 정보 참고','muted');const conditional=(x.loot||[]).filter(z=>z.conditions?.length||z.simple===false).length;if(conditional)add(c,'small',`조건 또는 복합 규칙이 있는 드롭 ${conditional}개 · 실제 획득 조건 추가 확인`,'muted')}
    else {add(c,'h4','획득 방법');add(c,'small',e.miningV30?'위 광석 획득 · 채광 가이드 참고':'추가 확인 필요 (상점·탐험 등 포함)','muted')}
    if(e.shimmerNoteV39){const v=e.shimmerNoteV39,z=add(c,'div',undefined,'shimmer-note-v39');add(z,'h4','쉬머 변환 · 분해 추가 정보');add(z,'p',v.text,'guide-main');add(z,'small','문서 및 등록값 기반 · 실제 동작 미검증','muted');for(const j of v.related)ref(z,'items',j);for(const url of v.sources){const l=add(z,'a','근거 문서');l.href=url;l.target='_blank';l.rel='noopener noreferrer';add(z,'span',' ')}}
