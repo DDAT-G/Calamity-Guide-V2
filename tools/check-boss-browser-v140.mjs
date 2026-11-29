@@ -106,6 +106,11 @@ try{
  }
  await page.evaluate(()=>openRef('npcs','CalamityMod/Eidolist'));
  assert.ok((await page.locator('[data-reviewed-drop="CalamityMod/EidolonTablet"]').first().innerText()).includes('달의 이벤트'));
+ // V143-G: encounter-wide rewards and container route.
+ for(const [id,expected] of [['CalamityMod/AresExoskeleton',['아레스','마지막에 처치한 이력','전문가 이상 보물 상자','100%']],['CalamityMod/AresTrophy',['이번 엑소 메카','이전 전투의 해금 이력이 유지되지 않음']],['CalamityMod/LeviathanBag',['모두 처치','전문가 이상']],['CalamityMod/MeldBlob',['분열 이후','16–24','20–32']]]){
+ await page.evaluate(id=>openRef('items',id),id);const cards=page.locator('[data-drop-hero="'+id+'"]'),body=(await cards.allTextContents()).join(' ');assert.ok(await cards.count()>0,id);for(const e of expected)assert.ok(body.includes(e),id+' '+e);
+ }
+ await page.evaluate(()=>openRef('items','CalamityMod/DraedonBag'));const bagRow=page.locator('[data-reviewed-drop="CalamityMod/AresExoskeleton"]');assert.ok(await bagRow.first().isVisible());assert.ok((await bagRow.first().innerText()).includes('아레스'));
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
 }finally{await browser.close();}

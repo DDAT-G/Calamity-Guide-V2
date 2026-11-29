@@ -63,7 +63,30 @@ const entries=[
  {item:C+"Voidstone",npc:C+"EidolonWyrmHead",condition:"자연 등장한 에이돌론 웜 처치 · 공식 위키에 별도 선행 보스 조건 없음 · 채광과 별개",location:"심연 4층",rate:1,min:30,max:40,rateLabel:"100% · 30–40개",source:W+"Voidstone",enemySource:W+"Eidolon_Wyrm",caveat:"태고의 웜이 소환한 개체의 드롭 판정은 별도 미검증"},
  {item:C+"AbyssShellFossil",npc:C+"EidolonWyrmHead",condition:"자연 등장한 에이돌론 웜 처치 · 공식 위키에 별도 선행 보스 조건 없음",location:"심연 4층",rate:.02,min:1,max:1,rateLabel:"2% · 1개 · 심연 4층 화석에서 얻는 별도 경로도 있음",source:W+"Abyss_Shell_Fossil",enemySource:W+"Eidolon_Wyrm",caveat:"태고의 웜이 소환한 개체의 드롭 판정은 별도 미검증"},
  {item:C+"EidolonTablet",npc:C+"Eidolist",condition:"달의 이벤트가 진행 중이지 않을 때 자연 등장한 에이돌리스트 처치",location:"심연 3·4층",rate:.25,min:1,max:1,conditions:[lambda,lambda],rateLabel:"조건 충족 시 25% · 달의 이벤트 진행 중 0% · 골렘 선행 처치 불필요",source:W+"Eidolon_Tablet",enemySource:W+"Eidolist",caveat:"태고의 웜이 소환한 개체의 드롭 판정은 별도 미검증"},
- {item:C+"GrandScale",npc:C+"GreatSandShark",boss:"Terraria/npcs/262",condition:"플랜테라 처치 이후 거대 모래 상어 사냥 · 이 기록은 전문가 이상 추가 1개 보상",location:"사막 · 모래폭풍 또는 소환 아이템",rate:.33333334,min:1,max:1,rateLabel:"공식 위키 기준 기본 1개 100% · 전문가 이상 추가 1개 33.33%",source:W+"Grand_Scale",enemySource:W+"Great_Sand_Shark",caveat:"원본 33.33% 행은 추가 보상과 일치하며 기본 보상 행은 별도 대조 대상"}
+ {item:C+"GrandScale",npc:C+"GreatSandShark",boss:"Terraria/npcs/262",condition:"플랜테라 처치 이후 거대 모래 상어 사냥 · 이 기록은 전문가 이상 추가 1개 보상",location:"사막 · 모래폭풍 또는 소환 아이템",rate:.33333334,min:1,max:1,rateLabel:"공식 위키 기준 기본 1개 100% · 전문가 이상 추가 1개 33.33%",source:W+"Grand_Scale",enemySource:W+"Great_Sand_Shark",caveat:"원본 33.33% 행은 추가 보상과 일치하며 기본 보상 행은 별도 대조 대상"},
+ // V143-G: multi-boss encounter rules. These are not individual kill drops.
+ ...[
+ ["AresExoskeleton","아레스",1],["PhotonRipper","아레스",1],["TheJailor","아레스",1],
+ ["SurgeDriver","아르테미스·아폴로",1],["TheAtomSplitter","아르테미스·아폴로",1],
+ ["SpineOfThanatos","타나토스",1],["AtlasMunitionsBeacon","타나토스",1],["RefractionRotor","타나토스",1],
+ ["AresMask","아레스",.2857143],["ArtemisMask","아르테미스·아폴로",.2857143],["ApolloMask","아르테미스·아폴로",.2857143],["ThanatosMask","타나토스",.2857143]
+ ].flatMap(([item,mech,rate])=>["Apollo","AresBody","ThanatosHead","DraedonBag"].map(npc=>({item:C+item,npc:C+npc,condition:"엑소 메카 전체 전투 종료 · "+mech+"를 마지막에 처치한 이력이 있어야 보상 목록에 포함",location:"엑소 메카 전투",rate,min:1,max:1,conditions:npc==="DraedonBag"?[lambda]:[lambda,classic,lambda],rateLabel:(npc==="DraedonBag"?"전문가 이상 보물 상자 개봉":"클래식 직접 드롭")+" · 해당 기체 보상 해금 시 "+(rate===1?"100%":"28.57%"),caveat:"이전 마지막 처치 이력도 유지됨. 개별 기체 중간 처치에는 드롭하지 않음. 같은 전투 보상 행을 합산하지 않음.",source:W+"Exo_Mechs"}))),
+ ...[["AresTrophy","아레스"],["ArtemisTrophy","아르테미스·아폴로"],["ApolloTrophy","아르테미스·아폴로"],["ThanatosTrophy","타나토스"]].flatMap(([item,mech])=>["Apollo","AresBody","ThanatosHead"].map(npc=>({item:C+item,npc:C+npc,condition:"이번 엑소 메카 전투에서 "+mech+"를 마지막에 처치해야 드롭",location:"엑소 메카 전투",rate:1,min:1,max:1,conditions:[lambda,lambda],rateLabel:"이번 마지막 처치 조건 충족 시 100%",caveat:"트로피는 무기·가면과 달리 이전 전투의 해금 이력이 유지되지 않음.",source:W+"Exo_Mechs"}))),
+ ...["Apollo","AresBody","ThanatosHead"].flatMap(npc=>[
+ {item:C+"ExoPrism",npc:C+npc,condition:"엑소 메카 전체 처치 · 마지막 기체 종류 무관",location:"엑소 메카 전투",rate:1,min:25,max:30,conditions:[lambda,classic],rateLabel:"클래식 전체 클리어 100% · 25–30개",source:W+"Exo_Mechs"},
+ {item:C+"ExoThrone",npc:C+npc,condition:"엑소 메카 전체 처치 · 마지막 기체 종류 무관",location:"엑소 메카 전투",rate:1,min:1,max:1,conditions:[lambda,classic],rateLabel:"클래식 전체 클리어 100%",source:W+"Exo_Mechs"},
+ {item:C+"ExoArmamentsKit",npc:C+npc,condition:"엑소 메카 전체 처치 · 리벤전스 또는 마스터 모드",location:"엑소 메카 전투",rate:.25,min:1,max:1,conditions:["Drops: In Revengeance Mode or in Master Mode",lambda],rateLabel:"해당 난이도 전체 클리어 25%",source:W+"Exo_Mechs"},
+ {item:C+"DraedonRelic",npc:C+npc,condition:"엑소 메카 전체 처치 · 리벤전스 또는 마스터 모드",location:"엑소 메카 전투",rate:1,min:1,max:1,conditions:["Drops: In Revengeance Mode or in Master Mode",lambda],rateLabel:"해당 난이도 전체 클리어 100%",source:W+"Exo_Mechs"},
+ {item:C+"LoreExoMechs",npc:C+npc,condition:"엑소 메카 첫 전체 처치 한정",location:"엑소 메카 전투",rate:1,min:1,max:1,conditions:[lambda,"Drops only on the first kill"],rateLabel:"첫 전체 클리어 100% · 재처치 보상 아님",source:W+"Exo_Mechs"}
+ ]),
+ ...["Anahita","Leviathan"].flatMap(npc=>[
+ ...["AnahitasArpeggio","Atlantis","GastricBelcherStaff","Greentide","LeviathanTeeth","Leviatitan","Whitewater"].map(item=>({item:C+item,npc:C+npc,condition:"레비아탄과 아나히타 모두 처치해야 보상 획득 · 마지막 개체에 기록된 동일 전투 보상",location:"바다",rate:.26906914,min:1,max:1,conditions:[lambda,classic],rateLabel:"클래식 무기 보상 목록 · 등록 보고율 약 26.91%",caveat:"같은 전투의 양쪽 드롭 보고를 합산하지 않음. 개별 무기의 최종 확률과 동시 획득은 별도 검증 필요.",source:W+"Leviathan_and_Anahita",partial:true})),
+ ...[["DeepSeaAnchor",.1],["PearlofEnthrallment",.25],["TheCommunity",.1],["AnahitaMask",.14285715],["LeviathanMask",.14285715]].map(([item,rate])=>({item:C+item,npc:C+npc,condition:"레비아탄과 아나히타 모두 처치 · 마지막 개체 보상",location:"바다",rate,min:1,max:1,conditions:[lambda,classic],rateLabel:"클래식 등록 보고율 "+(rate*100).toLocaleString("ko-KR",{maximumFractionDigits:2})+"%",caveat:"동일 전투 보상이며 각 개체의 독립 획득 기회로 합산하지 않음.",source:W+"Leviathan_and_Anahita",partial:true})),
+ {item:C+"LeviathanBag",npc:C+npc,condition:"레비아탄과 아나히타 모두 처치 · 전문가 이상",location:"바다",rate:1,min:1,max:1,conditions:[lambda,expert],rateLabel:"전문가 이상 전체 클리어 보물 가방 100%",source:W+"Leviathan_and_Anahita"},
+ {item:C+"LeviathanAnahitaRelic",npc:C+npc,condition:"레비아탄과 아나히타 모두 처치 · 리벤전스 또는 마스터 모드",location:"바다",rate:1,min:1,max:1,conditions:["Drops: In Revengeance Mode or in Master Mode",lambda],rateLabel:"해당 난이도 전체 클리어 100%",source:W+"Leviathan_and_Anahita"}
+ ]),
+ ...["MeldBlob","Terraria/items/3456","Terraria/items/3457","Terraria/items/3458","Terraria/items/3459"].flatMap(item=>[[classic,"클래식",16,24],[expert,"전문가 이상",20,32]].map(([mode,difficulty,min,max])=>({item:item.startsWith("Terraria/")?item:C+item,npc:C+"AstrumDeusHead",condition:"아스트럼 데우스 분열 이후 전투 완전 종료 보상 · 분열 전 처치에는 정상 보상 없음",location:"아스트랄 감염지",rate:1,min,max,conditions:[lambda,mode],rateLabel:difficulty+" 완전 처치 100% · "+min+"–"+max+"개",source:W+"Astrum_Deus"}))),
+ {item:C+"AstrumDeusBag",npc:C+"AstrumDeusHead",condition:"아스트럼 데우스 분열 이후 전투 완전 종료 · 전문가 이상",location:"아스트랄 감염지",rate:1,min:1,max:1,conditions:[lambda,expert],rateLabel:"전문가 이상 정상 클리어 100% · 분열 전 처치 시 보물 가방 없음",source:W+"Astrum_Deus"}
 ];
 function lookup(item,npc,r){
  const c=r?.conditions;
