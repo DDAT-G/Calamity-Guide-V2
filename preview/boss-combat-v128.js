@@ -7,7 +7,9 @@ for(const [i,s] of [...road.querySelectorAll('.road-stage-v46')].entries())for(c
  records.set(id,{id,x,stage:i,label:card.querySelector('.road-name-v46 strong')?.textContent||name(x),branch:card.querySelector('.road-name-v46 small')?.textContent||'',card});
 }
 function resolve(id){return records.has(id)?id:records.has(encounterRoot(id))?encounterRoot(id):null}
-const defaults=()=>({id:null,world:'expert',difficulty:'revengeance',job:'melee',profile:'standard',part:null,phase:'pending',compare:false,slotCounts:{},slotUnlocksV133:{},earlyAccessorySlots:{},earlyCleared:[],accessoryConditionsV133:{flags:{},evil:'unknown',style:'balanced',effort:'normal',rangedWeapon:'any'},origin:null,catalogReturn:false});
+// V141-G2: optional farming routes are assumed available in the UI; proof and engine remain strict.
+const assumedFlags=()=>Object.fromEntries(Object.keys(window.accessoryReviewIndexV133?.flags||{}).map(k=>[k,true]));
+const defaults=()=>({id:null,world:'expert',difficulty:'revengeance',job:'melee',profile:'standard',part:null,phase:'pending',compare:false,slotCounts:{},slotUnlocksV133:{},earlyAccessorySlots:{},earlyCleared:[],accessoryConditionsV133:{flags:assumedFlags(),evil:'both',style:'balanced',effort:'normal',rangedWeapon:'any'},origin:null,catalogReturn:false});
 let state=defaults();
 const world=[['classic','클래식'],['expert','전문가'],['master','마스터']],diff=[['normal','기본'],['revengeance','리벤전스'],['death','데스']],jobs=[['melee','근접'],['ranged','원거리'],['magic','마법'],['summon','소환'],['rogue','로그']];
 const profiles=[['standard','표준 추천'],['farm','고성능 파밍'],['alternative','대체 장비']];
@@ -282,10 +284,16 @@ function weaponComparison(boss,job,w){
   return [{id,source,damage:expected,mana:x.stats?.['마나']??null,mechanic,tactic,measure,proof:proof.note}];
  });
 }
-function gearRouteStatus(id){const review=window.accessoryReviewIndexV133,conditions=state.accessoryConditionsV133||{};return review?.evaluateGear(id,{boss:state.id,world:state.world,cleared:new Set(state.earlyCleared),flags:conditions.flags||{},evil:conditions.evil||"unknown"});}
+function gearRouteStatus(id){const review=window.accessoryReviewIndexV133,conditions=state.accessoryConditionsV133||{};return review?.evaluateGear(id,{boss:state.id,world:state.world,cleared:new Set(state.earlyCleared),flags:assumedFlags(),evil:"both"});}
+function showAssumedGearConditions(parent,id,accessory=false){
+ const review=window.accessoryReviewIndexV133;if(!review)return;
+ const context={boss:state.id,world:state.world,cleared:new Set(state.earlyCleared),flags:{},evil:"unknown"};
+ const q=accessory?review.evaluate(id,context):review.evaluateGear(id,context);
+ if(q.state==="conditional"&&q.unknown.length)add(parent,'p','추가 획득 조건 · '+q.unknown.map(review.label).join(' · ')+' (충족 가정)','bc-note');
+}
 function card(p,title,ids,note){
  const box=add(p,'div',undefined,'bc-gear');add(box,'h3',title);let shown=0;
- for(const id of ids||[]){const shared=early?.records[state.id]||early?.hardRecords?.[state.id];const proof=shared?early.proof(D,state.id,id,state.world,new Set(),new Set(state.earlyCleared)):acquisitionProof(state.id,id,state.world);if(!proof)continue;const status=shared?gearRouteStatus(id):null;if(status?.state==="blocked")continue;item(box,id);shown++;if(status?.state==="conditional")add(box,"p","조건부 획득 · "+status.unknown.map(window.accessoryReviewIndexV133.label).join(", "),"bc-note");else if(status?.state==="unreviewed")add(box,"p","추가 획득 조건 미검토","bc-note");const review=shared?.weaponReview?.[id]||data[state.id]?.gearReview?.[id.startsWith(C)?id.slice(C.length):id]||data[state.id]?.extraAccessories?.find(x=>x.id===id)||data[state.id]?.specialistDrops?.find(x=>specialistId(x.en)===id);if(review){add(box,'strong',review.role,'bc-label');add(box,'p',review.reason,'bc-note');sourceLink(box,'전투 특성 근거',review.source)}add(box,'p','획득 경로 확인 · '+proof.note,'bc-note');sourceLink(box,'획득 근거 문서',proof.source)}
+ for(const id of ids||[]){const shared=early?.records[state.id]||early?.hardRecords?.[state.id];const proof=shared?early.proof(D,state.id,id,state.world,new Set(),new Set(state.earlyCleared)):acquisitionProof(state.id,id,state.world);if(!proof)continue;const status=shared?gearRouteStatus(id):null;if(status?.state==="blocked")continue;item(box,id);shown++;if(status?.state==="conditional")add(box,"p","조건부 획득 · "+status.unknown.map(window.accessoryReviewIndexV133.label).join(", "),"bc-note");else if(status?.state==="unreviewed")add(box,"p","추가 획득 조건 미검토","bc-note");else if(status?.state==="route-ready")showAssumedGearConditions(box,id);const review=shared?.weaponReview?.[id]||data[state.id]?.gearReview?.[id.startsWith(C)?id.slice(C.length):id]||data[state.id]?.extraAccessories?.find(x=>x.id===id)||data[state.id]?.specialistDrops?.find(x=>specialistId(x.en)===id);if(review){add(box,'strong',review.role,'bc-label');add(box,'p',review.reason,'bc-note');sourceLink(box,'전투 특성 근거',review.source)}add(box,'p','획득 경로 확인 · '+proof.note,'bc-note');sourceLink(box,'획득 근거 문서',proof.source)}
  if(note)add(box,'p',note,'bc-note');if(!shown)add(box,'p','검증 완료 전 표시하지 않음','bc-note');
 }
 function stat(p,label,val,desc,suffix=''){const s=add(p,'div',undefined,'bc-stat');add(s,'small',label);add(s,'strong',val==null?'—':Number(val).toLocaleString('ko-KR')+suffix);add(s,'small',desc,'muted')}
@@ -344,7 +352,7 @@ function renderEarly(p,r,e,pilot=false){
  const actual=[...new Set(selected.filter(allowed))],baseline=[...new Set(e.weapons[state.job].standard.filter(allowed))];
  const selectedCount=new Set(selected).size,conditionalCount=actual.filter(id=>gearRouteStatus(id)?.state==="conditional").length;
  add(gearStatus,'p','선택한 추천 유형 · 표시 '+actual.length+'/'+selectedCount+'개 · 조건부 '+conditionalCount+'개 · 현재 조건에서 제외 '+(selectedCount-actual.length)+'개','bc-note');
- if(conditionalCount)add(gearStatus,'p','조건부 후보는 획득 확정이 아닙니다. 위쪽 “내 월드의 추가 획득 조건”에서 미확인 조건을 설정하세요.','bc-note');
+ if(conditionalCount)add(gearStatus,'p','조건부 후보는 실제 획득 확정이 아닙니다. 각 장비의 획득 경로를 확인하세요.','bc-note');
 
  add(gearStatus,'p','획득 경로 확인 후보 · 실제 DPS 및 최적 조합 미검증. 광석 장비는 해당 광석과 필요한 채굴 도구·제작대를 먼저 확보하세요.','bc-note');
  const randomRoute=id=>['bossDrop','enemy','natural'].includes(early.proofs[id]?.kind);
@@ -369,7 +377,7 @@ function renderEarly(p,r,e,pilot=false){
   armorShown++;
   card(gg,armor.label,armor.ids,'세트 단위 선택 · 서로 다른 세트를 섞어 완성 세트로 간주하지 않음');
  }
- if(!armorShown)add(gearStatus,'p','현재 조건에서 완성 가능한 검증 방어구 세트가 없습니다. 선행 처치 및 추가 획득 조건을 확인하세요.','bc-note');
+ if(!armorShown)add(gearStatus,'p','현재 조건에서 완성 가능한 검증 방어구 세트가 없습니다. 선행 처치 및 월드 난이도를 확인하세요.','bc-note');
  card(gg,'버프 물약',e.buffs.filter(allowed));card(gg,'회복 물약',e.healing.filter(allowed));
  }
  updateGear();
@@ -400,7 +408,7 @@ function renderEarly(p,r,e,pilot=false){
   input.addEventListener('input',showKnowledge);showKnowledge();
  }
  const review=window.accessoryReviewIndexV133;
- const conditions=state.accessoryConditionsV133??={flags:{},evil:"unknown",style:"balanced",effort:"normal",rangedWeapon:"any"};
+ const conditions=state.accessoryConditionsV133??=copyAccessoryConditions();conditions.flags=assumedFlags();conditions.evil="both";
  const prefPanel=add(acc,'div',undefined,'bc-sub');
  add(prefPanel,'h3','내 플레이 성향과 파밍 부담');
  function preference(label,options,key,fallback){
@@ -413,18 +421,8 @@ function renderEarly(p,r,e,pilot=false){
  preference('장신구 파밍 부담',[['normal','기본'],['low','추가 파밍 최소화'],['high','추가 파밍 허용']],'effort','normal');
  add(prefPanel,'p','성향은 역할 우선순위를 바꾸고, 파밍 부담은 기존 후보의 분류와 합성 여부에 따라 추천 순서를 조정합니다. 드롭률·제작 시간 실측이 아닌 정성 기준이며 선행 보스와 난이도 제한은 그대로 적용합니다.','bc-note');
  const flags=conditions.flags;
- if(review){
-  const panel=add(gear,'details',undefined,'bc-sub');gear.insertBefore(panel,gg);
-  add(panel,'summary','내 월드의 추가 획득 조건');
-  add(panel,'p','무기·방어구·장신구에 공통 적용합니다. 미확인은 조건부 후보로 표시하며 미충족 조건이 필요한 경로는 제외합니다.','bc-note');
-  const makeChoice=(label,values,current,change)=>{
-   const wrap=add(panel,'label',label+' ');const control=add(wrap,'select');control.setAttribute('aria-label',label);
-   for(const [v,l] of values){const option=add(control,'option',l);option.value=v;}control.value=current;
-   control.addEventListener('change',()=>{change(control.value);if(pilot){renderDetail();return;}updateGear();updateAccessories()});
-  };
-  makeChoice('월드 악 지형',[['unknown','미확인'],['corruption','오염지대'],['crimson','진홍지대'],['both','양쪽 획득 경로 확보']],conditions.evil,v=>conditions.evil=v);
-  for(const [k,f] of Object.entries(review.flags))makeChoice(f.label,[['unknown','미확인'],['yes','충족'],['no','미충족']],flags[k]===true?'yes':flags[k]===false?'no':'unknown',v=>{if(v==='unknown')delete flags[k];else flags[k]=v==='yes'});
- }
+ const assumption=add(gear,'p','일반 시드 기준 · 추가 이벤트·탐험·파밍·상점 및 양쪽 악 지형의 획득 경로는 이용 가능하다고 가정합니다. 선행 보스 처치와 난이도 제한은 그대로 적용하며, 실제 아이템 보유를 뜻하지 않습니다.','bc-note bc-assumed-conditions');
+ assumption.dataset.assumedConditions='true';gear.insertBefore(assumption,gg);
  if(review&&state.job==='ranged'){
   const label=add(acc,'label','주력 원거리 무기 유형 ');
   const weapon=add(label,'select');weapon.setAttribute('aria-label','주력 원거리 무기 유형');
@@ -436,7 +434,8 @@ function renderEarly(p,r,e,pilot=false){
  const routeStatus=id=>review?.evaluate(id,{boss:r.id,world:state.world,cleared,flags,evil:conditions.evil});
  function showRouteStatus(parent,id){
   const q=routeStatus(id);if(!q)return;
-  add(parent,'p',q.state==='route-ready'?'등록된 획득 조건 충족 · 실제 보유 여부 별도':q.state==='conditional'?'조건부 획득 · '+q.unknown.map(review.label).join(', '):'조건 미충족 · '+q.missing.map(review.label).join(', '),'bc-note');
+  add(parent,'p',q.state==='route-ready'?'획득 경로 확인 · 추가 조건 충족 가정':q.state==='conditional'?'조건부 획득 · '+q.unknown.map(review.label).join(', '):'조건 미충족 · '+q.missing.map(review.label).join(', '),'bc-note');
+  if(q.state==='route-ready')showAssumedGearConditions(parent,id,true);
   if(['Terraria/items/1321','Terraria/items/4002'].includes(id)&&state.job==='ranged'&&(!conditions.rangedWeapon||conditions.rangedWeapon==='any'))add(parent,'p','화살·말뚝 사용 무기에서만 비교할 후보','bc-note');
   const effect=review.records[id]?.effect;if(effect){add(parent,'p','효과 근거(정성 확인): '+effect.summary,'bc-note');for(const u of effect.sources)sourceLink(parent,'효과 참고',u);}
  }
@@ -515,7 +514,7 @@ const fight=section(p,'페이즈별 전투 패턴');if(c){if(!c.phases.some(x=>x
 const pair=add(p,'div',undefined,'bc-pair');for(const [label,desc] of [['약점 및 내성',d?.weakness],['아레나 설계',d?.arena]]){const s=section(pair,label);add(s,'p',desc||'세부 데이터 검증 예정','muted');if(label==='아레나 설계'&&c?.arenaReview){for(const step of c.arenaReview.steps)add(s,'p','• '+step);add(s,'p',c.arenaReview.status,'bc-note');sourceLink(s,'설계 참고 문서 (구버전 경고)',c.arenaReview.source)}}if(c?.arenaReview?.practice){const pr=section(p,'실전 연습 및 사망 원인 점검');add(pr,'p','공격 패턴을 바탕으로 구성한 연습 제안 · 실제 게임 실측 미검증','bc-note');const grid=add(pr,'div',undefined,'bc-pattern-review bc-gear-grid');for(const a of c.arenaReview.practice){const b=add(grid,'div',undefined,'bc-practice');add(b,'h3',a.title);add(b,'p','확인할 신호: '+a.cue);add(b,'p','연습 방법: '+a.action)}const diag=add(pr,'details',undefined,'bc-diagnosis');add(diag,'summary','사망 원인별 점검 방법');for(const [cause,tip] of c.arenaReview.diagnosis){add(diag,'h3',cause);add(diag,'p',tip)}add(pr,'h3','선택한 직업의 실전 운용');add(pr,'p',d.classCombat[state.job]);add(pr,'p',d.strategy,'bc-note')}if(c){const review=section(p,'검증 범위 및 남은 항목');for(const l of c.limitations)add(review,'p',l,'bc-note');sourceLink(review,'피해 감소율 근거',c.drSource)}add(p,'p',(integrated?e.revision:d?.revision||'V128')+' 개발 단계 · 문서 및 등록 데이터 대조 · 실제 게임 플레이 미검증','bc-note');
 }
 function origin(){if(currentView==='guides')return {view:'guides',mode:uiV43.mode,chapter:uiV43.chapters[uiV43.mode],y:window.scrollY,reader:window.guideReaderV91?.capture()||null};if(currentView==='roadmap')return {view:'roadmap',y:window.scrollY,roadY:$('roadScrollV59').scrollTop};if(currentView==='catalog'&&currentEntry)return {view:'catalog',entry:{...currentEntry}};return null}
-function copyAccessoryConditions(raw){const x=raw||{},flags={};for(const k of Object.keys(window.accessoryReviewIndexV133?.flags||{}))if(typeof x.flags?.[k]==='boolean')flags[k]=x.flags[k];const pick=(v,values,fallback)=>values.includes(v)?v:fallback;return {flags,evil:pick(x.evil,['unknown','corruption','crimson','both'],'unknown'),rangedWeapon:pick(x.rangedWeapon,['any','arrow','stake','bullet','other'],'any'),style:pick(x.style,['balanced','damage','survival','mobility'],'balanced'),effort:pick(x.effort,['normal','low','high'],'normal')}}
+function copyAccessoryConditions(raw){const x=raw||{},flags=assumedFlags();const pick=(v,values,fallback)=>values.includes(v)?v:fallback;return {flags,evil:'both',rangedWeapon:pick(x.rangedWeapon,['any','arrow','stake','bullet','other'],'any'),style:pick(x.style,['balanced','damage','survival','mobility'],'balanced'),effort:pick(x.effort,['normal','low','high'],'normal')}}
  function open(id,keep=true){id=resolve(id);if(!id)return false;const o=keep?origin():state.origin;state={...defaults(),world:state.world,difficulty:state.difficulty,job:state.job,profile:state.profile,slotCounts:{...state.slotCounts},slotUnlocksV133:{...state.slotUnlocksV133},earlyAccessorySlots:{...state.earlyAccessorySlots},earlyCleared:[...state.earlyCleared],accessoryConditionsV133:copyAccessoryConditions(state.accessoryConditionsV133),id,origin:o};window.guideMiniV64.close();showView('bosscombat');return true}
 function returnOrigin(){const o=state.origin;state.origin=null;if(!o)return;if(o.view==='guides'){uiV43.mode=o.mode;uiV43.chapters[o.mode]=o.chapter;showView('guides',false);window.scrollTo(0,o.y||0);if(o.reader)window.guideReaderV91?.restore(o.reader)}else if(o.view==='roadmap'){showView('roadmap',false);$('roadScrollV59').scrollTop=o.roadY||0;window.scrollTo(0,o.y||0)}else if(o.view==='catalog'&&D[o.entry?.table]?.[o.entry?.id])openRef(o.entry.table,o.entry.id)}
 function openCatalog(t,id){if(!D[t]?.[id])return;window.guideMiniV64.close();guideReturnV43=null;window.roadReturnV100.clear();state.catalogReturn=true;openRef(t,id)}
