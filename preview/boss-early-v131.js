@@ -1444,7 +1444,24 @@ accessoryMeta[C+"RuinMedallion"].reason="스텔스 일격 시 최대 스텔스�
 accessoryMeta[C+"BloodyWormScarf"].reason="근접 공격력 및 피해 감소 10% (정적 툴팁)";
 accessoryMeta[C+"StarTaintedGenerator"].reason="미니언 슬롯 +2, 소환 공격력 +7%, 아스트랄 폭발 · 하위 아이템 효과 중첩 제한 (정적 툴팁)";
 
+// Integrated review found one roadmap-only hidden boss. The supported loadout is the recommended endgame route, not early hardmode challenge.
+const wyrm=C+"PrimordialWyrmHead";
+labels[wyrm]="원시 고룡";
+const wyrmRecord=JSON.parse(JSON.stringify(hardRecords[scal]));
+Object.assign(wyrmRecord,{revision:"통합 검수",source:W+"Primordial_Wyrm",allowed:[...new Set([...hardRecords[scal].allowed,...hardRecords[exo].allowed,exo,scal])].filter(id=>id!==wyrm),gateLabels:labels,
+ spawn:"심연에서 혼돈 상태(Chaos State)가 적용되면 등장합니다. 불화의 지팡이 등 혼돈 상태를 부여하는 순간이동 도구가 원인입니다. 멀티플레이는 모든 플레이어가 같은 심연 층에 있을 때 적어도 한 명에게 혼돈 상태가 있어야 합니다.",
+ route:"숨겨진 선택 보스. 최종 보스 2종 이후 도전을 권장하지만 엑소 메카·슈프림 칼라미타스 처치가 소환의 필수 조건은 아닙니다. 이 페이지의 장비·슬롯 계산은 권장 엔드게임 경로만 지원하며 조기 하드모드 도전 세팅은 검증하지 않았습니다.",
+ pattern:["심연 4층 이외에서는 격노하므로 4층의 이동 공간에서 머리와 몸통의 교차 경로를 피하세요.","회전하며 몸통에서 발사하는 투사체와 번개·얼음 투사체의 빈 공간을 확인하세요. 소환 적에 갇히지 않게 이동 경로를 확보합니다.","전투 종료 후 혼돈 상태가 남아 있으면 다시 소환될 수 있으므로 상태를 확인하세요."],
+ arena:"심연 4층의 넓은 공간에서 호흡·수중 이동 수단과 시야를 확보합니다. 다른 층으로 이탈하면 격노하는 점에 주의하세요.",
+ revenge:"정확한 난이도별 공격 횟수·간격은 2.2.4 실측 미확인. 머리 위치와 탄막 사이의 여유를 확인하세요.",
+ death:"고정 이동 반복보다 머리의 위치와 회전 투사체를 관찰하며 다음 회피 경로를 남기세요. 2.2.4 실전 성능 미검증.",
+ classTips:{melee:"긴 몸통에 대한 투사체 공격과 접촉 피해 위험을 비교하세요.",ranged:"관통과 추적 능력, 탄약 보급을 비교하세요.",magic:"관통·지속 공격을 비교하면서 이동 중 마나를 관리하세요.",summon:"수중에서 긴 몸통을 추적할 수 있는 소환체를 비교하세요.",rogue:"관통 및 스텔스 일격의 실제 명중을 비교하세요."}});
+for(const j of jobs){for(const t of ["standard","farm","alternative"])wyrmRecord.weapons[j][t]=[...new Set([...hardRecords[scal].weapons[j][t],...hardRecords[exo].weapons[j][t]])];const seen=new Set(wyrmRecord.armor[j].map(a=>a.ids.join("|")));for(const a of hardRecords[exo].armor[j])if(!seen.has(a.ids.join("|"))){wyrmRecord.armor[j].push(JSON.parse(JSON.stringify(a)));seen.add(a.ids.join("|"));}}
+wyrmRecord.weaponReview={...hardRecords[exo].weaponReview,...hardRecords[scal].weaponReview};
+hardRecords[wyrm]=wyrmRecord;
+
 const accessoryFocus={
+ [wyrm]:["flight","speed","dash","survival","offense"],
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],
  [dog]:["flight","dash","speed","survival","offense"],
