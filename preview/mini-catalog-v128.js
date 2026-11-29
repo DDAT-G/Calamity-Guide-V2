@@ -595,7 +595,7 @@ const miniTextV120=(()=>{
   if(id==='CalamityMod/ScoriaOre')return '화산암 주괴(스코리아 주괴)를 만드는 데 사용하는 광석입니다.';
   if(/^Terraria\/items\/375[789]$/.test(id))return '스트리머 Pedguin의 모습을 재현하는 치장용 의상입니다.';
   if(id==='Terraria/items/4237')return '낮 리믹스 음악을 재생하는 뮤직 박스입니다.';
-  const summary=localize(e.usageV35?.use||e.acquisitionV34?.use||e.summaryV11||e.effectPreviewV11?.find(v=>typeof v==='string')||e.base||e.authored||e.registrationV18?.text);
+  const summary=localize(e.usageV35?.use||e.acquisitionV34?.use||e.summaryV11||e.effectPreviewV11?.find(v=>typeof v==='string')||D.guideDescriptions?.[x.id]?.tooltip?.find(v=>typeof v==='string'&&v.trim())||e.base||e.authored||e.registrationV18?.text);
   if(/^(?:아이디어 제공:|.+가 제공$|.+ 각색$|['"].+['"] \(복원품\)$)/.test(summary)){
    if(x.categories?.includes('placeable'))return '월드에 배치할 수 있는 아이템입니다. 제작자 정보는 전체 도감에서 확인하세요.';
    if(/^Terraria\/items\/50(?:4[5-9]|5[0-8]|6[1-3])$/.test(id))return '외형을 꾸미는 치장용 의상입니다. 제작자 정보는 전체 도감에서 확인하세요.';
@@ -652,7 +652,7 @@ if(t==='items'){
 if(e.miningV30){const v=e.miningV30;add(main,'h4','광석 획득');paragraph(main,'해금',v.generation);paragraph(main,'위치',v.location);paragraph(main,'채광',v.miningCondition)}
 else if(e.acquisitionV34||e.acquisitionV14||e.usageV35?.where){add(main,'h4','획득 설명 · 수집 자료');paragraph(main,'조건',e.acquisitionV34?.gate);paragraph(main,'방법',e.acquisitionV34?.where||e.acquisitionV14||e.usageV35?.where)}
 const made=recipe(main,x);loot(main,x);
-if(!made&&!x.loot?.length&&!e.miningV30&&!e.acquisitionV34&&!e.acquisitionV14&&!e.usageV35?.where)add(main,'p','등록된 제작법·획득 정보가 아직 없음 · 실제 획득 불가를 뜻하지 않음','muted');
+const routeProof=window.bossEarlyV131?.proofs?.[x.id];if(routeProof?.note){add(main,'h4','검토한 획득 경로');paragraph(main,'방법',routeProof.note);add(main,'small','이 경로의 조건만 적용 · 다른 획득 방법과 구분','muted');}else if(!made&&!x.loot?.length&&!e.miningV30&&!e.acquisitionV34&&!e.acquisitionV14&&!e.usageV35?.where)add(main,'p','등록된 제작법·획득 정보가 아직 없음 · 실제 획득 불가를 뜻하지 않음','muted');
 }else{
 const related=(e.encounterItemsV12||[]).filter(id=>allowed('items',id)).slice(0,3);
 if(e.conditions?.length)paragraph(main,'등장',e.conditions.slice(0,2).join(' / '));
