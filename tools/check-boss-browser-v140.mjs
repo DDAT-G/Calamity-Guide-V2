@@ -52,6 +52,15 @@ try{
  await page.setViewportSize({width:390,height:844});
  assert.ok(await classArmor.isVisible());
  assert.equal(await page.locator('.bc-gates').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true);
+ // Item and enemy catalog must surface the Starbuster gate before any usable probability.
+ await page.evaluate(()=>{showView('catalog');openRef('items','CalamityMod/StarbusterCore');});
+ const gateNotice=page.locator('[data-drop-hero="CalamityMod/StarbusterCore"]');
+ assert.ok(await gateNotice.isVisible());assert.ok((await gateNotice.innerText()).includes('처치 전 0% / 처치 후 10%'));
+ const itemDrop=page.locator('[data-reviewed-drop="CalamityMod/StarbusterCore"]');assert.ok(await itemDrop.isVisible());
+ assert.ok((await itemDrop.innerText()).includes('아스트럼 아우레우스 처치 이후에만 드롭'));
+ await page.evaluate(()=>openRef('npcs','CalamityMod/StellarCulex'));
+ const enemyDrop=page.locator('[data-reviewed-drop="CalamityMod/StarbusterCore"]');assert.ok(await enemyDrop.isVisible());assert.ok((await enemyDrop.innerText()).includes('처치 전 0%'));
+ await page.evaluate(()=>{const r={rate:.1,min:1,max:1,simple:false,conditions:['CalamityMod.DropHelper+LambdaDropRuleCondition']};if(!window.dropReviewV142.unresolved(r,{}))throw Error('opaque condition must be unresolved');if(window.dropReviewV142.lookup('CalamityMod/StarbusterCore','CalamityMod/WrongNpc',r))throw Error('wrong NPC matched');});
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
 }finally{await browser.close();}
