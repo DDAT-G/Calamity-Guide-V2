@@ -2172,7 +2172,7 @@ const guideStructuredV89 =  {
           [
             "소환",
             "Summoner Emblem / Statis' Blessing",
-            "Pygmy Necklace·Essence of Sunlight 등 등록 재료 확보 후"
+            "Pygmy Necklace·태양광 정수 등 등록 재료 확보 후"
           ],
           [
             "로그",
@@ -2260,7 +2260,7 @@ const guideStructuredV89 =  {
           ],
           [
             "클론",
-            "Ashes of Calamity",
+            "재앙의 잿가루",
             "제작 연계"
           ],
           [
@@ -2448,13 +2448,13 @@ const guideStructuredV89 =  {
             "Mangrove Chakram 등 목표 장비에 배분"
           ],
           [
-            "Core of Calamity",
-            "재앙의 잿가루·심령체·Essence of Sunlight·Essence of Eleum·Essence of Havoc 각 1개, 미스릴/오리칼쿰 모루",
+            "재앙의 코어",
+            "재앙의 잿가루·심령체·태양광 정수·혹한의 정수·대혼란의 정수 각 1개, 미스릴/오리칼쿰 모루",
             "장비에 필요한 수량만 제작; 최종 보스 소환용 재앙의 잿가루 보존"
           ],
           [
             "Ectoplasm",
-            "플랜테라 후 Dungeon Spirit",
+            "플랜테라 후 던전 스피릿",
             "강화 던전 일반 적 직접 드롭 삭제 반영"
           ]
         ],
@@ -2564,7 +2564,7 @@ const guideStructuredV89 =  {
           [
             "대시",
             "Asgard's Valor / Ornate Shield",
-            "Core of Calamity·기타 합성 조건 충족 후"
+            "재앙의 코어·기타 합성 조건 충족 후"
           ],
           [
             "비행",
@@ -2624,7 +2624,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "선택 제작",
-        "text": "Apollyon은 2.2.2부터 Eye of the Golem, Unholy Core 4, Core of Calamity 2 등으로 제작합니다. Fallen Paladin's Hammer는 Scoria Bar 8 및 Ashes of Calamity 등 필요. 모두 목표 장비일 때만 제작합니다."
+        "text": "Apollyon은 2.2.2부터 Eye of the Golem, Unholy Core 4, 재앙의 코어 2 등으로 제작합니다. Fallen Paladin's Hammer는 Scoria Bar 8 및 재앙의 잿가루 등 필요. 모두 목표 장비일 때만 제작합니다."
       }
     ]
   },
@@ -2662,11 +2662,11 @@ const guideStructuredV89 =  {
           [
             "Scoria Bar",
             "210% 곡괭이 또는 골렘 이후 적 드롭",
-            "Life Alloy·목표 장비 필요 없으면 생략"
+            "생명 합금괴·목표 장비 필요 없으면 생략"
           ],
           [
             "Astral Bar",
-            "데우스 처치 + 210% 곡괭이; 주괴당 광석 2·Starblight Soot 3",
+            "데우스 처치 + 210% 곡괭이; 주괴당 광석 2·별의 그을음 3",
             "천체 무기로 충분하면 생략"
           ],
           [
@@ -2680,7 +2680,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "아스트랄 광석의 버전 변경",
-        "text": "2.2.2부터 데우스 처치 전 광석 블록은 파괴할 수 없습니다. 과거의 Starblight Soot 채광 드롭은 삭제되었으며 재는 적이나 보스 드롭으로 확보합니다."
+        "text": "2.2.2부터 데우스 처치 전 광석 블록은 파괴할 수 없습니다. 과거의 별의 그을음 채광 드롭은 삭제되었으며 재는 적이나 보스 드롭으로 확보합니다."
       }
     ]
   },
@@ -2699,7 +2699,7 @@ const guideStructuredV89 =  {
         ],
         "rows": [
           [
-            "Exodium Cluster",
+            "엑소듐 물질",
             "문 로드",
             "225%",
             "루미나이트 곡괭이"
@@ -2889,7 +2889,7 @@ const guideStructuredV89 =  {
             "1"
           ],
           [
-            "Cosmilite Bar",
+            "코스밀라이트 주괴",
             "10"
           ],
           [
@@ -2897,7 +2897,7 @@ const guideStructuredV89 =  {
             "10"
           ],
           [
-            "Exodium Cluster",
+            "엑소듐 물질",
             "20"
           ]
         ],
@@ -2906,12 +2906,12 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "재료 확보",
-        "text": "2.2.0에서 추가되었던 천체 파편 4종과 Meld Blob 각 12개는 2.2.2에서 삭제되었습니다. 2.2.4 등록 도감의 네 가지 재료가 공식 패치 기록과 일치합니다. Cosmic Anvil 제작만을 위한 추가 파편 파밍은 필요하지 않습니다."
+        "text": "2.2.0에서 추가되었던 천체 파편 4종과 멜드 점액질 각 12개는 2.2.2에서 삭제되었습니다. 2.2.4 등록 도감의 네 가지 재료가 공식 패치 기록과 일치합니다. Cosmic Anvil 제작만을 위한 추가 파편 파밍은 필요하지 않습니다."
       },
       {
         "type": "note",
         "title": "제작대",
-        "text": "고대의 매니퓰레이터에서 Cosmic Anvil을 제작합니다. 이 표의 재료는 모루 자체 제작 비용이며 Ascendant Spirit Essence의 합성 비용과는 별개입니다."
+        "text": "고대의 매니퓰레이터에서 Cosmic Anvil을 제작합니다. 이 표의 재료는 모루 자체 제작 비용이며 고대 영혼의 정수의 합성 비용과는 별개입니다."
       }
     ]
   },
@@ -2941,7 +2941,7 @@ const guideStructuredV89 =  {
           ],
           [
             "재료",
-            "Auric Ore 및 Yharon Soul Fragment 보관"
+            "Auric Ore 및 야론의 영혼 파편 보관"
           ]
         ],
         "links": true
@@ -2949,7 +2949,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "제련 예산",
-        "text": "6장과 동일하게 광석 50개와 Yharon Soul Fragment 1개로 Auric Bar 5개를 하드모드 제련로에서 제작하는 경로를 사용합니다. 필요한 주괴 수에 따라 광석을 계산하고 나머지 야론 조각도 체력 강화용으로 보존하세요."
+        "text": "6장과 동일하게 광석 50개와 야론의 영혼 파편 1개로 Auric Bar 5개를 하드모드 제련로에서 제작하는 경로를 사용합니다. 필요한 주괴 수에 따라 광석을 계산하고 나머지 야론 조각도 체력 강화용으로 보존하세요."
       }
     ]
   },
@@ -2979,7 +2979,7 @@ const guideStructuredV89 =  {
           [
             "일식",
             "낮",
-            "Darksun Fragment"
+            "암흑태양의 파편"
           ],
           [
             "던전",
@@ -2992,7 +2992,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "제작 계획",
-        "text": "Ascendant Spirit Essence 1개: Necroplasm 2, Nightmare Fuel 5, Endothermic Energy 5, Darksun Fragment 2. 하드모드 모루에서 합성하며 Cosmic Anvil 제작 비용은 별도입니다."
+        "text": "고대 영혼의 정수 1개: Necroplasm 2, Nightmare Fuel 5, Endothermic Energy 5, 암흑태양의 파편 2. 하드모드 모루에서 합성하며 Cosmic Anvil 제작 비용은 별도입니다."
       }
     ]
   },
@@ -3011,7 +3011,7 @@ const guideStructuredV89 =  {
         "rows": [
           [
             "채광",
-            "루미나이트 곡괭이·Exodium Cluster",
+            "루미나이트 곡괭이·엑소듐 물질",
             "225%"
           ],
           [
@@ -3027,7 +3027,7 @@ const guideStructuredV89 =  {
           [
             "로그",
             "Empyrean 세트 재료",
-            "Meld Blob·루미나이트"
+            "멜드 점액질·루미나이트"
           ]
         ],
         "links": true
@@ -3594,7 +3594,7 @@ const guideStructuredV89 =  {
         "title": "투자 및 전투 판단",
         "items": [
           "Cosmic Worm은 센티널 처치 없이도 제작 가능하지만 초회 안정성을 위해 센티널·폴터가스트 이후를 기본 경로로 둡니다.",
-          "대체 레시피의 천체 파편 4종과 Meld Blob 각 10개를 고려해 소환 경로를 선택합니다.",
+          "대체 레시피의 천체 파편 4종과 멜드 점액질 각 10개를 고려해 소환 경로를 선택합니다.",
           "머리 충돌이 사망 원인이면 이동을, 레이저가 원인이면 예고와 빈 공간을, 피해량 부족이면 장비를 점검합니다. 폴터가스트 드롭과 이전 무기를 비교하되 실측 최적 순위로 간주하지 않습니다."
         ]
       },
@@ -3603,7 +3603,7 @@ const guideStructuredV89 =  {
         "title": "이후 진행",
         "items": [
           "신들의 포식자 처치",
-          "Cosmilite Bar 확보",
+          "코스밀라이트 주괴 확보",
           "Cosmic Anvil 및 이벤트 파밍"
         ]
       },
@@ -3656,12 +3656,12 @@ const guideStructuredV89 =  {
           ],
           [
             "합성",
-            "Ascendant Spirit Essence",
+            "고대 영혼의 정수",
             "하드모드 모루"
           ],
           [
             "소환",
-            "Life Alloy 10·Effulgent Feather 15",
+            "생명 합금괴 10·Effulgent Feather 15",
             "Blessed Phoenix Egg"
           ],
           [
@@ -3675,7 +3675,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "2.2.2 제작법 변경",
-        "text": "2.2.0에서 추가되었던 천체 파편 4종과 Meld Blob 각 12개는 2.2.2에서 삭제되었습니다. 2.2.4 등록 도감의 네 가지 재료가 공식 패치 기록과 일치합니다. Cosmic Anvil 제작만을 위한 추가 파편 파밍은 필요하지 않습니다."
+        "text": "2.2.0에서 추가되었던 천체 파편 4종과 멜드 점액질 각 12개는 2.2.2에서 삭제되었습니다. 2.2.4 등록 도감의 네 가지 재료가 공식 패치 기록과 일치합니다. Cosmic Anvil 제작만을 위한 추가 파편 파밍은 필요하지 않습니다."
       }
     ]
   },
@@ -3721,7 +3721,7 @@ const guideStructuredV89 =  {
             "로그",
             "Dimension-Tearing Disk / Executioner's Blade",
             "God Slayer 로그",
-            "DoG 드롭 또는 Cosmilite Bar 제작; Eclipse's Fall은 야론 이후"
+            "DoG 드롭 또는 코스밀라이트 주괴 제작; Eclipse's Fall은 야론 이후"
           ]
         ],
         "links": true
@@ -3812,7 +3812,7 @@ const guideStructuredV89 =  {
           [
             "Nucleogenesis",
             "Star-Tainted Generator + Statis' Curse",
-            "Ascendant Spirit Essence 등"
+            "고대 영혼의 정수 등"
           ],
           [
             "Nanotech",
@@ -3830,7 +3830,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "야론 전후 구분",
-        "text": "Eclipse's Fall은 2.2.0부터 Auric Bar 5개와 Darksun Fragment 15개를 사용하는 레시피입니다. 첫 야론전 장비로 추천하지 않습니다. Void Striders도 다음 Seraph Tracers용으로 보관하세요."
+        "text": "Eclipse's Fall은 2.2.0부터 Auric Bar 5개와 암흑태양의 파편 15개를 사용하는 레시피입니다. 첫 야론전 장비로 추천하지 않습니다. Void Striders도 다음 Seraph Tracers용으로 보관하세요."
       }
     ]
   },
@@ -3842,7 +3842,7 @@ const guideStructuredV89 =  {
         "type": "list",
         "title": "투자 및 전투 판단",
         "items": [
-          "Ascendant Spirit Essence 제작대와 이를 사용하는 장비 제작대를 구분합니다. 세 이벤트를 필요한 재료 중심으로 분리.",
+          "고대 영혼의 정수 제작대와 이를 사용하는 장비 제작대를 구분합니다. 세 이벤트를 필요한 재료 중심으로 분리.",
           "얼음 연구소 설계도를 후반 코드브레이커 부품 제작 전에 해독할 계획을 세웁니다.",
           "야론의 불기둥 경계 안에서 돌진 후 방향 전환과 비행 회복을 관리. 이전 방어구는 Auric Tesla 제작용으로 보관."
         ]
@@ -3859,7 +3859,7 @@ const guideStructuredV89 =  {
       },
       {
         "type": "table",
-        "title": "Ascendant Spirit Essence 제작 예산",
+        "title": "고대 영혼의 정수 제작 예산",
         "columns": [
           "재료",
           "1개 제작",
@@ -3882,7 +3882,7 @@ const guideStructuredV89 =  {
             "50"
           ],
           [
-            "Darksun Fragment",
+            "암흑태양의 파편",
             "2",
             "20"
           ]
@@ -3908,7 +3908,7 @@ const guideStructuredV89 =  {
             "50"
           ],
           [
-            "Yharon Soul Fragment",
+            "야론의 영혼 파편",
             "1"
           ]
         ],
@@ -4004,7 +4004,7 @@ const guideStructuredV89 =  {
             "40"
           ],
           [
-            "Essence of Eleum",
+            "혹한의 정수",
             "6"
           ]
         ],
@@ -4038,7 +4038,7 @@ const guideStructuredV89 =  {
             "5"
           ],
           [
-            "Core of Calamity",
+            "재앙의 코어",
             "1"
           ]
         ],
@@ -4047,7 +4047,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "제작대와 소환",
-        "text": "미스릴/오리칼쿰 모루에서 제작. 설치한 제단을 Ashes of Calamity를 가진 상태로 우클릭합니다."
+        "text": "미스릴/오리칼쿰 모루에서 제작. 설치한 제단을 재앙의 잿가루를 가진 상태로 우클릭합니다."
       }
     ]
   },
@@ -4057,7 +4057,7 @@ const guideStructuredV89 =  {
     "blocks": [
       {
         "type": "table",
-        "title": "Draedon's Forge 제작 재료",
+        "title": "드레이돈의 용광로 제작 재료",
         "columns": [
           "재료",
           "수량"
@@ -4084,11 +4084,11 @@ const guideStructuredV89 =  {
             "15"
           ],
           [
-            "Exo Prism",
+            "엑소 프리즘",
             "12"
           ],
           [
-            "Ascendant Spirit Essence",
+            "고대 영혼의 정수",
             "15"
           ]
         ],
@@ -4131,7 +4131,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "탐험 주의",
-        "text": "Terminus만 확보하려면 Chaos State가 남은 상태로 심연에 들어가지 마세요."
+        "text": "종착점만 확보하려면 Chaos State가 남은 상태로 심연에 들어가지 마세요."
       }
     ]
   },
@@ -4274,7 +4274,7 @@ const guideStructuredV89 =  {
             "로그",
             "The Final Dawn / Eclipse's Fall",
             "Auric Tesla 로그",
-            "야론 드롭 또는 Auric Bar 5·Darksun Fragment 15"
+            "야론 드롭 또는 Auric Bar 5·암흑태양의 파편 15"
           ]
         ],
         "links": true
@@ -4363,7 +4363,7 @@ const guideStructuredV89 =  {
         "type": "list",
         "title": "투자 및 전투 판단",
         "items": [
-          "두 최종 보스 순서는 자유. 첫 보스에 필요한 장비에는 Exo Prism과 Ashes of Annihilation이 들어가지 않아야 합니다.",
+          "두 최종 보스 순서는 자유. 첫 보스에 필요한 장비에는 엑소 프리즘과 Ashes of Annihilation이 들어가지 않아야 합니다.",
           "야론 재료는 주괴·방어구·영구 강화에 필요한 양을 먼저 남깁니다.",
           "소환수는 다른 직업 무기를 들면 피해량 불이익이 있으므로 실제 전투에서 주력 무기와 소환 슬롯을 관리합니다."
         ]
@@ -4393,7 +4393,7 @@ const guideStructuredV89 =  {
           [
             "Supreme Witch, Calamitas",
             "5",
-            "Brimstone Slag 30, Core of Calamity 1, Ashes of Calamity"
+            "Brimstone Slag 30, 재앙의 코어 1, 재앙의 잿가루"
           ],
           [
             "두 소환 장치 모두",
@@ -4425,7 +4425,7 @@ const guideStructuredV89 =  {
           ],
           [
             "냉각 셀",
-            "Auric Bar 5·회로 8·도금 8·Endothermic Energy 40·Essence of Eleum 6",
+            "Auric Bar 5·회로 8·도금 8·Endothermic Energy 40·혹한의 정수 6",
             "Cosmic Anvil"
           ],
           [
@@ -4435,7 +4435,7 @@ const guideStructuredV89 =  {
           ],
           [
             "보상 목표",
-            "Exo Prism, 마지막 그룹별 무기",
+            "엑소 프리즘, 마지막 그룹별 무기",
             "전투 전 선택"
           ]
         ],
@@ -4485,7 +4485,7 @@ const guideStructuredV89 =  {
             "로그",
             "The Final Dawn / Eclipse's Fall",
             "Auric Tesla 로그",
-            "야론 드롭 또는 Auric Bar 5·Darksun Fragment 15"
+            "야론 드롭 또는 Auric Bar 5·암흑태양의 파편 15"
           ]
         ],
         "links": true
@@ -4620,7 +4620,7 @@ const guideStructuredV89 =  {
         "title": "이후 진행",
         "items": [
           "세 그룹 처치",
-          "Exo Prism·원하는 무기 확보",
+          "엑소 프리즘·원하는 무기 확보",
           "칼라미타스 또는 최종 제작대로 이동"
         ]
       },
@@ -4669,12 +4669,12 @@ const guideStructuredV89 =  {
         "rows": [
           [
             "제단",
-            "Brimstone Slag 30·Auric Bar 5·Core of Calamity 1",
+            "Brimstone Slag 30·Auric Bar 5·재앙의 코어 1",
             "하드모드 모루"
           ],
           [
             "소환",
-            "Ashes of Calamity",
+            "재앙의 잿가루",
             "첫 처치 전"
           ],
           [
@@ -4739,7 +4739,7 @@ const guideStructuredV89 =  {
             "로그",
             "The Final Dawn / Eclipse's Fall",
             "Auric Tesla 로그",
-            "야론 드롭 또는 Auric Bar 5·Darksun Fragment 15"
+            "야론 드롭 또는 Auric Bar 5·암흑태양의 파편 15"
           ]
         ],
         "links": true
@@ -4887,7 +4887,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "재소환의 자원 비용",
-        "text": "Ceremonial Urn에는 Ashes of Annihilation 5개와 Ashes of Calamity 15개가 필요합니다. 반복 도전 횟수와 Shadowspec 제작 예산을 비교해 Urn을 만들지 결정합니다."
+        "text": "Ceremonial Urn에는 Ashes of Annihilation 5개와 재앙의 잿가루 15개가 필요합니다. 반복 도전 횟수와 Shadowspec 제작 예산을 비교해 Urn을 만들지 결정합니다."
       }
     ]
   },
@@ -4906,12 +4906,12 @@ const guideStructuredV89 =  {
         "rows": [
           [
             "제작대",
-            "Draedon's Forge",
+            "드레이돈의 용광로",
             "엑소 메카 이후"
           ],
           [
             "합성",
-            "Exo Prism·Ashes of Annihilation·Auric Bar",
+            "엑소 프리즘·Ashes of Annihilation·Auric Bar",
             "Shadowspec"
           ],
           [
@@ -4921,7 +4921,7 @@ const guideStructuredV89 =  {
           ],
           [
             "보스 러시",
-            "Terminus",
+            "종착점",
             "완주 목표"
           ]
         ],
@@ -5121,7 +5121,7 @@ const guideStructuredV89 =  {
       },
       {
         "type": "table",
-        "title": "Exo Prism 배분",
+        "title": "엑소 프리즘 배분",
         "columns": [
           "목표",
           "수량",
@@ -5129,7 +5129,7 @@ const guideStructuredV89 =  {
         ],
         "rows": [
           [
-            "Draedon's Forge",
+            "드레이돈의 용광로",
             "12",
             "엑소 메카"
           ],
@@ -5166,7 +5166,7 @@ const guideStructuredV89 =  {
         "type": "list",
         "title": "투자 및 전투 판단",
         "items": [
-          "Draedon's Forge 제작용 Exo Prism 12개를 먼저 남기고 필요한 최종 장비 재료를 별도 계산합니다.",
+          "드레이돈의 용광로 제작용 엑소 프리즘 12개를 먼저 남기고 필요한 최종 장비 재료를 별도 계산합니다.",
           "Demonshade와 Auric Tesla를 실제 직업 효과로 비교. 마녀 인챈트의 이점과 불이익을 실전에서 평가합니다.",
           "심연에서 Chaos State가 적용되면 진행도와 무관하게 고룡이 소환될 수 있음. 보스 러시는 일반 진행 해금을 대체하지 않습니다."
         ]
@@ -5215,7 +5215,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "엔드게임 접근과 권장 순서",
-        "text": "Terminus 획득은 심연 4층 성소가 조건입니다. 두 최종 보스 처치는 보스 러시의 권장 준비 수준이지 Terminus 자체의 획득 조건이 아닙니다. 고룡은 심연 진입 전 적용된 Chaos State로도 등장할 수 있으므로 두 콘텐츠의 접근 경로를 분리합니다."
+        "text": "종착점 획득은 심연 4층 성소가 조건입니다. 두 최종 보스 처치는 보스 러시의 권장 준비 수준이지 종착점 자체의 획득 조건이 아닙니다. 고룡은 심연 진입 전 적용된 Chaos State로도 등장할 수 있으므로 두 콘텐츠의 접근 경로를 분리합니다."
       },
       {
         "type": "note",
@@ -6370,16 +6370,16 @@ const guideStructuredV89 =  {
         ],
         "rows": [
           [
-            "Life Alloy",
+            "생명 합금괴",
             "Cryonic·Perennial·Scoria 등 등록 레시피 확인"
           ],
           [
             "Asgard's Valor",
-            "Ornate Shield 및 Core of Calamity 등"
+            "Ornate Shield 및 재앙의 코어 등"
           ],
           [
             "Fallen Paladin's Hammer",
-            "Scoria Bar 8개 및 Ashes of Calamity 등"
+            "Scoria Bar 8개 및 재앙의 잿가루 등"
           ]
         ],
         "links": true
@@ -6456,11 +6456,11 @@ const guideStructuredV89 =  {
           ],
           [
             "Apollyon",
-            "Abaddon + Eye of the Golem·Unholy Core 4·Core of Calamity 2 등"
+            "Abaddon + Eye of the Golem·Unholy Core 4·재앙의 코어 2 등"
           ],
           [
             "Fallen Paladin's Hammer",
-            "Scoria Bar 8 및 Ashes of Calamity 등"
+            "Scoria Bar 8 및 재앙의 잿가루 등"
           ]
         ],
         "links": true
@@ -6473,7 +6473,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "골리앗 선행 조건",
-        "text": "공중 설계도 500셀 → Long Ranged Sensor Array → 정글 설계도 950셀 해독 후 Abombination 제작. 회로 12개와 기타 재료도 필요합니다. 필요한 드롭이 없으면 생략합니다."
+        "text": "공중 설계도 500셀 → Long Ranged Sensor Array → 정글 설계도 950셀 해독 후 어봄비네이션 제작. 회로 12개와 기타 재료도 필요합니다. 필요한 드롭이 없으면 생략합니다."
       }
     ]
   },
@@ -6625,7 +6625,7 @@ const guideStructuredV89 =  {
           [
             "Nucleogenesis",
             "Star-Tainted Generator + Statis' Curse",
-            "Ascendant Spirit Essence 등"
+            "고대 영혼의 정수 등"
           ],
           [
             "Nanotech",
@@ -6710,7 +6710,7 @@ const guideStructuredV89 =  {
           [
             "Nucleogenesis",
             "Star-Tainted Generator + Statis' Curse",
-            "Ascendant Spirit Essence 등"
+            "고대 영혼의 정수 등"
           ],
           [
             "Nanotech",
@@ -6927,7 +6927,7 @@ const guideStructuredV89 =  {
     "blocks": [
       {
         "type": "table",
-        "title": "Exo Prism 주요 사용량",
+        "title": "엑소 프리즘 주요 사용량",
         "columns": [
           "제작 목표",
           "프리즘 수량",
@@ -6935,7 +6935,7 @@ const guideStructuredV89 =  {
         ],
         "rows": [
           [
-            "Draedon's Forge",
+            "드레이돈의 용광로",
             "12",
             "엑소 메카"
           ],
@@ -7037,7 +7037,7 @@ const guideStructuredV89 =  {
           [
             "Shadowspec Bar",
             "엑소 메카 + 칼라미타스",
-            "Auric Bar 1 + Exo Prism 1 + Ashes of Annihilation 1 → Shadowspec Bar 1"
+            "Auric Bar 1 + 엑소 프리즘 1 + Ashes of Annihilation 1 → Shadowspec Bar 1"
           ]
         ],
         "links": true
@@ -7045,12 +7045,12 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "제작대",
-        "text": "Draedon's Forge 및 각 장비의 전체 레시피를 확인합니다."
+        "text": "드레이돈의 용광로 및 각 장비의 전체 레시피를 확인합니다."
       },
       {
         "type": "note",
         "title": "Miracle Matter 등록법",
-        "text": "Auric Bar 5, Exo Prism 5, Life Alloy 1, Ascendant Spirit Essence 1, 천체 파편 4종·Meld Blob 각 3, Core of Calamity 1. Draedon's Forge에서 1개 제작합니다."
+        "text": "Auric Bar 5, 엑소 프리즘 5, 생명 합금괴 1, 고대 영혼의 정수 1, 천체 파편 4종·멜드 점액질 각 3, 재앙의 코어 1. 드레이돈의 용광로에서 1개 제작합니다."
       }
     ]
   },
@@ -7068,7 +7068,7 @@ const guideStructuredV89 =  {
         ],
         "rows": [
           [
-            "Draedon's Forge",
+            "드레이돈의 용광로",
             "12",
             "엑소 메카"
           ],
@@ -7281,7 +7281,7 @@ const guideStructuredV89 =  {
             "정글",
             "Long Ranged Sensor Array",
             "950",
-            "Abombination 제작 조건"
+            "어봄비네이션 제작 조건"
           ]
         ],
         "links": true
@@ -7314,7 +7314,7 @@ const guideStructuredV89 =  {
           "골렘 처치 후 정글에서 역병 적을 사냥해 Plague Cell Canister를 모읍니다.",
           "공중 설계도 해독 및 Long Ranged Sensor Array 설치를 확인합니다.",
           "정글 설계도를 전력 셀 950개로 해독합니다.",
-          "Mysterious Circuitry 12개와 나머지 Abombination 재료를 확인하고 제작합니다.",
+          "Mysterious Circuitry 12개와 나머지 어봄비네이션 재료를 확인하고 제작합니다.",
           "정글 아레나를 준비한 뒤 소환합니다."
         ]
       },
@@ -7425,7 +7425,7 @@ const guideStructuredV89 =  {
         ],
         "rows": [
           [
-            "Life Alloy",
+            "생명 합금괴",
             "10",
             "이전 하드모드 재료 합성"
           ],
@@ -7454,7 +7454,7 @@ const guideStructuredV89 =  {
   },
   "beginner/4/17/5": {
     "title": "이벤트 재료를 하나로 합성",
-    "intro": "Ascendant Spirit Essence의 제작대와 후속 장비의 제작대는 별개입니다.",
+    "intro": "고대 영혼의 정수의 제작대와 후속 장비의 제작대는 별개입니다.",
     "blocks": [
       {
         "type": "table",
@@ -7477,7 +7477,7 @@ const guideStructuredV89 =  {
             "DoG 이후 서리달"
           ],
           [
-            "Darksun Fragment",
+            "암흑태양의 파편",
             "DoG 이후 일식"
           ]
         ],
@@ -7486,7 +7486,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "제작대와 수량",
-        "text": "미스릴/오리칼쿰 모루에서 합성합니다. 1개 기준 Necroplasm 2, Nightmare Fuel 5, Endothermic Energy 5, Darksun Fragment 2. 예를 들어 10개 제작 시 20·50·50·20개가 필요합니다. 상위 장비용 Cosmic Anvil과 구분하세요."
+        "text": "미스릴/오리칼쿰 모루에서 합성합니다. 1개 기준 Necroplasm 2, Nightmare Fuel 5, Endothermic Energy 5, 암흑태양의 파편 2. 예를 들어 10개 제작 시 20·50·50·20개가 필요합니다. 상위 장비용 Cosmic Anvil과 구분하세요."
       }
     ]
   },
@@ -7516,7 +7516,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "전환",
-        "text": "Life Alloy 10개와 깃털 15개로 Blessed Phoenix Egg 제작. 정글 아레나가 준비되면 야론 도전."
+        "text": "생명 합금괴 10개와 깃털 15개로 Blessed Phoenix Egg 제작. 정글 아레나가 준비되면 야론 도전."
       }
     ]
   },
@@ -7585,7 +7585,7 @@ const guideStructuredV89 =  {
       {
         "type": "note",
         "title": "냉각 셀 재료는 별도",
-        "text": "해독을 끝내도 냉각 셀이 자동 지급되지는 않습니다. Auric Bar 5, 회로 8, 도금 8, Endothermic Energy 40, Essence of Eleum 6을 Cosmic Anvil에서 조합하고 장치에 설치해야 합니다."
+        "text": "해독을 끝내도 냉각 셀이 자동 지급되지는 않습니다. Auric Bar 5, 회로 8, 도금 8, Endothermic Energy 40, 혹한의 정수 6을 Cosmic Anvil에서 조합하고 장치에 설치해야 합니다."
       }
     ]
   },
@@ -7605,7 +7605,7 @@ const guideStructuredV89 =  {
           [
             "코드브레이커 완성",
             "Exo Mechs",
-            "Exo Prism, Forge, Miracle Matter"
+            "엑소 프리즘, Forge, Miracle Matter"
           ],
           [
             "제단 및 재 확보",
@@ -7662,7 +7662,7 @@ const guideStructuredV89 =  {
   },
   "beginner/5/9/2": {
     "title": "칼라미타스 첫 소환과 재소환",
-    "intro": "첫 소환에는 Calamitas Clone의 Ashes of Calamity가 필요합니다.",
+    "intro": "첫 소환에는 Calamitas Clone의 재앙의 잿가루가 필요합니다.",
     "blocks": [
       {
         "type": "table",
@@ -7675,12 +7675,12 @@ const guideStructuredV89 =  {
         "rows": [
           [
             "첫 처치 이전",
-            "Ashes of Calamity",
+            "재앙의 잿가루",
             "Altar of the Accursed 우클릭"
           ],
           [
             "첫 처치 이후",
-            "Ceremonial Urn (Ashes of Annihilation 5 + Ashes of Calamity 15)",
+            "Ceremonial Urn (Ashes of Annihilation 5 + 재앙의 잿가루 15)",
             "제단에서 제작 후 재사용"
           ]
         ],
@@ -7714,7 +7714,7 @@ const guideStructuredV89 =  {
           [
             "The Rock",
             "Boss Rush",
-            "Terminus, 장시간 전투 준비"
+            "종착점, 장시간 전투 준비"
           ]
         ],
         "links": true
@@ -7761,20 +7761,20 @@ const guideStructuredV89 =  {
           [
             "심령체",
             "1개",
-            "플랜테라 처치 후 던전에서 나타나는 Dungeon Spirit 처치."
+            "플랜테라 처치 후 던전에서 나타나는 던전 스피릿 처치."
           ],
           [
-            "Essence of Sunlight",
+            "태양광 정수",
             "1개",
             "하드모드 공중섬·우주에서 하피 등 하늘 관련 적 사냥."
           ],
           [
-            "Essence of Eleum",
+            "혹한의 정수",
             "1개",
             "하드모드 설원에서 얼음 관련 적 사냥. 크라이오젠 보상도 확인."
           ],
           [
-            "Essence of Havoc",
+            "대혼란의 정수",
             "1개",
             "하드모드 유황 불길 지역에서 적 사냥. 유황 정령이나 칼라미타스 클론 보상도 확인."
           ]
