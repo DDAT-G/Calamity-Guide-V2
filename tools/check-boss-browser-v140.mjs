@@ -93,6 +93,12 @@ try{
  await page.evaluate(()=>openRef('items','CalamityMod/OldLordClaymore'));
  const oldLordText=(await page.locator('[data-drop-hero="CalamityMod/OldLordClaymore"]').allTextContents()).join(' ');
  assert.ok(oldLordText.includes('4%'));assert.ok(oldLordText.includes('12.5%'));assert.ok(!oldLordText.includes('처치 전 0%'));
+ // V143-E: material drop conditions must not be confused with their other acquisition paths.
+ for(const [id,expected] of [['CalamityMod/EnergyCore',['강화된 적','100%','증폭기']],['CalamityMod/CorrodedFossil',['수중의 무법자','33.33333%']],['CalamityMod/ScoriaOre',['골렘','채광 경로와 별개','10–26','3–9']],['CalamityMod/ExodiumCluster',['달의 군주','8–12','11–16']],['CalamityMod/StarblightSoot',['자폭 전에','클래식','전문가 이상','아우레우스 선행 처치 불필요']]]){
+ await page.evaluate(id=>openRef('items',id),id);
+ const cards=page.locator('[data-drop-hero="'+id+'"]'),body=(await cards.allTextContents()).join(' ');
+ assert.ok(await cards.count()>0,id);for(const e of expected)assert.ok(body.includes(e),id+' '+e);
+ }
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
 }finally{await browser.close();}

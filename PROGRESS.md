@@ -281,3 +281,6 @@
 
 ## V143-D 일반 몬스터 장비 선행 조건 확대
 - V143-C 전체 11개 CI 및 Pages 성공 확인. 원본 1440 Lambda 행 중 명시 검토 22행, 미해석 1418행, 복합 미해결 5154행/1336 아이템. 2.2.4 실제 로그와 공식 Wiki Hadarian Wings, Hellkite, Mantis Claws, Old Lord Claymore 및 2.1/2.2.2 변경 내역, Trasher, Eidolon Wyrm 및 3개 아이템 문서 비교. 9개 신규 조건행: 하다리안/헬카이트/갯가재 앞발 3행, 심연 에이돌론 웜 3행, 옛 군주 클레이모어 2행(4%→12.5%), Trasher 게틀리게이터 1행(하드모드). 에이돌론 무기 동시 획득 여부 및 다른 출처 일반화 금지. 전수 검사에서 보스 부위와 일반 적을 구분해 후속 출처별 미해석 재료/장비 로그 확대. 신규 자동검사/Pages 및 실게임 재현 미확인. 예상 31행 등록, 확정 검토 수는 CI 결과 확인 후 업데이트.
+
+## V143-E 제작 재료 조건 정확화
+- V143-D CI 11개 및 Pages 성공 확인: 내부 Lambda 1440행 중 검토 31행, 미해석 1409행, 복합 미해결 5145행/1328 아이템. 공식 Wiki Energy Core/Wulfrum enemies, Corroded Fossil, Scoria Ore, Exodium Cluster/Shockstorm Shuttle, Vanilla changes/Drops, Essence of Sunlight, Mollusk Husk/Clam, Gnasher, Starblight Soot/Astralachnea/Nova와 실제 2.2.4 로그를 대조하여 신규 24행 등록. 증폭기 강화 조건, 수중의 무법자 이후 산성비, 골렘 이후 몬스터 광석 드롭(채광과 분리), 문 로드 이후 엑소듐, 하드모드 재료, 자폭하지 않은 노바 및 난이도별 성간거미 보상. Grand Scale는 원본 33.33%와 Wiki 수량/조건 간 추가 대조 필요로 보류. 심연의 복수 Lambda 재료도 별도 검토 대상으로 남김. 기존 원본 매칭/양방향 검사와 브라우저 검사 확대. 신규 CI/Pages 및 실게임 재현 미확인. 예상 총 55행(원본 확인 전).

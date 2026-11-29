@@ -36,3 +36,5 @@ const encounterParts=new Set(['CalamityMod/Leviathan','CalamityMod/Apollo','Cala
 const nextOrdinaryAll=unknown.filter(x=>x.kind==='npc'&&x.conditions.includes(lambda)&&!Object.hasOwn({...L.records,...L.hardRecords},x.source)&&!encounterParts.has(x.source)&&!['Terraria/npcs/85','Terraria/npcs/629'].includes(x.source));
 const groupsByNpc=new Map();for(const x of nextOrdinaryAll){if(!groupsByNpc.has(x.source))groupsByNpc.set(x.source,[]);groupsByNpc.get(x.source).push(x);}
 for(const [npc,list] of [...groupsByNpc].sort((a,b)=>b[1].length-a[1].length).slice(0,50))console.log(JSON.stringify({ordinarySourceReview:{npc,name:D.npcs[npc]?.en,rows:list.slice(0,20),total:list.length}}));
+
+const discrepancies=['CalamityMod/GrandScale','CalamityMod/EidolonTablet','CalamityMod/Voidstone','CalamityMod/Lumenyl','CalamityMod/AbyssShellFossil','Terraria/items/1508'];for(const x of unknown.filter(x=>discrepancies.includes(x.id)&&x.kind==='npc'&&x.conditions.includes(lambda)))console.log(JSON.stringify({remainingMaterialReview:x}));
