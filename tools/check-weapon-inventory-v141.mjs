@@ -64,3 +64,25 @@ for(const [id,job,tier,targets,gate] of batch)for(const boss of targets)for(cons
 }
 for(const id of [T+'757',C+'VernalBolter',C+'Photosynthesis',C+'SamsaraSlicer'])assert.ok(!L.proof(D,'Terraria/npcs/262',id,'expert'));
 console.log(JSON.stringify({batchChecks,errors:0}));
+
+ // Integrated review: independently persisted list of raw-class reviewed additions.
+ const omissionReview=JSON.parse(fs.readFileSync('catalog-audit/weapon-omission-review-01.json','utf8'));
+ let reviewedPairs=0,routeContexts=0;
+ for(const row of omissionReview.rows){
+  if(row.state!=='added-pending-ci')continue;
+  assert.ok(D.items[row.id]?.categories?.includes('weapon'),row.id);
+  for(const boss of row.bosses){
+   const r=bosses[boss];assert.ok(r.weapons[row.job].alternative.includes(row.id),boss+' '+row.id);
+   for(const job of L.jobs.filter(j=>j!==row.job))assert.ok(!Object.values(r.weapons[job]).flat().includes(row.id),row.id+' wrong class '+job);
+   let ready=0;
+   for(const world of L.worlds)for(const evil of ['corruption','crimson']){
+    const cleared=new Set(r.allowed), ctx={boss,world,evil,cleared,flags};
+    if(L.proof(D,boss,row.id,world,new Set(),cleared)&&['route-ready','conditional'].includes(R.evaluateGear(row.id,ctx).state))ready++;
+    routeContexts++;
+   }
+   assert.ok(ready>0,boss+' '+row.id+' no verified route');
+   reviewedPairs++;
+  }
+ }
+ assert.equal(reviewedPairs,omissionReview.counts.bossWeaponPairs);
+ console.log(JSON.stringify({integratedOmissionReview:{items:omissionReview.counts.added,pairs:reviewedPairs,routeContexts,failures:0}}));
