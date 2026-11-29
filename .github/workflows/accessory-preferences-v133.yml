@@ -224,3 +224,19 @@ jobs:
         with:
           node-version: '22'
       - run: node tools/runtime-loot-probe/check-fixture.mjs
+      - name: Verify distribution contents and package source
+        run: |
+          test -f tools/runtime-loot-probe/CalamityLootProbe/build.txt
+          test -f tools/runtime-loot-probe/CalamityLootProbe/CalamityLootProbe.cs
+          test -f tools/runtime-loot-probe/CalamityLootProbe/ExportCommand.cs
+          test -f tools/runtime-loot-probe/Install-Probe.ps1
+          test -f tools/runtime-loot-probe/설치안내.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CalamityLootProbe-source-0.2.0
+          path: |
+            tools/runtime-loot-probe/CalamityLootProbe/
+            tools/runtime-loot-probe/Install-Probe.ps1
+            tools/runtime-loot-probe/설치안내.md
+          if-no-files-found: error
+          retention-days: 30

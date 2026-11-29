@@ -22,3 +22,6 @@ API reference: https://docs.tmodloader.net/docs/stable/class_item_drop_database.
 
 ## Validate and match to catalog
 From the repository root, run `node tools/runtime-loot-probe/check-export.mjs PATH_TO_EXPORT_JSON`. This writes a local `.index.json` of source-level candidates and unmatched rows. Only exact source keys and known item-ID fields are linked; condition polarity and actual probabilities are never inferred. Extra mods, graph warnings and source errors are blockers. The fixture regression tests the importer only, not the real mod. Share the original export if you want to continue the audit. Do not commit or upload it publicly by default.
+
+## Windows installation package
+See 설치안내.md. The optional Install-Probe.ps1 copies local source files without overwriting an existing mod folder. The CI artifact includes only probe source and instructions, not a compiled mod or game binaries.

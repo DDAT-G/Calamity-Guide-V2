@@ -302,3 +302,6 @@
 
 ## V143-K 실행 데이터 수집/도감 연결 준비
 - V143-J Pages 성공; 기존 CI 경로 필터로 진단 도구 전용 변경에 대한 자동 검사 미실행. 공식 tModLoader API GlobalLoot.Get, IItemDropRule.ChainedRules 및 IItemDropRuleChainAttempt.RuleToChain 확인 후 schema 2로 전역 룰/명시적 체인 연결 개선. 실제 catalog의 source key와 숫자 itemId/dropIds 필드만 후보로 연결하고, 판정식 의미/확률 자동 확정 금지. 버전 불일치/미등록 그래프/외부 모드/경고 차단과 합성 회귀 fixture CI 추가. 실행된 2.2.4 환경과 원본 JSON 미확보로 실제 컴파일/실행/데이터 검증 불가. 사이트 표시 데이터는 변경하지 않고 155행 유지. 신규 CI 미확인.
+
+## V143-L 실제 실행 준비
+- V143-K Pages 성공, 신규 runtime-loot-probe-fixture 및 browser-smoke 등 11/12 CI 성공; actual-catalog 확인 당시 진행 중. Windows 수동 설치 한글 안내와 기존 폴더 덮어쓰기 금지/로컬 복사 전용 PowerShell 도구 추가. CI에서 소스 배포용 artifact 생성하도록 설정. 실제 tModLoader 설치·컴파일·실행은 사용자 환경에서 필요하며 해당 작업 전까지 완전 검토 155행 유지. 신규 CI/artifact 생성은 확인 전. 사이트 데이터 변경 없음.
