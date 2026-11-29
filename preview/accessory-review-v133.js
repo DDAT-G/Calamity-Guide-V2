@@ -37,6 +37,7 @@ const flagInfo={
  graveyard:{label:"묘지 환경 확보",source:W+"Vanilla_item_recipes"}
 };
 const localFlags={
+ [T+"1159"]:["witchDoctor"],[T+"1160"]:["witchDoctor"],[T+"1161"]:["witchDoctor"],
  [T+"3052"]:["hardGoblinArmy"],[T+"3053"]:["hardGoblinArmy"],[T+"3054"]:["hardGoblinArmy"],
  [T+"2584"]:["pirateInvasion"],[T+"3852"]:["oldOnesArmyTier2"],[T+"3854"]:["oldOnesArmyTier2"],
 

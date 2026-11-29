@@ -371,13 +371,20 @@ function renderEarly(p,r,e,pilot=false){
  if(!actual.length&&!baseline.length)add(gearStatus,'p','현재 조건에서 검증된 무기가 없습니다. 선행 처치 상태와 월드 난이도를 확인하세요.','bc-note');
  add(gearStatus,'p','현재 목록은 2.2.4 도감에서 획득 경로가 검증된 일부 후보입니다. 전체 무기 누락 및 실전 적합성 재검토 진행 중이며 최적 세팅을 보장하지 않습니다.','bc-note');
  sourceLink(gearStatus,e.hardmode?'공식 하드모드 직업별 세팅 참고':'공식 하드모드 이전 직업별 세팅 참고','https://calamitymod.wiki.gg/wiki/Guide:Class_setups/'+(e.hardmode?'Hardmode':'Pre-Hardmode'));
- let armorShown=0;
- for(const armor of e.armor[state.job]){
-  if(!armor.ids.length||!armor.ids.every(allowed))continue;
-  armorShown++;
-  card(gg,armor.label,armor.ids,'세트 단위 선택 · 서로 다른 세트를 섞어 완성 세트로 간주하지 않음');
+ const availableArmor=e.armor[state.job].filter(a=>a.ids.length&&a.ids.every(allowed));
+ const classArmor=availableArmor.filter(a=>early.armorRole(a,state.job)==='class');
+ const commonArmor=availableArmor.filter(a=>early.armorRole(a,state.job)==='common');
+ const unreviewedArmor=availableArmor.filter(a=>early.armorRole(a,state.job)==='unreviewed');
+ function armorGroup(label,sets,role,description){
+  const section=add(gg,'section',undefined,'bc-armor-group');section.dataset.armorRole=role;
+  add(section,'h3',label);add(section,'p',description,'bc-note');
+  const grid=add(section,'div',undefined,'bc-armor-grid');
+  for(const a of sets)card(grid,a.label,a.ids,(a.note?a.note+' · ':'')+'완성 세트 기준 · 실제 성능 순위 미측정');
+  if(!sets.length)add(section,'p','현재 조건에서 확인된 직업 전용 세트가 없습니다. 공용 방어구는 임시 대안으로 참고하세요.','bc-note');
  }
- if(!armorShown)add(gearStatus,'p','현재 조건에서 완성 가능한 검증 방어구 세트가 없습니다. 선행 처치 및 월드 난이도를 확인하세요.','bc-note');
+ armorGroup('직업 전용 방어구 · 우선 추천',classArmor,'class','현재 직업의 전용 세트를 먼저 비교하세요. 세트 순서는 진행도 기준 후보이며 실측 성능 순위가 아닙니다.');
+ if(commonArmor.length)armorGroup('공용 방어구 · 생존·기동 등 대안',commonArmor,'common','직업 공격 세트를 대체하는 기본 추천이 아닙니다. 생존·기동 또는 직업 전용 장비가 없는 경우에만 비교하세요.');
+ if(unreviewedArmor.length)armorGroup('직업 적합성 검토 중',unreviewedArmor,'unreviewed','획득 경로만 확인된 후보입니다. 직업 전용 추천과 분리합니다.');
  card(gg,'버프 물약',e.buffs.filter(allowed));card(gg,'회복 물약',e.healing.filter(allowed));
  }
  updateGear();

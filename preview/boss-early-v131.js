@@ -1277,6 +1277,32 @@ for(const [id,job,slug,role] of [["3852","magic","Tome_of_Infinite_Wisdom","무�
   const r=hardRecords[target],p=r.weapons[job];p.farm=[T+id,...p.farm.filter(k=>k!==T+id)];r.weaponReview={...(r.weaponReview||{}),[T+id]:{role:role+" · 고대의 군단 2단계",reason:"기계 보스 1종 이후 이벤트 보상 후보입니다. 전투 상성과 파밍 부담을 비교하세요. 실측 DPS 순위는 미확정.",source:V+slug}};r.revision="V141-G";
  }
 }
+// V142-A: class-specific armor takes priority, independent of profile.
+// Tiki is a documented shop acquisition, not an inferred drop or recipe.
+for(const k of ["1159","1160","1161"]){natural(T+k,V+"Tiki_armor","플랜테라 이후 주술사에게 구매 · 주술사 입주에는 여왕벌 처치 필요");proofs[T+k].prerequisites=[wall,plantera,bee];}
+for(const target of [lev,aureus,golem,pbg,empress,fishron,rav,cult,deus,moon]){
+ const r=hardRecords[target];if(!r?.allowed.includes(plantera))continue;
+ r.armor.summon.unshift({label:"티키 소환사 세트 · 플랜테라 이후",ids:["1159","1160","1161"].map(k=>T+k),note:"소환 피해·미니언 수 및 채찍 사거리 강화. 주술사에게 구매하는 전용 세트."});
+}
+const armorHeadClasses=Object.create(null);
+const armorClass=(head,job)=>{armorHeadClasses[head]=job;};
+for(const job of jobs)for(const prefix of ["Victide","Aerospec","Statigel","Daedalus","Hydrothermic","Tarragon","Bloodflare","AuricTesla"])armorClass(C+prefix+"Head"+job[0].toUpperCase()+job.slice(1),job);
+for(const [label,min,ore,bar,br,m,r,rog,ar] of hardTiers)for(const [i,j] of ["melee","ranged","magic"].entries())armorClass(T+ar[i],j);
+for(const [job,head] of [["melee","559"],["ranged","553"],["magic","558"],["summon","4873"]])armorClass(T+head,job);
+for(const [job,[label,id]] of Object.entries(lunarArmor))armorClass(T+id,job);
+for(const [head,job] of [[T+"231","melee"],[T+"2370","summon"],[T+"1159","summon"],[C+"WulfrumHat","summon"],[C+"DesertProwlerHat","rogue"],[C+"TitanHeartMask","rogue"],[C+"EmpyreanMask","rogue"],[C+"GodSlayerHeadMelee","melee"],[C+"GodSlayerHeadRanged","ranged"],[C+"GodSlayerHeadRogue","rogue"],[C+"SilvaHeadMagic","magic"],[C+"SilvaHeadSummon","summon"]])armorClass(head,job);
+const commonArmorHeads=new Set([T+"92",T+"696",T+"102",T+"792",T+"4982",C+"AstralHelm",C+"ReaverHeadTank",C+"ReaverHeadMobility"]);
+function armorRole(set,job){
+ const head=set.ids[0],owner=armorHeadClasses[head];
+ if(owner)return owner===job?"class":"wrong-class";
+ if(commonArmorHeads.has(head))return "common";
+ return "unreviewed";
+}
+for(const r of Object.values({...records,...hardRecords}))for(const job of jobs){
+ const sets=r.armor[job];r.armor[job]=[...sets.filter(a=>armorRole(a,job)==="class"),...sets.filter(a=>armorRole(a,job)==="common"),...sets.filter(a=>armorRole(a,job)==="unreviewed")];
+ // Record role explicitly without claiming an unmeasured DPS order within a class.
+ for(const a of r.armor[job])a.role=armorRole(a,job);
+}
 const accessoryFocus={
  [exo]:["flight","speed","dash","survival","offense"],[scal]:["flight","dash","survival","speed","offense"],
  [yharon]:["flight","speed","dash","survival","offense"],
@@ -1379,5 +1405,5 @@ function directProof(D,boss,id,w,seen=new Set(),cleared=null){
  }
  return null;
 }
-window.bossEarlyV131={records,hardRecords,proofs,proof,jobs,worlds,mechs,accessoryMeta,accessoryBounds,accessoryPlan,slotRules,slotOptions};
+window.bossEarlyV131={records,hardRecords,proofs,proof,jobs,worlds,mechs,armorRole,accessoryMeta,accessoryBounds,accessoryPlan,slotRules,slotOptions};
 })();

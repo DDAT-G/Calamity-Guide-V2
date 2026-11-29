@@ -42,8 +42,15 @@ try{
  const card=page.locator('[data-gate-boss="'+exo+'"]');assert.equal(await card.getAttribute('aria-pressed'),'true');await card.click();assert.equal(await card.getAttribute('aria-pressed'),'false');
  assert.equal(await page.evaluate(exo=>window.bossCombatV128.snapshot().earlyCleared.includes(exo),exo),false);
  assert.equal(await mage.count(),0);
+ // Golem summoner: class armor must precede shared armor, and Tiki is class-specific.
+ await page.evaluate(()=>{const api=window.bossCombatV128,boss='Terraria/npcs/245',r=window.bossEarlyV131.hardRecords[boss];api.restore({...api.snapshot(),id:boss,job:'summon',earlyCleared:r.allowed});api.open(boss,false);});
+ const classArmor=page.locator('[data-armor-role="class"]'),commonArmor=page.locator('[data-armor-role="common"]');
+ assert.equal(await classArmor.locator('[data-gear-item="Terraria/items/1159"]').count(),1);
+ assert.equal(await classArmor.locator('[data-gear-item="CalamityMod/ReaverHeadTank"]').count(),0);
+ assert.equal(await commonArmor.locator('[data-gear-item="CalamityMod/ReaverHeadTank"]').count(),1);
+ assert.equal(await page.locator('.bc-armor-group').first().getAttribute('data-armor-role'),'class');
  await page.setViewportSize({width:390,height:844});
- assert.ok(await card.isVisible());
+ assert.ok(await classArmor.isVisible());
  assert.equal(await page.locator('.bc-gates').evaluate(el=>el.scrollWidth<=el.clientWidth+2),true);
  assert.equal(errors.length,0,errors.join('\n'));
  console.log(JSON.stringify({browser:'chromium',checks:'preview load, real boss detail, optional condition assumption, migration of old false flags, no condition controls, sidebar round trip, list snapshot restore, real boss gate, mobile',errors}));
